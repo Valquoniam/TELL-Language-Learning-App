@@ -8,10 +8,12 @@ import type { CheckResult, Entry, EntryType, Lang, Tense } from '../lib/types'
 
 /** The article coloured by gender, followed by the word. */
 export function Headword({ lang, art, word }: { lang: Lang; art: string; word: string }) {
+  // Entries saved with the article in the word too ("der Horizont") show it once
+  const bare = art && word.toLowerCase().startsWith(art.toLowerCase() + ' ') ? word.slice(art.length + 1) : word
   return (
     <>
       {art && <span className={genderClass(lang, art)}>{art} </span>}
-      {word}
+      {bare}
     </>
   )
 }

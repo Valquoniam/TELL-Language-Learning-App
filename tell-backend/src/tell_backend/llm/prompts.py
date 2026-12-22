@@ -188,8 +188,9 @@ LOOKUP = _t(
 
 KEY_VOCAB = _t(
     """A learner studying {{ N }} pasted the text of a song to study. Pick the 10 most useful vocabulary items, idioms
-    or grammar constructions for them to learn (base forms). Do NOT quote or translate whole lines: give only the
-    items. Song text: \"\"\"{{ text }}\"\"\"
+    or grammar constructions for them to learn. Give base forms, not the forms in the song: the infinitive of a
+    verb (anmachen, not angemacht), the singular of a noun WITHOUT its article in "word" (the article goes in "art"),
+    an adjective without ending. Do NOT quote or translate whole lines: give only the items. Song text: \"\"\"{{ text }}\"\"\"
     Reply ONLY with JSON: {"items":[one object per item, like {"type":"word, verb, adj, idiom or pattern","word":"",
     "art":"article if it is a noun, else empty","plural":"","lvl":"CEFR level","en":"English meaning",
     "fr":"French meaning"}]}"""

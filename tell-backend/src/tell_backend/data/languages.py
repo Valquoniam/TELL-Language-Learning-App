@@ -67,3 +67,17 @@ def clean_article(lang: str, art: object) -> str:
     """Keep the article only if it is one of the language's definite articles."""
     a = str(art or "").strip().replace("'", "’")
     return a if a in LANGS[lang]["arts"] else ""
+
+
+def split_article(lang: str, word: str) -> tuple[str, str]:
+    """A noun given with its article ("der Horizont", "l'eau") → ("der", "Horizont"); else ("", word).
+
+    Only a single noun after the article: "der Groschen fällt" is an idiom and stays whole."""
+    w = word.strip().replace("'", "’")
+    for a in LANGS[lang]["arts"]:
+        if a.endswith("’") and w.lower().startswith(a) and " " not in w[len(a) :] and len(w) > len(a):
+            return a, w[len(a) :]
+        head, _, rest = w.partition(" ")
+        if head.lower() == a and rest and " " not in rest:
+            return a, rest
+    return "", word.strip()
