@@ -5,7 +5,7 @@ One entry per line: level|kind|article|word|plural|English|French|example senten
 kind: n = noun, v = verb (infinitive), a = adjective, i = idiom, p = construction. Verb tables and other forms come
 from the AI when a card is opened (only German has rule-based forms)."""
 
-from . import bulk
+from . import bulk, examples
 from . import seed_world_more as more
 
 ES = """
@@ -549,8 +549,9 @@ LISTS = {
 
 def entries(lang: str) -> list[dict]:
     """The starter entries of one language, in the app's entry format: the first lists (8 columns, with an example
-    sentence), then the big one (9 columns, with German and Italian, and a 10th with an example sentence). A word
-    already listed keeps its first entry. A verb's "plural" column holds a note (Russian: its aspect partner)."""
+        sentence), then the big one (9 columns, with German and Italian, and a 10th with an example sentence). A word
+        already listed keeps its first entry. A verb's "plural" column holds a note (Russian: its aspect partner). An entry
+    without an example sentence takes the one in data/examples."""
     out: list[dict] = []
     seen: set[str] = set()
     for line in filter(str.strip, (LISTS.get(lang, "") + "\n" + bulk.text(lang)).splitlines()):
@@ -579,7 +580,7 @@ def entries(lang: str) -> list[dict]:
                 "de": de,
                 "it": it,
                 "note": note,
-                "sents": sent,
+                "sents": sent or examples.sentences(lang).get(word.lower(), ""),
             }
         )
     return out
