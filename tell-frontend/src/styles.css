@@ -1672,3 +1672,48 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* ── Settings: the Gemini step-by-step guide ───────────────────────────── */
+.guide {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--bd-2);
+  border-radius: 12px;
+  background: var(--ac-soft);
+}
+.guide summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--ac);
+}
+.guide[open] summary {
+  margin-bottom: 8px;
+}
+.guide ol,
+.guide ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+.guide li {
+  margin: 6px 0;
+}
+.guide h3 {
+  font-size: 1rem;
+  margin: 14px 0 4px;
+}
+.guide a .i {
+  margin-left: 3px;
+  vertical-align: -2px;
+}
+.guide-url {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.guide-url code {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
