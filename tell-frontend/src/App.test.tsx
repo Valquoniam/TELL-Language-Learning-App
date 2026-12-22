@@ -455,6 +455,26 @@ describe('Wortschatz app', () => {
     expect(screen.getAllByText(/der Hund|Hund/).length).toBeGreaterThan(0)
   })
 
+  it('walks through setting up Gemini from the guide in Settings', async () => {
+    const { user } = setup()
+    await user.click(await screen.findByRole('button', { name: 'Settings' }))
+    await user.click(await screen.findByText(/Set up Gemini for free/))
+    expect(screen.getByRole('link', { name: /aistudio.google.com\/apikey/ }).getAttribute('href')).toBe(
+      'https://aistudio.google.com/apikey',
+    )
+
+    // "Use Gemini" picks OpenAI and fills in Google's OpenAI-compatible address
+    await user.click(screen.getByRole('button', { name: 'Use Gemini' }))
+    expect(screen.getByRole('radio', { name: /OpenAI/ }).getAttribute('aria-checked')).toBe('true')
+    expect((screen.getByRole('textbox', { name: /API address/ }) as HTMLInputElement).value).toBe(
+      'https://generativelanguage.googleapis.com/v1beta/openai/',
+    )
+    await user.type(screen.getByPlaceholderText('Paste your Gemini key'), 'AIzaSyTest123456')
+    await user.click(screen.getByRole('button', { name: 'Save key' }))
+    expect(await screen.findByText('AIzaSy…3456')).toBeTruthy()
+    expect(savedKeys.openai).toBe('AIzaSyTest123456')
+  })
+
   it('opens Settings from the header and switches the AI to Claude', async () => {
     const { user } = setup()
     await user.click(await screen.findByRole('button', { name: 'Settings' }))

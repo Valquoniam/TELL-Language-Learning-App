@@ -1,4 +1,4 @@
-import { Check, KeyRound, LogOut, Plug, X } from 'lucide-react'
+import { Check, Copy, ExternalLink, KeyRound, LogOut, Plug, Sparkles, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
 import { api, errMsg } from '../lib/api'
@@ -181,6 +181,7 @@ function AIPicker({
   const [test, setTest] = useState<AITest | null>(null)
   const [saving, runSave] = useAction()
   const [testing, runTest] = useAction()
+  const [geminiPreset, setGeminiPreset] = useState(false) // "Do it for me" in the Gemini guide
   const p = ai.providers.find((x) => x.id === provider)
   const changed = provider !== ai.activeProvider || model.trim() !== ai.model || ai.provider === ''
 
@@ -188,6 +189,11 @@ function AIPicker({
     setProvider(id)
     setModel(id === ai.provider ? ai.model : '')
     setTest(null)
+    setGeminiPreset(false)
+  }
+  const useGemini = () => {
+    pick('openai')
+    setGeminiPreset(true)
   }
   const save = () =>
     runSave(async () => {
@@ -206,6 +212,8 @@ function AIPicker({
         {t('Answering now:')} <b>{ai.providers.find((x) => x.id === ai.activeProvider)?.label}</b> · {ai.activeModel}
         {ai.provider === '' && ` (${t('server default')})`}
       </p>
+
+      <GeminiGuide onUse={useGemini} />
 
       <div className="providers" role="radiogroup" aria-label={t('AI provider')}>
         {ai.providers.map((x) => (
@@ -227,11 +235,13 @@ function AIPicker({
 
       {p && (p.hasKeyField || p.hasUrlField) && (
         <KeyForm
-          key={p.id}
+          key={p.id + (geminiPreset ? '-gemini' : '')}
           p={p}
+          presetUrl={geminiPreset ? GEMINI_URL : undefined}
           onSaved={(next) => {
             onKeys(next)
             setTest(null)
+            setGeminiPreset(false)
           }}
         />
       )}
@@ -292,9 +302,9 @@ function AIPicker({
 }
 
 /** The user's own API key and/or server address for one provider (stored encrypted, shown masked). */
-function KeyForm({ p, onSaved }: { p: AIProvider; onSaved: (ai: AISettings) => void }) {
+function KeyForm({ p, presetUrl, onSaved }: { p: AIProvider; presetUrl?: string; onSaved: (ai: AISettings) => void }) {
   const [key, setKey] = useState('')
-  const [url, setUrl] = useState(p.urlIsOwn ? p.url : '')
+  const [url, setUrl] = useState(presetUrl ?? (p.urlIsOwn ? p.url : ''))
   const [busy, run] = useAction()
   // Your own server (Ollama, vLLM): an address to enter, the token is optional
   const selfHosted = p.id === 'ollama' || p.id === 'vllm'
@@ -340,7 +350,12 @@ function KeyForm({ p, onSaved }: { p: AIProvider; onSaved: (ai: AISettings) => v
             type="password"
             value={key}
             onChange={(e) => setKey(e.target.value)}
-            placeholder={p.key ? t('Paste a new key to replace it') : t('Paste your {name} key', { name: p.label })}
+            placeholder={
+              p.key
+                ? t('Paste a new key to replace it')
+                : t('Paste your {name} key', { name: isGemini(url || p.url) ? 'Gemini' : p.label })
+            }
+            autoFocus={!!presetUrl}
             autoComplete="off"
             spellCheck={false}
           />
@@ -354,5 +369,89 @@ function KeyForm({ p, onSaved }: { p: AIProvider; onSaved: (ai: AISettings) => v
         {t(busy ? 'Saving…' : p.hasKeyField && !selfHosted ? 'Save key' : 'Save')}
       </button>
     </div>
+  )
+}
+
+/** Google's OpenAI-compatible address: Gemini answers through the "OpenAI" provider. */
+const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/openai/'
+const isGemini = (url: string) => url.includes('generativelanguage.googleapis.com')
+
+/** A step-by-step guide to a free (or very cheap) Gemini key from Google AI Studio, for users with no AI of their own. */
+function GeminiGuide({ onUse }: { onUse: () => void }) {
+  const { toast } = useApp()
+  const copy = () =>
+    navigator.clipboard?.writeText(GEMINI_URL).then(
+      () => toast(t('Address copied')),
+      () => {},
+    )
+  return (
+    <details className="guide">
+      <summary>
+        <Sparkles className="i" />
+        {t('No AI yet? Set up Gemini for free, step by step')}
+      </summary>
+      <p className="mu small">
+        {t(
+          'Google’s Gemini has a free tier: no credit card, and enough for one learner every day. It takes about 3 minutes.',
+        )}
+      </p>
+      <ol>
+        <li>
+          {t('Open Google AI Studio and sign in with your Google account:')}{' '}
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">
+            aistudio.google.com/apikey
+            <ExternalLink className="i" />
+          </a>
+        </li>
+        <li>
+          {t(
+            'Click “Create API key” (accept the terms if asked; it may create a Google Cloud project for you, that’s fine). Copy the key: it starts with “AIza”.',
+          )}
+        </li>
+        <li>
+          {t(
+            'Back here, pick “OpenAI” below: it talks to any OpenAI-compatible API, and Gemini is one. The button does it and fills in Gemini’s address for you.',
+          )}{' '}
+          <button className="g small" onClick={onUse}>
+            {t('Use Gemini')}
+          </button>
+        </li>
+        <li>
+          {t('If you fill it in yourself, the “API address (optional)” is:')}{' '}
+          <span className="guide-url">
+            <code>{GEMINI_URL}</code>
+            <button className="g small" onClick={copy} aria-label={t('Copy the address')}>
+              <Copy className="i" />
+            </button>
+          </span>
+        </li>
+        <li>{t('Paste your key in “API key”, then click “Save key”. The OpenAI card turns “Ready”.')}</li>
+        <li>
+          {t(
+            'In “Model”, pick one from the list: a name ending in “-flash-lite” is the cheapest and fastest, “-flash” is a little smarter. The list shows the models Google offers today.',
+          )}
+        </li>
+        <li>{t('Click “Test”. When Gemini answers, click “Save choice”: done!')}</li>
+      </ol>
+
+      <h3>{t('What it costs')}</h3>
+      <p className="small">
+        {t(
+          'The free tier allows a limited number of requests per minute and per day. If you need more, turn on billing in AI Studio and pay per use: a “-flash-lite” model costs a fraction of a cent per exercise. You can set a budget alert in Google Cloud so there are no surprises.',
+        )}
+      </p>
+      <p className="mu small">
+        {t(
+          'Good to know: on the free tier Google may use what you send to improve its products; with billing turned on, it doesn’t.',
+        )}
+      </p>
+
+      <h3>{t('If something goes wrong')}</h3>
+      <ul className="small">
+        <li>{t('“API key not valid” (400): copy the key again, whole and without spaces.')}</li>
+        <li>{t('“not found” (404): the model is retired or misspelled; pick one from the list instead.')}</li>
+        <li>{t('“429”: the free limit is reached. Wait a minute (or until tomorrow), or turn on billing.')}</li>
+      </ul>
+    </details>
   )
 }

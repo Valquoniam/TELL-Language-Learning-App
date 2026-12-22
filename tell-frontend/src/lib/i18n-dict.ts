@@ -812,4 +812,86 @@ export const DICT: Record<string, [string, string, string]> = {
     'Incolla la tua chiave {name}',
   ],
   'Save key': ['Enregistrer la clé', 'Schlüssel speichern', 'Salva la chiave'],
+
+  // ── Settings: the Gemini guide
+  'Address copied': ['Adresse copiée', 'Adresse kopiert', 'Indirizzo copiato'],
+  'No AI yet? Set up Gemini for free, step by step': [
+    'Pas encore d’IA ? Configurez Gemini gratuitement, pas à pas',
+    'Noch keine KI? Richte Gemini kostenlos ein, Schritt für Schritt',
+    'Ancora nessuna IA? Configura Gemini gratis, passo dopo passo',
+  ],
+  'Google’s Gemini has a free tier: no credit card, and enough for one learner every day. It takes about 3 minutes.': [
+    'Gemini de Google a une offre gratuite : sans carte bancaire, et suffisante pour un apprenant chaque jour. Cela prend environ 3 minutes.',
+    'Googles Gemini hat ein kostenloses Kontingent: keine Kreditkarte, und genug für eine lernende Person jeden Tag. Es dauert etwa 3 Minuten.',
+    'Gemini di Google ha un livello gratuito: nessuna carta di credito, e basta per una persona che studia ogni giorno. Ci vogliono circa 3 minuti.',
+  ],
+  'Open Google AI Studio and sign in with your Google account:': [
+    'Ouvrez Google AI Studio et connectez-vous avec votre compte Google :',
+    'Öffne Google AI Studio und melde dich mit deinem Google-Konto an:',
+    'Apri Google AI Studio e accedi con il tuo account Google:',
+  ],
+  'Click “Create API key” (accept the terms if asked; it may create a Google Cloud project for you, that’s fine). Copy the key: it starts with “AIza”.':
+    [
+      'Cliquez sur « Create API key » (acceptez les conditions si on vous le demande ; un projet Google Cloud peut être créé pour vous, c’est normal). Copiez la clé : elle commence par « AIza ».',
+      'Klicke auf „Create API key“ (akzeptiere die Bedingungen, falls gefragt; dabei kann ein Google-Cloud-Projekt für dich angelegt werden, das ist in Ordnung). Kopiere den Schlüssel: Er beginnt mit „AIza“.',
+      'Clicca su “Create API key” (accetta i termini se richiesto; potrebbe essere creato un progetto Google Cloud per te, va bene così). Copia la chiave: inizia con “AIza”.',
+    ],
+  'Back here, pick “OpenAI” below: it talks to any OpenAI-compatible API, and Gemini is one. The button does it and fills in Gemini’s address for you.':
+    [
+      'De retour ici, choisissez « OpenAI » ci-dessous : il fonctionne avec toute API compatible OpenAI, et Gemini en est une. Le bouton le fait et remplit l’adresse de Gemini pour vous.',
+      'Zurück hier, wähle unten „OpenAI“: Es funktioniert mit jeder OpenAI-kompatiblen API, und Gemini ist eine. Der Knopf erledigt das und trägt die Adresse von Gemini für dich ein.',
+      'Tornato qui, scegli “OpenAI” qui sotto: funziona con qualsiasi API compatibile con OpenAI, e Gemini lo è. Il pulsante lo fa e inserisce per te l’indirizzo di Gemini.',
+    ],
+  'Use Gemini': ['Utiliser Gemini', 'Gemini verwenden', 'Usa Gemini'],
+  'If you fill it in yourself, the “API address (optional)” is:': [
+    'Si vous la saisissez vous-même, l’« Adresse de l’API (facultatif) » est :',
+    'Wenn du sie selbst einträgst, lautet die „API-Adresse (optional)“:',
+    'Se lo inserisci tu, l’“Indirizzo dell’API (facoltativo)” è:',
+  ],
+  'Copy the address': ['Copier l’adresse', 'Adresse kopieren', 'Copia l’indirizzo'],
+  'Paste your key in “API key”, then click “Save key”. The OpenAI card turns “Ready”.': [
+    'Collez votre clé dans « Clé API », puis cliquez sur « Enregistrer la clé ». La carte OpenAI passe à « Prêt ».',
+    'Füge deinen Schlüssel bei „API-Schlüssel“ ein und klicke auf „Schlüssel speichern“. Die OpenAI-Karte zeigt dann „Bereit“.',
+    'Incolla la chiave in “Chiave API”, poi clicca su “Salva la chiave”. La scheda OpenAI diventa “Pronto”.',
+  ],
+  'In “Model”, pick one from the list: a name ending in “-flash-lite” is the cheapest and fastest, “-flash” is a little smarter. The list shows the models Google offers today.':
+    [
+      'Dans « Modèle », choisissez-en un dans la liste : un nom finissant par « -flash-lite » est le moins cher et le plus rapide, « -flash » est un peu plus malin. La liste montre les modèles que Google propose aujourd’hui.',
+      'Wähle bei „Modell“ eines aus der Liste: Ein Name mit „-flash-lite“ am Ende ist am günstigsten und schnellsten, „-flash“ ist etwas klüger. Die Liste zeigt die Modelle, die Google heute anbietet.',
+      'In “Modello”, scegline uno dall’elenco: un nome che finisce con “-flash-lite” è il più economico e veloce, “-flash” è un po’ più intelligente. L’elenco mostra i modelli che Google offre oggi.',
+    ],
+  'Click “Test”. When Gemini answers, click “Save choice”: done!': [
+    'Cliquez sur « Tester ». Quand Gemini répond, cliquez sur « Enregistrer le choix » : c’est fini !',
+    'Klicke auf „Testen“. Wenn Gemini antwortet, klicke auf „Auswahl speichern“: fertig!',
+    'Clicca su “Prova”. Quando Gemini risponde, clicca su “Salva la scelta”: fatto!',
+  ],
+  'What it costs': ['Combien ça coûte', 'Was es kostet', 'Quanto costa'],
+  'The free tier allows a limited number of requests per minute and per day. If you need more, turn on billing in AI Studio and pay per use: a “-flash-lite” model costs a fraction of a cent per exercise. You can set a budget alert in Google Cloud so there are no surprises.':
+    [
+      'L’offre gratuite permet un nombre limité de requêtes par minute et par jour. S’il vous en faut plus, activez la facturation dans AI Studio et payez à l’usage : un modèle « -flash-lite » coûte une fraction de centime par exercice. Vous pouvez définir une alerte de budget dans Google Cloud pour éviter les surprises.',
+      'Das kostenlose Kontingent erlaubt eine begrenzte Zahl von Anfragen pro Minute und pro Tag. Brauchst du mehr, aktiviere die Abrechnung in AI Studio und zahle nach Nutzung: Ein „-flash-lite“-Modell kostet einen Bruchteil eines Cents pro Übung. In Google Cloud kannst du eine Budgetwarnung einrichten, damit es keine Überraschungen gibt.',
+      'Il livello gratuito consente un numero limitato di richieste al minuto e al giorno. Se te ne servono di più, attiva la fatturazione in AI Studio e paga a consumo: un modello “-flash-lite” costa una frazione di centesimo per esercizio. Puoi impostare un avviso di budget in Google Cloud per evitare sorprese.',
+    ],
+  'Good to know: on the free tier Google may use what you send to improve its products; with billing turned on, it doesn’t.':
+    [
+      'Bon à savoir : avec l’offre gratuite, Google peut utiliser ce que vous envoyez pour améliorer ses produits ; avec la facturation activée, non.',
+      'Gut zu wissen: Im kostenlosen Kontingent darf Google deine Eingaben zur Verbesserung seiner Produkte nutzen; mit aktivierter Abrechnung nicht.',
+      'Buono a sapersi: con il livello gratuito Google può usare ciò che invii per migliorare i suoi prodotti; con la fatturazione attiva, no.',
+    ],
+  'If something goes wrong': ['Si quelque chose ne marche pas', 'Wenn etwas nicht klappt', 'Se qualcosa non va'],
+  '“API key not valid” (400): copy the key again, whole and without spaces.': [
+    '« API key not valid » (400) : copiez à nouveau la clé, en entier et sans espaces.',
+    '„API key not valid“ (400): Kopiere den Schlüssel noch einmal, vollständig und ohne Leerzeichen.',
+    '“API key not valid” (400): copia di nuovo la chiave, intera e senza spazi.',
+  ],
+  '“not found” (404): the model is retired or misspelled; pick one from the list instead.': [
+    '« not found » (404) : le modèle est retiré ou mal écrit ; choisissez-en un dans la liste.',
+    '„not found“ (404): Das Modell gibt es nicht mehr oder es ist falsch geschrieben; wähle eines aus der Liste.',
+    '“not found” (404): il modello è stato ritirato o scritto male; scegline uno dall’elenco.',
+  ],
+  '“429”: the free limit is reached. Wait a minute (or until tomorrow), or turn on billing.': [
+    '« 429 » : la limite gratuite est atteinte. Attendez une minute (ou jusqu’à demain), ou activez la facturation.',
+    '„429“: Das kostenlose Limit ist erreicht. Warte eine Minute (oder bis morgen) oder aktiviere die Abrechnung.',
+    '“429”: il limite gratuito è stato raggiunto. Aspetta un minuto (o fino a domani), oppure attiva la fatturazione.',
+  ],
 }
