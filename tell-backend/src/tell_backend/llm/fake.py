@@ -106,7 +106,7 @@ def _forms(p: str) -> dict:
 
 
 def _check(p: str) -> dict:
-    text = _grab(r'(?:Their sentence|Their translation): """(.*?)"""', p)
+    text = _grab(r'(?:Their sentence|Their translation|Their text): """(.*?)"""', p)
     ok = text.endswith(".")
     return {
         "ok": ok,
@@ -323,6 +323,24 @@ def _exam_mark(p: str) -> dict:
     }
 
 
+def _theme_quiz(p: str) -> dict:
+    theme = _grab(r'on the theme "(.*?)"', p, "theme")
+    return {
+        "title": f"[fake] {theme}",
+        "intro": f"[fake] The words you need to talk about {theme}.",
+        "quiz": [
+            {"q": f"[fake] Question {n} about {theme}", "options": ["right", "wrong", "also wrong", "no"], "answer": 0}
+            for n in range(1, 9)
+        ],
+        "translate": [{"src": "[fake] I like it.", "answers": ["[fake] translation"]}],
+    }
+
+
+def _lesson_in_my_language(p: str) -> dict:
+    texts = json.loads(_grab(r"as JSON\): (\[.*\])\s*Reply", p, "[]"))
+    return {"texts": ["[fake] " + t for t in texts]}
+
+
 _FAKES = {
     "ping": lambda p: {"ok": True, "reply": "[demo] Hallo! Ich bin die Demo, kein echtes Modell."},
     "autofill": _autofill,
@@ -343,4 +361,7 @@ _FAKES = {
     "exam_part": _exam_part,
     "exam_writing_tasks": _exam_writing,
     "exam_mark": _exam_mark,
+    "theme_quiz": _theme_quiz,
+    "check_writing": _check,
+    "lesson_in_my_language": _lesson_in_my_language,
 }

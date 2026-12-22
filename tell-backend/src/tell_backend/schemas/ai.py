@@ -110,6 +110,8 @@ class CheckResult(SQLModel):
     fr: str
     meaningEn: str = ""  # what their text, exactly as written, means
     meaningFr: str = ""
+    mine: str = ""  # the explanation and the meaning in the learner's language, when it is German or Italian
+    meaningMine: str = ""
 
 
 class ExerciseOut(SQLModel):
