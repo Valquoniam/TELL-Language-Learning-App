@@ -12,6 +12,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 SECRETS = ["DATABASE_URL", "SESSION_SECRET", "SECRET_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY"]
@@ -63,7 +64,17 @@ def deploy_command(region: str, env_file: Path, secret_vars: list[str]) -> list[
 
 
 def gcloud(*args: str, stdin: str | None = None, check: bool = True) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(["gcloud", *args], input=stdin, capture_output=True, text=True, check=check)
+    """Run gcloud; Google's busy moments (429, quota per minute exceeded) are waited out and retried."""
+    for wait in (10, 30, 60, 0):
+        r = subprocess.run(["gcloud", *args], input=stdin, capture_output=True, text=True, check=False)
+        busy = r.returncode != 0 and ("429" in r.stderr or "RESOURCE_EXHAUSTED" in r.stderr)
+        if not busy or not wait:
+            break
+        print(f"Google Cloud is busy (too many requests): trying again in {wait} s…", file=sys.stderr)
+        time.sleep(wait)
+    if check and r.returncode != 0:
+        raise subprocess.CalledProcessError(r.returncode, r.args, r.stdout, r.stderr)
+    return r
 
 
 def push_secret(name: str, value: str, account: str) -> str:
