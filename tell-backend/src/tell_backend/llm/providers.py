@@ -305,11 +305,11 @@ PROVIDERS: dict[str, Provider] = {
         Provider(
             id="openai",
             label="OpenAI",
-            description="OpenAI, or any OpenAI-compatible API (TELL_OPENAI_URL).",
+            description="OpenAI, or any OpenAI-compatible API such as Google Gemini (TELL_OPENAI_URL).",
             call=_call_openai,
             configured=lambda c: bool(c.openai_key),
             default_model=lambda: settings.openai_model,
-            setup_hint="Paste an API key from platform.openai.com",
+            setup_hint="Paste an API key from platform.openai.com, or a free Gemini key (see the Gemini guide above)",
             key_field="openai_key",
             url_field="openai_url",
             # The server default only for OpenAI itself (gpt-… means nothing to Gemini), then what the API offers
