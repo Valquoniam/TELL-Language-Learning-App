@@ -33,6 +33,8 @@ class WordUpdate(SQLModel):
     plural: str | None = Field(default=None, max_length=200)
     en: str | None = Field(default=None, max_length=500)
     fr: str | None = Field(default=None, max_length=500)
+    de: str | None = Field(default=None, max_length=500)
+    it: str | None = Field(default=None, max_length=500)
     note: str | None = Field(default=None, max_length=1000)
     why: str | None = Field(default=None, max_length=1000)
     sents: str | None = Field(default=None, max_length=4000)

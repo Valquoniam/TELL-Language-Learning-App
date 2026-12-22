@@ -2,7 +2,11 @@
 
 from typing import Literal
 
-LangCode = Literal["de", "es", "it", "pt", "sv", "nl"]
+# The languages the app itself speaks (menus, messages) and translates cards into: the user's own language.
+UiLang = Literal["en", "fr", "de", "it"]
+UI_LANGS: tuple[str, ...] = ("en", "fr", "de", "it")
+
+LangCode = Literal["de", "es", "it", "pt", "sv", "nl", "fr"]
 Level = Literal["A1", "A2", "B1", "B2", "C1"]
 EntryType = Literal["word", "verb", "adj", "idiom", "pattern"]
 
@@ -23,6 +27,7 @@ LANGS: dict[str, dict] = {
     # Swedish: en (common gender) / ett (neuter) are the indefinite articles; the definite one is a suffix (hunden)
     "sv": {"label": "Svenska", "name": "Swedish", "tts": "sv-SE", "arts": {"en": "", "ett": "n"}},
     "nl": {"label": "Nederlands", "name": "Dutch", "tts": "nl-NL", "arts": {"de": "", "het": "n"}},
+    "fr": {"label": "Français", "name": "French", "tts": "fr-FR", "arts": {"le": "m", "la": "f", "l’": ""}},
 }
 
 
@@ -42,6 +47,7 @@ VERB_TENSES: dict[str, list[str]] = {
     "it": ["Presente", "Passato prossimo", "Imperfetto", "Futuro semplice", "Condizionale", "Imperativo"],
     "pt": ["Presente", "Pretérito perfeito", "Pretérito imperfeito", "Futuro", "Condicional", "Imperativo"],
     "sv": ["Presens", "Preteritum", "Perfekt", "Pluskvamperfekt", "Futurum", "Imperativ"],
+    "fr": ["Présent", "Passé composé", "Imparfait", "Futur simple", "Conditionnel", "Subjonctif présent", "Impératif"],
     "nl": [
         "Tegenwoordige tijd",
         "Verleden tijd",

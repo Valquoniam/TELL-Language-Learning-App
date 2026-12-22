@@ -31,6 +31,8 @@ def _as_entries(items: list[dict], lvl: str, lang: str) -> list[dict]:
             "plural": e["plural"],
             "en": e["en"],
             "fr": e["fr"],
+            "de": e.get("de", ""),
+            "it": e.get("it", ""),
             "note": e["note"],
             "why": e.get("why") or (explain(e["word"], e["type"], e["art"], e["en"]) if lang == "de" else ""),
             "sents": e.get("sents") or "\n".join(e.get("sentences", [])),

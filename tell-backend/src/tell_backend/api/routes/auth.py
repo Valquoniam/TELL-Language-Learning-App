@@ -12,7 +12,8 @@ from google.auth.exceptions import GoogleAuthError, TransportError
 from ... import crud
 from ...core import security
 from ...core.config import settings
-from ...schemas.auth import AuthConfig, GoogleLoginIn, UserRead
+from ...data.languages import UI_LANGS
+from ...schemas.auth import AuthConfig, GoogleLoginIn, LanguageIn, UserRead
 from ..deps import CurrentUser, SessionDep
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -47,6 +48,8 @@ def google_login(data: GoogleLoginIn, response: Response, session: SessionDep):
         raise HTTPException(403, "This Google account isn’t allowed to use this app")
 
     user, created = crud.user.upsert_google(session, info)
+    if not user.ui_lang and (lang := ui_lang_from(str(info.get("locale", "")))):
+        user = crud.user.set_ui_lang(session, user, lang)  # Google's account language, when it gives one
     if created:
         # First Google sign-in: take over what was made while sign-in was off.
         moved = crud.user.adopt_local_data(session, user)
@@ -61,6 +64,18 @@ def google_login(data: GoogleLoginIn, response: Response, session: SessionDep):
         secure=settings.cookie_secure,
     )
     return user
+
+
+@router.put("/language", response_model=UserRead)
+def set_language(data: LanguageIn, user: CurrentUser, session: SessionDep):
+    """The user's own language: the app's menus and the translation shown on cards."""
+    return crud.user.set_ui_lang(session, user, data.uiLang)
+
+
+def ui_lang_from(locale: str) -> str:
+    """ "de-AT" → "de"; "" when the app doesn't speak it."""
+    code = locale.replace("_", "-").split("-")[0].lower()
+    return code if code in UI_LANGS else ""
 
 
 @router.post("/logout", status_code=204)

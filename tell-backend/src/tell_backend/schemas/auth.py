@@ -1,5 +1,7 @@
 from sqlmodel import SQLModel
 
+from .common import UiLang
+
 
 class AuthConfig(SQLModel):
     googleClientId: str
@@ -15,3 +17,8 @@ class UserRead(SQLModel):
     email: str
     name: str
     picture: str
+    ui_lang: str = ""
+
+
+class LanguageIn(SQLModel):
+    uiLang: UiLang
