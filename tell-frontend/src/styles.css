@@ -1,7 +1,8 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   TELL — "parchment & forest" theme
-   Light: warm parchment, ink-brown text, forest green, a touch of gold.
-   Dark:  a forest at night, sage green and candle gold.
+   TELL — a quiet, bookish theme
+   Light: off-white paper, near-black ink, one deep green for actions.
+   Dark:  warm charcoal, the same green made lighter.
+   Serif (Cormorant) only for the words being learned; everything else is the system sans.
    The theme is <html data-theme="light|dark"> (see lib/theme.ts and index.html).
    ───────────────────────────────────────────────────────────────────────────── */
 
@@ -9,30 +10,27 @@
 @import '@fontsource/cormorant-garamond/600.css';
 @import '@fontsource/cormorant-garamond/700.css';
 @import '@fontsource/cormorant-garamond/600-italic.css';
-@import '@fontsource-variable/nunito-sans/index.css';
 
 :root {
   --serif: 'Cormorant Garamond', 'Garamond', Georgia, serif;
-  --sans: 'Nunito Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
-  --bg: #f1e9d8;
-  --bg-2: #ebe1cb;
-  --card: #fbf7ee;
-  --input: #fffdf8;
-  --tx: #2b2a21;
-  --mu: #75705f;
-  --bd: #dfd3b7;
-  --bd-2: #cfc0a0;
-  --ac: #2f6b4a;
-  --ac-2: #24573b;
-  --ac-soft: rgba(47, 107, 74, 0.1);
-  --on-ac: #fbf7ee;
-  --gold: #a8832f;
-  --filigree: rgba(62, 96, 60, 0.15);
-  --glow: rgba(255, 250, 235, 0.75);
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 12px 28px -20px rgba(70, 52, 20, 0.45);
-  --toast-bg: #23402f;
-  --toast-tx: #f6efdd;
+  --bg: #f7f6f2;
+  --bg-2: #efede6;
+  --card: #ffffff;
+  --input: #ffffff;
+  --tx: #1d1d1b;
+  --mu: #6b6a64;
+  --bd: #e4e1d8;
+  --bd-2: #d2cec2;
+  --ac: #1f6b4d;
+  --ac-2: #17573e;
+  --ac-soft: rgba(31, 107, 77, 0.08);
+  --on-ac: #ffffff;
+  --gold: #9a6a1c;
+  --shadow: none;
+  --toast-bg: #1d1d1b;
+  --toast-tx: #f7f6f2;
   --der: #2c5f91;
   --die: #a63f37;
   --das: #2f7a45;
@@ -40,24 +38,22 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #10150f;
-  --bg-2: #0c110c;
-  --card: #172019;
-  --input: #111912;
-  --tx: #ece6d3;
-  --mu: #9ca38e;
-  --bd: #29352a;
-  --bd-2: #3a4a3b;
-  --ac: #86c69b;
-  --ac-2: #a4d9b5;
-  --ac-soft: rgba(134, 198, 155, 0.12);
-  --on-ac: #0e1a12;
-  --gold: #d6b46a;
-  --filigree: rgba(150, 200, 145, 0.075);
-  --glow: rgba(90, 140, 90, 0.12);
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 14px 30px -18px rgba(0, 0, 0, 0.7);
-  --toast-bg: #d8e9d6;
-  --toast-tx: #10150f;
+  --bg: #151514;
+  --bg-2: #1b1b19;
+  --card: #1d1d1b;
+  --input: #171716;
+  --tx: #ebe9e3;
+  --mu: #9d9b93;
+  --bd: #2d2d2a;
+  --bd-2: #3b3b37;
+  --ac: #74c39d;
+  --ac-2: #93d3b3;
+  --ac-soft: rgba(116, 195, 157, 0.1);
+  --on-ac: #0f1a14;
+  --gold: #d2a95c;
+  --shadow: none;
+  --toast-bg: #ebe9e3;
+  --toast-tx: #151514;
   --der: #82b3ff;
   --die: #ff8f85;
   --das: #7fd69a;
@@ -73,8 +69,7 @@ html {
 body {
   margin: 0;
   min-height: 100%;
-  background: radial-gradient(ellipse 120% 60% at 50% -10%, var(--glow), transparent 70%), var(--bg);
-  background-attachment: fixed;
+  background: var(--bg);
   color: var(--tx);
   font: 16px/1.5 var(--sans);
   /* Cormorant's default old-style figures turn "A1" into "Aı": always use lining figures. */
@@ -84,19 +79,6 @@ body {
   transition:
     background-color 0.3s,
     color 0.3s;
-}
-
-/* Elvish filigree: a tile of curling vines, spirals and leaves. It's a mask, so its colour follows the theme. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--filigree);
-  --tile: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='black' stroke-width='1.1' stroke-linecap='round'><path d='M0 60 C40 20 80 20 120 60 S200 100 240 60'/><path d='M0 180 C40 220 80 220 120 180 S200 140 240 180'/><path d='M60 30 C58 18 66 10 74 12 C82 14 80 25 72 24 C67 23 67 17 71 17'/><path d='M180 90 C182 102 174 110 166 108 C158 106 160 95 168 96 C173 97 173 103 169 103'/><path d='M60 210 C58 222 66 230 74 228 C82 226 80 215 72 216 C67 217 67 223 71 223'/><path d='M180 150 C182 138 174 130 166 132 C158 134 160 145 168 144 C173 143 173 137 169 137'/><path d='M100 46 C104 36 114 32 122 34 C118 42 108 47 100 46 Z M104 44 L118 36'/><path d='M140 74 C136 84 128 88 120 86 C124 78 132 74 140 74 Z M136 77 L123 84'/><path d='M100 194 C104 204 114 208 122 206 C118 198 108 193 100 194 Z M104 196 L118 204'/><path d='M140 166 C136 156 128 152 120 154 C124 162 132 166 140 166 Z M136 163 L123 156'/><path d='M30 120 c6 -10 18 -10 24 0 M186 120 c6 10 18 10 24 0' stroke-width='.9'/><path fill='black' stroke='none' d='M120 114 l1.6 -5 l1.6 5 l5 1.6 l-5 1.6 l-1.6 5 l-1.6 -5 l-5 -1.6 z'/><circle cx='42' cy='108' r='1.3' fill='black' stroke='none'/><circle cx='198' cy='132' r='1.3' fill='black' stroke='none'/><circle cx='20' cy='20' r='1' fill='black' stroke='none'/><circle cx='220' cy='220' r='1' fill='black' stroke='none'/></svg>");
-  -webkit-mask: var(--tile) 0 0 / 240px 240px repeat;
-  mask: var(--tile) 0 0 / 240px 240px repeat;
 }
 
 /* ── Typography ─────────────────────────────────────────────────────────── */
@@ -115,25 +97,23 @@ h1,
   white-space: pre-wrap;
 }
 /* Titles of cards ("Add an entry", "Translator", …) and headwords in lists. */
-.box > b:first-child,
-.box > .row > b:first-child,
 .split-a > b,
 .it b {
   font-family: var(--serif);
   font-weight: 700;
-  letter-spacing: 0.01em;
 }
 .box > b:first-child,
 .box > .row > b:first-child {
-  font-size: 1.35rem;
-  line-height: 1.2;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.3;
 }
 .it b {
   font-size: 1.28rem;
 }
 .score {
-  font-family: var(--serif);
-  font-size: 2.5rem;
+  font-size: 2.25rem;
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1.1;
 }
@@ -152,10 +132,9 @@ header {
 header select {
   width: auto;
   margin: 0;
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  padding: 6px 34px 6px 12px;
+  font-size: 1rem;
+  font-weight: 650;
+  padding: 6px 30px 6px 10px;
 }
 /* The app's own language: smaller than the language being learned, with a globe */
 header .ui-lang {
@@ -206,10 +185,11 @@ main {
   margin: 0 auto;
   padding: 0 16px;
 }
-section {
+/* Tabs: only the open one shows. */
+main > section {
   display: none;
 }
-section.on {
+main > section.on {
   display: block;
   animation: rise 0.25s ease-out;
 }
@@ -227,15 +207,14 @@ section.on {
   flex: 0 0 auto;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
+  border-radius: 8px;
   color: var(--on-ac);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 85%, var(--gold)), var(--ac-2));
-  box-shadow: 0 6px 14px -8px var(--ac);
+  background: var(--ac);
 }
 header .logo {
   width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  height: 32px;
+  border-radius: 7px;
 }
 
 /* ── Cards ──────────────────────────────────────────────────────────────── */
@@ -243,10 +222,9 @@ header .logo {
   position: relative;
   background: var(--card);
   border: 1px solid var(--bd);
-  border-radius: 16px;
+  border-radius: 10px;
   padding: 16px;
   margin: 12px 0;
-  box-shadow: var(--shadow);
 }
 .placeholder {
   border-style: dashed;
@@ -255,9 +233,6 @@ header .logo {
   box-shadow: none;
   color: var(--mu);
   text-align: center;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.15rem;
 }
 
 /* ── Forms ──────────────────────────────────────────────────────────────── */
@@ -274,7 +249,7 @@ textarea {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--bd);
-  border-radius: 11px;
+  border-radius: 8px;
   background: var(--input);
   margin: 4px 0;
   transition:
@@ -327,14 +302,12 @@ details summary {
 /* ── Buttons ────────────────────────────────────────────────────────────── */
 button {
   border: 1px solid transparent;
-  border-radius: 12px;
-  padding: 11px 16px;
+  border-radius: 8px;
+  padding: 10px 16px;
   background: var(--ac);
   color: var(--on-ac);
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 14px -10px var(--ac);
   transition:
     background-color 0.15s,
     border-color 0.15s,
@@ -373,7 +346,7 @@ button.icon {
   align-items: center;
   justify-content: center;
   padding: 7px;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 /* Small lucide icon set inline with text ("<RotateCw className="i" /> Regenerate"). */
 svg.i {
@@ -405,11 +378,11 @@ button:focus-visible,
   display: block;
   text-align: center;
   border: 1px solid var(--bd-2);
-  border-radius: 12px;
-  padding: 11px 14px;
+  border-radius: 8px;
+  padding: 10px 14px;
   color: var(--tx);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 600;
   margin: 8px 0;
 }
 .ab:hover {
@@ -426,8 +399,8 @@ button:focus-visible,
   letter-spacing: 0.03em;
   text-transform: lowercase;
   border: 1px solid var(--bd-2);
-  border-radius: 999px;
-  padding: 1px 7px;
+  border-radius: 4px;
+  padding: 0 5px;
   color: var(--mu);
   margin-left: 6px;
   vertical-align: 3px;
@@ -463,9 +436,9 @@ button:focus-visible,
   font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: var(--gold);
-  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
-  border-radius: 5px;
+  color: var(--mu);
+  border: 1px solid var(--bd-2);
+  border-radius: 4px;
   padding: 0 4px;
   margin-right: 4px;
   vertical-align: 2px;
@@ -496,7 +469,7 @@ kbd {
   padding: 6px 10px;
 }
 
-/* ── Flashcards: a framed card with gold corner flourishes ──────────────── */
+/* ── Flashcards ─────────────────────────────────────────────────────────── */
 .fc {
   min-height: 260px;
   display: flex;
@@ -506,30 +479,6 @@ kbd {
   text-align: center;
   cursor: pointer;
   padding: 28px 22px;
-  background:
-    radial-gradient(ellipse at center, color-mix(in srgb, var(--gold) 7%, transparent), transparent 70%), var(--card);
-}
-.fc::before,
-.fc::after {
-  content: '';
-  position: absolute;
-  width: 56px;
-  height: 56px;
-  background: var(--gold);
-  opacity: 0.55;
-  pointer-events: none;
-  --corner: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round'><path d='M6 50 C6 26 26 6 50 6'/><path d='M12 50 C12 30 30 12 50 12' stroke-width='.8'/><path d='M6 50 c0 -7 5 -9 8 -6 c2 2 0 5 -3 4'/><path d='M50 6 c-7 0 -9 5 -6 8 c2 2 5 0 4 -3'/><path d='M20 26 C22 20 27 18 31 19 C29 24 25 26 20 26 Z'/><circle cx='26' cy='34' r='1.4' fill='black' stroke='none'/></svg>");
-  -webkit-mask: var(--corner) center / contain no-repeat;
-  mask: var(--corner) center / contain no-repeat;
-}
-.fc::before {
-  top: 8px;
-  left: 8px;
-}
-.fc::after {
-  bottom: 8px;
-  right: 8px;
-  transform: rotate(180deg);
 }
 .fc .w {
   font-family: var(--serif);
@@ -553,22 +502,27 @@ nav {
   left: 0;
   right: 0;
   bottom: 0;
-  background: color-mix(in srgb, var(--card) 88%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--card);
   border-top: 1px solid var(--bd);
   padding-bottom: env(safe-area-inset-bottom, 0);
   z-index: 5;
 }
+/* Eleven tabs don't fit a phone: the bar scrolls sideways (the open tab is scrolled into view, see App). */
 .nav-inner {
   display: flex;
-  max-width: 640px;
+  max-width: 880px;
   margin: 0 auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.nav-inner::-webkit-scrollbar {
+  display: none;
 }
 nav button {
   position: relative;
-  flex: 1 1 0;
-  min-width: 0;
+  flex: 1 0 64px;
+  min-width: 64px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -578,9 +532,9 @@ nav button {
   color: var(--mu);
   border: 0;
   border-radius: 0;
-  padding: 9px 0 7px;
-  font-size: 0.66rem;
-  font-weight: 700;
+  padding: 9px 4px 7px;
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 nav button:hover:not(:disabled) {
   background: none;
@@ -600,10 +554,10 @@ nav button.on::before {
   position: absolute;
   top: 0;
   left: 50%;
-  width: 22px;
-  height: 3px;
-  margin-left: -11px;
-  border-radius: 0 0 3px 3px;
+  width: 24px;
+  height: 2px;
+  margin-left: -12px;
+  border-radius: 0;
   background: var(--ac);
 }
 nav button:focus-visible {
@@ -623,20 +577,18 @@ nav button:focus-visible {
   background: var(--toast-bg);
   color: var(--toast-tx);
   padding: 9px 16px;
-  border-radius: 999px;
+  border-radius: 8px;
   z-index: 30;
   max-width: 90vw;
   text-align: center;
   font-weight: 600;
-  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
 }
 .modal {
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: rgba(18, 22, 14, 0.5);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  background: rgba(20, 20, 18, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -665,16 +617,13 @@ nav button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 4;
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--bg);
   padding: 8px 0;
   border-bottom: 1px solid var(--bd);
 }
 .exam-bar .clock {
   flex: 0 0 auto;
-  font-family: var(--serif);
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   font-weight: 700;
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -770,19 +719,17 @@ nav button:focus-visible {
 .signin-card .big-logo {
   width: 64px;
   height: 64px;
-  border-radius: 18px;
+  border-radius: 14px;
 }
 .signin-card h1 {
   margin: 12px 0 0;
-  font-size: 2.6rem;
-  letter-spacing: 0.08em;
+  font-family: var(--sans);
+  font-size: 2.2rem;
+  letter-spacing: 0.02em;
 }
 .signin-card .tagline {
-  margin: 0 0 12px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.15rem;
-  color: var(--gold);
+  margin: 4px 0 12px;
+  color: var(--mu);
 }
 .signin-button {
   display: flex;
@@ -811,15 +758,15 @@ nav button:focus-visible {
 .cj > div {
   padding: 8px 10px;
   border: 1px solid var(--bd);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--bg) 45%, transparent);
+  border-radius: 8px;
+  background: var(--bg);
 }
 .cj b {
   display: block;
   margin-bottom: 2px;
-  font-family: var(--serif);
-  font-size: 1.08rem;
-  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--ac);
 }
 
 /* Why a word means what it means: the parts in bold, the result in italics */
@@ -859,8 +806,8 @@ nav button:focus-visible {
   margin: 6px 0 2px;
   padding: 8px 10px;
   border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
   font-size: 0.92rem;
 }
 .dup > button {
@@ -911,9 +858,8 @@ p.hint {
 }
 .settings h2 {
   margin: 0 0 4px;
-  font-family: var(--serif);
   font-weight: 700;
-  font-size: 1.6rem;
+  font-size: 1.3rem;
   line-height: 1.15;
 }
 .profile-head {
@@ -927,7 +873,7 @@ p.hint {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  border: 2px solid var(--gold);
+  border: 1px solid var(--bd-2);
   flex: 0 0 auto;
 }
 .avatar.big {
@@ -936,8 +882,7 @@ p.hint {
   justify-content: center;
   background: var(--ac);
   color: var(--on-ac);
-  font-family: var(--serif);
-  font-size: 2rem;
+  font-size: 1.6rem;
   font-weight: 700;
 }
 .stat-row {
@@ -950,15 +895,14 @@ p.hint {
   padding: 10px 8px;
   text-align: center;
   border: 1px solid var(--bd);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--bg) 45%, transparent);
+  border-radius: 8px;
+  background: var(--bg);
 }
 .stat-row b {
   display: block;
-  font-family: var(--serif);
-  font-size: 1.8rem;
-  line-height: 1.1;
-  color: var(--ac);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 .stat-row span {
   font-size: 0.85rem;
@@ -1009,14 +953,13 @@ button.provider.on {
   gap: 8px;
 }
 .provider-top b {
-  font-family: var(--serif);
-  font-size: 1.25rem;
+  font-size: 1rem;
 }
 .pill {
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 99px;
+  padding: 1px 6px;
+  border-radius: 4px;
   border: 1px solid var(--bd-2);
   color: var(--mu);
   white-space: nowrap;
@@ -1040,7 +983,7 @@ button.provider.on {
   padding: 12px;
   margin-bottom: 10px;
   border: 1px dashed var(--bd-2);
-  border-radius: 12px;
+  border-radius: 8px;
 }
 .field > .key-saved {
   display: flex;
@@ -1055,7 +998,7 @@ button.provider.on {
 .test-result {
   margin-top: 12px;
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid var(--bd);
   overflow-wrap: anywhere;
 }
@@ -1075,8 +1018,8 @@ button.provider.on {
   margin: 8px 0;
 }
 .chip {
-  padding: 5px 12px;
-  border-radius: 999px;
+  padding: 5px 11px;
+  border-radius: 6px;
   font-size: 0.82rem;
   background: transparent;
   color: var(--tx);
@@ -1160,7 +1103,7 @@ button.provider.on {
 .sents {
   margin: 10px 0;
   padding-left: 12px;
-  border-left: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  border-left: 2px solid var(--bd-2);
   font-family: var(--serif);
   font-size: 1.12rem;
 }
@@ -1175,24 +1118,24 @@ button.provider.on {
 }
 .lvl {
   margin-left: 6px;
-  padding: 1px 7px;
-  border-radius: 999px;
+  padding: 0 5px;
+  border-radius: 4px;
   font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   color: var(--ac);
   background: var(--ac-soft);
   vertical-align: 3px;
 }
-/* Progress: five little leaves, one per Leitner box reached. */
+/* Progress: five short bars, one per Leitner box reached. */
 .progress {
   display: inline-flex;
-  gap: 3px;
+  gap: 2px;
 }
 .progress i {
-  width: 9px;
-  height: 9px;
-  border-radius: 0 100% 0 100%;
+  width: 10px;
+  height: 4px;
+  border-radius: 1px;
   background: var(--bd-2);
 }
 .progress i.on {
@@ -1233,16 +1176,15 @@ button.provider.on {
 }
 .bubble {
   padding: 10px 14px;
-  border-radius: 16px 16px 16px 4px;
+  border-radius: 12px 12px 12px 3px;
   border: 1px solid var(--bd);
   background: var(--card);
-  box-shadow: var(--shadow);
   font-size: 1.05rem;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
 .msg.me .bubble {
-  border-radius: 16px 16px 4px 16px;
+  border-radius: 12px 12px 3px 12px;
   border-color: transparent;
   background: var(--ac-soft);
 }
@@ -1266,8 +1208,8 @@ button.provider.on {
   max-width: 100%;
   padding: 6px 10px;
   border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--gold) 9%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
   text-align: left;
 }
 .msg .ok-mark {
@@ -1349,14 +1291,14 @@ button.provider.on {
     border-top: 0;
     border-right: 1px solid var(--bd);
     padding: 0;
-    background: linear-gradient(180deg, var(--bg-2), color-mix(in srgb, var(--bg-2) 70%, var(--bg)));
-    backdrop-filter: none;
+    background: var(--bg-2);
   }
   .nav-inner {
     flex-direction: column;
     gap: 3px;
     max-width: none;
     height: 100%;
+    overflow-x: visible;
     padding: 22px 14px;
     overflow-y: auto;
   }
@@ -1365,29 +1307,28 @@ button.provider.on {
     align-items: center;
     gap: 12px;
     padding: 0 8px 26px;
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: 1.7rem;
-    letter-spacing: 0.08em;
+    font-weight: 750;
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
     line-height: 1;
   }
   .brand small {
     display: block;
     margin-top: 4px;
-    font-size: 0.95rem;
-    font-style: italic;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--mu);
   }
   nav button {
     flex: 0 0 auto;
+    min-width: 0;
     flex-direction: row;
     justify-content: flex-start;
     gap: 12px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    font-size: 0.95rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.92rem;
   }
   nav button:hover:not(:disabled) {
     background: var(--ac-soft);
@@ -1396,13 +1337,13 @@ button.provider.on {
     background: var(--ac-soft);
   }
   nav button.on::before {
-    top: 9px;
-    bottom: 9px;
+    top: 8px;
+    bottom: 8px;
     left: 0;
     width: 3px;
     height: auto;
     margin: 0;
-    border-radius: 0 3px 3px 0;
+    border-radius: 0;
   }
 
   .toast {
@@ -1461,11 +1402,6 @@ button.provider.on {
     min-height: 360px;
     padding: 36px;
   }
-  .fc::before,
-  .fc::after {
-    width: 72px;
-    height: 72px;
-  }
   .fc .w {
     font-size: 3.2rem;
   }
@@ -1491,7 +1427,7 @@ button.provider.on {
 .correction .fixed {
   margin: 8px 0 10px;
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--input);
   border: 1px solid var(--bd);
 }
@@ -1510,8 +1446,8 @@ header .streak {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 4px 8px;
+  border-radius: 6px;
   color: var(--mu);
   font-variant-numeric: tabular-nums;
 }
@@ -1537,8 +1473,8 @@ header .streak.lit,
 }
 .prog-streak b {
   display: block;
-  font-family: var(--serif);
-  font-size: 2rem;
+  font-size: 1.7rem;
+  font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
 .prog-day dl {
@@ -1598,7 +1534,7 @@ header .streak.lit,
 }
 .prog-cal button.sel,
 .prog-bars button.sel i {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--tx);
   outline-offset: 1px;
 }
 .prog-legend {
@@ -1695,8 +1631,8 @@ body {
   margin: 12px 0;
   padding: 10px 12px;
   border: 1px solid var(--bd-2);
-  border-radius: 12px;
-  background: var(--ac-soft);
+  border-radius: 8px;
+  background: var(--bg);
 }
 .guide summary {
   display: flex;
@@ -1738,8 +1674,8 @@ body {
 /* ── Lessons ────────────────────────────────────────────────────────────── */
 .page-head h2,
 .lesson-head h2 {
-  font-family: var(--serif);
-  font-size: 1.9rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
   line-height: 1.15;
   margin: 8px 0 4px;
 }
@@ -1749,10 +1685,10 @@ body {
 .lvl {
   display: inline-block;
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  padding: 1px 7px;
-  border-radius: 6px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0 5px;
+  border-radius: 4px;
   border: 1px solid var(--bd-2);
   color: var(--mu);
 }
@@ -1882,9 +1818,9 @@ button.back,
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--ac);
-  color: var(--on-ac);
-  font-size: 0.8rem;
+  border: 1px solid var(--bd-2);
+  color: var(--mu);
+  font-size: 0.78rem;
 }
 .lesson-body p {
   margin: 0 0 10px;
@@ -2033,7 +1969,7 @@ button.quiz-opt.dim {
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid var(--bd-2);
 }
 .quiz-score.good {

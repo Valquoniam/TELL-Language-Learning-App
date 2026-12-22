@@ -110,6 +110,10 @@ function Shell() {
   const [focus, setFocus] = useState<Focus | null>(null)
   const user = auth.status === 'signedIn' && auth.authRequired ? auth.user : null
   const [theme, toggleTheme] = useTheme()
+  // On a phone the tab bar scrolls sideways: keep the open tab in view (also when a link elsewhere opens it).
+  useEffect(() => {
+    document.querySelector('nav button.on')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+  }, [tab])
 
   const go = (t: TabId, open?: string) => {
     setTab(t)

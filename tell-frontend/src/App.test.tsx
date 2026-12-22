@@ -71,7 +71,15 @@ const LESSON = {
   exercises: 3,
   body: [
     { type: 'p', text: 'Say **Hallo** to friends.', items: [], rows: [] },
-    { type: 'table', text: '', items: [], rows: [['German', 'English'], ['Hallo', 'hello']] },
+    {
+      type: 'table',
+      text: '',
+      items: [],
+      rows: [
+        ['German', 'English'],
+        ['Hallo', 'hello'],
+      ],
+    },
   ],
   examples: [{ text: 'Hallo, Anna!', en: 'Hi, Anna!' }],
   translate: [{ src: 'Good morning!', answers: ['Guten Morgen!'] }],

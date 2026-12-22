@@ -11,6 +11,8 @@ const overflowing = (page: Page) =>
     for (const el of document.querySelectorAll<HTMLElement>('body *')) {
       const r = el.getBoundingClientRect()
       if (!r.width || r.right <= w + 1 || el.closest('[hidden], section:not(.on)')) continue
+      // The tab bar scrolls sideways inside itself: its buttons may sit past the edge, the bar may not.
+      if (el.parentElement?.closest('.nav-inner')) continue
       if ([...el.children].some((c) => c.getBoundingClientRect().right > w + 1)) continue
       out.push(`${el.tagName.toLowerCase()}.${el.className} "${(el.textContent ?? '').slice(0, 30)}" → ${r.right}`)
     }

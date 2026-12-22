@@ -72,3 +72,11 @@ test('every tab opens', async ({ page }) => {
     await expect(tab(page)).toBeVisible()
   }
 })
+
+test('lessons: the list shows, and a lesson opens with its parts', async ({ page }) => {
+  await goTo(page, /Lessons/)
+  const rows = tab(page).locator('.lesson-row')
+  await expect(rows.first()).toBeVisible()
+  await rows.first().click()
+  await expect(tab(page).locator('.lesson-section').first()).toBeVisible()
+})
