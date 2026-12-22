@@ -1,0 +1,196 @@
+"""Rules for vocabulary entries: cleaning input and filling in verb conjugations / adjective forms."""
+
+import logging
+from typing import Any
+
+from sqlmodel import Session
+
+from .. import crud
+from ..data.languages import VERB_TENSES, clean_article, lang_name
+from ..llm.pipeline import LLMTaskError, run_task
+from ..models import Word
+from ..schemas.word import WordCreate, WordUpdate
+from .adjectives_de import adjective_forms
+from .conjugate_de import conjugate_from_parts, conjugate_known, with_participle
+from .explain_de import explain
+
+log = logging.getLogger(__name__)
+HAS_FORMS = ("verb", "adj")
+MANUAL_FORMS = ("conj", "pp", "aux")
+
+
+class DuplicateWordError(Exception):
+    """The deck already has this word (same spelling and article): the client can open that entry instead."""
+
+    def __init__(self, existing: Word):
+        super().__init__(f"“{existing.word}” is already in your deck")
+        self.existing = existing
+
+
+def lang_vars(lang: str) -> dict[str, Any]:
+    """Variables every prompt can use."""
+    return {"lang": lang, "N": lang_name(lang), "is_de": lang == "de"}
+
+
+def _clean(values: dict[str, Any], lang: str, type_: str) -> dict[str, Any]:
+    values = {k: v.strip() if isinstance(v, str) else v for k, v in values.items()}
+    if type_ != "word":  # only nouns have an article and a plural
+        values["art"] = values["plural"] = ""
+    elif "art" in values:
+        values["art"] = clean_article(lang, values["art"])
+    return values
+
+
+def rule_forms(w: Word) -> dict[str, Any] | None:
+    """The forms the German rules give without a model: a known verb's tenses, any adjective's comparison,
+    endings and (when listed) opposite. None when the rules can't help."""
+    if w.lang != "de":
+        return None
+    if w.type == "verb":
+        k = conjugate_known(w.word)
+        return {"conj": k["tenses"], "pp": k["pp"], "aux": k["aux"]} if k else None
+    if w.type == "adj":
+        groups = adjective_forms(w.word)
+        return {"conj": groups, "pp": "", "aux": ""} if groups else None
+    return None
+
+
+def _has_opposite(groups: list[dict] | None) -> bool:
+    return any(g.get("name", "").lower() == "gegenteil" and g.get("forms") for g in groups or [])
+
+
+def apply_forms(w: Word) -> None:
+    """Fill in a verb's conjugation or an adjective's forms (and any missing meaning or example).
+
+    German starter verbs and German adjectives get their forms by rule (exact, instant); the model is only asked for
+    the others, for an adjective's opposite the rules don't know, or for a meaning or example that is still missing.
+    """
+    known = rule_forms(w)
+    if known:
+        w.conj, w.pp, w.aux = known["conj"], known["pp"], known["aux"]
+        complete = w.type == "verb" or _has_opposite(w.conj)
+        if complete and w.en and w.fr and w.sents.strip():
+            return
+    task = "adjective_forms" if w.type == "adj" else "conjugate_verb"
+    try:
+        r = run_task(task, word=w.word, tenses=VERB_TENSES[w.lang], **lang_vars(w.lang))
+    except LLMTaskError:
+        if known:  # the forms are there; the rest can be added later
+            return
+        raise
+    if not known:
+        w.conj = r["tenses"]
+        w.pp, w.aux = r["pp"], r["aux"]
+        # German verb the rules don't know: keep only the model's principal parts, the rules write the tables
+        if w.lang == "de" and w.type == "verb" and (built := conjugate_from_parts(w.word, w.conj, w.pp, w.aux)):
+            w.conj, w.pp, w.aux = built["tenses"], built["pp"], built["aux"]
+    elif w.type == "adj" and not _has_opposite(w.conj):
+        w.conj = [*(w.conj or []), *(g for g in r["tenses"] if _has_opposite([g]))]
+    w.en = w.en or r["en"]
+    w.fr = w.fr or r["fr"]
+    if not w.sents.strip() and r["sentences"]:
+        w.sents = "\n".join(r["sentences"])
+
+
+def _manual(values: dict[str, Any]) -> dict[str, Any]:
+    """The forms the learner typed in themselves."""
+    return {k: values[k] for k in MANUAL_FORMS if values.get(k) not in (None, "")}
+
+
+def _forms_if_needed(w: Word, changed: bool, manual: dict[str, Any]) -> None:
+    if w.type not in HAS_FORMS:
+        w.conj, w.pp, w.aux = None, "", ""
+        return
+    if "conj" not in manual and (changed or not w.conj):
+        try:
+            apply_forms(w)
+        except LLMTaskError as e:  # save the entry anyway; forms can be added later
+            log.warning("could not add forms for %s: %s", w.word, e)
+    # What the learner typed wins over what was generated
+    for k, v in manual.items():
+        setattr(w, k, v.strip() if isinstance(v, str) else v)
+    if w.lang == "de" and w.type == "verb" and w.conj and "conj" not in manual and {"pp", "aux"} & manual.keys():
+        w.conj = with_participle(w.word, w.conj, w.pp, w.aux)
+
+
+def rule_why(w: Word) -> str:
+    """The breakdown the rules can give (German only), without a model."""
+    return explain(w.word, w.type, w.art, w.en) if w.lang == "de" else ""
+
+
+def _same_word(session: Session, w: Word) -> None:
+    same = crud.words.find_same(session, w.user_id, w.lang, w.word, w.art)
+    if same and same.id != w.id:
+        raise DuplicateWordError(same)
+
+
+def create_word(session: Session, user_id: str, data: WordCreate) -> Word:
+    values = _clean(data.model_dump(), data.lang, data.type)
+    w = crud.words.build(user_id, values)
+    _same_word(session, w)  # before the (slow) forms
+    w.why = w.why or rule_why(w)
+    _forms_if_needed(w, changed=True, manual=_manual(values))
+    return crud.words.save(session, w)
+
+
+def update_word(session: Session, w: Word, data: WordUpdate) -> Word:
+    patch = data.model_dump(exclude_unset=True)
+    new_type = patch.get("type", w.type)
+    changed = patch.get("word", w.word).strip() != w.word or new_type != w.type
+    values = _clean(patch, w.lang, new_type)
+    w.sqlmodel_update(values)
+    if new_type != "word":
+        w.art = w.plural = ""
+    if changed or "art" in values:
+        _same_word(session, w)
+    if changed and "why" not in values:  # a new word: its old breakdown no longer applies
+        w.why = rule_why(w)
+    _forms_if_needed(w, changed, manual=_manual(values))
+    return crud.words.save(session, w)
+
+
+def needs_forms(w: Word) -> bool:
+    """A verb without its conjugation, or an adjective without its forms."""
+    return (w.type == "verb" and not (w.conj and w.pp)) or (w.type == "adj" and not w.conj)
+
+
+def enrich_word(session: Session, w: Word, force: bool = False) -> Word:
+    """Add the forms of a verb or adjective that has none yet (done when its card is first flipped).
+
+    force=True regenerates the forms of any verb or adjective (e.g. to get the full set of tenses on an old entry).
+    """
+    if (force and w.type in HAS_FORMS) or needs_forms(w):
+        apply_forms(w)
+        w = crud.words.save(session, w)
+    return w
+
+
+def explain_word(session: Session, w: Word) -> Word:
+    """Fill in why an entry means what it means: by rule when its parts are known, otherwise from the model."""
+    why = rule_why(w)
+    if not why:
+        why = run_task(
+            "explain_word",
+            word=w.word,
+            kind=w.type if w.type != "word" else "noun" if w.art else "word",
+            meaning=w.en,
+            **lang_vars(w.lang),
+        )
+    w.why = why
+    return crud.words.save(session, w)
+
+
+def complete_missing(session: Session, user_id: str, lang: str) -> int:
+    """Fill in, by rule only (no model calls), what entries lack: a verb's conjugation, an adjective's forms, a
+    breakdown. Returns how many entries changed."""
+    changed = 0
+    for w in crud.words.for_lang(session, user_id, lang):
+        before = (w.conj, w.why)
+        if needs_forms(w) and (known := rule_forms(w)):
+            w.conj, w.pp, w.aux = known["conj"], known["pp"] or w.pp, known["aux"] or w.aux
+        w.why = w.why or rule_why(w)
+        if (w.conj, w.why) != before:
+            session.add(w)
+            changed += 1
+    session.commit()
+    return changed
