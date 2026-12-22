@@ -1,0 +1,8 @@
+{
+  "hosting": {
+    "site": "tell-language-learner",
+    "public": "tell-frontend/public",
+    "ignore": ["**/.*"],
+    "rewrites": [{ "source": "**", "run": { "serviceId": "tell", "region": "europe-west1" } }]
+  }
+}

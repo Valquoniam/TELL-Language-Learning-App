@@ -1,0 +1,14 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/.env
+**/*.db
+tell-frontend/dist
+tell-frontend/test-results
+tell-frontend/playwright-report
+bruno
+.git
+.vscode
+**/.env.deploy.yaml
+.firebase
+firebase.json
