@@ -1,4 +1,4 @@
-"""Russian lessons 14–28, A2–C2 (format: see __init__.py)."""
+"""Russian lessons 14–29, A2–C2 (format: see __init__.py)."""
 
 TEXT = """
 # A2 | Yesterday: the past tense

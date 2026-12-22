@@ -6,7 +6,7 @@ from tell_backend.data import lessons
 from tell_backend.data.languages import LANGS
 
 # The languages whose lessons are written (every one, once done)
-DONE = ["ru"]
+DONE = list(LANGS)  # every language to learn has its lessons
 
 
 def test_the_format_is_read_into_lessons():

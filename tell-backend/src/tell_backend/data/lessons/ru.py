@@ -1,4 +1,4 @@
-"""Russian lessons 1–14, A1–A2 (format: see __init__.py)."""
+"""Russian lessons 1–13, A1–A2 (format: see __init__.py)."""
 
 TEXT = """
 # A1 | Cyrillic 1: the letters you already know
