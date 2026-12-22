@@ -1,0 +1,22 @@
+meta {
+  name: Update song
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/songs/{{songId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "artist": "Bruno"
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("updated", () => expect(res.body.artist).to.equal("Bruno"));
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Snapshot scores
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/exams/scores
+  body: none
+  auth: none
+}
+
+script:post-response {
+  bru.setVar("scoresBefore", JSON.stringify(res.body));
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+}

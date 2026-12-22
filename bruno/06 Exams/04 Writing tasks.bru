@@ -1,0 +1,28 @@
+meta {
+  name: Writing tasks
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/exams/part
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "level": "B1",
+    "module": "Schreiben",
+    "index": 0
+  }
+}
+
+script:post-response {
+  bru.setVar("writingTasks", JSON.stringify(res.body.tasks));
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("3 tasks at B1", () => expect(res.body.tasks.length).to.equal(3));
+}

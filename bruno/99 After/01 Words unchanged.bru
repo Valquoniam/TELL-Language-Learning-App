@@ -1,0 +1,16 @@
+meta {
+  name: Words unchanged
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/words?lang=de
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("same number of words as before", () => expect(res.body.length).to.equal(bru.getVar("wordsBefore")));
+}

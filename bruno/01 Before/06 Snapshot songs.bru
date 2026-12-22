@@ -1,0 +1,19 @@
+meta {
+  name: Snapshot songs
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/songs?lang=de
+  body: none
+  auth: none
+}
+
+script:post-response {
+  bru.setVar("songsBefore", res.body.length);
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+}

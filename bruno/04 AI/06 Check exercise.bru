@@ -1,0 +1,27 @@
+meta {
+  name: Check exercise
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/ai/exercise/check
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "de",
+    "source": "fr",
+    "lvl": "A2",
+    "src": "{{exSrc}}",
+    "reference": "{{exRef}}",
+    "text": "Gestern bin ich nach Berlin gefahren."
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("a correction", () => expect(res.body).to.include.keys("ok", "corrected", "en", "fr"));
+}

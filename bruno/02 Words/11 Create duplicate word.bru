@@ -1,0 +1,30 @@
+meta {
+  name: Create duplicate word
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/words
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "de",
+    "type": "word",
+    "art": "der",
+    "word": "brunotest"
+  }
+}
+
+tests {
+  test("status 409", () => expect(res.status).to.equal(409));
+  test("code duplicate", () => expect(res.body.code).to.equal("duplicate"));
+  test("points to the existing entry", () => expect(res.body.id).to.equal(bru.getVar("wordId")));
+}
+
+docs {
+  The deck already has "der Brunotest" (any case): nothing is created, and the answer says which entry to open.
+}

@@ -1,0 +1,38 @@
+meta {
+  name: Buddy chat
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/ai/chat
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "de",
+    "lvl": "A2",
+    "topic": "Wochenende",
+    "messages": [
+      { "role": "buddy", "text": "Hallo! Was machst du am Wochenende?" },
+      { "role": "me", "text": "Ich gehe ins Kino mit meine Freundin." }
+    ]
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("the buddy answers", () => expect(res.body.reply).to.be.a("string").and.not.equal(""));
+  test("fix and tip are strings", () => {
+    expect(res.body.fix).to.be.a("string");
+    expect(res.body.tip).to.be.a("string");
+  });
+}
+
+docs {
+  The talking buddy's next message, at the chosen CEFR level (A1–C1) and optional topic. The app keeps the
+  conversation and sends it each time (the last 20 messages count). With no messages, the buddy starts.
+  "fix" is the learner's last message corrected (empty if it was fine), "tip" explains the correction.
+}

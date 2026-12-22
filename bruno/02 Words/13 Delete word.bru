@@ -1,0 +1,15 @@
+meta {
+  name: Delete word
+  type: http
+  seq: 13
+}
+
+delete {
+  url: {{baseUrl}}/api/words/{{wordId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 204", () => expect(res.status).to.equal(204));
+}

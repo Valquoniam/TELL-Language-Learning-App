@@ -1,0 +1,33 @@
+meta {
+  name: Progress
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/progress?days=30
+  body: none
+  auth: none
+}
+
+headers {
+  X-Timezone: Europe/Paris
+}
+
+docs {
+  The streak, today's numbers and the last 30 days, oldest first. Reviews made earlier in this run count for today.
+  Read-only.
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("30 days, ending today", () => {
+    expect(res.body.days).to.have.length(30);
+    expect(res.body.days[29].day).to.equal(res.body.today.day);
+  });
+  test("the reviews of this run are counted, so the streak is alive", () => {
+    expect(res.body.today.reviews).to.be.at.least(2);
+    expect(res.body.streak).to.be.at.least(1);
+    expect(res.body.best).to.be.at.least(res.body.streak);
+  });
+}

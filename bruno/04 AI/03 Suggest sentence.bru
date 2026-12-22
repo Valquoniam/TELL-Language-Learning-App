@@ -1,0 +1,29 @@
+meta {
+  name: Suggest sentence
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/ai/suggest-sentence
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "de",
+    "type": "word",
+    "word": "Hund",
+    "art": "der",
+    "lvl": "A1",
+    "en": "dog",
+    "fr": "chien",
+    "existing": []
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("a sentence", () => expect(res.body.sentence).to.be.a("string").and.not.equal(""));
+}

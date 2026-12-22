@@ -1,0 +1,16 @@
+meta {
+  name: Auth config
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/auth/config
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("has authRequired", () => expect(res.body).to.have.property("authRequired"));
+}

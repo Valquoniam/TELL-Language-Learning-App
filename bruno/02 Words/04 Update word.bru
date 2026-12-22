@@ -1,0 +1,28 @@
+meta {
+  name: Update word
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/words/{{wordId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "en": "updated test word",
+    "lvl": "A2"
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("updated", () => expect(res.body.en).to.equal("updated test word"));
+  test("other fields kept", () => expect(res.body.plural).to.equal("Brunotests"));
+}
+
+docs {
+  PATCH: only the fields sent change.
+}

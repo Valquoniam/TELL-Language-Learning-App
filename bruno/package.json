@@ -1,0 +1,13 @@
+{
+  "name": "tell-api-tests",
+  "version": "1.0.0",
+  "description": "Bruno collection for the TELL API",
+  "scripts": {
+    "test": "./run-api-tests.sh",
+    "test:live": "./run-api-tests.sh --live"
+  },
+  "devDependencies": {
+    "@usebruno/cli": "^4.4.0"
+  },
+  "private": true
+}

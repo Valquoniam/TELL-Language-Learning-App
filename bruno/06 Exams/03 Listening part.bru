@@ -1,0 +1,24 @@
+meta {
+  name: Listening part
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/exams/part
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "level": "A1",
+    "module": "Hören",
+    "index": 0
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("has a script", () => expect(res.body.text).to.not.equal(""));
+}

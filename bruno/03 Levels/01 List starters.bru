@@ -1,0 +1,16 @@
+meta {
+  name: List starters
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/levels/starters?lang=de
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("has A1 starters", () => expect(res.body.some(s => s.lvl === "A1")).to.equal(true));
+}
