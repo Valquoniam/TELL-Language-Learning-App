@@ -1640,8 +1640,9 @@ header .streak.lit,
     padding-right: 10px;
   }
   header .ui-lang svg,
-  header .count {
-    display: none;
+  header .count,
+  header .sign-out {
+    display: none; /* on phones, Sign out is in Settings (the profile button) */
   }
   header > select {
     flex: 0 1 auto;
