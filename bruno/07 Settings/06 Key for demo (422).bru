@@ -1,0 +1,27 @@
+meta {
+  name: Key for demo (422)
+  type: http
+  seq: 6
+}
+
+docs {
+  Only the 422 path: saving a real key here would overwrite yours during a --live run.
+  Saving, masking and encryption of keys are covered by tell-backend/tests/test_settings.py.
+}
+
+put {
+  url: {{baseUrl}}/api/settings/ai/keys
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "provider": "fake",
+    "apiKey": "sk-nothing"
+  }
+}
+
+tests {
+  test("status 422", () => expect(res.status).to.equal(422));
+}

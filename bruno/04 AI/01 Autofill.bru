@@ -1,0 +1,27 @@
+meta {
+  name: Autofill
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/ai/autofill
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "de",
+    "text": "chien"
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("an entry", () => expect(res.body.word).to.be.a("string").and.not.equal(""));
+}
+
+docs {
+  Turns a French/English/German word into a full entry (nothing is saved).
+}

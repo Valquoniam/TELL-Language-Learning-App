@@ -1,0 +1,250 @@
+import {
+  BookOpen,
+  Flame,
+  GraduationCap,
+  Languages,
+  Layers,
+  LibraryBig,
+  LogOut,
+  MessageCircle,
+  MessagesSquare,
+  Moon,
+  Music,
+  PenLine,
+  Settings,
+  Sun,
+  Target,
+} from 'lucide-react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import Logo from './components/Logo'
+import { api } from './lib/api'
+import SignIn from './components/SignIn'
+import { useApp } from './lib/context'
+import { LANGS } from './lib/lang'
+import { activity } from './lib/progress'
+import { useTheme } from './lib/theme'
+import type { Lang } from './lib/types'
+import WordsTab from './tabs/WordsTab'
+
+// Every tab but Words is loaded the first time it is opened (smaller first download).
+const CardsTab = lazy(() => import('./tabs/CardsTab'))
+const DeckTab = lazy(() => import('./tabs/DeckTab'))
+const LevelsTab = lazy(() => import('./tabs/LevelsTab'))
+const PracticeTab = lazy(() => import('./tabs/PracticeTab'))
+const ProgressTab = lazy(() => import('./tabs/ProgressTab'))
+const SettingsTab = lazy(() => import('./tabs/SettingsTab'))
+const SongsTab = lazy(() => import('./tabs/SongsTab'))
+const TalkTab = lazy(() => import('./tabs/TalkTab'))
+const TestsTab = lazy(() => import('./tabs/TestsTab'))
+const TranslatorTab = lazy(() => import('./tabs/TranslatorTab'))
+const WriteTab = lazy(() => import('./tabs/WriteTab'))
+
+const TABS = [
+  { id: 'words', Icon: BookOpen, label: 'Words', C: WordsTab },
+  { id: 'deck', Icon: LibraryBig, label: 'Deck', C: DeckTab },
+  { id: 'cards', Icon: Layers, label: 'Cards', C: CardsTab },
+  { id: 'write', Icon: PenLine, label: 'Write', C: WriteTab },
+  { id: 'practice', Icon: MessagesSquare, label: 'Practice', C: PracticeTab },
+  { id: 'talk', Icon: MessageCircle, label: 'Talk', C: TalkTab },
+  { id: 'trad', Icon: Languages, label: 'Trad', C: TranslatorTab },
+  { id: 'levels', Icon: Target, label: 'Levels', C: LevelsTab },
+  { id: 'songs', Icon: Music, label: 'Songs', C: SongsTab },
+  { id: 'tests', Icon: GraduationCap, label: 'Tests', C: TestsTab },
+] as const
+
+/** Pages opened from the header, not from the nav. */
+const HEADER_PAGES = [
+  { id: 'progress', C: ProgressTab },
+  { id: 'settings', C: SettingsTab },
+] as const
+
+/** The nav tabs, plus Progress and Settings (opened from the header). */
+export type TabId = (typeof TABS)[number]['id'] | (typeof HEADER_PAGES)[number]['id']
+
+export default function App() {
+  const { auth, toastMsg } = useApp()
+  const toast = toastMsg && <div className="toast">{toastMsg}</div>
+
+  if (auth.status === 'loading') return <p className="mu signin">{auth.message ?? 'Loading…'}</p>
+  if (auth.status === 'offline')
+    return (
+      <div className="signin">
+        <div className="box signin-card">
+          <b>Can’t reach the server</b>
+          <p className="mu">{auth.message}. Is the backend running?</p>
+          <button onClick={() => window.location.reload()}>Try again</button>
+        </div>
+      </div>
+    )
+  if (auth.status === 'signedOut')
+    return (
+      <>
+        <SignIn clientId={auth.clientId} error={auth.error} />
+        {toast}
+      </>
+    )
+  return (
+    <>
+      <Shell />
+      {toast}
+    </>
+  )
+}
+
+/** The app itself, once someone is signed in. */
+function Shell() {
+  const { auth, lang, setLang, words, signOut } = useApp()
+  const [tab, setTab] = useState<TabId>('words')
+  // Tabs are mounted the first time they are opened, then kept (their state survives switching)
+  const [opened, setOpened] = useState<Set<TabId>>(() => new Set(['words']))
+  if (!opened.has(tab)) setOpened(new Set(opened).add(tab))
+  // An entry to open when going to the Deck ("Already in your deck: open it"); n makes the same id open again.
+  const [focus, setFocus] = useState<Focus | null>(null)
+  const user = auth.status === 'signedIn' && auth.authRequired ? auth.user : null
+  const [theme, toggleTheme] = useTheme()
+
+  const go = (t: TabId, open?: string) => {
+    setTab(t)
+    if (open) setFocus((f) => ({ id: open, n: (f?.n ?? 0) + 1 }))
+    else window.scrollTo(0, 0)
+  }
+
+  return (
+    <>
+      <header>
+        <span className="logo mob" aria-hidden>
+          <Logo size={24} />
+        </span>
+        <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Language to learn">
+          {Object.entries(LANGS).map(([k, v]) => (
+            <option key={k} value={k}>
+              {v.label}
+            </option>
+          ))}
+        </select>
+        <span className="mu count">{words.length ? `${words.length} entries` : ''}</span>
+        <StreakBadge tab={tab} on={tab === 'progress'} open={() => go('progress')} />
+        <button
+          className="g small icon theme-toggle"
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+        >
+          {theme === 'dark' ? <Sun size={17} aria-hidden /> : <Moon size={17} aria-hidden />}
+        </button>
+        <button
+          className={'g small icon profile-btn' + (tab === 'settings' ? ' sel' : '') + (user ? ' has-user' : '')}
+          onClick={() => go('settings')}
+          aria-label="Settings"
+          title={user ? `${user.name || user.email}: profile and settings` : 'Profile and settings'}
+        >
+          {user?.picture ? (
+            <img src={user.picture} alt="" referrerPolicy="no-referrer" />
+          ) : user ? (
+            <span className="avatar">{(user.name || user.email).slice(0, 1).toUpperCase()}</span>
+          ) : (
+            <Settings size={17} aria-hidden />
+          )}
+        </button>
+        {user && (
+          <button
+            className="g small icon"
+            onClick={signOut}
+            aria-label="Sign out"
+            title={`Sign out (${user.email}), e.g. to switch Google account`}
+          >
+            <LogOut size={17} aria-hidden />
+          </button>
+        )}
+      </header>
+      <main>
+        {/* A tab is mounted when first opened, then stays mounted so its state (e.g. a running exam) survives
+            switching. The key resets them on a language change. */}
+        {TABS.map(({ id, C }) => (
+          <section key={id + lang} className={tab === id ? 'on' : ''}>
+            {opened.has(id) && (
+              <Suspense fallback={<p className="mu">Loading…</p>}>
+                <C active={tab === id} goTo={go} focus={focus} />
+              </Suspense>
+            )}
+          </section>
+        ))}
+        {HEADER_PAGES.map(({ id, C }) => (
+          <section key={id} className={tab === id ? 'on' : ''}>
+            {opened.has(id) && (
+              <Suspense fallback={<p className="mu">Loading…</p>}>
+                <C active={tab === id} goTo={go} focus={focus} />
+              </Suspense>
+            )}
+          </section>
+        ))}
+      </main>
+      <nav>
+        <div className="nav-inner">
+          <div className="brand" aria-hidden>
+            <span className="logo">
+              <Logo size={26} />
+            </span>
+            <span>
+              TELL
+              <small>{LANGS[lang].name}</small>
+            </span>
+          </div>
+          {TABS.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              className={tab === id ? 'on' : ''}
+              onClick={() => go(id)}
+              aria-current={tab === id ? 'page' : undefined}
+            >
+              <Icon size={20} strokeWidth={tab === id ? 2.4 : 1.8} aria-hidden />
+              <span>{label}</span>
+            </button>
+          ))}
+        </div>
+      </nav>
+    </>
+  )
+}
+
+/** The streak in the header (a flame and a number); opens the Progress page. Refreshed on each tab change, so a
+ * review session shows up as soon as you leave the cards. */
+function StreakBadge({ tab, on, open }: { tab: TabId; on: boolean; open: () => void }) {
+  const [streak, setStreak] = useState<{ n: number; today: boolean } | null>(null)
+  useEffect(() => {
+    let live = true
+    api
+      .progress(0)
+      .then((p) => {
+        if (live) setStreak({ n: p.streak, today: activity(p.today) > 0 })
+      })
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [tab])
+  if (!streak) return null
+  return (
+    <button
+      className={'g small streak' + (streak.today ? ' lit' : '') + (on ? ' sel' : '')}
+      onClick={open}
+      aria-label={`Progress: ${streak.n}-day streak`}
+      title={streak.today ? `${streak.n}-day streak` : `${streak.n}-day streak: do something today to keep it`}
+    >
+      <Flame size={16} aria-hidden />
+      <span>{streak.n}</span>
+    </button>
+  )
+}
+
+export interface Focus {
+  id: string
+  n: number
+}
+
+export interface TabProps {
+  active: boolean
+  /** Switch tabs; with an entry id, the Deck opens that entry. */
+  goTo: (t: TabId, open?: string) => void
+  focus?: Focus | null
+}

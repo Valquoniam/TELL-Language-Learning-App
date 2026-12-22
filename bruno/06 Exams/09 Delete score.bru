@@ -1,0 +1,19 @@
+meta {
+  name: Delete score
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{baseUrl}}/api/exams/scores/C1/Lesen
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 204", () => expect(res.status).to.equal(204));
+}
+
+docs {
+  Note: if you already had a C1 Lesen score, it is removed too (the isolated test run starts empty).
+}

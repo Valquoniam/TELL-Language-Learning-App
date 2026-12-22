@@ -1,0 +1,23 @@
+meta {
+  name: Snapshot words
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/words?lang=de
+  body: none
+  auth: none
+}
+
+script:post-response {
+  bru.setVar("wordsBefore", res.body.length);
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+}
+
+docs {
+  Counts the deck so `99 After` can prove the run changed nothing.
+}

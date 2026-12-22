@@ -1,0 +1,26 @@
+meta {
+  name: Create invalid word
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/api/words
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "xx",
+    "word": ""
+  }
+}
+
+tests {
+  test("status 422", () => expect(res.status).to.equal(422));
+}
+
+docs {
+  Validation: unknown language and empty word are rejected.
+}

@@ -1,0 +1,20 @@
+meta {
+  name: Me
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("has an id", () => expect(res.body.id).to.be.a("string"));
+}
+
+docs {
+  Without Google sign-in configured, this is the local user.
+}

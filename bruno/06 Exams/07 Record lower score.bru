@@ -1,0 +1,22 @@
+meta {
+  name: Record lower score
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{baseUrl}}/api/exams/scores/C1/Lesen
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "score": 10
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("best kept", () => expect(res.body.best).to.equal(42));
+}

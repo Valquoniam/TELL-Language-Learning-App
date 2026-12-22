@@ -1,0 +1,24 @@
+meta {
+  name: Mark writing
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/exams/mark
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "level": "B1",
+    "tasks": {{writingTasks}},
+    "answers": ["Liebe Julia, leider kann ich am Samstag nicht kommen.", "", ""]
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("score 0-100", () => expect(res.body.score).to.be.within(0, 100));
+}

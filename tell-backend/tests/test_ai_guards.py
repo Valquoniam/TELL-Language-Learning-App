@@ -1,0 +1,194 @@
+"""The guards around the AI: rules that catch or fix what models get wrong (found by `make test-ai` with Qwen 4B).
+No model needed: these run in `make check`. Many are checked against all ~1,600 starter entries at once."""
+
+import pytest
+
+from tell_backend.data.seed import starters
+from tell_backend.llm.prompts import AUTOFILL  # noqa: F401  (the module must import)
+from tell_backend.llm.tasks import TASKS, entry, plausible_de_participle
+from tell_backend.services.conjugate_de import conjugate_from_parts, conjugate_known
+from tell_backend.services.grammar_de import check, uses_word, wrong_aux
+from tell_backend.services.known_de import base_form, facts, known
+
+VERBS = [e for e in starters("de") if e["type"] == "verb"]
+
+
+# ---------------------------------------------------------------- JSON mode
+
+
+def test_no_prompt_asks_for_a_bare_json_array():
+    """JSON mode (vLLM, OpenAI) only allows an object: a prompt asking for an array made level words fail."""
+    for name, task in TASKS.items():
+        assert "JSON array" not in task.prompt.template, f'{name} asks for a bare array: use {{"items":[…]}}'
+
+
+# ---------------------------------------------------------------- known words
+
+
+@pytest.mark.parametrize(
+    ("form", "base", "type_"),
+    [
+        ("ging", "gehen", "verb"),
+        ("gegangen", "gehen", "verb"),
+        ("Gehen", "gehen", "verb"),  # sentence start
+        ("fährt", "fahren", "verb"),
+        ("Freunden", "Freund", "word"),
+        ("Häusern", "Haus", "word"),
+        ("Herrn", "Herr", "word"),
+        ("schönen", "schön", "adj"),
+        ("besser", "gut", "adj"),
+        ("schönsten", "schön", "adj"),
+    ],
+)
+def test_a_tapped_form_leads_to_its_base_form(form, base, type_):
+    e = base_form(form)
+    assert e and (e["word"], e["type"]) == (base, type_)
+
+
+def test_function_words_are_left_to_the_ai():
+    assert base_form("die") is None and base_form("im") is None
+
+
+def test_every_starter_word_is_found_as_itself():
+    for e in starters("de"):
+        k = known(e["word"], any_case=False)
+        assert k and k["word"] == e["word"], e["word"]
+
+
+def test_the_case_tells_noun_from_verb():
+    assert entry({"word": "Essen", "art": "das", "type": "word"}, "de")["type"] == "word"
+
+
+def test_a_known_word_keeps_its_checked_type_and_article():
+    e = entry({"word": "leer", "type": "word", "plural": "leere", "en": "empty"}, "de")
+    assert (e["type"], e["plural"]) == ("adj", "")
+
+
+@pytest.mark.parametrize(
+    ("word", "art", "plural"),
+    [("Regenschirm", "der", "Regenschirme"), ("Übersetzung", "die", "Übersetzungen"), ("Mädchen", "das", "Mädchen")],
+)
+def test_a_noun_without_article_gets_one(word, art, plural):
+    e = entry({"word": word, "type": "word"}, "de")
+    assert (e["art"], e["plural"]) == (art, plural)
+
+
+# ---------------------------------------------------------------- verbs
+
+
+def test_every_real_participle_is_accepted():
+    for e in VERBS:
+        c = conjugate_known(e["word"])
+        assert c and plausible_de_participle(e["word"], c["pp"]), (e["word"], c and c["pp"])
+
+
+@pytest.mark.parametrize(("verb", "pp"), [("googeln", "googelt"), ("machen", "macht"), ("abholen", "abholt")])
+def test_impossible_participles_are_rejected(verb, pp):
+    assert not plausible_de_participle(verb, pp)
+
+
+def test_tables_rebuilt_from_principal_parts_match_for_every_starter_verb():
+    """New verbs: the model gives the parts, the rules write the tables. Round trip on all known verbs."""
+    for e in VERBS:
+        c = conjugate_known(e["word"])
+        assert c
+        r = conjugate_from_parts(e["word"], c["tenses"], c["pp"], c["aux"])
+        assert r and r["tenses"] == c["tenses"], e["word"]
+
+
+def test_a_new_verb_is_conjugated_by_rule_from_the_models_parts():
+    sloppy = [  # what Qwen 4B wrote out for googeln
+        {"name": "Präsens", "forms": ["ich googel", "du googelst", "er/sie/es googelt"]},
+        {"name": "Präteritum", "forms": ["ich googelte", "du googeltest", "er/sie/es googelte"]},
+    ]
+    r = conjugate_from_parts("googeln", sloppy, "gegoogelt", "haben")
+    assert r
+    first = [t["forms"][0] for t in r["tenses"]]
+    assert first[:3] == ["ich google", "ich googelte", "ich habe gegoogelt"]
+
+
+# ---------------------------------------------------------------- the learner's sentences
+
+
+@pytest.mark.parametrize(
+    ("text", "word"),
+    [
+        ("Ich hole dich um acht ab.", "abholen"),
+        ("Er ging nach Hause.", "gehen"),
+        ("Ich freue mich auf dich.", "sich freuen auf"),
+        ("Die Kinder spielen draußen.", "Kind"),
+        ("Der Kühlschrank ist leer.", "leer"),
+    ],
+)
+def test_the_word_is_found_in_any_form(text, word):
+    assert uses_word(text, word)
+
+
+def test_a_sentence_without_the_word_is_flagged():
+    assert check("Ich habe gestern Pizza gegessen.", "sogar")[0]["en"].startswith("Your sentence doesn't use")
+
+
+@pytest.mark.parametrize(
+    ("text", "fixed"),
+    [
+        ("Ich habe gestern ins Kino gegangen.", "Ich bin gestern ins Kino gegangen."),
+        ("Wir hatten lange geblieben.", "Wir waren lange geblieben."),
+    ],
+)
+def test_haben_with_a_sein_verb_is_corrected(text, fixed):
+    assert wrong_aux(text) == (fixed, wrong_aux(text)[1])  # type: ignore[index]
+
+
+@pytest.mark.parametrize(
+    "text", ["Ich habe das Auto gefahren.", "Sie ist früh aufgestanden.", "Das hat sie gut gemacht.", "Er hat Hunger."]
+)
+def test_correct_auxiliaries_are_left_alone(text):
+    assert wrong_aux(text) is None
+
+
+def test_grammar_facts_for_the_prompts():
+    assert facts("Ich habe ein Hund.") == "Hund: der Hund (masculine)"
+    assert "Perfekt with sein" in facts("Ich habe gestern nach Berlin gefahren.")
+    assert facts("Hallo!") == ""
+
+
+def test_the_check_route_overrules_a_wrong_correct(client):
+    """The fake model says "correct" for any sentence ending with a full stop: the rules overrule it."""
+    r = client.post(
+        "/api/ai/check-sentence", json={"lang": "de", "word": "gehen", "text": "Ich habe gestern ins Kino gegangen."}
+    ).json()
+    assert not r["ok"] and r["corrected"] == "Ich bin gestern ins Kino gegangen."
+    assert "sein, not haben" in r["en"] and r["meaningEn"]
+    r = client.post("/api/ai/check-sentence", json={"lang": "de", "word": "sogar", "text": "Ich esse Pizza."}).json()
+    assert not r["ok"] and "doesn't use" in r["en"]
+
+
+@pytest.mark.parametrize(
+    ("raw", "clean"),
+    [
+        ("'Die Übersetzung ist gut.' 'The translation is good.'", "Die Übersetzung ist gut."),
+        ("Ich gehe nach Hause. (I go home.)", "Ich gehe nach Hause."),
+        ("„Wir fahren morgen.“", "Wir fahren morgen."),
+        ('Er sagt: "Hallo!"', 'Er sagt: "Hallo!"'),
+        ("Das ist gut - sehr gut.", "Das ist gut - sehr gut."),
+    ],
+)
+def test_example_sentences_come_alone(raw, clean):
+    """Models wrap examples in quotes and glue a translation on: the card must show the sentence only."""
+    from tell_backend.llm.tasks import example
+
+    assert example(raw) == clean
+
+
+def test_an_impossible_participle_is_dropped_not_kept():
+    """Qwen insisted on "googelt" twice: rejecting it made the card fail. It's dropped; the rules give gegoogelt."""
+    tables = [
+        {"name": "Präsens", "forms": ["er/sie/es googelt"]},
+        {"name": "Präteritum", "forms": ["er/sie/es googelte"]},
+    ]
+    r = TASKS["conjugate_verb"].validate(
+        {"tenses": tables, "pp": "googelt", "aux": "haben"}, {"lang": "de", "word": "googeln"}
+    )
+    assert r["pp"] == ""
+    built = conjugate_from_parts("googeln", r["tenses"], r["pp"], r["aux"])
+    assert built and built["pp"] == "gegoogelt"

@@ -1,0 +1,16 @@
+meta {
+  name: List scores
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/exams/scores
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("contains it", () => expect(res.body.some(s => s.level === "C1" && s.module === "Lesen")).to.equal(true));
+}

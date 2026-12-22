@@ -1,0 +1,63 @@
+"""Languages the learner can study, CEFR levels and entry types."""
+
+from typing import Literal
+
+LangCode = Literal["de", "es", "it", "pt", "sv", "nl"]
+Level = Literal["A1", "A2", "B1", "B2", "C1"]
+EntryType = Literal["word", "verb", "adj", "idiom", "pattern"]
+
+LEVELS: list[str] = ["A1", "A2", "B1", "B2", "C1"]
+ENTRY_TYPES: list[str] = ["word", "verb", "adj", "idiom", "pattern"]
+
+# arts maps each definite article to its gender: m, f, n, or "" when it doesn't tell.
+LANGS: dict[str, dict] = {
+    "de": {"label": "Deutsch", "name": "German", "tts": "de-DE", "arts": {"der": "m", "die": "f", "das": "n"}},
+    "es": {"label": "Español", "name": "Spanish", "tts": "es-ES", "arts": {"el": "m", "la": "f"}},
+    "it": {
+        "label": "Italiano",
+        "name": "Italian",
+        "tts": "it-IT",
+        "arts": {"il": "m", "lo": "m", "la": "f", "l’": ""},
+    },
+    "pt": {"label": "Português", "name": "Portuguese", "tts": "pt-PT", "arts": {"o": "m", "a": "f"}},
+    # Swedish: en (common gender) / ett (neuter) are the indefinite articles; the definite one is a suffix (hunden)
+    "sv": {"label": "Svenska", "name": "Swedish", "tts": "sv-SE", "arts": {"en": "", "ett": "n"}},
+    "nl": {"label": "Nederlands", "name": "Dutch", "tts": "nl-NL", "arts": {"de": "", "het": "n"}},
+}
+
+
+# The tenses a learner's verb card shows, in order: the everyday ones, the future, the conditional and the imperative.
+VERB_TENSES: dict[str, list[str]] = {
+    "de": [
+        "Präsens",
+        "Präteritum",
+        "Perfekt",
+        "Plusquamperfekt",
+        "Futur I",
+        "Konjunktiv I",
+        "Konjunktiv II",
+        "Imperativ",
+    ],
+    "es": ["Presente", "Pretérito indefinido", "Pretérito perfecto", "Futuro", "Condicional", "Imperativo"],
+    "it": ["Presente", "Passato prossimo", "Imperfetto", "Futuro semplice", "Condizionale", "Imperativo"],
+    "pt": ["Presente", "Pretérito perfeito", "Pretérito imperfeito", "Futuro", "Condicional", "Imperativo"],
+    "sv": ["Presens", "Preteritum", "Perfekt", "Pluskvamperfekt", "Futurum", "Imperativ"],
+    "nl": [
+        "Tegenwoordige tijd",
+        "Verleden tijd",
+        "Voltooide tijd",
+        "Toekomende tijd",
+        "Voorwaardelijke wijs",
+        "Gebiedende wijs",
+    ],
+}
+
+
+def lang_name(lang: str) -> str:
+    return LANGS[lang]["name"]
+
+
+def clean_article(lang: str, art: object) -> str:
+    """Keep the article only if it is one of the language's definite articles."""
+    a = str(art or "").strip().replace("'", "’")
+    return a if a in LANGS[lang]["arts"] else ""

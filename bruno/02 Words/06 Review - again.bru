@@ -1,0 +1,22 @@
+meta {
+  name: Review - again
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/words/{{wordId}}/review
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "knew": false
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("back to box 0", () => expect(res.body.box).to.equal(0));
+}

@@ -1,0 +1,35 @@
+meta {
+  name: Edit verb forms
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/api/words/{{verbId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "pp": "gebrunotestet",
+    "aux": "sein"
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("keeps the hand-edited participle and auxiliary", () => {
+    expect(res.body.pp).to.equal("gebrunotestet");
+    expect(res.body.aux).to.equal("sein");
+  });
+  test("Perfekt is rebuilt from them", () => {
+    const perfekt = res.body.conj.find((t) => t.name === "Perfekt");
+    expect(perfekt.forms[0]).to.equal("ich bin gebrunotestet");
+  });
+}
+
+docs {
+  A verb's Partizip II, auxiliary (haben/sein) and conjugation tables can be edited by hand.
+  Changing pp or aux rewrites Perfekt and Plusquamperfekt; a conj sent as is is kept as is and never regenerated.
+}

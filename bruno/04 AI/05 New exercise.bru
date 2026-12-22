@@ -1,0 +1,31 @@
+meta {
+  name: New exercise
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/ai/exercise
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "de",
+    "source": "fr",
+    "lvl": "A2",
+    "theme": "Travel",
+    "history": []
+  }
+}
+
+script:post-response {
+  bru.setVar("exSrc", res.body.src);
+  bru.setVar("exRef", res.body.translation);
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("a sentence to translate", () => expect(res.body.src).to.not.equal(""));
+}

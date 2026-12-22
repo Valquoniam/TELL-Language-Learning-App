@@ -1,0 +1,28 @@
+meta {
+  name: Create song
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/songs
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "de",
+    "title": "Bruno Lied",
+    "artist": "Test",
+    "text": "Wenn die Nacht über die Stadt fällt\nund die Lichter langsam ausgehen"
+  }
+}
+
+script:post-response {
+  bru.setVar("songId", res.body.id);
+}
+
+tests {
+  test("status 201", () => expect(res.status).to.equal(201));
+}

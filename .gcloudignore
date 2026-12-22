@@ -1,0 +1,17 @@
+# What `make deploy` must NOT upload to Google Cloud Build (secrets, local data, heavy folders)
+.gcloudignore
+.git
+.gitignore
+**/.env
+**/.env.deploy.yaml
+**/*.db
+**/node_modules
+**/.venv
+**/__pycache__
+tell-frontend/dist
+tell-frontend/test-results
+tell-frontend/playwright-report
+bruno
+.vscode
+.firebase
+firebase.json

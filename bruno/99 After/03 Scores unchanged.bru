@@ -1,0 +1,16 @@
+meta {
+  name: Scores unchanged
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/exams/scores
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("same scores as before", () => expect(JSON.stringify(res.body)).to.equal(bru.getVar("scoresBefore")));
+}

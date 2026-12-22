@@ -1,0 +1,16 @@
+meta {
+  name: Songs unchanged
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/songs?lang=de
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("same number of songs as before", () => expect(res.body.length).to.equal(bru.getVar("songsBefore")));
+}

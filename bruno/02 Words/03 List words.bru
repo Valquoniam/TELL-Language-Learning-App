@@ -1,0 +1,16 @@
+meta {
+  name: List words
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/words?lang=de
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("contains it", () => expect(res.body.map(w => w.id)).to.include(bru.getVar("wordId")));
+}

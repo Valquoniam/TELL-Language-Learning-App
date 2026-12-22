@@ -1,0 +1,27 @@
+meta {
+  name: Changes since
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/api/words/changes?lang=de&since=0
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("words, count and the next since", () => {
+    expect(res.body.words).to.be.an("array");
+    expect(res.body.count).to.equal(res.body.words.length);
+    expect(res.body.now).to.be.a("number");
+  });
+}
+
+docs {
+  How the app syncs the deck without downloading it at each start: it keeps the deck in the browser and asks
+  for what changed since its last sync (since = the "now" of the previous answer; 0 = everything). "count" is the
+  size of the deck: if the merged local copy has a different size, something was deleted elsewhere and the app
+  reloads in full.
+}

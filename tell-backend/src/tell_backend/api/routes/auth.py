@@ -1,0 +1,68 @@
+"""Google sign-in.
+
+The frontend shows Google's button and receives a signed ID token. POST /auth/google sends it here;
+we verify it with Google's public keys, create or update the user and set an httpOnly session cookie.
+"""
+
+import logging
+
+from fastapi import APIRouter, HTTPException, Response
+from google.auth.exceptions import GoogleAuthError, TransportError
+
+from ... import crud
+from ...core import security
+from ...core.config import settings
+from ...schemas.auth import AuthConfig, GoogleLoginIn, UserRead
+from ..deps import CurrentUser, SessionDep
+
+router = APIRouter(prefix="/auth", tags=["auth"])
+log = logging.getLogger(__name__)
+
+
+@router.get("/config", response_model=AuthConfig)
+def config():
+    return AuthConfig(googleClientId=settings.google_client_id, authRequired=security.auth_enabled())
+
+
+@router.get("/me", response_model=UserRead)
+def me(user: CurrentUser):
+    return user
+
+
+@router.post("/google", response_model=UserRead)
+def google_login(data: GoogleLoginIn, response: Response, session: SessionDep):
+    if not security.auth_enabled():
+        raise HTTPException(400, "Google sign-in is not configured")
+    try:
+        info = security.verify_google_token(data.credential)
+    except TransportError as e:
+        log.warning("could not reach Google to check a sign-in: %s", e)
+        raise HTTPException(503, "Couldn’t reach Google, try again") from None
+    except (ValueError, GoogleAuthError) as e:
+        log.info("rejected Google token: %s", e)
+        raise HTTPException(401, "Google sign-in failed") from None
+    if not info.get("email_verified"):
+        raise HTTPException(401, "Your Google email isn’t verified")
+    if not security.email_allowed(str(info.get("email", ""))):
+        raise HTTPException(403, "This Google account isn’t allowed to use this app")
+
+    user, created = crud.user.upsert_google(session, info)
+    if created:
+        # First Google sign-in: take over what was made while sign-in was off.
+        moved = crud.user.adopt_local_data(session, user)
+        if moved:
+            log.info("gave the local user's %s entries to %s", moved, user.email)
+    response.set_cookie(
+        security.SESSION_COOKIE,
+        security.create_session_token(user.id),
+        max_age=security.SESSION_DAYS * 86400,
+        httponly=True,
+        samesite="lax",
+        secure=settings.cookie_secure,
+    )
+    return user
+
+
+@router.post("/logout", status_code=204)
+def logout(response: Response):
+    response.delete_cookie(security.SESSION_COOKIE)

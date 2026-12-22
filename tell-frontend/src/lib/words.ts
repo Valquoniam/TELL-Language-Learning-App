@@ -1,0 +1,64 @@
+import type { Word } from './types'
+
+/** The same rule as the server: same spelling (any case, extra spaces ignored) and the same article. */
+const key = (word: string, art: string) => word.trim().split(/\s+/).join(' ').toLowerCase() + '|' + art.trim()
+
+/** The entry the deck already has for this word, if any (other than the one being edited). */
+export function findSame(words: Word[], word: string, art: string, exceptId?: string | null): Word | undefined {
+  if (!word.trim()) return undefined
+  const k = key(word, art)
+  return words.find((w) => w.id !== exceptId && key(w.word, w.art) === k)
+}
+
+/**
+ * The parts named in a breakdown, in order: "ab (off, away) + holen (to fetch) → to pick up" gives ["ab", "holen"].
+ * Suffixes and linking letters (-ung, -s-) are left out.
+ */
+export function whyParts(why: string): string[] {
+  const head = why.split('→')[0]
+  const out: string[] = []
+  for (const m of head.matchAll(/(?:^|\+ )([^\s+()][^+()→:]*?) \(/g)) {
+    const part = m[1].trim()
+    if (!part.startsWith('-')) out.push(part.replace(/-$/, ''))
+  }
+  return out
+}
+
+/**
+ * Other entries of the same family: sharing the main part (the last one: "holen" in ab + holen, "Schrank" in
+ * kühl + Schrank), or being that part. abholen → nachholen, wiederholen; Freund → Freundin, freundlich.
+ */
+export function family(w: Word, words: Word[]): Word[] {
+  const parts = whyParts(w.why)
+  const root = (parts.length ? parts[parts.length - 1] : w.word.replace(/^sich /, '').split(' ')[0]).toLowerCase()
+  if (root.length < 3) return []
+  return words
+    .filter((x) => x.id !== w.id)
+    .filter((x) => {
+      if (
+        x.word
+          .replace(/^sich /, '')
+          .split(' ')[0]
+          .toLowerCase() === root
+      )
+        return true
+      const p = whyParts(x.why)
+      return p.length > 0 && p[p.length - 1].toLowerCase() === root
+    })
+    .slice(0, 12)
+}
+
+/** A verb without its conjugation, or an adjective without its forms (they are fetched when the card is flipped). */
+export function needsForms(w: Pick<Word, 'type' | 'conj' | 'pp'>): boolean {
+  return (w.type === 'verb' && !(w.conj?.length && w.pp)) || (w.type === 'adj' && !w.conj?.length)
+}
+
+/** What the front of a flashcard asks for: only what its back will show. */
+export function cardHint(w: Pick<Word, 'type' | 'art' | 'plural' | 'conj' | 'pp'>): string {
+  if (w.art) return w.plural ? 'Article? Plural? ' : 'Article? '
+  if (w.type === 'verb') return 'Conjugation? '
+  if (w.type !== 'adj') return ''
+  if (!w.conj?.length) return 'Forms? '
+  const has = (name: string) => w.conj!.some((g) => g.name.toLowerCase() === name && g.forms.length)
+  return (has('steigerung') ? 'Comparative? ' : '') + (has('gegenteil') ? 'Opposite? ' : '')
+}

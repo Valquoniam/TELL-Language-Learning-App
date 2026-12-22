@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- TELL app icon: a parchment leaf on forest green, framed by a thin gold filet with curled corners. -->
+  <defs>
+    <radialGradient id="bg" cx="38%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#3f8660"/>
+      <stop offset=".55" stop-color="#2f6b4a"/>
+      <stop offset="1" stop-color="#1b3f2b"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6efdd" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#f6efdd" stop-opacity=".38"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- gold filet and corner curls -->
+  <g stroke="#d1ad5b" stroke-linecap="round" stroke-opacity=".85">
+    <rect x="34" y="34" width="444" height="444" rx="84" stroke-width="3"/>
+    <rect x="46" y="46" width="420" height="420" rx="74" stroke-width="1.2" stroke-opacity=".5"/>
+    <path d="M62 104 C62 80 80 62 104 62" stroke-width="2.2"/>
+    <path d="M72 92 c4 -10 14 -12 18 -6 c3 5 -2 10 -7 7" stroke-width="2"/>
+    <path d="M450 408 C450 432 432 450 408 450" stroke-width="2.2"/>
+    <path d="M440 420 c-4 10 -14 12 -18 6 c-3 -5 2 -10 7 -7" stroke-width="2"/>
+  </g>
+
+  <!-- the leaf (same drawing as the logo, scaled) -->
+  <g transform="translate(66 52) scale(10)" stroke="#f6efdd" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 30 C10 16 19 7 33 7 C33 21 24 30 10 30 Z" stroke-width="2.1" fill="url(#leaf)"/>
+    <path d="M10 30 L27 13" stroke-width="1.6"/>
+    <path d="M15.5 24.5 L21.5 26 M15.5 24.5 L14 18.5 M21 19 L27 20.5 M21 19 L19.5 13" stroke-width="1.2"/>
+    <path d="M10 30 C8 33 4.5 33.5 4.5 30.5 C4.5 28.5 7.5 28.5 7.5 30.5" stroke-width="1.6"/>
+  </g>
+  <!-- a small gold star, like the one in the background filigree -->
+  <path fill="#d1ad5b" d="M384 382 l4 -12 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 z"/>
+</svg>

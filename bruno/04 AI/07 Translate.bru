@@ -1,0 +1,23 @@
+meta {
+  name: Translate
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/ai/translate
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "de",
+    "text": "Je suis très fatigué aujourd'hui."
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("written or spoken version", () => expect(res.body.written || res.body.spoken).to.not.equal(null));
+}

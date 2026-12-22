@@ -1,0 +1,7 @@
+Database migrations (Alembic). Run from tell-backend/:
+
+  uv run alembic upgrade head                              # apply all migrations
+  uv run alembic revision --autogenerate -m "add x to word"  # after changing a model in models/
+  uv run alembic downgrade -1                              # undo the last one
+
+Always read a generated migration before applying it.

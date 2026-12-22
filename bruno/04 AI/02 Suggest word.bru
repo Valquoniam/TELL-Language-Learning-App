@@ -1,0 +1,25 @@
+meta {
+  name: Suggest word
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/ai/suggest-word
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "de",
+    "type": "word",
+    "lvl": "A2",
+    "avoid": []
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("an entry", () => expect(res.body.word).to.be.a("string").and.not.equal(""));
+}

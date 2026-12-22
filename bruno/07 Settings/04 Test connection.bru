@@ -1,0 +1,26 @@
+meta {
+  name: Test connection
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/settings/ai/test
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "provider": "fake"
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("demo answers", () => {
+    expect(res.body.ok).to.equal(true);
+    expect(res.body.reply).to.contain("[demo]");
+    expect(res.body.ms).to.be.a("number");
+  });
+}
