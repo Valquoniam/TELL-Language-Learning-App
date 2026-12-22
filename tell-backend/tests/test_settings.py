@@ -193,3 +193,40 @@ def test_openai_compatible_errors_name_the_real_service():
     assert _openai_name("") == "OpenAI"
     assert _openai_name("https://api.openai.com/v1") == "OpenAI"
     assert _openai_name("http://my-box:9000/v1") == "my-box"
+
+
+def test_online_a_local_ai_is_not_ready_and_the_server_default_answers(client, monkeypatch):
+    """On Cloud Run, vLLM/Ollama at localhost (the user's PC, chosen while working locally) can't answer."""
+    from tell_backend.llm.client import AIChoice, resolve
+    from tell_backend.llm.providers import PROVIDERS, Creds
+
+    local = Creds(vllm_url="http://localhost:8001/v1", ollama_url="http://127.0.0.1:11434")
+    assert PROVIDERS["vllm"].configured(local) and resolve(AIChoice("vllm", "qwen", local))[0] == "vllm"
+
+    monkeypatch.setenv("K_SERVICE", "tell")
+    assert not PROVIDERS["vllm"].configured(local) and not PROVIDERS["ollama"].configured(local)
+    assert resolve(AIChoice("vllm", "qwen", local)) == ("fake", "canned")  # the server default instead
+    tunnel = Creds(vllm_url="https://my-gpu.trycloudflare.com/v1")
+    assert PROVIDERS["vllm"].configured(tunnel) and resolve(AIChoice("vllm", "qwen", tunnel))[0] == "vllm"
+
+    ai = client.get("/api/settings").json()["ai"]
+    ready = {p["id"]: p["available"] for p in ai["providers"]}
+    assert ready["vllm"] is False and ready["ollama"] is False and ready["fake"] is True
+
+
+def test_settings_suggest_the_models_the_api_really_offers(monkeypatch):
+    """No retired model name: an OpenAI-compatible API (here Gemini) is asked for its list."""
+    import httpx
+
+    from tell_backend.llm import providers as pv
+
+    def fake_get(url, headers=None, timeout=None):
+        assert url == "https://generativelanguage.googleapis.com/v1beta/openai/models"
+        data = [{"id": f"models/{m}"} for m in ("gemini-3.5-flash-lite", "gemini-3.5-pro", "text-embedding-005")]
+        return httpx.Response(200, json={"data": data}, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(pv.httpx, "get", fake_get)
+    pv._model_cache.clear()
+    gemini = pv.Creds(openai_key="k", openai_url="https://generativelanguage.googleapis.com/v1beta/openai/")
+    assert pv.PROVIDERS["openai"].suggested_models(gemini) == ["gemini-3.5-flash-lite", "gemini-3.5-pro"]
+    assert pv.openai_models(pv.Creds()) == []  # no key: nothing asked
