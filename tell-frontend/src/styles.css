@@ -1636,12 +1636,38 @@ header .streak.lit,
 @media (max-width: 480px) {
   header {
     gap: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
   }
-  header .ui-lang svg {
+  header .ui-lang svg,
+  header .count {
     display: none;
   }
   header > select {
+    flex: 0 1 auto;
+    min-width: 0;
     font-size: 1.1rem;
-    padding-right: 28px;
+    padding-right: 26px;
+    text-overflow: ellipsis;
   }
+  header .ui-lang select {
+    padding: 4px 20px 4px 6px;
+  }
+  header .theme-toggle,
+  header .streak {
+    margin-left: auto;
+  }
+  header .streak + .theme-toggle {
+    margin-left: 0;
+  }
+}
+@media (max-width: 370px) {
+  header .logo.mob {
+    display: none;
+  }
+}
+/* Never let something too wide make the whole page slide sideways */
+html,
+body {
+  overflow-x: clip;
 }
