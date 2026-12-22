@@ -319,11 +319,11 @@ def test_starters_are_cached_by_the_browser(client):
 
 @pytest.mark.parametrize("lang", ["es", "it", "pt", "sv", "nl", "fr"])
 def test_every_language_has_its_starter_list(client, lang):
-    """Every language has about 200 starters from A1 to C1, with valid articles, served like German's."""
+    """Every language has over 1,000 starters from A1 to C1, with valid articles, served like German's."""
     from tell_backend.data.languages import LANGS
 
     items = client.get(f"/api/levels/starters?lang={lang}").json()
-    assert len(items) >= 195
+    assert len(items) >= 1000
     assert {e["type"] for e in items} == {"word", "verb", "adj", "idiom", "pattern"}
     assert {e["lvl"] for e in items} == {"A1", "A2", "B1", "B2", "C1"}
     for e in items:
