@@ -1,0 +1,238 @@
+export type Lang = 'de' | 'es' | 'it' | 'pt' | 'sv' | 'nl'
+export type EntryType = 'word' | 'verb' | 'adj' | 'idiom' | 'pattern'
+export type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1'
+export type OptLevel = Level | ''
+
+export interface Tense {
+  name: string
+  forms: string[]
+}
+
+/** A saved flashcard entry. */
+export interface Word {
+  id: string
+  lang: Lang
+  type: EntryType
+  art: string
+  lvl: OptLevel
+  word: string
+  plural: string
+  en: string
+  fr: string
+  note: string
+  /** Why it means what it means: "ab (off, away) + holen (to fetch) → to pick up" */
+  why: string
+  sents: string
+  conj: Tense[] | null
+  pp: string
+  aux: string
+  box: number
+  due: number
+  created_at: number
+}
+
+/** What the learner can send. A verb's pp, aux and conj are optional: typed in by hand, they win over generated ones. */
+export type WordInput = Pick<
+  Word,
+  'lang' | 'type' | 'art' | 'lvl' | 'word' | 'plural' | 'en' | 'fr' | 'note' | 'sents'
+> &
+  Partial<Pick<Word, 'why'>> &
+  Partial<Pick<Word, 'pp' | 'aux' | 'conj'>>
+
+/** An entry proposed by the AI (not saved yet). */
+export interface Entry {
+  type: EntryType
+  word: string
+  art: string
+  plural: string
+  lvl: OptLevel
+  en: string
+  fr: string
+  note: string
+  why?: string
+  sentences: string[]
+}
+
+export interface Starter {
+  lvl: Level
+  type: EntryType
+  art: string
+  word: string
+  plural: string
+  en: string
+  fr: string
+  note: string
+  sents: string
+}
+
+export interface CheckResult {
+  ok: boolean
+  /** The correct way to say it (= their text when ok) */
+  corrected: string
+  /** Why: the mistakes explained, or praise */
+  en: string
+  fr: string
+  /** What their text, exactly as written, means */
+  meaningEn?: string
+  meaningFr?: string
+  /** The sentence that was checked (added by lib/api.ts, not sent by the server) */
+  text?: string
+}
+
+export interface StyledText {
+  text: string
+  level: string
+}
+
+export interface TranslateResult {
+  target: boolean
+  corrected: string
+  naturalness: number
+  level: string
+  fr: string
+  meaningFr: string
+  meaningEn: string
+  written: StyledText | null
+  spoken: StyledText | null
+}
+
+export interface Exercise {
+  src: string
+  translation: string
+}
+
+export interface Song {
+  id: string
+  lang: Lang
+  title: string
+  artist: string
+  text: string
+}
+
+export type ExamModule = 'Lesen' | 'Hören' | 'Schreiben'
+
+export interface ExamPartSpec {
+  task: string
+  questions?: number
+  plays?: number
+}
+
+export interface ExamSpec {
+  exams: Record<Level, Record<ExamModule, { minutes: number; parts: ExamPartSpec[] }>>
+  speechRate: Record<Level, number>
+  passMark: number
+}
+
+export interface ExamScore {
+  level: Level
+  module: ExamModule
+  best: number
+}
+
+export interface ExamQuestion {
+  q: string
+  options: string[]
+  answer: number
+  why: string
+}
+
+export interface ExamPart {
+  instructions: string
+  text: string
+  questions: ExamQuestion[]
+}
+
+export interface ExamWriting {
+  tasks: string[]
+}
+
+export interface ExamMark {
+  score: number
+  tasks: { corrected: string; en: string; fr: string }[]
+}
+
+// ---------------------------------------------------------------- Settings
+export type ProviderId = 'claude' | 'openai' | 'ollama' | 'vllm' | 'fake'
+
+export interface AIProvider {
+  id: ProviderId
+  label: string
+  description: string
+  /** Set up on the server (API key or URL in tell-backend/.env). */
+  available: boolean
+  setupHint: string
+  defaultModel: string
+  models: string[]
+  /** Settings shows an API key input / a server address input for it. */
+  hasKeyField: boolean
+  hasUrlField: boolean
+  /** The key in use, masked ("sk-ant…a1b2"): the user's own or the server's. */
+  key: { masked: string; own: boolean } | null
+  url: string
+  urlIsOwn: boolean
+}
+
+export interface AISettings {
+  /** '' = the server default (TELL_LLM_MODE). */
+  provider: ProviderId | ''
+  /** '' = the provider's default model. */
+  model: string
+  activeProvider: ProviderId
+  activeModel: string
+  serverDefault: ProviderId
+  providers: AIProvider[]
+}
+
+export interface Settings {
+  profile: { id: string; email: string; name: string; picture: string; createdAt: number; signInEnabled: boolean }
+  stats: { words: number; known: number; byLang: Record<string, number>; songs: number }
+  ai: AISettings
+}
+
+export interface AITest {
+  ok: boolean
+  provider: ProviderId
+  model: string
+  ms: number
+  reply: string
+  error: string
+}
+
+/** One message of a conversation with the talking buddy, as kept by the app. */
+export interface ChatTurn {
+  role: 'me' | 'buddy'
+  text: string
+  /** buddy: English translation */
+  en?: string
+  /** me: the message corrected (empty when it was fine), and why */
+  fix?: string
+  tip?: string
+}
+
+export interface ChatReply {
+  reply: string
+  en: string
+  fix: string
+  tip: string
+}
+
+/** One local day of activity. */
+export interface DayStats {
+  day: string // YYYY-MM-DD
+  added: number
+  reviews: number
+  correct: number
+  learned: number
+  written: number
+  talked: number
+  practiced: number
+}
+
+export interface Progress {
+  today: DayStats
+  streak: number
+  best: number
+  activeDays: number
+  since: string
+  days: DayStats[] // oldest first
+}

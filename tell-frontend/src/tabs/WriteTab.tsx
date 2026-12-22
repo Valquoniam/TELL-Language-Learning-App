@@ -1,0 +1,85 @@
+import { useEffect, useState } from 'react'
+import type { TabProps } from '../App'
+import { Correction, Headword, TypeTag } from '../components/common'
+import { api } from '../lib/api'
+import { useAction, useApp } from '../lib/context'
+import type { CheckResult, EntryType, OptLevel } from '../lib/types'
+
+interface Prompt {
+  type: EntryType
+  art: string
+  word: string
+  lvl: OptLevel
+  en: string
+  fr: string
+  note: string
+}
+
+/** Write a sentence using a random word from the deck (or the starter list when the deck is empty). */
+export default function WriteTab(_props: TabProps) {
+  const { lang, words, ready, toast } = useApp()
+  const [starters, setStarters] = useState<Prompt[]>([])
+  const [pick, setPick] = useState<string | null>(null) // the word chosen with "New word"
+  const [seed] = useState(Math.random)
+  const [text, setText] = useState('')
+  const [res, setRes] = useState<CheckResult | null>(null)
+  const [checking, runCheck] = useAction()
+
+  useEffect(() => {
+    api.levels.starters(lang).then(setStarters, () => setStarters([]))
+  }, [lang])
+
+  const pool: Prompt[] = !ready ? [] : words.length ? words : starters
+  const p = pool.find((x) => x.word === pick) ?? pool[Math.floor(seed * pool.length)] ?? null
+
+  const pickNew = () => {
+    const others = pool.filter((x) => x !== p)
+    const list = others.length ? others : pool
+    setText('')
+    setRes(null)
+    setPick(list.length ? list[Math.floor(Math.random() * list.length)].word : null)
+  }
+
+  const check = () => {
+    if (!p) return
+    if (!text.trim()) return toast('Write a sentence first')
+    runCheck(async () =>
+      setRes(await api.ai.checkSentence({ lang, type: p.type, word: p.word, art: p.art, lvl: p.lvl, text })),
+    )
+  }
+
+  return (
+    <div className="split">
+      <div className="split-a">
+        <div className="box">
+          <div className="mu">Write a sentence using:</div>
+          <div style={{ fontSize: '1.4rem', fontWeight: 700, margin: '6px 0' }}>
+            {p ? (
+              <>
+                <Headword lang={lang} art={p.art} word={p.word} />
+                <TypeTag type={p.type} />
+              </>
+            ) : (
+              '—'
+            )}
+          </div>
+          <div className="mu">
+            {p ? [p.en, p.fr, p.note].filter(Boolean).join(' / ') : 'Add words, or generate some in Levels first.'}
+          </div>
+          <textarea rows={3} value={text} placeholder="Your sentence…" onChange={(e) => setText(e.target.value)} />
+          <div className="row">
+            <button onClick={check} disabled={checking || !p}>
+              {checking ? 'Checking…' : 'Check'}
+            </button>
+            <button className="g" onClick={pickNew}>
+              New word
+            </button>
+          </div>
+        </div>
+      </div>
+      <div className="split-b">
+        {res ? <Correction r={res} /> : <div className="box placeholder desk">The correction appears here.</div>}
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,193 @@
+import { Check, PenLine, X } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
+import { api } from '../lib/api'
+import { useApp } from '../lib/context'
+import { genderClass, LANGS, TYPE_TAG } from '../lib/lang'
+import type { CheckResult, Entry, EntryType, Lang, Tense } from '../lib/types'
+
+/** The article coloured by gender, followed by the word. */
+export function Headword({ lang, art, word }: { lang: Lang; art: string; word: string }) {
+  return (
+    <>
+      {art && <span className={genderClass(lang, art)}>{art} </span>}
+      {word}
+    </>
+  )
+}
+
+export function TypeTag({ type }: { type: EntryType }) {
+  const t = TYPE_TAG[type]
+  return t ? <span className="tag">{t}</span> : null
+}
+
+/**
+ * Why a word means what it means. The parts are set in bold and the result after the arrow stands out:
+ * **ab** (off, away) + **holen** (to fetch) → *to pick up*.
+ */
+export function Why({ why }: { why: string }) {
+  if (!why) return null
+  const arrow = why.indexOf('→')
+  const head = arrow >= 0 ? why.slice(0, arrow) : why
+  const result = arrow >= 0 ? why.slice(arrow + 1).trim() : ''
+  const nodes: ReactNode[] = []
+  let last = 0
+  for (const m of head.matchAll(/(^|\+ )([^\s+()][^+()→:]*?)(?= \()/g)) {
+    const start = m.index + m[1].length
+    nodes.push(head.slice(last, start), <b key={start}>{m[2]}</b>)
+    last = start + m[2].length
+  }
+  nodes.push(head.slice(last))
+  return (
+    <p className="why">
+      <span className="lc">WHY</span> {nodes}
+      {result && (
+        <>
+          → <i>{result}</i>
+        </>
+      )}
+    </p>
+  )
+}
+
+/** Conjugation table of a verb, or forms of an adjective. */
+export function Forms({ conj }: { conj: Tense[] | null }) {
+  if (!conj?.length) return null
+  return (
+    <div className="cj">
+      {conj.map((t, i) => (
+        <div key={i}>
+          <b>{t.name}</b>
+          {t.forms.map((f, j) => (
+            <div key={j}>{f}</div>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** Feedback box for a corrected sentence: what it means as written, the correct way to say it, why. */
+export function Correction({ r, children }: { r: CheckResult; children?: ReactNode }) {
+  const text = r.text
+  // A correction identical to what they wrote (e.g. "use the word") isn't worth repeating
+  const fixed = !r.ok && r.corrected && r.corrected.trim() !== text?.trim() ? r.corrected : ''
+  return (
+    <div className="box correction">
+      <b>
+        {r.ok ? <Check className="i ok-ic" /> : <PenLine className="i" />}
+        {r.ok ? 'Correct!' : 'Not quite'}
+      </b>
+      {(r.meaningEn || r.meaningFr) && (
+        <div className="meaning">
+          <div className="mu small">{text ? <>What “{text}” means</> : 'What you wrote means'}</div>
+          {r.meaningEn && (
+            <p>
+              <span className="lc">EN</span> {r.meaningEn}
+            </p>
+          )}
+          {r.meaningFr && (
+            <p>
+              <span className="lc">FR</span> {r.meaningFr}
+            </p>
+          )}
+        </div>
+      )}
+      {fixed && (
+        <div className="fixed">
+          <div className="mu small">The correct way to say it</div>
+          <p className="big">{fixed}</p>
+        </div>
+      )}
+      <div className="mu small">{r.ok ? 'Feedback' : 'Why'}</div>
+      <p>
+        <span className="lc">EN</span> {r.en}
+      </p>
+      <p>
+        <span className="lc">FR</span> {r.fr}
+      </p>
+      {children}
+    </div>
+  )
+}
+
+export function Modal({ open, onClose, children }: { open: boolean; onClose: () => void; children: ReactNode }) {
+  if (!open) return null
+  return (
+    <div className="modal" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="modal-inner">
+        {children}
+        <button className="g" style={{ width: '100%', marginTop: 8, background: 'var(--card)' }} onClick={onClose}>
+          Close
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/** An AI-proposed entry with an "Add to deck" button. */
+export function EntryCard({ e, sentence }: { e: Entry; sentence?: string }) {
+  const { lang, words, upsert } = useApp()
+  const [state, setState] = useState<'idle' | 'busy' | 'added' | 'exists'>('idle')
+  const art = e.art in LANGS[lang].arts ? e.art : ''
+  const ex = sentence ?? e.sentences?.[0] ?? ''
+
+  const add = async () => {
+    if (words.some((w) => w.word === e.word)) return setState('exists')
+    setState('busy')
+    try {
+      const w = await api.words.create({
+        lang,
+        type: e.type,
+        lvl: e.lvl,
+        art,
+        word: e.word,
+        plural: e.plural,
+        en: e.en,
+        fr: e.fr,
+        note: e.note ?? '',
+        sents: ex,
+      })
+      upsert(w)
+      setState('added')
+    } catch {
+      setState('idle')
+    }
+  }
+
+  return (
+    <div className="box">
+      <b>
+        <Headword lang={lang} art={art} word={e.word} />
+      </b>
+      {e.plural && <span className="mu"> · pl. {e.plural}</span>}
+      <div className="mu">
+        {e.en}
+        {e.fr && ' / ' + e.fr}
+        {e.lvl && ' · ' + e.lvl}
+      </div>
+      {ex && (
+        <div className="mu" style={{ margin: '6px 0' }}>
+          <i>{ex}</i>
+        </div>
+      )}
+      <button className="g" style={{ marginTop: 6 }} disabled={state === 'busy' || state === 'added'} onClick={add}>
+        {state === 'added' ? 'Added' : state === 'exists' ? 'Already in your deck' : '+ Add to deck'}
+      </button>
+    </div>
+  )
+}
+
+/** A button that asks for a second tap before deleting. */
+export function DeleteButton({ onConfirm }: { onConfirm: () => void }) {
+  const [armed, setArmed] = useState(false)
+  return (
+    <button
+      className="g"
+      onClick={() => (armed ? onConfirm() : setArmed(true))}
+      onBlur={() => setArmed(false)}
+      aria-label={armed ? undefined : 'Delete'}
+    >
+      {armed ? 'Delete?' : <X className="i" />}
+    </button>
+  )
+}

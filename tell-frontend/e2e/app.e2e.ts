@@ -1,0 +1,75 @@
+import { expect, test, type Page } from '@playwright/test'
+
+// Tabs stay mounted when hidden, so always look inside the visible one.
+const tab = (page: Page) => page.locator('section.on')
+const goTo = (page: Page, name: RegExp) => page.locator('nav').getByRole('button', { name }).click()
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('nav')).toBeVisible()
+})
+
+test('add, edit, review and delete a word', async ({ page }, info) => {
+  const word = `Testwort${info.project.name}`
+  const t = tab(page)
+
+  // Add
+  await t.getByPlaceholder(/Word \(e\.g\. Hund\)/).fill(word)
+  await t.getByPlaceholder('English', { exact: true }).fill('test word')
+  await t.getByPlaceholder('Français', { exact: true }).fill('mot de test')
+  await t.getByRole('button', { name: 'Save' }).click()
+  const row = t.locator('.it', { hasText: word })
+  await expect(row).toContainText('test word / mot de test')
+
+  // Edit
+  await row.getByRole('button', { name: 'Edit' }).click()
+  await t.getByPlaceholder('English', { exact: true }).fill('edited word')
+  await t.getByRole('button', { name: 'Save' }).click()
+  await expect(row).toContainText('edited word')
+
+  // Review it as a flashcard
+  await goTo(page, /Cards/)
+  const card = tab(page).locator('.fc')
+  await expect(card).toBeVisible()
+  await card.click()
+  await expect(card).toContainText('edited word')
+  await tab(page).getByRole('button', { name: 'I knew it' }).click()
+  await expect(tab(page).getByText(/All done for now/)).toBeVisible()
+
+  // Delete (two taps)
+  await goTo(page, /Words/)
+  await row.getByRole('button', { name: 'Delete' }).click()
+  await row.getByRole('button', { name: 'Delete?' }).click()
+  await expect(row).toHaveCount(0)
+})
+
+test('auto-fill an entry with the (fake) LLM', async ({ page }) => {
+  const t = tab(page)
+  await t.getByPlaceholder(/Word \(e\.g\. Hund\)/).fill('chien')
+  await t.getByRole('button', { name: /Auto-fill/ }).click()
+  await expect(t.getByPlaceholder('English', { exact: true })).not.toHaveValue('')
+})
+
+test('translator: French is translated, German is corrected and scored', async ({ page }) => {
+  await goTo(page, /Trad/)
+  const t = tab(page)
+  const input = t.getByPlaceholder(/Français, English/)
+  const go = t.getByRole('button', { name: /Translate \/ Correct/ })
+
+  await input.fill("Je suis très fatigué aujourd'hui.")
+  await go.click()
+  await expect(t.getByText(/Written/)).toBeVisible()
+  await expect(t.getByText(/Spoken/)).toBeVisible()
+
+  await input.fill('Ich bin heute sehr müde.')
+  await go.click()
+  await expect(t.getByText(/\d+\/100/)).toBeVisible()
+})
+
+test('every tab opens', async ({ page }) => {
+  for (const name of [/Cards/, /Write/, /Practice/, /Talk/, /Trad/, /Levels/, /Songs/, /Tests/, /Words/]) {
+    await goTo(page, name)
+    await expect(page.locator('nav').getByRole('button', { name })).toHaveAttribute('aria-current', 'page')
+    await expect(tab(page)).toBeVisible()
+  }
+})

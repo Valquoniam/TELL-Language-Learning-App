@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="TELL" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="TELL: a vocabulary / language trainer for German, Spanish, Italian, Portuguese and Dutch with flashcards, AI corrections, translation practice, songs and mock exams."
+    />
+    <meta name="theme-color" content="#f1e9d8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10150f" media="(prefers-color-scheme: dark)" />
+    <title>TELL – Language Learner</title>
+    <script>
+      // Apply the saved (or system) theme before the first paint, so dark mode doesn't flash white.
+      try {
+        const t = localStorage.getItem('tell-theme')
+        document.documentElement.dataset.theme =
+          t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
