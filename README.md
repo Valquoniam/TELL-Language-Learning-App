@@ -274,10 +274,14 @@ within it). Its cache keeps only what the app marks `public` (icons, scripts, th
 Cloud Run's domain mapping is free but in "preview" and only in some regions (europe-west1, the default here, is one).
 The `….run.app` address keeps working too.
 
-**The AI online.** The deployed app can't reach the vLLM on your PC. Cheapest options:
-- each user pastes their own key in Settings: e.g. **OpenAI-compatible** with Google Gemini's free tier
-  (URL `https://generativelanguage.googleapis.com/v1beta/openai/`, model `gemini-2.5-flash`, key from
-  aistudio.google.com), or Groq / OpenRouter free models, or Claude/OpenAI (paid per use);
+**The AI online.** The deployed app can't reach the vLLM or Ollama on your PC: online, an address at `localhost`
+shows "Not set up", and if you chose it while working locally (the choice is saved in your account, shared by both)
+the server's default answers instead until you pick another one. Cheapest options:
+- each user pastes their own key in Settings: e.g. **OpenAI** (it takes any OpenAI-compatible API) with Google
+  Gemini (URL `https://generativelanguage.googleapis.com/v1beta/openai/`, key from aistudio.google.com), or Groq /
+  OpenRouter free models, or Claude/OpenAI (paid per use). Once the key is saved, the Model field lists the models
+  that API offers today (Google retires old ones, e.g. `gemini-2.5-flash` for new users: take a current
+  `…-flash` or `…-flash-lite`);
 - keep your GPU: expose vLLM with a free Cloudflare Tunnel (`cloudflared tunnel --url http://localhost:8001`), start
   vLLM with `--api-key` and put that address + key under vLLM in Settings. It works only while your PC is on.
 

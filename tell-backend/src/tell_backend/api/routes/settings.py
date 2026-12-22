@@ -16,7 +16,7 @@ from ...core.crypto import SecretKeyMissingError, decrypt_json, encrypt_json, ma
 from ...core.security import auth_enabled
 from ...llm.client import AIChoice, call_llm, resolve
 from ...llm.pipeline import parse_json
-from ...llm.providers import PROVIDERS, Creds, LLMUnavailableError
+from ...llm.providers import PROVIDERS, SELF_HOSTED, Creds, LLMUnavailableError
 from ...models import Song, User, Word
 from ...schemas.settings import (
     AIChoiceIn,
@@ -42,9 +42,6 @@ PING = (
 def _secret(creds: Creds, fieldname: str) -> SecretInfo | None:
     value = getattr(creds, fieldname, "") if fieldname else ""
     return SecretInfo(masked=mask(value), own=fieldname in creds.own) if value else None
-
-
-SELF_HOSTED = ("ollama", "vllm")
 
 
 def _ai(user: User) -> AISettings:

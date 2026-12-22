@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from langchain_core.language_models.llms import LLM
 
 from ..core.config import settings
-from .providers import PROVIDERS, Creds, LLMUnavailableError
+from .providers import PROVIDERS, SELF_HOSTED, Creds, LLMUnavailableError
 
 log = logging.getLogger(__name__)
 
@@ -36,6 +36,12 @@ def resolve(choice: AIChoice | None = None) -> tuple[str, str]:
     choice = choice or ai_choice.get() or AIChoice()
     provider = choice.provider or settings.llm_mode
     p = PROVIDERS.get(provider)
+    if p and p.id in SELF_HOSTED and not p.configured(choice.creds):
+        # e.g. the vLLM on your PC, chosen while using the app locally, can't answer the online server: use the
+        # server default instead of failing every request (the choice is kept for when you're back on your PC)
+        provider = settings.llm_mode
+        p = PROVIDERS.get(provider)
+        return provider, (p.default_model() if p else "")
     return provider, (choice.model or (p.default_model() if p else ""))
 
 
