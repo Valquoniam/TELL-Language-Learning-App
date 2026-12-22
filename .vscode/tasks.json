@@ -1,0 +1,54 @@
+{
+  // TELL dev servers as VS Code tasks: two terminals side by side in the panel.
+  //   Ctrl+Shift+B                → "TELL: start" (backend + frontend)
+  //   Terminal → Run Task…        → start one of them on its own
+  // The shell is `bash -i` so ~/.bashrc loads uv and nvm (node/npm) like in your own terminal.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "TELL: start",
+      "detail": "Backend (:8000) + frontend (:5173)",
+      "dependsOn": ["TELL: backend", "TELL: frontend"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "TELL: backend",
+      "detail": "uv run tell-backend → http://localhost:8000/docs (applies migrations first)",
+      "type": "shell",
+      "command": "uv run tell-backend",
+      "options": {
+        "cwd": "${workspaceFolder}/tell-backend",
+        "shell": { "executable": "/bin/bash", "args": ["-ic"] }
+      },
+      "isBackground": true,
+      // Lets VS Code know when the server is up (the pattern itself never matches: no problems to report)
+      "problemMatcher": {
+        "owner": "tell",
+        "pattern": { "regexp": "^__tell_never__$" },
+        "background": { "activeBegin": true, "beginsPattern": "Will watch for changes|Started reloader", "endsPattern": "Application startup complete" }
+      },
+      "presentation": { "group": "tell", "panel": "dedicated", "reveal": "always", "focus": false, "clear": true },
+      "icon": { "id": "server", "color": "terminal.ansiBlue" }
+    },
+    {
+      "label": "TELL: frontend",
+      "detail": "npm run dev → http://localhost:5173",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/tell-frontend",
+        "shell": { "executable": "/bin/bash", "args": ["-ic"] }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "tell",
+        "pattern": { "regexp": "^__tell_never__$" },
+        "background": { "activeBegin": true, "beginsPattern": "vite|VITE", "endsPattern": "ready in|Local:" }
+      },
+      "presentation": { "group": "tell", "panel": "dedicated", "reveal": "always", "focus": false, "clear": true },
+      "icon": { "id": "browser", "color": "terminal.ansiGreen" }
+    }
+  ]
+}
