@@ -163,7 +163,7 @@ function Shell() {
         </button>
         {user && (
           <button
-            className="g small icon"
+            className="g small icon sign-out"
             onClick={signOut}
             aria-label={t('Sign out')}
             title={t('Sign out ({email}), e.g. to switch Google account', { email: user.email })}

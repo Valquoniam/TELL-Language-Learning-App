@@ -21,7 +21,10 @@ for (const width of [412, 375, 360, 320]) {
   test(`nothing sticks out sideways at ${width}px`, async ({ page }, info) => {
     test.skip(info.project.name !== 'mobile', 'phones only')
     await page.setViewportSize({ width, height: 800 })
+    // As when signed in with Google: the header then also has the profile picture and sign-out buttons
+    await page.route('**/api/auth/config', (r) => r.fulfill({ json: { googleClientId: 'test', authRequired: true } }))
     await page.goto('/')
+    await expect(page.locator('header .profile-btn.has-user')).toBeVisible()
     await expect(page.locator('nav')).toBeVisible()
     for (const name of TABS) {
       await page.locator('nav').getByRole('button', { name }).click()
