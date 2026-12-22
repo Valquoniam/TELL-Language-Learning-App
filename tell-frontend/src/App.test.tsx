@@ -1,0 +1,479 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import App from './App'
+import { AppProvider } from './lib/context'
+import type { Word } from './lib/types'
+
+// A tiny in-memory stand-in for the backend.
+function word(p: Partial<Word>): Word {
+  return {
+    id: Math.random().toString(36).slice(2),
+    lang: 'de',
+    type: 'word',
+    art: '',
+    lvl: 'A1',
+    word: '',
+    plural: '',
+    en: '',
+    fr: '',
+    note: '',
+    sents: '',
+    conj: null,
+    pp: '',
+    aux: '',
+    box: 0,
+    due: 0,
+    created_at: 0,
+    ...p,
+    why: p.why ?? '',
+  }
+}
+
+let db: Word[]
+let aiChoice = { provider: '', model: '' }
+let savedKeys: Record<string, string> = {}
+const profile = { id: 'local', email: '', name: 'Local user', picture: '', createdAt: 0, signInEnabled: false }
+const stats = { words: 1, known: 0, byLang: { de: 1 }, songs: 0 }
+const provider = (id: string, label: string, available: boolean, defaultModel: string) => ({
+  id,
+  label,
+  description: label + ' models',
+  available,
+  setupHint: available ? '' : `Set TELL_${id.toUpperCase()}_API_KEY`,
+  defaultModel,
+  models: [defaultModel],
+  hasKeyField: id !== 'fake',
+  hasUrlField: id === 'openai' || id === 'ollama',
+  key: savedKeys[id] ? { masked: savedKeys[id].slice(0, 6) + '…' + savedKeys[id].slice(-4), own: true } : null,
+  url: '',
+  urlIsOwn: false,
+})
+const aiSettings = () => ({
+  provider: aiChoice.provider,
+  model: aiChoice.model,
+  activeProvider: aiChoice.provider || 'fake',
+  activeModel: aiChoice.model || (aiChoice.provider === 'claude' ? 'claude-sonnet-5-5' : 'canned'),
+  serverDefault: 'fake',
+  providers: [
+    provider('claude', 'Claude', true, 'claude-sonnet-5-5'),
+    provider('openai', 'OpenAI', !!savedKeys.openai, 'gpt-5-mini'),
+    provider('ollama', 'Ollama', true, 'llama3.1'),
+    provider('fake', 'Demo', true, 'canned'),
+  ],
+})
+let authRequired = false
+let googleUser: { id: string; email: string; name: string; picture: string } | null = null // signed in with Google
+const json = (b: unknown, status = 200) =>
+  new Response(status === 204 ? null : JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } })
+
+function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
+  const url = String(input)
+  const method = init?.method ?? 'GET'
+  const body = init?.body ? JSON.parse(String(init.body)) : {}
+  if (url === '/api/auth/config')
+    return json({ googleClientId: authRequired ? 'test.apps.googleusercontent.com' : '', authRequired })
+  if (url === '/api/auth/me')
+    return authRequired
+      ? googleUser
+        ? json(googleUser)
+        : json({ detail: 'Please sign in' }, 401)
+      : json({ id: 'local', email: '', name: 'Local user', picture: '' })
+  if (url === '/api/auth/logout') {
+    googleUser = null
+    return json(null, 204)
+  }
+  if (url.startsWith('/api/words?')) return json(db)
+  if (url.startsWith('/api/words/changes?')) return json({ words: db, count: db.length, now: Date.now() })
+  if (url === '/api/words' && method === 'POST') {
+    const w = word(body)
+    db.push(w)
+    return json(w)
+  }
+  const one = url.match(/^\/api\/words\/(\w+)$/)
+  if (one && method === 'PATCH') {
+    const w = db.find((x) => x.id === one[1])!
+    Object.assign(w, body)
+    return json({ ...w })
+  }
+  const review = url.match(/^\/api\/words\/(\w+)\/review$/)
+  if (review) {
+    const w = db.find((x) => x.id === review[1])!
+    Object.assign(w, body.knew ? { box: w.box + 1, due: Date.now() + 600_000 } : { box: 0, due: 0 })
+    return json({ ...w })
+  }
+  if (url.startsWith('/api/levels/starters'))
+    return json([
+      {
+        lvl: 'A1',
+        type: 'word',
+        art: 'der',
+        word: 'Hund',
+        plural: 'Hunde',
+        en: 'dog',
+        fr: 'chien',
+        note: '',
+        sents: '',
+      },
+    ])
+  if (url === '/api/songs?lang=de') return json([])
+  if (url === '/api/ai/autofill')
+    return json({
+      type: 'word',
+      word: 'Katze',
+      art: 'die',
+      plural: 'Katzen',
+      lvl: 'A1',
+      en: 'cat',
+      fr: 'chat',
+      note: '',
+      sentences: ['Die Katze schläft.'],
+    })
+  if (url === '/api/ai/chat') {
+    const last = body.messages.at(-1)
+    if (!last)
+      return json({ reply: 'Hallo! Ich habe zwei Hunde. Und du?', en: 'Hi! I have two dogs.', fix: '', tip: '' })
+    const fix = /[.!?]$/.test(last.text) ? '' : last.text + '.'
+    return json({ reply: 'Schön! Wie heißt sie?', en: 'Nice! What is her name?', fix, tip: fix && 'Add a full stop.' })
+  }
+  if (url === '/api/ai/lookup')
+    return json({
+      type: 'word',
+      word: 'Katze',
+      art: 'die',
+      plural: 'Katzen',
+      lvl: 'A1',
+      en: 'cat',
+      fr: 'chat',
+      note: '',
+      sentences: ['Die Katze schläft.'],
+    })
+  if (url === '/api/ai/check-sentence') {
+    const text = JSON.parse(String(init?.body)).text as string
+    const done = text.trim().endsWith('.')
+    return json({
+      ok: done,
+      corrected: done ? text : 'Jetzt sind wir sogar fertig.',
+      en: done ? 'Well done!' : 'The sentence is unfinished.',
+      fr: done ? 'Bravo !' : 'La phrase est inachevée.',
+      meaningEn: done ? 'Now we are even done.' : 'Now we are even',
+      meaningFr: done ? 'Maintenant on a même fini.' : 'Maintenant nous sommes même',
+    })
+  }
+  if (url === '/api/ai/translate')
+    return json({
+      target: true,
+      corrected: 'Ich bin müde.',
+      naturalness: 80,
+      level: 'A1',
+      fr: 'Il manque le point.',
+      meaningFr: 'Je suis fatigué.',
+      meaningEn: 'I am tired.',
+      written: { text: 'Ich bin müde.', level: 'A1' },
+      spoken: null,
+    })
+  if (url === '/api/exams/spec')
+    return json({
+      exams: {
+        A1: {
+          Lesen: { minutes: 25, parts: [{ task: 't', questions: 1, plays: 0 }] },
+          Hören: { minutes: 20, parts: [] },
+          Schreiben: { minutes: 20, parts: [{ task: 'w' }] },
+        },
+      },
+      speechRate: { A1: 0.8 },
+      passMark: 60,
+    })
+  if (url === '/api/exams/part')
+    return json({
+      instructions: 'Lesen Sie.',
+      text: 'Tom wohnt in Hamburg.',
+      questions: [{ q: 'Tom wohnt in Hamburg.', options: ['Richtig', 'Falsch'], answer: 0, why: 'Text.' }],
+    })
+  if (url.startsWith('/api/progress?')) {
+    const n = Number(new URL(url, 'http://x').searchParams.get('days'))
+    const day = (i: number) => ({
+      day: new Date(Date.UTC(2026, 11, 22 - i)).toISOString().slice(0, 10),
+      added: i === 0 ? 2 : 0,
+      reviews: i === 0 ? 12 : i === 1 ? 5 : 0,
+      correct: i === 0 ? 9 : 4,
+      learned: i === 0 ? 1 : 0,
+      written: 0,
+      talked: i === 0 ? 3 : 0,
+      practiced: 0,
+    })
+    return json({
+      today: day(0),
+      streak: 2,
+      best: 7,
+      activeDays: 15,
+      since: '2026-11-01',
+      days: Array.from({ length: n }, (_, k) => day(n - 1 - k)),
+    })
+  }
+  if (url === '/api/settings') return json({ profile, stats, ai: aiSettings() })
+  if (url === '/api/settings/ai' && method === 'PUT') {
+    aiChoice = { provider: body.provider, model: body.model }
+    return json(aiSettings())
+  }
+  if (url === '/api/settings/ai/keys') {
+    if (body.apiKey !== undefined) savedKeys[body.provider] = body.apiKey
+    return json(aiSettings())
+  }
+  if (url === '/api/settings/ai/test')
+    return json({ ok: true, provider: body.provider, model: 'claude-sonnet-5-5', ms: 1234, reply: 'Hallo!', error: '' })
+  if (url === '/api/exams/scores') return json([])
+  if (url.startsWith('/api/exams/scores/')) return json({ level: 'A1', module: 'Lesen', best: body.score })
+  return json({ detail: 'not mocked: ' + url }, 404)
+}
+
+beforeEach(() => {
+  authRequired = false
+  googleUser = null
+  aiChoice = { provider: '', model: '' }
+  savedKeys = {}
+  db = [word({ word: 'Hund', art: 'der', plural: 'Hunde', en: 'dog', fr: 'chien' })]
+  localStorage.clear()
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (i: RequestInfo | URL, o?: RequestInit) => fakeFetch(i, o)),
+  )
+  window.scrollTo = vi.fn() as never
+})
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
+
+const setup = () => {
+  const user = userEvent.setup()
+  render(
+    <AppProvider>
+      <App />
+    </AppProvider>,
+  )
+  const nav = async (name: RegExp) =>
+    user.click(within(await screen.findByRole('navigation')).getByRole('button', { name }))
+  return { user, nav }
+}
+
+describe('Wortschatz app', () => {
+  it('lists the deck and adds a word with auto-fill', async () => {
+    const { user } = setup()
+    expect(await screen.findByText('1 entries')).toBeTruthy()
+    await user.type(screen.getByPlaceholderText(/Word \(e\.g\. Hund\)/), 'chat')
+    await user.click(screen.getByRole('button', { name: /Auto-fill/ }))
+    await waitFor(() => expect(screen.getByDisplayValue('Katze')).toBeTruthy())
+    expect(screen.getByDisplayValue('Katzen')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    expect(await screen.findByText('2 entries')).toBeTruthy()
+    expect(db.map((w) => w.word)).toContain('Katze')
+  })
+
+  it('says when a word is already in the deck and opens it there', async () => {
+    db[0].why = 'from Old High German hunt → dog'
+    const { user } = setup()
+    await screen.findByText('1 entries')
+    const words = document.querySelector('section.on') as HTMLElement
+    await user.selectOptions(within(words).getAllByRole('combobox')[1], 'der')
+    await user.type(within(words).getByPlaceholderText(/Word \(e\.g\. Hund\)/), 'hund')
+    expect(within(words).getByRole('status').textContent).toMatch(/Already in your deck: der Hund/)
+    expect((within(words).getByRole('button', { name: 'Save' }) as HTMLButtonElement).disabled).toBe(true)
+
+    await user.click(within(words).getByRole('button', { name: 'Open it' }))
+    const deck = document.querySelector('section.on') as HTMLElement
+    await waitFor(() => expect(within(deck).getByRole('button', { expanded: true })).toBeTruthy())
+    expect(within(deck).getByText('die Hunde')).toBeTruthy()
+    expect(within(deck).getByText(/Old High German/)).toBeTruthy()
+  })
+
+  it('talks with the buddy, corrects me and turns tapped words into cards', async () => {
+    const { user, nav } = setup()
+    await screen.findByText('1 entries')
+    await nav(/Talk/)
+    const talk = document.querySelector('section.on') as HTMLElement
+    await user.selectOptions((await within(talk).findAllByRole('combobox'))[0], 'B1')
+    await user.click(within(talk).getByRole('button', { name: 'Let Lena start' }))
+    expect(await within(talk).findByText('Hunde')).toBeTruthy()
+
+    // "Hunde" is the plural of a card the deck has: its card opens, no AI needed
+    expect(within(talk).getByText('Hunde').className).toContain('known')
+    await user.click(within(talk).getByText('Hunde'))
+    expect(await screen.findByText('In your deck')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Open in the Deck' })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Close' }))
+
+    // My message gets a correction, the buddy answers
+    await user.type(within(talk).getByPlaceholderText(/Write to Lena/), 'Ich habe eine Katze{Enter}')
+    expect(await within(talk).findByText('Ich habe eine Katze.')).toBeTruthy()
+    expect(within(talk).getByText('Add a full stop.')).toBeTruthy()
+    expect(within(talk).getByText('heißt')).toBeTruthy()
+    const sent = JSON.parse(String(vi.mocked(fetch).mock.calls.findLast((c) => c[0] === '/api/ai/chat')![1]!.body))
+    expect(sent).toMatchObject({
+      lvl: 'B1',
+      messages: [{ role: 'buddy' }, { role: 'me', text: 'Ich habe eine Katze' }],
+    })
+
+    // A new word: its card is made, then added to the deck
+    await user.click(within(talk).getAllByText('Katze')[0])
+    await user.click(await screen.findByRole('button', { name: '+ Add to my deck' }))
+    expect(await screen.findByText('Added to your deck')).toBeTruthy()
+    expect(db.find((w) => w.word === 'Katze')?.art).toBe('die')
+  })
+
+  it('shows a flashcard, flips it and records the answer', async () => {
+    const { user, nav } = setup()
+    await screen.findByText('1 entries')
+    await nav(/Cards/)
+    const front = await screen.findByText(/Tap to flip/)
+    const card = front.closest('.fc') as HTMLElement
+    await user.click(card)
+    await waitFor(() => expect(card.textContent).toContain('dog'))
+    await user.click(screen.getByRole('button', { name: 'I knew it' }))
+    expect(await screen.findByText(/All done for now/)).toBeTruthy()
+    expect(db[0].box).toBe(1)
+  })
+
+  it('checks my sentence: what it means as written, the correct way to say it, and why', async () => {
+    const { user, nav } = setup()
+    await nav(/Write/)
+    const box = await screen.findByPlaceholderText('Your sentence…')
+    await user.type(box, 'Jetzt sind wir sogar')
+    await user.click(screen.getByRole('button', { name: 'Check' }))
+    expect(await screen.findByText('Not quite')).toBeTruthy()
+    expect(screen.getByText('What “Jetzt sind wir sogar” means')).toBeTruthy()
+    expect(screen.getByText(/Now we are even$/)).toBeTruthy()
+    expect(screen.getByText('The correct way to say it')).toBeTruthy()
+    expect(screen.getByText('Jetzt sind wir sogar fertig.')).toBeTruthy()
+    expect(screen.getByText(/The sentence is unfinished/)).toBeTruthy()
+
+    await user.clear(box)
+    await user.type(box, 'Jetzt sind wir sogar fertig.')
+    await user.click(screen.getByRole('button', { name: 'Check' }))
+    expect(await screen.findByText('Correct!')).toBeTruthy()
+    expect(screen.queryByText('The correct way to say it')).toBeNull() // nothing to correct
+    expect(screen.getByText(/Now we are even done/)).toBeTruthy() // the meaning is shown when right too
+  })
+
+  it('translates and scores a sentence', async () => {
+    const { user, nav } = setup()
+    await nav(/Trad/)
+    await user.type(await screen.findByPlaceholderText(/Français, English/), 'Ich bin müde')
+    await user.click(screen.getByRole('button', { name: /Translate \/ Correct/ }))
+    expect(await screen.findByText('80/100')).toBeTruthy()
+    expect(screen.getByText('Written')).toBeTruthy()
+  })
+
+  it('runs a mock exam to the result', async () => {
+    const { user, nav } = setup()
+    await nav(/Tests/)
+    await user.click(await screen.findByRole('button', { name: 'Start' }))
+    await user.click(await screen.findByLabelText('Richtig'))
+    await user.click(screen.getByRole('button', { name: 'Finish' }))
+    expect(await screen.findByText('100%')).toBeTruthy()
+    expect(screen.getByText('Passed')).toBeTruthy()
+  })
+
+  it('shows the streak in the header and the daily follow-up', async () => {
+    const { user } = setup()
+    await user.click(await screen.findByRole('button', { name: 'Progress: 2-day streak' }))
+    expect(await screen.findByText('2 days')).toBeTruthy()
+    expect(screen.getByText('Flashcards reviewed').nextSibling?.textContent).toBe('12')
+    expect(screen.getByText('Answered right').nextSibling?.textContent).toBe('9 (75%)')
+    expect(screen.getByText('Messages to your buddy').nextSibling?.textContent).toBe('3')
+    // Picking yesterday in the calendar shows its numbers
+    const cal = screen.getByRole('grid', { name: 'Activity per day' })
+    expect(cal.querySelectorAll('button')).toHaveLength(140)
+    await user.click(cal.querySelectorAll('button')[138])
+    expect(screen.getByText('Flashcards reviewed').nextSibling?.textContent).toBe('5')
+    await user.click(screen.getByRole('button', { name: 'Words added' }))
+    expect(screen.getByText(/2 in 30 days/)).toBeTruthy()
+  })
+
+  it('asks to sign in when the server requires Google sign-in', async () => {
+    authRequired = true
+    setup()
+    expect(await screen.findByText(/Sign in to keep your words/)).toBeTruthy()
+    expect(screen.queryByRole('navigation')).toBeNull()
+  })
+
+  it('signs out from the header, e.g. to switch Google account', async () => {
+    authRequired = true
+    googleUser = { id: 'u1', email: 'me@example.com', name: 'Me', picture: '' }
+    const { user } = setup()
+    await user.click(await screen.findByRole('button', { name: 'Sign out' }))
+    expect(await screen.findByText(/Sign in to keep your words/)).toBeTruthy()
+    expect(vi.mocked(fetch).mock.calls.some((c) => c[0] === '/api/auth/logout')).toBe(true)
+  })
+
+  it('browses the deck by type and level, with the full conjugation', async () => {
+    db.push(
+      word({
+        word: 'fahren',
+        type: 'verb',
+        lvl: 'A2',
+        en: 'to drive',
+        pp: 'gefahren',
+        aux: 'sein',
+        conj: [
+          { name: 'Präsens', forms: ['ich fahre', 'du fährst'] },
+          { name: 'Futur I', forms: ['ich werde fahren'] },
+        ],
+      }),
+      word({ word: 'gehen', type: 'verb', lvl: 'A1', en: 'to go' }),
+    )
+    const { user, nav } = setup()
+    await screen.findByText('3 entries')
+    await nav(/Deck/)
+    const deck = document.querySelector('section.on') as HTMLElement
+    await user.click(within(deck).getByRole('button', { name: 'Verbs' }))
+    await user.click(within(deck).getByRole('button', { name: 'A2' }))
+    expect(within(deck).getByText('1 verb · A2')).toBeTruthy()
+    expect(within(deck).queryByText('gehen')).toBeNull()
+    expect(within(deck).queryByText('Hund')).toBeNull()
+
+    await user.click(within(deck).getByText('fahren'))
+    expect(within(deck).getByText('Futur I')).toBeTruthy()
+    expect(within(deck).getByText('ich werde fahren')).toBeTruthy()
+    expect(within(deck).getByText('gefahren')).toBeTruthy()
+
+    // Fix a form by hand: the tables become text areas, one form per line
+    await user.click(within(deck).getByRole('button', { name: 'Edit forms' }))
+    const praesens = within(deck).getByRole('textbox', { name: 'Präsens' })
+    await user.clear(praesens)
+    await user.type(praesens, 'ich fahre gern')
+    await user.click(within(deck).getByRole('button', { name: 'Save forms' }))
+    expect(await within(deck).findByText('ich fahre gern')).toBeTruthy()
+    expect(db.find((w) => w.word === 'fahren')!.conj![0].forms).toEqual(['ich fahre gern'])
+  })
+
+  it('renders every tab without crashing', async () => {
+    const { nav } = setup()
+    for (const t of [/Deck/, /Write/, /Practice/, /Levels/, /Songs/]) await nav(t)
+    expect(await screen.findByText(/No songs yet/)).toBeTruthy()
+    expect(screen.getAllByText(/der Hund|Hund/).length).toBeGreaterThan(0)
+  })
+
+  it('opens Settings from the header and switches the AI to Claude', async () => {
+    const { user } = setup()
+    await user.click(await screen.findByRole('button', { name: 'Settings' }))
+    expect(await screen.findByText('Local user')).toBeTruthy()
+    expect(screen.getByText(/Answering now/).textContent).toContain('Demo')
+
+    // OpenAI isn't set up: paste a key, it comes back masked and the card turns Ready.
+    await user.click(screen.getByRole('radio', { name: /OpenAI.*Not set up/ }))
+    await user.type(screen.getByPlaceholderText('Paste your OpenAI key'), 'sk-proj-abcdef123456')
+    await user.click(screen.getByRole('button', { name: 'Save key' }))
+    expect(await screen.findByText('sk-pro…3456')).toBeTruthy()
+    expect(savedKeys.openai).toBe('sk-proj-abcdef123456')
+    expect(screen.getByRole('radio', { name: /OpenAI.*Ready/ })).toBeTruthy()
+
+    await user.click(screen.getByRole('radio', { name: /Claude/ }))
+    await user.click(screen.getByRole('button', { name: /^Test$/ }))
+    expect(await screen.findByText(/answered in 1.2 s/)).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Save choice' }))
+    await waitFor(() => expect(aiChoice.provider).toBe('claude'))
+    expect(await screen.findByText('Now using Claude')).toBeTruthy()
+  })
+})
