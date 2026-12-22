@@ -106,13 +106,16 @@ REGION ?= europe-west1
 deploy: ## Secrets → Secret Manager, then build and deploy to Google Cloud Run (README → Deploying)
 	$(BACK) uv run python scripts/deploy.py $(REGION)
 
-FIREBASE := source $(HOME)/.nvm/nvm.sh >/dev/null 2>&1; npx -y firebase-tools@latest
+NVM := source $(HOME)/.nvm/nvm.sh >/dev/null 2>&1;
+FIREBASE := npx -y firebase-tools@latest
 PROJECT = $$(gcloud config get project 2>/dev/null)
 firebase: ## Free address https://tell-language-learner.web.app → the Cloud Run app (once; README → Deploying)
-	$(FIREBASE) login
-	-$(FIREBASE) projects:addfirebase $(PROJECT)
-	-$(FIREBASE) hosting:sites:create tell-language-learner --project $(PROJECT)
-	$(FIREBASE) deploy --only hosting --project $(PROJECT)
+	$(NVM) $(FIREBASE) login
+	@# Each step only if not done yet (adding Firebase in the console also creates the site named after the project)
+	$(NVM) $(FIREBASE) projects:list | grep -q "$(PROJECT)" || $(FIREBASE) projects:addfirebase $(PROJECT)
+	$(NVM) $(FIREBASE) hosting:sites:get tell-language-learner --project $(PROJECT) >/dev/null 2>&1 \
+	  || $(FIREBASE) hosting:sites:create tell-language-learner --project $(PROJECT) --non-interactive
+	$(NVM) $(FIREBASE) deploy --only hosting --project $(PROJECT) --non-interactive
 
 DOMAIN ?= tell-language-learner.com
 domain: ## Put the deployed app at your domain (DOMAIN=…, default tell-language-learner.com) + www, print the DNS records
