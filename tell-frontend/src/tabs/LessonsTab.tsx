@@ -68,11 +68,11 @@ export default function LessonsTab(_props: TabProps) {
         <button className="g back" onClick={() => open({ kind: 'list' })}>
           <ArrowLeft size={16} aria-hidden /> {t('All lessons')}
         </button>
-        <header className="lesson-head">
+        <div className="lesson-head">
           <span className="lvl">{view.lvl}</span>
           <h2>{view.quiz.title}</h2>
           {view.quiz.intro && <p className="lede">{view.quiz.intro}</p>}
-        </header>
+        </div>
         <Section n={1} title={t('Quiz')}>
           <Quiz items={view.quiz.quiz} />
         </Section>
@@ -87,7 +87,7 @@ export default function LessonsTab(_props: TabProps) {
   const done = items?.filter((x) => scores[x.id] >= 80).length ?? 0
   return (
     <div className="lessons">
-      <header className="page-head">
+      <div className="page-head">
         <h2>{t('Lessons')}</h2>
         <p className="mu">
           {items?.length
@@ -100,13 +100,13 @@ export default function LessonsTab(_props: TabProps) {
               ? t('No lessons for this language yet.')
               : t('Loading…')}
         </p>
-      </header>
+      </div>
       <ThemeForm onReady={(quiz, lvl) => open({ kind: 'theme', quiz, lvl })} />
       {LEVELS.map((lvl) => {
         const list = items?.filter((x) => x.lvl === lvl) ?? []
         if (!list.length) return null
         return (
-          <section key={lvl} className="lesson-level">
+          <div key={lvl} className="lesson-level">
             <h3>
               <span className="lvl">{lvl}</span> {t(LEVEL_NAME[lvl])}
             </h3>
@@ -128,7 +128,7 @@ export default function LessonsTab(_props: TabProps) {
                 </li>
               ))}
             </ol>
-          </section>
+          </div>
         )
       })}
     </div>
@@ -229,12 +229,12 @@ function LessonView({
           </button>
         )}
       </div>
-      <header className="lesson-head">
+      <div className="lesson-head">
         <span className="lvl">{x.lvl}</span>
         <span className="mu small">{t('Lesson {n}', { n: x.id })}</span>
         <h2>{x.title}</h2>
         <p className="lede">{x.summary}</p>
-      </header>
+      </div>
       <Section n={1} title={t('The basics')}>
         <Body blocks={x.body} />
       </Section>
@@ -275,13 +275,13 @@ function LessonView({
 
 function Section({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
-    <section className="lesson-section">
+    <div className="lesson-section">
       <h3>
         <span className="sec-n">{n}</span>
         {title}
       </h3>
       {children}
-    </section>
+    </div>
   )
 }
 
