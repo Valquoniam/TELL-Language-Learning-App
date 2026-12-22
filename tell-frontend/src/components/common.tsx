@@ -2,6 +2,7 @@ import { Check, PenLine, X } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { api } from '../lib/api'
 import { useApp } from '../lib/context'
+import { gloss, pick, t } from '../lib/i18n'
 import { genderClass, LANGS, TYPE_TAG } from '../lib/lang'
 import type { CheckResult, Entry, EntryType, Lang, Tense } from '../lib/types'
 
@@ -16,8 +17,8 @@ export function Headword({ lang, art, word }: { lang: Lang; art: string; word: s
 }
 
 export function TypeTag({ type }: { type: EntryType }) {
-  const t = TYPE_TAG[type]
-  return t ? <span className="tag">{t}</span> : null
+  const tag = TYPE_TAG[type]
+  return tag ? <span className="tag">{t(tag)}</span> : null
 }
 
 /**
@@ -39,7 +40,7 @@ export function Why({ why }: { why: string }) {
   nodes.push(head.slice(last))
   return (
     <p className="why">
-      <span className="lc">WHY</span> {nodes}
+      <span className="lc">{t('WHY')}</span> {nodes}
       {result && (
         <>
           → <i>{result}</i>
@@ -54,10 +55,10 @@ export function Forms({ conj }: { conj: Tense[] | null }) {
   if (!conj?.length) return null
   return (
     <div className="cj">
-      {conj.map((t, i) => (
+      {conj.map((tense, i) => (
         <div key={i}>
-          <b>{t.name}</b>
-          {t.forms.map((f, j) => (
+          <b>{tense.name}</b>
+          {tense.forms.map((f, j) => (
             <div key={j}>{f}</div>
           ))}
         </div>
@@ -71,40 +72,29 @@ export function Correction({ r, children }: { r: CheckResult; children?: ReactNo
   const text = r.text
   // A correction identical to what they wrote (e.g. "use the word") isn't worth repeating
   const fixed = !r.ok && r.corrected && r.corrected.trim() !== text?.trim() ? r.corrected : ''
+  // In the user's language (the AI answers in English and French, and in theirs when it is another one)
+  const meaning = pick(r.meaningEn ?? '', r.meaningFr ?? '', r.meaningMine)
+  const why = pick(r.en, r.fr, r.mine)
   return (
     <div className="box correction">
       <b>
         {r.ok ? <Check className="i ok-ic" /> : <PenLine className="i" />}
-        {r.ok ? 'Correct!' : 'Not quite'}
+        {r.ok ? t('Correct!') : t('Not quite')}
       </b>
-      {(r.meaningEn || r.meaningFr) && (
+      {meaning && (
         <div className="meaning">
-          <div className="mu small">{text ? <>What “{text}” means</> : 'What you wrote means'}</div>
-          {r.meaningEn && (
-            <p>
-              <span className="lc">EN</span> {r.meaningEn}
-            </p>
-          )}
-          {r.meaningFr && (
-            <p>
-              <span className="lc">FR</span> {r.meaningFr}
-            </p>
-          )}
+          <div className="mu small">{text ? t('What “{text}” means', { text }) : t('What you wrote means')}</div>
+          <p>{meaning}</p>
         </div>
       )}
       {fixed && (
         <div className="fixed">
-          <div className="mu small">The correct way to say it</div>
+          <div className="mu small">{t('The correct way to say it')}</div>
           <p className="big">{fixed}</p>
         </div>
       )}
-      <div className="mu small">{r.ok ? 'Feedback' : 'Why'}</div>
-      <p>
-        <span className="lc">EN</span> {r.en}
-      </p>
-      <p>
-        <span className="lc">FR</span> {r.fr}
-      </p>
+      <div className="mu small">{r.ok ? t('Feedback') : t('Why')}</div>
+      <p>{why}</p>
       {children}
     </div>
   )
@@ -117,7 +107,7 @@ export function Modal({ open, onClose, children }: { open: boolean; onClose: () 
       <div className="modal-inner">
         {children}
         <button className="g" style={{ width: '100%', marginTop: 8, background: 'var(--card)' }} onClick={onClose}>
-          Close
+          {t('Close')}
         </button>
       </div>
     </div>
@@ -144,6 +134,8 @@ export function EntryCard({ e, sentence }: { e: Entry; sentence?: string }) {
         plural: e.plural,
         en: e.en,
         fr: e.fr,
+        de: e.de ?? '',
+        it: e.it ?? '',
         note: e.note ?? '',
         sents: ex,
       })
@@ -159,10 +151,14 @@ export function EntryCard({ e, sentence }: { e: Entry; sentence?: string }) {
       <b>
         <Headword lang={lang} art={art} word={e.word} />
       </b>
-      {e.plural && <span className="mu"> · pl. {e.plural}</span>}
+      {e.plural && (
+        <span className="mu">
+          {' '}
+          · {t('pl.')} {e.plural}
+        </span>
+      )}
       <div className="mu">
-        {e.en}
-        {e.fr && ' / ' + e.fr}
+        {gloss(e)}
         {e.lvl && ' · ' + e.lvl}
       </div>
       {ex && (
@@ -171,7 +167,7 @@ export function EntryCard({ e, sentence }: { e: Entry; sentence?: string }) {
         </div>
       )}
       <button className="g" style={{ marginTop: 6 }} disabled={state === 'busy' || state === 'added'} onClick={add}>
-        {state === 'added' ? 'Added' : state === 'exists' ? 'Already in your deck' : '+ Add to deck'}
+        {state === 'added' ? t('Added') : state === 'exists' ? t('Already in your deck') : t('+ Add to deck')}
       </button>
     </div>
   )
@@ -185,9 +181,9 @@ export function DeleteButton({ onConfirm }: { onConfirm: () => void }) {
       className="g"
       onClick={() => (armed ? onConfirm() : setArmed(true))}
       onBlur={() => setArmed(false)}
-      aria-label={armed ? undefined : 'Delete'}
+      aria-label={armed ? undefined : t('Delete')}
     >
-      {armed ? 'Delete?' : <X className="i" />}
+      {armed ? t('Delete?') : <X className="i" />}
     </button>
   )
 }

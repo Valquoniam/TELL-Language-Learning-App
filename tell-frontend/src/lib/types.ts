@@ -1,4 +1,4 @@
-export type Lang = 'de' | 'es' | 'it' | 'pt' | 'sv' | 'nl'
+export type Lang = 'de' | 'es' | 'it' | 'pt' | 'sv' | 'nl' | 'fr'
 export type EntryType = 'word' | 'verb' | 'adj' | 'idiom' | 'pattern'
 export type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1'
 export type OptLevel = Level | ''
@@ -19,6 +19,9 @@ export interface Word {
   plural: string
   en: string
   fr: string
+  /** German and Italian translations, for learners who speak those ("" = none yet: English is shown). */
+  de?: string
+  it?: string
   note: string
   /** Why it means what it means: "ab (off, away) + holen (to fetch) → to pick up" */
   why: string
@@ -34,7 +37,7 @@ export interface Word {
 /** What the learner can send. A verb's pp, aux and conj are optional: typed in by hand, they win over generated ones. */
 export type WordInput = Pick<
   Word,
-  'lang' | 'type' | 'art' | 'lvl' | 'word' | 'plural' | 'en' | 'fr' | 'note' | 'sents'
+  'lang' | 'type' | 'art' | 'lvl' | 'word' | 'plural' | 'en' | 'fr' | 'de' | 'it' | 'note' | 'sents'
 > &
   Partial<Pick<Word, 'why'>> &
   Partial<Pick<Word, 'pp' | 'aux' | 'conj'>>
@@ -48,6 +51,8 @@ export interface Entry {
   lvl: OptLevel
   en: string
   fr: string
+  de?: string
+  it?: string
   note: string
   why?: string
   sentences: string[]
@@ -61,6 +66,8 @@ export interface Starter {
   plural: string
   en: string
   fr: string
+  de?: string
+  it?: string
   note: string
   sents: string
 }
@@ -75,6 +82,9 @@ export interface CheckResult {
   /** What their text, exactly as written, means */
   meaningEn?: string
   meaningFr?: string
+  /** The same two in the user's language when it is German or Italian */
+  mine?: string
+  meaningMine?: string
   /** The sentence that was checked (added by lib/api.ts, not sent by the server) */
   text?: string
 }
@@ -89,9 +99,12 @@ export interface TranslateResult {
   corrected: string
   naturalness: number
   level: string
+  /** The explanation, in the user's language (the field kept its first name) */
   fr: string
   meaningFr: string
   meaningEn: string
+  /** What their text means, in the user's language when it is German or Italian */
+  meaningMine?: string
   written: StyledText | null
   spoken: StyledText | null
 }

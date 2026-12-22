@@ -51,6 +51,8 @@ export interface User {
   email: string
   name: string
   picture: string
+  /** The user's own language (en, fr, de, it); "" = not chosen yet. */
+  ui_lang: string
 }
 
 /** The user's time zone, so the server counts progress per local day (a review at 23:30 counts for that evening). */
@@ -118,6 +120,7 @@ export const api = {
     me: () => req<User>('/auth/me'),
     google: (credential: string) => post<User>('/auth/google', { credential }),
     logout: () => post<void>('/auth/logout'),
+    setLanguage: (uiLang: string) => req<User>('/auth/language', 'PUT', { uiLang }),
   },
   words: {
     list: (lang: Lang) => req<Word[]>(`/words?lang=${lang}`),
@@ -161,11 +164,11 @@ export const api = {
     }) => post<{ sentence: string }>('/ai/suggest-sentence', b),
     checkSentence: (b: { lang: Lang; type: EntryType; word: string; art: string; lvl: OptLevel; text: string }) =>
       post<CheckResult>('/ai/check-sentence', b).then((r) => ({ ...r, text: b.text })),
-    exercise: (b: { lang: Lang; source: 'fr' | 'en'; lvl: OptLevel; theme: string; history: string[] }) =>
+    exercise: (b: { lang: Lang; source: 'en' | 'fr' | 'de' | 'it'; lvl: OptLevel; theme: string; history: string[] }) =>
       post<Exercise>('/ai/exercise', b),
     checkExercise: (b: {
       lang: Lang
-      source: 'fr' | 'en'
+      source: 'en' | 'fr' | 'de' | 'it'
       lvl: OptLevel
       src: string
       reference: string

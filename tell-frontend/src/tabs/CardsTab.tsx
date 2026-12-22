@@ -4,6 +4,7 @@ import type { TabProps } from '../App'
 import { Correction, Forms, Headword, TypeTag, Why } from '../components/common'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
+import { gloss, t, uiLang } from '../lib/i18n'
 import { LEVELS, store, TYPE_LABEL } from '../lib/lang'
 import type { CheckResult, EntryType, OptLevel, Word } from '../lib/types'
 import { cardHint, needsForms } from '../lib/words'
@@ -80,7 +81,7 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
   }, [active])
 
   const check = () => {
-    if (!text.trim()) return toast('Write a sentence first')
+    if (!text.trim()) return toast(t('Write a sentence first'))
     runCheck(async () =>
       setRes(
         await api.ai.checkSentence({ lang, type: card.type, word: card.word, art: card.art, lvl: card.lvl, text }),
@@ -100,26 +101,22 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
             </div>
             {card.type === 'verb' && card.pp && (
               <div>
-                {lang === 'de' ? 'Partizip II' : 'Past participle'}: <b>{card.pp}</b>
+                {lang === 'de' ? 'Partizip II' : t('Past participle')}: <b>{card.pp}</b>
                 {card.aux && <span className="mu"> ({card.aux})</span>}
               </div>
             )}
             {card.plural ? (
               <div>
-                Plural:{' '}
+                {t('Plural')}:{' '}
                 <b>
                   {lang === 'de' ? 'die ' : ''}
                   {card.plural}
                 </b>
               </div>
             ) : (
-              card.art && <div className="mu">No plural</div>
+              card.art && <div className="mu">{t('No plural')}</div>
             )}
-            <div style={{ margin: '8px 0' }}>
-              <span className="lc">EN</span> {card.en}
-              <br />
-              <span className="lc">FR</span> {card.fr}
-            </div>
+            <div style={{ margin: '8px 0' }}>{gloss(card)}</div>
             <Why why={card.why} />
             {(card.type === 'verb' || card.type === 'adj') && <Forms conj={card.conj} />}
             {card.note && (
@@ -136,37 +133,38 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
                   <i>{s}</i>
                 </div>
               ))}
-            {enriching && <div className="mu">Loading the forms…</div>}
+            {enriching && <div className="mu">{t('Loading the forms…')}</div>}
           </>
         ) : (
           <>
             <div className="w">{card.word}</div>
             <TypeTag type={card.type} />
             <p className="mu">
-              {hint}Meaning?
+              {hint}
+              {t('Meaning?')}
               <br />
-              Tap to flip
+              {t('Tap to flip')}
             </p>
-            <div className="mu">Box {card.box || 0}/5</div>
+            <div className="mu">{t('Box {n}/5', { n: card.box || 0 })}</div>
           </>
         )}
       </div>
 
       <div className="row">
         <button className="g" onClick={() => onAnswer(false)}>
-          Again
+          {t('Again')}
         </button>
-        <button onClick={() => onAnswer(true)}>I knew it</button>
+        <button onClick={() => onAnswer(true)}>{t('I knew it')}</button>
       </div>
       <p className="mu desk" style={{ textAlign: 'center', margin: '8px 0 0' }}>
-        <kbd>Space</kbd> flip · <kbd>←</kbd> again · <kbd>→</kbd> I knew it
+        <kbd>{t('Space')}</kbd> {t('flip')} · <kbd>←</kbd> {t('again')} · <kbd>→</kbd> {t('I knew it')}
       </p>
 
       <div className="box">
-        <div className="mu">Write your own sentence with this card:</div>
-        <textarea rows={2} value={text} placeholder="Your sentence…" onChange={(e) => setText(e.target.value)} />
+        <div className="mu">{t('Write your own sentence with this card:')}</div>
+        <textarea rows={2} value={text} placeholder={t('Your sentence…')} onChange={(e) => setText(e.target.value)} />
         <button onClick={check} disabled={checking}>
-          {checking ? 'Checking…' : 'Check'}
+          {t(checking ? 'Checking…' : 'Check')}
         </button>
         {res && <Correction r={res} />}
       </div>
@@ -215,16 +213,16 @@ export default function CardsTab({ active }: TabProps) {
 
   const empty = () => {
     const all = words.filter((w) => inPool(w, f, now, true))
-    if (!all.length) return <p className="mu">No cards here yet.</p>
+    if (!all.length) return <p className="mu">{t('No cards here yet.')}</p>
     const n = Math.min(...all.map((w) => w.due || 0))
     return (
       <>
         <p>
-          <b>All done for now.</b>
+          <b>{t('All done for now.')}</b>
         </p>
         <p className="mu">
-          Next card due{' '}
-          {new Date(n).toLocaleString([], {
+          {t('Next card due')}{' '}
+          {new Date(n).toLocaleString(uiLang(), {
             weekday: 'short',
             day: 'numeric',
             month: 'short',
@@ -233,10 +231,10 @@ export default function CardsTab({ active }: TabProps) {
           })}
         </p>
         <div className="row">
-          <button onClick={() => changeFilters({ anyway: true, done: new Set() })}>Review anyway</button>
+          <button onClick={() => changeFilters({ anyway: true, done: new Set() })}>{t('Review anyway')}</button>
           <button className="g" onClick={() => setNow(Date.now())}>
             <RotateCw className="i" />
-            Refresh
+            {t('Refresh')}
           </button>
         </div>
       </>
@@ -247,22 +245,22 @@ export default function CardsTab({ active }: TabProps) {
     <div className="narrow">
       <div className="row">
         <select value={f.lvl} onChange={(e) => changeFilters({ lvl: e.target.value as OptLevel })}>
-          <option value="">All levels</option>
+          <option value="">{t('All levels')}</option>
           {LEVELS.map((l) => (
             <option key={l}>{l}</option>
           ))}
         </select>
         <select value={f.type} onChange={(e) => changeFilters({ type: e.target.value as EntryType | '' })}>
-          <option value="">All types</option>
+          <option value="">{t('All types')}</option>
           {Object.entries(TYPE_LABEL).map(([k, v]) => (
             <option key={k} value={k}>
-              {v}
+              {t(v)}
             </option>
           ))}
         </select>
       </div>
       <div className="row center">
-        <span className="mu">After “I knew it”, show again in</span>
+        <span className="mu">{t('After “I knew it”, show again in')}</span>
         <select
           value={firstMin}
           onChange={(e) => {
@@ -270,10 +268,10 @@ export default function CardsTab({ active }: TabProps) {
             store.set('wzi', e.target.value)
           }}
         >
-          <option value="1">1 min</option>
-          <option value="10">10 min</option>
-          <option value="60">1 hour</option>
-          <option value="1440">1 day</option>
+          <option value="1">{t('1 min')}</option>
+          <option value="10">{t('10 min')}</option>
+          <option value="60">{t('1 hour')}</option>
+          <option value="1440">{t('1 day')}</option>
         </select>
       </div>
 

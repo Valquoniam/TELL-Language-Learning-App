@@ -47,7 +47,7 @@ EXERCISE_GUIDE = {
     "B2": "18–26 words with two clauses, e.g. passive, relative clause or conditional",
     "C1": "20–30 words, nuanced and sophisticated, with idiomatic phrasing and complex syntax",
 }
-SOURCE = {"fr": "French", "en": "English"}
+SOURCE = {"fr": "French", "en": "English", "de": "German", "it": "Italian"}
 
 
 def _label(art: str, word: str) -> str:
@@ -139,8 +139,8 @@ def _with_rules(r: dict, lang: str, text: str, word: str = "") -> dict:
 
 
 def _source(lang: str, source: str) -> str:
-    """Someone learning French translates from English (a French sentence into French makes no sense)."""
-    return "en" if lang == "fr" else source
+    """Never from the language being learned (a French sentence into French makes no sense): English then."""
+    return "en" if lang == source else source
 
 
 @router.post("/exercise", response_model=ExerciseOut)

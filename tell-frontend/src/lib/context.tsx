@@ -2,6 +2,7 @@ import { googleLogout } from '@react-oauth/google'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, ApiError, errMsg, setUnauthorizedHandler, type User } from './api'
 import { deckCache, merge } from './deckCache'
+import { setUiLang as applyUiLang, uiLang as currentUiLang, type UiLang } from './i18n'
 import { LANGS, store } from './lang'
 import type { Lang, Word } from './types'
 
@@ -17,6 +18,9 @@ interface AppState {
   signOut: () => Promise<void>
   lang: Lang
   setLang: (l: Lang) => void
+  /** The user's own language: the app's menus and the translation shown on cards. */
+  uiLang: UiLang
+  setUiLang: (l: UiLang) => void
   /** The deck for the current language. */
   words: Word[]
   ready: boolean
@@ -41,6 +45,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [auth, setAuth] = useState<Auth>({ status: 'loading' })
   const clientId = useRef('')
   const [lang, setLangState] = useState<Lang>(initialLang)
+  const [uiLang, setUiLangState] = useState<UiLang>(currentUiLang)
   const [words, setWords] = useState<Word[]>([])
   const [ready, setReady] = useState(false)
   const [toastMsg, setToastMsg] = useState('')
@@ -115,6 +120,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setAuth({ status: 'signedOut', clientId: clientId.current })
     }
   }, [])
+
+  const setUiLang = useCallback((l: UiLang) => {
+    setUiLangState(applyUiLang(l))
+    api.auth.setLanguage(l).catch(() => {}) // kept on this device anyway; the account follows next time
+  }, [])
+
+  // Signed in: the account's language wins (chosen on another device, or Google's); a new account gets the one
+  // detected from the browser.
+  const accountLang = auth.status === 'signedIn' ? auth.user.ui_lang : undefined
+  useEffect(() => {
+    if (accountLang === undefined) return
+    if (accountLang) setUiLangState(applyUiLang(accountLang))
+    else api.auth.setLanguage(currentUiLang()).catch(() => {})
+  }, [accountLang])
 
   const setLang = useCallback((l: Lang) => {
     store.set('wzl', l)
@@ -195,6 +214,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         signOut,
         lang,
         setLang,
+        uiLang,
+        setUiLang,
         words,
         ready,
         refresh,

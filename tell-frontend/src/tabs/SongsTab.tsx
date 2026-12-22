@@ -4,6 +4,7 @@ import type { TabProps } from '../App'
 import { DeleteButton, EntryCard, Modal } from '../components/common'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
+import { t } from '../lib/i18n'
 import { cleanWord } from '../lib/lang'
 import { useIsDesktop } from '../lib/media'
 import type { Entry, Song } from '../lib/types'
@@ -68,7 +69,7 @@ function LookupResult({ word, line, retry }: { word: string; line: string; retry
   ) : (
     <div className="box">
       <b>{word}</b>
-      <div className="mu">{err ? `Couldn’t look this up: ${err}` : 'Looking up…'}</div>
+      <div className="mu">{err ? t('Couldn’t look this up: {err}', { err }) : t('Looking up…')}</div>
       {err && (
         <button className="g" style={{ marginTop: 8 }} onClick={retry}>
           Try again
@@ -97,15 +98,15 @@ function SongView({ song, onBack }: { song: Song; onBack: () => void }) {
     setMode('gaps')
   }
 
-  const gapCount = gaps.reduce((n, l) => n + l.filter((t) => 'gap' in t).length, 0)
-  const correct = (t: { answer: string; gap: number }) =>
-    (answers[t.gap] ?? '').trim().toLowerCase() === t.answer.toLowerCase()
+  const gapCount = gaps.reduce((n, l) => n + l.filter((tok) => 'gap' in tok).length, 0)
+  const correct = (tok: { answer: string; gap: number }) =>
+    (answers[tok.gap] ?? '').trim().toLowerCase() === tok.answer.toLowerCase()
 
   const check = () => {
     let k = 0
-    gaps.flat().forEach((t) => 'gap' in t && correct(t) && k++)
+    gaps.flat().forEach((tok) => 'gap' in tok && correct(tok) && k++)
     setChecked(true)
-    toast(`${k} / ${gapCount} correct`)
+    toast(t('{k} / {n} correct', { k, n: gapCount }))
   }
 
   return (
@@ -113,7 +114,7 @@ function SongView({ song, onBack }: { song: Song; onBack: () => void }) {
       <div className="row center">
         <button className="g small" onClick={onBack}>
           <ChevronLeft className="i" />
-          Back
+          {t('Back')}
         </button>
         <b>
           {song.title}
@@ -126,24 +127,28 @@ function SongView({ song, onBack }: { song: Song; onBack: () => void }) {
         rel="noopener noreferrer"
         href={'https://open.spotify.com/search/' + encodeURIComponent(song.title + ' ' + song.artist)}
       >
-        Open in Spotify
+        {t('Open in Spotify')}
       </a>
       <div className="row">
         <button className={'g' + (mode === 'read' ? ' sel' : '')} onClick={() => (setMode('read'), setVocab([]))}>
-          Read
+          {t('Read')}
         </button>
         <button className={'g' + (mode === 'gaps' ? ' sel' : '')} onClick={startGaps}>
-          Fill the gaps
+          {t('Fill the gaps')}
         </button>
         <button disabled={analysing} onClick={() => runVocab(async () => setVocab(await api.songs.keyVocab(song.id)))}>
-          {analysing ? 'Analysing…' : 'Find key vocabulary'}
+          {t(analysing ? 'Analysing…' : 'Find key vocabulary')}
         </button>
       </div>
 
       <p className="mu">
         {mode === 'read'
-          ? `${desktop ? 'Click' : 'Tap'} any word to see its meaning and add it to your deck.`
-          : 'Type the missing words, then Check.'}
+          ? t(
+              desktop
+                ? 'Click any word to see its meaning and add it to your deck.'
+                : 'Tap any word to see its meaning and add it to your deck.',
+            )
+          : t('Type the missing words, then Check.')}
       </p>
       <div className="split wide-b">
         <div className="split-a">
@@ -197,7 +202,7 @@ function SongView({ song, onBack }: { song: Song; onBack: () => void }) {
                 ))}
             {mode === 'gaps' && (
               <button onClick={check} disabled={checked}>
-                Check
+                {t('Check')}
               </button>
             )}
           </div>
@@ -216,8 +221,8 @@ function SongView({ song, onBack }: { song: Song; onBack: () => void }) {
           {desktop && !tapped && !vocab.length && (
             <div className="box placeholder">
               {mode === 'read'
-                ? 'Click any word in the lyrics to see its meaning here.'
-                : 'Fill in the gaps, then Check.'}
+                ? t('Click any word in the lyrics to see its meaning here.')
+                : t('Fill in the gaps, then Check.')}
             </div>
           )}
           {vocab.map((e, i) => (
@@ -251,19 +256,19 @@ export default function SongsTab(_props: TabProps) {
   useEffect(() => {
     api.songs.list(lang).then(
       (s) => (setSongs(s), setLoaded(true)),
-      () => toast('Couldn’t load songs'),
+      () => toast(t('Couldn’t load songs')),
     )
   }, [lang, toast])
 
   const clear = () => (setTitle(''), setArtist(''), setLyrics(''))
 
   const save = () => {
-    if (!title.trim() || !lyrics.trim()) return toast('Add a title and the lyrics')
+    if (!title.trim() || !lyrics.trim()) return toast(t('Add a title and the lyrics'))
     runSave(async () => {
       const s = await api.songs.create({ lang, title, artist, text: lyrics })
       setSongs((l) => [...l, s])
       clear()
-      toast('Song saved')
+      toast(t('Song saved'))
     })
   }
 
@@ -282,9 +287,9 @@ export default function SongsTab(_props: TabProps) {
     <div className="split">
       <div className="split-a">
         <b className="desk" style={{ margin: '14px 0 4px' }}>
-          Your songs
+          {t('Your songs')}
         </b>
-        {loaded && !songs.length && <p className="mu">No songs yet. Paste lyrics below to study a song.</p>}
+        {loaded && !songs.length && <p className="mu">{t('No songs yet. Paste lyrics below to study a song.')}</p>}
         {songs.map((s) => (
           <div className="it" key={s.id}>
             <div>
@@ -292,7 +297,7 @@ export default function SongsTab(_props: TabProps) {
               <div className="mu">{s.artist}</div>
             </div>
             <button className="g" onClick={() => (setOpen(s), window.scrollTo(0, 0))}>
-              Open
+              {t('Open')}
             </button>
             <DeleteButton onConfirm={() => remove(s)} />
           </div>
@@ -300,22 +305,22 @@ export default function SongsTab(_props: TabProps) {
       </div>
       <div className="split-b">
         <div className="box">
-          <b>Add a song</b>
-          <div className="mu">Paste the lyrics from your own copy. They’re saved privately on your server.</div>
-          <input value={title} placeholder="Title" onChange={(e) => setTitle(e.target.value)} />
-          <input value={artist} placeholder="Artist" onChange={(e) => setArtist(e.target.value)} />
+          <b>{t('Add a song')}</b>
+          <div className="mu">{t('Paste the lyrics from your own copy. They’re saved privately on your server.')}</div>
+          <input value={title} placeholder={t('Title')} onChange={(e) => setTitle(e.target.value)} />
+          <input value={artist} placeholder={t('Artist')} onChange={(e) => setArtist(e.target.value)} />
           <textarea
             rows={6}
             value={lyrics}
-            placeholder="Paste the lyrics here…"
+            placeholder={t('Paste the lyrics here…')}
             onChange={(e) => setLyrics(e.target.value)}
           />
           <div className="row">
             <button onClick={save} disabled={saving || !loaded}>
-              Save song
+              {t('Save song')}
             </button>
             <button className="g" onClick={clear}>
-              Clear
+              {t('Clear')}
             </button>
           </div>
         </div>

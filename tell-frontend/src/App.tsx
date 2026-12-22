@@ -1,6 +1,7 @@
 import {
   BookOpen,
   Flame,
+  Globe,
   GraduationCap,
   Languages,
   Layers,
@@ -20,6 +21,7 @@ import Logo from './components/Logo'
 import { api } from './lib/api'
 import SignIn from './components/SignIn'
 import { useApp } from './lib/context'
+import { t, UI_LANGS, type UiLang } from './lib/i18n'
 import { LANGS } from './lib/lang'
 import { activity } from './lib/progress'
 import { useTheme } from './lib/theme'
@@ -62,17 +64,19 @@ const HEADER_PAGES = [
 export type TabId = (typeof TABS)[number]['id'] | (typeof HEADER_PAGES)[number]['id']
 
 export default function App() {
-  const { auth, toastMsg } = useApp()
+  const { auth, toastMsg, uiLang } = useApp()
   const toast = toastMsg && <div className="toast">{toastMsg}</div>
 
-  if (auth.status === 'loading') return <p className="mu signin">{auth.message ?? 'Loading…'}</p>
+  if (auth.status === 'loading') return <p className="mu signin">{auth.message ?? t('Loading…')}</p>
   if (auth.status === 'offline')
     return (
       <div className="signin">
         <div className="box signin-card">
-          <b>Can’t reach the server</b>
-          <p className="mu">{auth.message}. Is the backend running?</p>
-          <button onClick={() => window.location.reload()}>Try again</button>
+          <b>{t('Can’t reach the server')}</b>
+          <p className="mu">
+            {auth.message}. {t('Is the backend running?')}
+          </p>
+          <button onClick={() => window.location.reload()}>{t('Try again')}</button>
         </div>
       </div>
     )
@@ -85,7 +89,8 @@ export default function App() {
     )
   return (
     <>
-      <Shell />
+      {/* Re-rendered from the top when the user changes the app's language */}
+      <Shell key={uiLang} />
       {toast}
     </>
   )
@@ -93,7 +98,7 @@ export default function App() {
 
 /** The app itself, once someone is signed in. */
 function Shell() {
-  const { auth, lang, setLang, words, signOut } = useApp()
+  const { auth, lang, setLang, words, signOut, uiLang, setUiLang } = useApp()
   const [tab, setTab] = useState<TabId>('words')
   // Tabs are mounted the first time they are opened, then kept (their state survives switching)
   const [opened, setOpened] = useState<Set<TabId>>(() => new Set(['words']))
@@ -115,28 +120,38 @@ function Shell() {
         <span className="logo mob" aria-hidden>
           <Logo size={24} />
         </span>
-        <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Language to learn">
+        <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label={t('Language to learn')}>
           {Object.entries(LANGS).map(([k, v]) => (
             <option key={k} value={k}>
               {v.label}
             </option>
           ))}
         </select>
-        <span className="mu count">{words.length ? `${words.length} entries` : ''}</span>
+        <label className="ui-lang" title={t('App language')}>
+          <Globe size={16} aria-hidden />
+          <select value={uiLang} onChange={(e) => setUiLang(e.target.value as UiLang)} aria-label={t('App language')}>
+            {Object.entries(UI_LANGS).map(([k, v]) => (
+              <option key={k} value={k} title={v}>
+                {k.toUpperCase()}
+              </option>
+            ))}
+          </select>
+        </label>
+        <span className="mu count">{words.length ? t('{n} entries', { n: words.length }) : ''}</span>
         <StreakBadge tab={tab} on={tab === 'progress'} open={() => go('progress')} />
         <button
           className="g small icon theme-toggle"
           onClick={toggleTheme}
-          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+          aria-label={theme === 'dark' ? t('Switch to light mode') : t('Switch to dark mode')}
+          title={theme === 'dark' ? t('Light mode') : t('Dark mode')}
         >
           {theme === 'dark' ? <Sun size={17} aria-hidden /> : <Moon size={17} aria-hidden />}
         </button>
         <button
           className={'g small icon profile-btn' + (tab === 'settings' ? ' sel' : '') + (user ? ' has-user' : '')}
           onClick={() => go('settings')}
-          aria-label="Settings"
-          title={user ? `${user.name || user.email}: profile and settings` : 'Profile and settings'}
+          aria-label={t('Settings')}
+          title={user ? `${user.name || user.email}: ${t('profile and settings')}` : t('Profile and settings')}
         >
           {user?.picture ? (
             <img src={user.picture} alt="" referrerPolicy="no-referrer" />
@@ -150,8 +165,8 @@ function Shell() {
           <button
             className="g small icon"
             onClick={signOut}
-            aria-label="Sign out"
-            title={`Sign out (${user.email}), e.g. to switch Google account`}
+            aria-label={t('Sign out')}
+            title={t('Sign out ({email}), e.g. to switch Google account', { email: user.email })}
           >
             <LogOut size={17} aria-hidden />
           </button>
@@ -163,7 +178,7 @@ function Shell() {
         {TABS.map(({ id, C }) => (
           <section key={id + lang} className={tab === id ? 'on' : ''}>
             {opened.has(id) && (
-              <Suspense fallback={<p className="mu">Loading…</p>}>
+              <Suspense fallback={<p className="mu">{t('Loading…')}</p>}>
                 <C active={tab === id} goTo={go} focus={focus} />
               </Suspense>
             )}
@@ -172,7 +187,7 @@ function Shell() {
         {HEADER_PAGES.map(({ id, C }) => (
           <section key={id} className={tab === id ? 'on' : ''}>
             {opened.has(id) && (
-              <Suspense fallback={<p className="mu">Loading…</p>}>
+              <Suspense fallback={<p className="mu">{t('Loading…')}</p>}>
                 <C active={tab === id} goTo={go} focus={focus} />
               </Suspense>
             )}
@@ -187,7 +202,7 @@ function Shell() {
             </span>
             <span>
               TELL
-              <small>{LANGS[lang].name}</small>
+              <small>{t(LANGS[lang].name)}</small>
             </span>
           </div>
           {TABS.map(({ id, label, Icon }) => (
@@ -198,7 +213,7 @@ function Shell() {
               aria-current={tab === id ? 'page' : undefined}
             >
               <Icon size={20} strokeWidth={tab === id ? 2.4 : 1.8} aria-hidden />
-              <span>{label}</span>
+              <span>{t(label)}</span>
             </button>
           ))}
         </div>
@@ -228,8 +243,12 @@ function StreakBadge({ tab, on, open }: { tab: TabId; on: boolean; open: () => v
     <button
       className={'g small streak' + (streak.today ? ' lit' : '') + (on ? ' sel' : '')}
       onClick={open}
-      aria-label={`Progress: ${streak.n}-day streak`}
-      title={streak.today ? `${streak.n}-day streak` : `${streak.n}-day streak: do something today to keep it`}
+      aria-label={t('Progress: {n}-day streak', { n: streak.n })}
+      title={
+        streak.today
+          ? t('{n}-day streak', { n: streak.n })
+          : t('{n}-day streak: do something today to keep it', { n: streak.n })
+      }
     >
       <Flame size={16} aria-hidden />
       <span>{streak.n}</span>

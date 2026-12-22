@@ -3,6 +3,7 @@ import type { TabProps } from '../App'
 import { Correction, Headword, TypeTag } from '../components/common'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
+import { gloss, t } from '../lib/i18n'
 import type { CheckResult, EntryType, OptLevel } from '../lib/types'
 
 interface Prompt {
@@ -12,6 +13,8 @@ interface Prompt {
   lvl: OptLevel
   en: string
   fr: string
+  de?: string
+  it?: string
   note: string
 }
 
@@ -42,7 +45,7 @@ export default function WriteTab(_props: TabProps) {
 
   const check = () => {
     if (!p) return
-    if (!text.trim()) return toast('Write a sentence first')
+    if (!text.trim()) return toast(t('Write a sentence first'))
     runCheck(async () =>
       setRes(await api.ai.checkSentence({ lang, type: p.type, word: p.word, art: p.art, lvl: p.lvl, text })),
     )
@@ -52,7 +55,7 @@ export default function WriteTab(_props: TabProps) {
     <div className="split">
       <div className="split-a">
         <div className="box">
-          <div className="mu">Write a sentence using:</div>
+          <div className="mu">{t('Write a sentence using:')}</div>
           <div style={{ fontSize: '1.4rem', fontWeight: 700, margin: '6px 0' }}>
             {p ? (
               <>
@@ -64,21 +67,21 @@ export default function WriteTab(_props: TabProps) {
             )}
           </div>
           <div className="mu">
-            {p ? [p.en, p.fr, p.note].filter(Boolean).join(' / ') : 'Add words, or generate some in Levels first.'}
+            {p ? [gloss(p), p.note].filter(Boolean).join(' / ') : t('Add words, or generate some in Levels first.')}
           </div>
-          <textarea rows={3} value={text} placeholder="Your sentence…" onChange={(e) => setText(e.target.value)} />
+          <textarea rows={3} value={text} placeholder={t('Your sentence…')} onChange={(e) => setText(e.target.value)} />
           <div className="row">
             <button onClick={check} disabled={checking || !p}>
-              {checking ? 'Checking…' : 'Check'}
+              {checking ? t('Checking…') : t('Check')}
             </button>
             <button className="g" onClick={pickNew}>
-              New word
+              {t('New word')}
             </button>
           </div>
         </div>
       </div>
       <div className="split-b">
-        {res ? <Correction r={res} /> : <div className="box placeholder desk">The correction appears here.</div>}
+        {res ? <Correction r={res} /> : <div className="box placeholder desk">{t('The correction appears here.')}</div>}
       </div>
     </div>
   )

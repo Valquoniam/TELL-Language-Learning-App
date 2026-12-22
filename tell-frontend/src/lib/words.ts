@@ -1,4 +1,5 @@
 import type { Word } from './types'
+import { t } from './i18n'
 
 /** The same rule as the server: same spelling (any case, extra spaces ignored) and the same article. */
 const key = (word: string, art: string) => word.trim().split(/\s+/).join(' ').toLowerCase() + '|' + art.trim()
@@ -55,10 +56,10 @@ export function needsForms(w: Pick<Word, 'type' | 'conj' | 'pp'>): boolean {
 
 /** What the front of a flashcard asks for: only what its back will show. */
 export function cardHint(w: Pick<Word, 'type' | 'art' | 'plural' | 'conj' | 'pp'>): string {
-  if (w.art) return w.plural ? 'Article? Plural? ' : 'Article? '
-  if (w.type === 'verb') return 'Conjugation? '
+  if (w.art) return w.plural ? t('Article? Plural?') + ' ' : t('Article?') + ' '
+  if (w.type === 'verb') return t('Conjugation?') + ' '
   if (w.type !== 'adj') return ''
-  if (!w.conj?.length) return 'Forms? '
+  if (!w.conj?.length) return t('Forms?') + ' '
   const has = (name: string) => w.conj!.some((g) => g.name.toLowerCase() === name && g.forms.length)
-  return (has('steigerung') ? 'Comparative? ' : '') + (has('gegenteil') ? 'Opposite? ' : '')
+  return (has('steigerung') ? t('Comparative?') + ' ' : '') + (has('gegenteil') ? t('Opposite?') + ' ' : '')
 }

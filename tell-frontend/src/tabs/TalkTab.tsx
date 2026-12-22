@@ -4,6 +4,7 @@ import type { TabId, TabProps } from '../App'
 import { Forms, Headword, Modal, TypeTag, Why } from '../components/common'
 import { api, errMsg } from '../lib/api'
 import { useApp } from '../lib/context'
+import { gloss, t } from '../lib/i18n'
 import { LANGS, LEVELS, store } from '../lib/lang'
 import { useIsDesktop } from '../lib/media'
 import { findInDeck, formIndex, recognition, speak, tokenize, type FormIndex } from '../lib/talk'
@@ -25,7 +26,15 @@ const TOPICS = [
   'At the doctor',
   'Where I live',
 ]
-const BUDDY: Record<string, string> = { de: 'Lena', es: 'Lucía', it: 'Giulia', pt: 'Inês', sv: 'Astrid', nl: 'Sanne' }
+const BUDDY: Record<string, string> = {
+  de: 'Lena',
+  es: 'Lucía',
+  it: 'Giulia',
+  pt: 'Inês',
+  sv: 'Astrid',
+  nl: 'Sanne',
+  fr: 'Camille',
+}
 
 type Tapped = { word: string; line: string; after: string[] }
 
@@ -110,7 +119,7 @@ export default function TalkTab({ goTo }: TabProps) {
 
   const Rec = recognition()
   const listen = () => {
-    if (!Rec) return toast('Speech input isn’t available in this browser (try Chrome or Edge)')
+    if (!Rec) return toast(t('Speech input isn’t available in this browser (try Chrome or Edge)'))
     if (listening) return rec.current?.stop()
     const r = new Rec()
     r.lang = tts
@@ -121,7 +130,7 @@ export default function TalkTab({ goTo }: TabProps) {
       const said = Array.from(e.results, (x) => x[0].transcript).join(' ')
       setText((start ? start + ' ' : '') + said)
     }
-    r.onerror = (e) => e.error !== 'aborted' && e.error !== 'no-speech' && toast('Microphone: ' + e.error)
+    r.onerror = (e) => e.error !== 'aborted' && e.error !== 'no-speech' && toast(t('Microphone:') + ' ' + e.error)
     r.onend = () => setListening(false)
     rec.current = r
     setListening(true)
@@ -147,21 +156,21 @@ export default function TalkTab({ goTo }: TabProps) {
         <div className="box talk-head">
           <div className="row">
             <label className="fl on">
-              <span>{buddy} talks at level</span>
+              <span>{t('{name} talks at level', { name: buddy })}</span>
               <select value={lvl} onChange={(e) => pick('talk-lvl', setLvl)(e.target.value as Level)}>
                 {LEVELS.map((l) => (
                   <option key={l} value={l}>
-                    Level {l}
+                    {t('Level {l}', { l })}
                   </option>
                 ))}
               </select>
             </label>
             <label className="fl on">
-              <span>Topic</span>
+              <span>{t('Topic')}</span>
               <select value={topic} onChange={(e) => pick('talk-topic', setTopic)(e.target.value)}>
-                {TOPICS.map((t) => (
-                  <option key={t} value={t}>
-                    {t || 'Any topic'}
+                {TOPICS.map((tp) => (
+                  <option key={tp} value={tp}>
+                    {t(tp || 'Any topic')}
                   </option>
                 ))}
               </select>
@@ -172,15 +181,15 @@ export default function TalkTab({ goTo }: TabProps) {
               className={'g small' + (voice ? ' sel' : '')}
               onClick={() => pick('talk-voice', (v: string) => setVoice(v === '1'))(voice ? '0' : '1')}
               aria-pressed={voice}
-              title="Read the buddy’s answers aloud"
+              title={t('Read the buddy’s answers aloud')}
             >
               {voice ? <Volume2 className="i" /> : <VolumeX className="i" />}
-              Voice {voice ? 'on' : 'off'}
+              {t(voice ? 'Voice on' : 'Voice off')}
             </button>
             {turns.length > 0 && (
               <button className="g small" onClick={restart}>
                 <RotateCcw className="i" />
-                New conversation
+                {t('New conversation')}
               </button>
             )}
           </div>
@@ -189,27 +198,28 @@ export default function TalkTab({ goTo }: TabProps) {
         <div className="talk" aria-live="polite">
           {!turns.length && !busy && (
             <div className="box talk-empty">
-              <b>Talk with {buddy}</b>
+              <b>{t('Talk with {name}', { name: buddy })}</b>
               <p className="mu">
-                {buddy} is a friendly native speaker who answers in {LANGS[lang].name} at level {lvl}. Write (or speak)
-                in {LANGS[lang].name}; your mistakes get a gentle correction. Tap any word to see its card, or to make
-                one and add it to your deck.
+                {t(
+                  '{name} is a friendly native speaker who answers in {lang} at level {lvl}. Write (or speak) in {lang}; your mistakes get a gentle correction. Tap any word to see its card, or to make one and add it to your deck.',
+                  { name: buddy, lang: t(LANGS[lang].name), lvl },
+                )}
               </p>
-              <button onClick={() => ask([])}>Let {buddy} start</button>
+              <button onClick={() => ask([])}>{t('Let {name} start', { name: buddy })}</button>
             </div>
           )}
-          {turns.map((t, i) => (
+          {turns.map((turn, i) => (
             <Bubble
               key={i}
-              t={t}
+              t={turn}
               index={index}
               tts={tts}
-              onWord={(word, after) => setTapped({ word, line: t.text, after })}
+              onWord={(word, after) => setTapped({ word, line: turn.text, after })}
             />
           ))}
           {busy && (
             <div className="msg buddy">
-              <div className="bubble typing" aria-label={`${buddy} is typing`}>
+              <div className="bubble typing" aria-label={t('{name} is typing', { name: buddy })}>
                 <span />
                 <span />
                 <span />
@@ -218,7 +228,7 @@ export default function TalkTab({ goTo }: TabProps) {
           )}
           {failed && !busy && (
             <button className="g" onClick={() => ask(turns)}>
-              Try again
+              {t('Try again')}
             </button>
           )}
           <div ref={end} />
@@ -228,7 +238,7 @@ export default function TalkTab({ goTo }: TabProps) {
           <textarea
             rows={2}
             value={text}
-            placeholder={`Write to ${buddy} in ${LANGS[lang].name}…`}
+            placeholder={t('Write to {name} in {lang}…', { name: buddy, lang: t(LANGS[lang].name) })}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -241,26 +251,28 @@ export default function TalkTab({ goTo }: TabProps) {
             <button
               className={'g' + (listening ? ' sel' : '')}
               onClick={listen}
-              aria-label={listening ? 'Stop listening' : 'Speak'}
-              title={listening ? 'Stop listening' : `Speak in ${LANGS[lang].name}`}
+              aria-label={t(listening ? 'Stop listening' : 'Speak')}
+              title={listening ? t('Stop listening') : t('Speak in {lang}', { lang: t(LANGS[lang].name) })}
             >
               {listening ? <MicOff className="i" /> : <Mic className="i" />}
-              {listening ? 'Listening…' : 'Speak'}
+              {t(listening ? 'Listening…' : 'Speak')}
             </button>
             <button onClick={send} disabled={busy || !text.trim()}>
               <Send className="i" />
-              Send
+              {t('Send')}
             </button>
           </div>
         </div>
         <p className="mu small talk-legend">
-          <span className="sw known">Underlined</span> words are already in your deck.
+          <span className="sw known">{t('Underlined')}</span> {t('words are already in your deck.')}
         </p>
       </div>
 
       <div className="split-b sticky">
         {desktop &&
-          (panel || <div className="box placeholder">Click any word of the conversation to see its card here.</div>)}
+          (panel || (
+            <div className="box placeholder">{t('Click any word of the conversation to see its card here.')}</div>
+          ))}
       </div>
       {!desktop && tapped && (
         <Modal open onClose={() => setTapped(null)}>
@@ -272,7 +284,7 @@ export default function TalkTab({ goTo }: TabProps) {
 }
 
 function Bubble({
-  t,
+  t: turn,
   index,
   tts,
   onWord,
@@ -283,10 +295,10 @@ function Bubble({
   onWord: (word: string, after: string[]) => void
 }) {
   const [showEn, setShowEn] = useState(false)
-  const tokens = tokenize(t.text)
+  const tokens = tokenize(turn.text)
   const words = tokens.flatMap((k) => ('word' in k ? [k.word] : []))
   return (
-    <div className={'msg ' + t.role}>
+    <div className={'msg ' + turn.role}>
       <div className="bubble">
         {tokens.map((k, j) =>
           'word' in k ? (
@@ -310,32 +322,37 @@ function Bubble({
           ),
         )}
       </div>
-      {t.role === 'buddy' ? (
+      {turn.role === 'buddy' ? (
         <div className="msg-tools">
-          <button className="g small icon" onClick={() => speak(t.text, tts)} aria-label="Listen" title="Listen">
+          <button
+            className="g small icon"
+            onClick={() => speak(turn.text, tts)}
+            aria-label={t('Listen')}
+            title={t('Listen')}
+          >
             <Volume2 className="i" />
           </button>
-          {t.en && (
+          {turn.en && (
             <button
               className={'g small icon' + (showEn ? ' sel' : '')}
               onClick={() => setShowEn(!showEn)}
-              aria-label="Translation"
-              title="Translation"
+              aria-label={t('Translation')}
+              title={t('Translation')}
             >
               <Languages className="i" />
             </button>
           )}
-          {showEn && <span className="mu small">{t.en}</span>}
+          {showEn && <span className="mu small">{turn.en}</span>}
         </div>
-      ) : t.fix ? (
+      ) : turn.fix ? (
         <div className="fix">
           <div>
-            <span className="lc">BETTER</span> {t.fix}
+            <span className="lc">{t('BETTER')}</span> {turn.fix}
           </div>
-          {t.tip && <div className="mu small">{t.tip}</div>}
+          {turn.tip && <div className="mu small">{turn.tip}</div>}
         </div>
-      ) : t.fix === '' ? (
-        <div className="ok-mark" title="No mistakes">
+      ) : turn.fix === '' ? (
+        <div className="ok-mark" title={t('No mistakes')}>
           <Check className="i" />
         </div>
       ) : null}
@@ -365,7 +382,7 @@ function WordPanel({
         </button>
       )}
       {inDeck ? (
-        <DeckEntry w={inDeck} goTo={goTo} note={inDeck.id === added ? 'Added to your deck' : undefined} />
+        <DeckEntry w={inDeck} goTo={goTo} note={inDeck.id === added ? t('Added to your deck') : undefined} />
       ) : (
         <NewEntry tapped={tapped} goTo={goTo} onAdded={setAdded} />
       )}
@@ -380,25 +397,25 @@ function DeckEntry({ w, goTo, note }: { w: Word; goTo: (t: TabId, open?: string)
     <div className="box word-card">
       <div className="mu small in-deck">
         <Check className="i" />
-        {note ?? 'In your deck'}
-        {w.box ? ` · box ${w.box}/5` : ''}
+        {note ?? t('In your deck')}
+        {w.box ? ` · ${t('Box {n}/5', { n: w.box })}` : ''}
       </div>
       <b>
         <Headword lang={lang} art={w.art} word={w.word} />
       </b>{' '}
       <TypeTag type={w.type} />
       {w.lvl && <span className="mu small"> {w.lvl}</span>}
-      {w.plural && <div className="mu">Plural: {(lang === 'de' ? 'die ' : '') + w.plural}</div>}
-      {w.type === 'verb' && w.pp && (
+      {w.plural && (
         <div className="mu">
-          {lang === 'de' ? 'Partizip II' : 'Past participle'}: {w.pp} {w.aux && `(${w.aux})`}
+          {t('Plural')}: {(lang === 'de' ? 'die ' : '') + w.plural}
         </div>
       )}
-      <div style={{ margin: '6px 0' }}>
-        <span className="lc">EN</span> {w.en}
-        <br />
-        <span className="lc">FR</span> {w.fr}
-      </div>
+      {w.type === 'verb' && w.pp && (
+        <div className="mu">
+          {lang === 'de' ? 'Partizip II' : t('Past participle')}: {w.pp} {w.aux && `(${w.aux})`}
+        </div>
+      )}
+      <div style={{ margin: '6px 0' }}>{gloss(w)}</div>
       <Why why={w.why} />
       {(w.type === 'verb' || w.type === 'adj') && <Forms conj={w.conj} />}
       {sents.map((s) => (
@@ -407,7 +424,7 @@ function DeckEntry({ w, goTo, note }: { w: Word; goTo: (t: TabId, open?: string)
         </div>
       ))}
       <button className="g" style={{ marginTop: 8 }} onClick={() => goTo('deck', w.id)}>
-        Open in the Deck
+        {t('Open in the Deck')}
       </button>
     </div>
   )
@@ -444,10 +461,10 @@ function NewEntry({
     return (
       <div className="box">
         <b>{tapped.word}</b>
-        <div className="mu">{err ? `Couldn’t look this up: ${err}` : 'Making its card…'}</div>
+        <div className="mu">{err ? t('Couldn’t look this up: {err}', { err }) : t('Making its card…')}</div>
         {err && (
           <button className="g" style={{ marginTop: 8 }} onClick={() => (setErr(''), setAttempt((a) => a + 1))}>
-            Try again
+            {t('Try again')}
           </button>
         )}
       </div>
@@ -457,7 +474,13 @@ function NewEntry({
   // The base form ("gehen" for "ging") may already be in the deck
   const same = findSame(words, entry.word, art)
   if (same)
-    return <DeckEntry w={same} goTo={goTo} note={added ? 'Added to your deck' : `In your deck as “${same.word}”`} />
+    return (
+      <DeckEntry
+        w={same}
+        goTo={goTo}
+        note={added ? t('Added to your deck') : t('In your deck as “{word}”', { word: same.word })}
+      />
+    )
 
   const sentence = entry.sentences?.[0] || tapped.line
   const add = async () => {
@@ -472,6 +495,8 @@ function NewEntry({
         plural: entry.plural,
         en: entry.en,
         fr: entry.fr,
+        de: entry.de ?? '',
+        it: entry.it ?? '',
         note: entry.note ?? '',
         sents: [sentence, tapped.line].filter((s, i, a) => s && a.indexOf(s) === i).join('\n'),
       })
@@ -486,24 +511,24 @@ function NewEntry({
 
   return (
     <div className="box word-card">
-      <div className="mu small">New card</div>
+      <div className="mu small">{t('New card')}</div>
       <b>
         <Headword lang={lang} art={art} word={entry.word} />
       </b>{' '}
       <TypeTag type={entry.type} />
       {entry.lvl && <span className="mu small"> {entry.lvl}</span>}
-      {entry.plural && <div className="mu">Plural: {(lang === 'de' ? 'die ' : '') + entry.plural}</div>}
-      <div style={{ margin: '6px 0' }}>
-        <span className="lc">EN</span> {entry.en}
-        <br />
-        <span className="lc">FR</span> {entry.fr}
-      </div>
+      {entry.plural && (
+        <div className="mu">
+          {t('Plural')}: {(lang === 'de' ? 'die ' : '') + entry.plural}
+        </div>
+      )}
+      <div style={{ margin: '6px 0' }}>{gloss(entry)}</div>
       {entry.note && <div className="mu small">{entry.note}</div>}
       <div className="mu">
         <i>{sentence}</i>
       </div>
       <button style={{ marginTop: 8 }} onClick={add} disabled={adding}>
-        {adding ? 'Adding…' : '+ Add to my deck'}
+        {t(adding ? 'Adding…' : '+ Add to my deck')}
       </button>
     </div>
   )
