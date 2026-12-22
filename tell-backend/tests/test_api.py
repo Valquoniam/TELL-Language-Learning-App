@@ -64,7 +64,6 @@ def test_verb_forms(client):
 
 def test_levels(client):
     assert any(s["word"] == "Hund" for s in client.get("/api/levels/starters?lang=de").json())
-    assert client.get("/api/levels/starters?lang=nl").json() == []  # Dutch: no starter list yet
     added = client.post("/api/levels/A1/starters", json={"lang": "de"}).json()
     assert added and all(w["lvl"] == "A1" for w in added)
     assert client.post("/api/levels/A1/starters", json={"lang": "de"}).json() == []
@@ -293,23 +292,23 @@ def test_starters_are_cached_by_the_browser(client):
     assert client.get("/api/levels/starters?lang=de", headers={"If-None-Match": r.headers["etag"]}).status_code == 304
 
 
-@pytest.mark.parametrize("lang", ["es", "it", "pt", "sv"])
+@pytest.mark.parametrize("lang", ["es", "it", "pt", "sv", "nl"])
 def test_every_language_has_its_starter_list(client, lang):
-    """Spanish, Italian, Portuguese and Swedish: the everyday core, with valid articles, served like German's."""
+    """Every language has about 200 starters from A1 to C1, with valid articles, served like German's."""
     from tell_backend.data.languages import LANGS
 
     items = client.get(f"/api/levels/starters?lang={lang}").json()
-    assert len(items) >= 120
+    assert len(items) >= 195
     assert {e["type"] for e in items} == {"word", "verb", "adj", "idiom", "pattern"}
-    assert {e["lvl"] for e in items} >= {"A1", "A2"}
+    assert {e["lvl"] for e in items} == {"A1", "A2", "B1", "B2", "C1"}
     for e in items:
         assert e["en"] and e["fr"], e
         if e["type"] == "word":
             assert e["art"] in LANGS[lang]["arts"], e  # every noun has its article (Italian l’ included)
         else:
             assert not e["art"], e
-    words = [(e["word"], e["art"]) for e in items]
-    assert len(words) == len(set(words))
+    words = [e["word"].lower() for e in items]
+    assert len(words) == len(set(words))  # the deck would skip a second one with the same spelling
 
 
 def test_swedish_is_a_language(client):
