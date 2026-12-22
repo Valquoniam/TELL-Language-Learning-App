@@ -1,0 +1,15 @@
+meta {
+  name: Get deleted song
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/songs/{{songId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 404", () => expect(res.status).to.equal(404));
+}

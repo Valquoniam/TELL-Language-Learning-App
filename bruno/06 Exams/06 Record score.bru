@@ -1,0 +1,26 @@
+meta {
+  name: Record score
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/api/exams/scores/C1/Lesen
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "score": 42
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("best 42", () => expect(res.body.best).to.equal(42));
+}
+
+docs {
+  Uses C1 Lesen; the last request deletes it again.
+}

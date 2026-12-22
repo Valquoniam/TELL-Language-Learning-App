@@ -1,0 +1,33 @@
+meta {
+  name: Enrich verb
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/words/{{verbId}}/enrich?force=true
+  body: none
+  auth: none
+}
+
+params:query {
+  force: true
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("has a participle", () => expect(res.body.pp).to.not.equal(""));
+  test("eight tenses, both subjunctives and the imperative included", () => {
+    const names = res.body.conj.map((t) => t.name);
+    expect(names).to.have.lengthOf(8);
+    expect(names).to.include("Futur I");
+    expect(names).to.include("Konjunktiv I");
+    expect(names).to.include("Konjunktiv II");
+    expect(names).to.include("Imperativ");
+  });
+}
+
+docs {
+  Without ?force=true: conjugates a verb that has no conjugation yet (no-op otherwise).
+  With ?force=true: regenerates a verb's or adjective's forms, e.g. to give an old entry the full set of tenses.
+}

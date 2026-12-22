@@ -1,0 +1,20 @@
+meta {
+  name: Health
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/health
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("ok", () => expect(res.body.ok).to.equal(true));
+}
+
+docs {
+  Is the API up, and which LLM mode does it use (fake or ollama)?
+}

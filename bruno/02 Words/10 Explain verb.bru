@@ -1,0 +1,21 @@
+meta {
+  name: Explain verb
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/words/{{verbId}}/explain
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("has a why field (empty for a simple word)", () => expect(res.body.why).to.be.a("string"));
+}
+
+docs {
+  Why the entry means what it means ("ab (off, away) + holen (to fetch) → to pick up"): by rule when its parts are
+  known, otherwise asks the AI. POST /api/words/complete-missing?lang=de fills in, for the whole deck, what the rules know (breakdowns, verb and adjective forms).
+}

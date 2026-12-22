@@ -1,0 +1,16 @@
+meta {
+  name: Spec
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/exams/spec
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("B1 listening has parts", () => expect(res.body.exams.B1["Hören"].parts.length).to.be.above(0));
+}

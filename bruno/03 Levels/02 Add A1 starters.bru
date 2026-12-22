@@ -1,0 +1,37 @@
+meta {
+  name: Add A1 starters
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/levels/A1/starters
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "de"
+  }
+}
+
+script:post-response {
+  // These endpoints add words to the deck: delete them again so the run changes nothing.
+  let failed = 0;
+  for (const w of res.body) {
+    const r = await bru.sendRequest({ method: "DELETE", url: bru.getEnvVar("baseUrl") + "/api/words/" + w.id });
+    if (r.status !== 204) failed++;
+  }
+  bru.setVar("cleanupFailed", failed);
+}
+
+tests {
+  test("status 201", () => expect(res.status).to.equal(201));
+  test("returns an array", () => expect(res.body).to.be.an("array"));
+  test("added words were deleted again", () => expect(bru.getVar("cleanupFailed")).to.equal(0));
+}
+
+docs {
+  Returns only the entries actually added (none if they were all in the deck already).
+}

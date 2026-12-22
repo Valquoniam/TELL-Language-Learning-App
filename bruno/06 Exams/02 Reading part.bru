@@ -1,0 +1,25 @@
+meta {
+  name: Reading part
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/exams/part
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "level": "A1",
+    "module": "Lesen",
+    "index": 0
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("5 questions", () => expect(res.body.questions.length).to.equal(5));
+  test("answers are valid indexes", () => expect(res.body.questions.every(q => q.answer >= 0 && q.answer < q.options.length)).to.equal(true));
+}

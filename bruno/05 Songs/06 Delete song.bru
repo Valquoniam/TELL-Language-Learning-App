@@ -1,0 +1,15 @@
+meta {
+  name: Delete song
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/api/songs/{{songId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 204", () => expect(res.status).to.equal(204));
+}

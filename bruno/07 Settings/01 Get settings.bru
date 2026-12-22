@@ -1,0 +1,29 @@
+meta {
+  name: Get settings
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/settings
+  body: none
+  auth: none
+}
+
+script:post-response {
+  bru.setVar("aiProviderBefore", res.body.ai.provider);
+  bru.setVar("aiModelBefore", res.body.ai.model);
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("profile and stats", () => {
+    expect(res.body.profile.id).to.be.a("string");
+    expect(res.body.stats.words).to.be.a("number");
+  });
+  test("the four providers, demo always available", () => {
+    const ids = res.body.ai.providers.map(p => p.id);
+    expect(ids).to.deep.equal(["claude", "openai", "ollama", "vllm", "fake"]);
+    expect(res.body.ai.providers.find(p => p.id === "fake").available).to.equal(true);
+  });
+}

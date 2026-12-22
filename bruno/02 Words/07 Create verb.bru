@@ -1,0 +1,33 @@
+meta {
+  name: Create verb
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/words
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lang": "de",
+    "type": "verb",
+    "word": "brunotesten"
+  }
+}
+
+script:post-response {
+  bru.setVar("verbId", res.body.id);
+}
+
+tests {
+  test("status 201", () => expect(res.status).to.equal(201));
+  test("conjugated", () => expect(res.body.conj).to.be.an("array").that.is.not.empty);
+  test("no article on a verb", () => expect(res.body.art).to.equal(""));
+}
+
+docs {
+  Verbs are conjugated by the LLM when saved.
+}

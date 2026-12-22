@@ -1,0 +1,23 @@
+meta {
+  name: Restore AI choice
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/api/settings/ai
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "provider": "{{aiProviderBefore}}",
+    "model": "{{aiModelBefore}}"
+  }
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("back to the saved choice", () => expect(res.body.provider).to.equal(bru.getVar("aiProviderBefore")));
+}
