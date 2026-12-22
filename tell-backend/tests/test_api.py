@@ -192,10 +192,11 @@ def test_suggestions_are_never_already_in_the_deck(client, monkeypatch):
     from tell_backend.llm import pipeline
 
     # A starter word not in the deck yet comes first: with its translations, no AI needed
-    deck = {w["word"].lower() for w in client.get("/api/words", params={"lang": "de"}).json()}
+    deck = {w["word"].lower() for w in client.get("/api/words", params={"lang": "es"}).json()}
     for _ in range(5):
-        r = client.post("/api/ai/suggest-word", json={"lang": "de", "type": "verb", "lvl": "A1"}).json()
-        assert r["type"] == "verb" and r["lvl"] == "A1" and r["en"] and r["word"].lower() not in deck
+        r = client.post("/api/ai/suggest-word", json={"lang": "es", "type": "verb", "lvl": "A1"}).json()
+        assert r["type"] == "verb" and r["lvl"] == "A1" and r["word"].lower() not in deck
+        assert r["en"] and r["fr"] and r["de"] and r["it"]
 
     # No starter left: the AI's answer is checked against the whole deck, and asked again when it is there
     monkeypatch.setattr(ai, "_fresh_starter", lambda *a: None)
@@ -318,11 +319,11 @@ def test_starters_are_cached_by_the_browser(client):
 
 @pytest.mark.parametrize("lang", ["es", "it", "pt", "sv", "nl", "fr"])
 def test_every_language_has_its_starter_list(client, lang):
-    """Every language has about 200 starters from A1 to C1, with valid articles, served like German's."""
+    """Every language has over 1,000 starters from A1 to C1, with valid articles, served like German's."""
     from tell_backend.data.languages import LANGS
 
     items = client.get(f"/api/levels/starters?lang={lang}").json()
-    assert len(items) >= 195
+    assert len(items) >= 1000
     assert {e["type"] for e in items} == {"word", "verb", "adj", "idiom", "pattern"}
     assert {e["lvl"] for e in items} == {"A1", "A2", "B1", "B2", "C1"}
     for e in items:

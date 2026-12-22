@@ -5,6 +5,7 @@ One entry per line: level|kind|article|word|plural|English|French|example senten
 kind: n = noun, v = verb (infinitive), a = adjective, i = idiom, p = construction. Verb tables and other forms come
 from the AI when a card is opened (only German has rule-based forms)."""
 
+from . import bulk
 from . import seed_world_more as more
 
 ES = """
@@ -546,10 +547,21 @@ LISTS = {
 
 
 def entries(lang: str) -> list[dict]:
-    """The starter entries of one language, in the app's entry format."""
-    out = []
-    for line in filter(str.strip, LISTS[lang].splitlines()):
-        lvl, kind, art, word, plural, en, fr, sent = ("" if x.strip() == "-" else x.strip() for x in line.split("|"))
+    """The starter entries of one language, in the app's entry format: the first lists (8 columns, with an example
+    sentence), then the big one (9 columns, with German and Italian). A word already listed keeps its first entry."""
+    out: list[dict] = []
+    seen: set[str] = set()
+    for line in filter(str.strip, (LISTS.get(lang, "") + "\n" + bulk.text(lang)).splitlines()):
+        cols = ["" if x.strip() == "-" else x.strip() for x in line.split("|")]
+        if len(cols) == 8:
+            lvl, kind, art, word, plural, en, fr, sent = cols
+            de = it = ""
+        else:
+            lvl, kind, art, word, plural, en, fr, de, it = cols
+            sent = ""
+        if word.lower() in seen:
+            continue
+        seen.add(word.lower())
         out.append(
             {
                 "lvl": lvl,
@@ -559,6 +571,8 @@ def entries(lang: str) -> list[dict]:
                 "plural": plural,
                 "en": en,
                 "fr": fr,
+                "de": de,
+                "it": it,
                 "note": "",
                 "sents": sent,
             }

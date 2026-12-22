@@ -28,4 +28,8 @@ def table(lang: str) -> dict[str, dict[str, str]]:
 def add(lang: str, entries: list[dict]) -> list[dict]:
     """The entries with their German and Italian translations ("" where there is none)."""
     t = table(lang)
-    return [e | {"de": "", "it": ""} | t.get(e["word"], {}) for e in entries]
+    out = []
+    for e in entries:
+        mine = t.get(e["word"], {})
+        out.append(e | {k: mine.get(k) or e.get(k, "") for k in ("de", "it")})
+    return out
