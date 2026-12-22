@@ -1,4 +1,5 @@
 import {
+  BookMarked,
   BookOpen,
   Flame,
   Globe,
@@ -31,6 +32,7 @@ import WordsTab from './tabs/WordsTab'
 // Every tab but Words is loaded the first time it is opened (smaller first download).
 const CardsTab = lazy(() => import('./tabs/CardsTab'))
 const DeckTab = lazy(() => import('./tabs/DeckTab'))
+const LessonsTab = lazy(() => import('./tabs/LessonsTab'))
 const LevelsTab = lazy(() => import('./tabs/LevelsTab'))
 const PracticeTab = lazy(() => import('./tabs/PracticeTab'))
 const ProgressTab = lazy(() => import('./tabs/ProgressTab'))
@@ -43,6 +45,7 @@ const WriteTab = lazy(() => import('./tabs/WriteTab'))
 
 const TABS = [
   { id: 'words', Icon: BookOpen, label: 'Words', C: WordsTab },
+  { id: 'lessons', Icon: BookMarked, label: 'Lessons', C: LessonsTab },
   { id: 'deck', Icon: LibraryBig, label: 'Deck', C: DeckTab },
   { id: 'cards', Icon: Layers, label: 'Cards', C: CardsTab },
   { id: 'write', Icon: PenLine, label: 'Write', C: WriteTab },

@@ -1,0 +1,109 @@
+"""Lessons, A1 to C2, written by hand: one module per language learned (`ru.py`, then `ru_2.py`, `ru_3.py`…).
+
+Each lesson starts with a "# level | title" line, then one item a line, told apart by their first character:
+
+    # A1 | Hello and goodbye          a new lesson: level (A1–C2) and title
+    @ Greet people, say your name    what the lesson teaches, in one line (shown in the list)
+    plain text                       a paragraph of the explanation ("**bold**" for words in focus)
+    - item                           a bullet point
+    | a | b | c                      a table row (the first row of a table is its header)
+    = target sentence | English      an example and what it means
+    > English | answer / other one   a sentence to translate, and the accepted answers
+    ? question | right | wrong …     a quiz question: the right answer first (shuffled on screen), "~ why" at the end
+    ! writing task                   something to write, corrected by the AI
+
+Explanations and meanings are in English; the app has them put in the learner's language by the AI on request.
+"""
+
+from functools import cache
+from importlib import import_module
+
+LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
+
+
+def _text(lang: str) -> str:
+    parts = []
+    for name in [lang] + [f"{lang}_{i}" for i in range(2, 10)]:
+        try:
+            parts.append(str(import_module(f"{__name__}.{name}").TEXT))
+        except ModuleNotFoundError:
+            break
+    return "\n".join(parts)
+
+
+def _cells(line: str) -> list[str]:
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def parse(text: str) -> list[dict]:
+    """The lessons of a text in the format above, numbered from 1."""
+    lessons: list[dict] = []
+    cur: dict | None = None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith("# "):
+            lvl, _, title = line[2:].partition("|")
+            cur = {
+                "id": len(lessons) + 1,
+                "lvl": lvl.strip(),
+                "title": title.strip(),
+                "summary": "",
+                "body": [],
+                "examples": [],
+                "translate": [],
+                "quiz": [],
+                "write": [],
+            }
+            lessons.append(cur)
+            continue
+        if cur is None:
+            raise ValueError(f"text before the first lesson: {line}")
+        mark, rest = line[0], line[1:].strip()
+        body = cur["body"]
+        if mark == "@":
+            cur["summary"] = rest
+        elif mark == "-" and line.startswith("- "):
+            if body and body[-1]["type"] == "list":
+                body[-1]["items"].append(rest)
+            else:
+                body.append({"type": "list", "items": [rest]})
+        elif mark == "|":
+            if body and body[-1]["type"] == "table":
+                rows, row = body[-1]["rows"], _cells(line)
+                rows.append(row + [""] * (len(rows[0]) - len(row)))  # a short row gets empty cells
+            else:
+                body.append({"type": "table", "rows": [_cells(line)]})
+        elif mark == "=":
+            text_, _, meaning = rest.partition("|")
+            cur["examples"].append({"text": text_.strip(), "en": meaning.strip()})
+        elif mark == ">":
+            src, _, answers = rest.partition("|")
+            cur["translate"].append({"src": src.strip(), "answers": [a.strip() for a in answers.split(" / ")]})
+        elif mark == "?":
+            head, _, why = rest.partition(" ~ ")
+            q, *options = _cells(head)
+            cur["quiz"].append({"q": q, "options": options, "answer": 0, "why": why.strip()})
+        elif mark == "!":
+            cur["write"].append(rest)
+        else:
+            body.append({"type": "p", "text": line})
+    return lessons
+
+
+@cache
+def lessons(lang: str) -> list[dict]:
+    """Every lesson of a language, in order (empty when none are written yet)."""
+    return parse(_text(lang))
+
+
+def lesson(lang: str, n: int) -> dict | None:
+    items = lessons(lang)
+    return items[n - 1] if 1 <= n <= len(items) else None
+
+
+def summary(x: dict) -> dict:
+    return {k: x[k] for k in ("id", "lvl", "title", "summary")} | {
+        "exercises": len(x["translate"]) + len(x["quiz"]) + len(x["write"])
+    }

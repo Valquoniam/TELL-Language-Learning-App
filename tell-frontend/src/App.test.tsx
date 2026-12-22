@@ -63,6 +63,24 @@ const aiSettings = () => ({
     provider('fake', 'Demo', true, 'canned'),
   ],
 })
+const LESSON = {
+  id: 1,
+  lvl: 'A1',
+  title: 'Hallo!',
+  summary: 'Greet people',
+  exercises: 3,
+  body: [
+    { type: 'p', text: 'Say **Hallo** to friends.', items: [], rows: [] },
+    { type: 'table', text: '', items: [], rows: [['German', 'English'], ['Hallo', 'hello']] },
+  ],
+  examples: [{ text: 'Hallo, Anna!', en: 'Hi, Anna!' }],
+  translate: [{ src: 'Good morning!', answers: ['Guten Morgen!'] }],
+  quiz: [
+    { q: 'Which is a greeting?', options: ['Hallo', 'Tisch'], answer: 0, why: 'Hallo means hello.' },
+    { q: 'Good night is…', options: ['Gute Nacht', 'Guten Tag'], answer: 0, why: '' },
+  ],
+  write: ['Greet a friend.'],
+}
 let authRequired = false
 let googleUser: { id: string; email: string; name: string; picture: string } | null = null // signed in with Google
 const json = (b: unknown, status = 200) =>
@@ -117,6 +135,16 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
         sents: '',
       },
     ])
+  if (url === '/api/lessons?lang=de')
+    return json([{ id: 1, lvl: 'A1', title: 'Hallo!', summary: 'Greet people', exercises: 3 }])
+  if (url === '/api/lessons/de/1') return json(LESSON)
+  if (url === '/api/lessons/quiz')
+    return json({
+      title: `Quiz: ${body.theme}`,
+      intro: 'Words for the kitchen.',
+      quiz: [{ q: 'A pot is…', options: ['ein Topf', 'ein Hund'], answer: 0, why: '' }],
+      translate: [],
+    })
   if (url === '/api/songs?lang=de') return json([])
   if (url === '/api/ai/autofill')
     return json({
@@ -259,6 +287,33 @@ const setup = () => {
 }
 
 describe('Wortschatz app', () => {
+  it('opens a lesson, checks a translation and scores the quiz', async () => {
+    const { user, nav } = setup()
+    await screen.findByText('1 entries')
+    await nav(/Lessons/)
+    const tab = document.querySelector('section.on') as HTMLElement
+    await user.click(await within(tab).findByRole('button', { name: /Hallo!.*Greet people/ }))
+    expect(await within(tab).findByText('Hallo', { selector: 'b' })).toBeTruthy()
+    expect(within(tab).getByRole('table')).toBeTruthy()
+
+    await user.type(within(tab).getByPlaceholderText('Your translation'), 'guten morgen')
+    await user.click(within(tab).getByRole('button', { name: 'Check' }))
+    expect(within(tab).getByText('Correct!')).toBeTruthy()
+
+    await user.click(within(tab).getByRole('button', { name: 'Hallo' }))
+    expect(within(tab).getByText('Hallo means hello.')).toBeTruthy()
+    await user.click(within(tab).getByRole('button', { name: 'Guten Tag' }))
+    expect(within(tab).getByText(/1 \/ 2/)).toBeTruthy()
+    expect(JSON.parse(localStorage.getItem('tell-lessons:de')!)).toEqual({ 1: 50 })
+
+    // A quiz on any theme, written by the AI
+    await user.click(within(tab).getByRole('button', { name: /All lessons/ }))
+    await user.type(within(tab).getByRole('textbox', { name: 'Theme' }), 'Küche')
+    await user.click(within(tab).getByRole('button', { name: 'Make a quiz' }))
+    expect(await within(tab).findByText('Quiz: Küche')).toBeTruthy()
+    expect(within(tab).getByRole('button', { name: 'ein Topf' })).toBeTruthy()
+  })
+
   it('lists the deck and adds a word with auto-fill', async () => {
     const { user } = setup()
     expect(await screen.findByText('1 entries')).toBeTruthy()

@@ -249,3 +249,51 @@ export interface Progress {
   since: string
   days: DayStats[] // oldest first
 }
+
+// ── Lessons (A1–C2): the hand-written ones, and the quizzes the AI makes on a theme
+export type LessonLevel = Level | 'C2'
+
+export interface LessonSummary {
+  id: number
+  lvl: LessonLevel
+  title: string
+  summary: string
+  exercises: number
+}
+
+/** A paragraph (text), a bullet list (items) or a table (rows, the first one its header). */
+export interface LessonBlock {
+  type: 'p' | 'list' | 'table'
+  text: string
+  items: string[]
+  rows: string[][]
+}
+
+export interface QuizItem {
+  q: string
+  options: string[]
+  /** Index of the right option */
+  answer: number
+  why: string
+}
+
+export interface TranslateItem {
+  src: string
+  /** Accepted translations; the first is shown as the answer */
+  answers: string[]
+}
+
+export interface Lesson extends LessonSummary {
+  body: LessonBlock[]
+  examples: { text: string; en: string }[]
+  translate: TranslateItem[]
+  quiz: QuizItem[]
+  write: string[]
+}
+
+export interface ThemeQuiz {
+  title: string
+  intro: string
+  quiz: QuizItem[]
+  translate: TranslateItem[]
+}

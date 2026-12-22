@@ -66,7 +66,7 @@ test('translator: French is translated, German is corrected and scored', async (
 })
 
 test('every tab opens', async ({ page }) => {
-  for (const name of [/Cards/, /Write/, /Practice/, /Talk/, /Trad/, /Levels/, /Songs/, /Tests/, /Words/]) {
+  for (const name of [/Lessons/, /Cards/, /Write/, /Practice/, /Talk/, /Trad/, /Levels/, /Songs/, /Tests/, /Words/]) {
     await goTo(page, name)
     await expect(page.locator('nav').getByRole('button', { name })).toHaveAttribute('aria-current', 'page')
     await expect(tab(page)).toBeVisible()

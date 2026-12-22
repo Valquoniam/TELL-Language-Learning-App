@@ -229,3 +229,37 @@ ANSWER {{ loop.index }}: \"\"\"{{ t.answer }}\"\"\"
 text","en":"main mistakes and advice in English","fr":"the same in French"}]}""",
     template_format="jinja2",
 )
+
+# ---------------------------------------------------------------- lessons
+# ui_name = the learner's own language (English when it is the language they learn): explanations are written in it.
+
+THEME_QUIZ = _t(
+    """You are a {{ N }} teacher. Make a short lesson for a learner at CEFR level {{ lvl }} on the theme "{{ theme }}":
+    the useful vocabulary and grammar of that theme, at that level. Explanations, questions and meanings are in
+    {{ ui_name }}; answers, options about the language and examples are in {{ N }}. Each question has exactly one right
+    answer and plausible wrong ones; mix vocabulary, grammar and usage.
+    Reply ONLY with JSON: {"title":"a short title in {{ ui_name }}","intro":"2 or 3 sentences in {{ ui_name }} on the key
+    words or grammar of the theme, quoting {{ N }} examples","quiz":[8 objects like {"q":"the question in {{ ui_name }}
+    (it may quote {{ N }})","options":["4 options"],"answer":index of the right option,"why":"one line in
+    {{ ui_name }}"}],"translate":[4 objects like {"src":"a sentence in {{ ui_name }} on the theme, at level
+    {{ lvl }}","answers":["its natural {{ N }} translation","another correct one, if common"]}]}"""
+)
+
+CHECK_WRITING = _t(
+    """You are a friendly {{ N }} teacher. A learner at CEFR level {{ lvl }} did this writing task: "{{ task }}".
+    Their text: \"\"\"{{ text }}\"\"\".
+    Check spelling, grammar, gender, case, word order and word choice, and whether it does the task. ok is true only
+    when there is no real mistake (ignore style choices).
+    Reply ONLY with JSON: {"meaningEn":"what their text, exactly as written (mistakes included), means in English",
+    "meaningFr":"the same in French","ok":true|false,"corrected":"their whole text corrected with as few changes as
+    possible (unchanged if ok)","en":"short explanation of each mistake in English, then one tip, or praise",
+    "fr":"the same explanation in French"{% if mine %},"meaningMine":"the meaning in {{ ui_name }}",
+    "mine":"the explanation in {{ ui_name }}"{% endif %}}"""
+)
+
+LESSON_IN_MY_LANGUAGE = _t(
+    """Translate the texts of a {{ N }} lesson from English into {{ ui_name }}. Translate only the English: keep every
+    {{ N }} word, sentence and example, and the ** markers, exactly as they are. A text with no English stays as it is.
+    Texts (a list of {{ count }} strings, as JSON): {{ texts }}
+    Reply ONLY with JSON: {"texts":[the {{ count }} translated strings, in the same order]}"""
+)

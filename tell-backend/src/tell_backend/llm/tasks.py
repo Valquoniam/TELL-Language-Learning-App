@@ -373,6 +373,50 @@ def _exam_mark(r: Any, _: dict) -> dict:
     return {"score": max(0, min(100, score)), "tasks": tasks}
 
 
+def _quiz_items(qs: Any) -> list[dict]:
+    clean = []
+    for q in qs if isinstance(qs, list) else []:
+        if not (isinstance(q, dict) and s(q.get("q")) and isinstance(q.get("options"), list)):
+            continue
+        options = [s(o) for o in q["options"] if s(o)]
+        raw = q.get("answer")
+        try:
+            ans = int(raw) if isinstance(raw, (int, float, str)) else -1
+        except ValueError:
+            continue
+        if 2 <= len(options) and 0 <= ans < len(options) and len(set(options)) == len(options):
+            clean.append({"q": s(q["q"]), "options": options, "answer": ans, "why": s(q.get("why"))})
+    return clean
+
+
+def _theme_quiz(r: Any, _: dict) -> dict:
+    r = _obj(r)
+    quiz = _quiz_items(r.get("quiz"))
+    _need(len(quiz) >= 3, "fewer than 3 usable questions (each needs a q, distinct options and a valid answer index)")
+    translate = [
+        {"src": s(x.get("src")), "answers": [s(a) for a in x.get("answers", []) if s(a)]}
+        for x in r.get("translate") or []
+        if isinstance(x, dict) and isinstance(x.get("answers"), list)
+    ]
+    return {
+        "title": s(r.get("title")),
+        "intro": s(r.get("intro")),
+        "quiz": quiz,
+        "translate": [x for x in translate if x["src"] and x["answers"]],
+    }
+
+
+def _check_writing(r: Any, i: dict) -> dict:
+    out = _check(r, i)
+    return out | {"mine": s(r.get("mine")), "meaningMine": s(r.get("meaningMine"))} if i.get("mine") else out
+
+
+def _lesson_texts(r: Any, i: dict) -> list[str]:
+    texts = _list(r)
+    _need(len(texts) == i["count"], f"expected {i['count']} texts, got {len(texts)}")
+    return [str(x) for x in texts]
+
+
 # ---------------------------------------------------------------- registry
 
 TASKS: dict[str, Task] = {
@@ -396,5 +440,8 @@ TASKS: dict[str, Task] = {
         Task("exam_part", P.EXAM_PART, _exam_part),
         Task("exam_writing_tasks", P.EXAM_WRITING_TASKS, _exam_writing),
         Task("exam_mark", P.EXAM_MARK, _exam_mark),
+        Task("theme_quiz", P.THEME_QUIZ, _theme_quiz),
+        Task("check_writing", P.CHECK_WRITING, _check_writing),
+        Task("lesson_in_my_language", P.LESSON_IN_MY_LANGUAGE, _lesson_texts),
     ]
 }

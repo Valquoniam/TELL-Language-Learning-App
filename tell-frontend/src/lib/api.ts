@@ -15,11 +15,15 @@ import type {
   ExamWriting,
   Exercise,
   Lang,
+  Lesson,
+  LessonLevel,
+  LessonSummary,
   Level,
   OptLevel,
   Progress,
   Song,
   Starter,
+  ThemeQuiz,
   TranslateResult,
   Word,
   WordInput,
@@ -181,6 +185,16 @@ export const api = {
     /** The talking buddy's next message (it opens the conversation when there are no messages yet). */
     chat: (b: { lang: Lang; lvl: Level; topic: string; messages: { role: 'me' | 'buddy'; text: string }[] }) =>
       post<ChatReply>('/ai/chat', b),
+  },
+  lessons: {
+    list: (lang: Lang) => once(`lessons:${lang}`, () => req<LessonSummary[]>(`/lessons?lang=${lang}`)),
+    get: (lang: Lang, id: number) => once(`lesson:${lang}:${id}`, () => req<Lesson>(`/lessons/${lang}/${id}`)),
+    /** The lesson with its explanations and questions in the learner's language (the AI translates it once). */
+    inMyLanguage: (lang: Lang, id: number, ui: string) =>
+      once(`lesson:${lang}:${id}:${ui}`, () => post<Lesson>('/lessons/in-my-language', { lang, id, ui })),
+    themeQuiz: (b: { lang: Lang; lvl: LessonLevel; theme: string; ui: string }) => post<ThemeQuiz>('/lessons/quiz', b),
+    checkWriting: (b: { lang: Lang; lvl: LessonLevel; task: string; text: string; ui: string }) =>
+      post<CheckResult>('/lessons/check-writing', b).then((r) => ({ ...r, text: b.text })),
   },
   songs: {
     list: (lang: Lang) => req<Song[]>(`/songs?lang=${lang}`),
