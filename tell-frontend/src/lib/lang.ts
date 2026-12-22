@@ -2,8 +2,12 @@ import type { EntryType, Lang, Level } from './types'
 
 export const LEVELS: Level[] = ['A1', 'A2', 'B1', 'B2', 'C1']
 
-/** Mirrors backend data/languages.py. arts maps each article to its gender class (m, f, n or ''). */
-export const LANGS: Record<Lang, { label: string; name: string; tts: string; arts: Record<string, string> }> = {
+/** Mirrors backend data/languages.py. arts maps each article to its gender class (m, f, n or ''). With tags, the
+ * language has no articles: the "article" is the noun's gender (m, f, n, pl), shown as a small tag after the word. */
+export const LANGS: Record<
+  Lang,
+  { label: string; name: string; tts: string; arts: Record<string, string>; tags?: boolean }
+> = {
   de: { label: 'Deutsch', name: 'German', tts: 'de-DE', arts: { der: 'm', die: 'f', das: 'n' } },
   es: { label: 'Español', name: 'Spanish', tts: 'es-ES', arts: { el: 'm', la: 'f' } },
   it: { label: 'Italiano', name: 'Italian', tts: 'it-IT', arts: { il: 'm', lo: 'm', la: 'f', 'l’': '' } },
@@ -12,6 +16,15 @@ export const LANGS: Record<Lang, { label: string; name: string; tts: string; art
   sv: { label: 'Svenska', name: 'Swedish', tts: 'sv-SE', arts: { en: '', ett: 'n' } },
   nl: { label: 'Nederlands', name: 'Dutch', tts: 'nl-NL', arts: { de: '', het: 'n' } },
   fr: { label: 'Français', name: 'French', tts: 'fr-FR', arts: { le: 'm', la: 'f', 'l’': '' } },
+  ru: { label: 'Русский', name: 'Russian', tts: 'ru-RU', arts: { m: 'm', f: 'f', n: 'n', pl: '' }, tags: true },
+}
+
+/** What a gender tag stands for, in the article picker and on hover. */
+export const GENDER_NAME: Record<string, string> = {
+  m: 'masculine',
+  f: 'feminine',
+  n: 'neuter',
+  pl: 'plural only',
 }
 
 export const TYPE_LABEL: Record<EntryType, string> = {

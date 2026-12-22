@@ -441,6 +441,23 @@ button:focus-visible,
 .n {
   color: var(--das);
 }
+/* Russian: the gender after the word (дом m), and how the word reads in Latin letters */
+.gtag {
+  font-family: var(--sans);
+  font-size: 0.6em;
+  font-weight: 700;
+  margin-left: 3px;
+  letter-spacing: 0.02em;
+}
+.gtag:not(.m):not(.f):not(.n) {
+  color: var(--mu);
+}
+.reading {
+  color: var(--mu);
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: 2px;
+}
 .lc {
   display: inline-block;
   font-size: 0.66rem;

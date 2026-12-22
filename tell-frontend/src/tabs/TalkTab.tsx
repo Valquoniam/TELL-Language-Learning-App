@@ -34,6 +34,7 @@ const BUDDY: Record<string, string> = {
   sv: 'Astrid',
   nl: 'Sanne',
   fr: 'Camille',
+  ru: 'Катя',
 }
 
 type Tapped = { word: string; line: string; after: string[] }

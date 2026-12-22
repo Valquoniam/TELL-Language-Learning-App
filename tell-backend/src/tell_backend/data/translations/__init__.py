@@ -8,7 +8,7 @@ themselves get theirs from the AI."""
 from functools import cache
 from importlib import import_module
 
-LANGS = ("de", "es", "it", "pt", "sv", "nl", "fr")
+LANGS = ("de", "es", "it", "pt", "sv", "nl", "fr", "ru")
 
 
 @cache

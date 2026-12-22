@@ -1,4 +1,4 @@
-export type Lang = 'de' | 'es' | 'it' | 'pt' | 'sv' | 'nl' | 'fr'
+export type Lang = 'de' | 'es' | 'it' | 'pt' | 'sv' | 'nl' | 'fr' | 'ru'
 export type EntryType = 'word' | 'verb' | 'adj' | 'idiom' | 'pattern'
 export type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1'
 export type OptLevel = Level | ''

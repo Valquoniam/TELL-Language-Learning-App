@@ -1,7 +1,7 @@
 import { Lightbulb, RotateCw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { TabProps } from '../App'
-import { Correction, Forms, Headword, TypeTag, Why } from '../components/common'
+import { Correction, Forms, Headword, Reading, TypeTag, Why } from '../components/common'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { gloss, t, uiLang } from '../lib/i18n'
@@ -99,6 +99,7 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
             <div className="w">
               <Headword lang={lang} art={card.art} word={card.word} />
             </div>
+            <Reading lang={lang} word={card.word} />
             {card.type === 'verb' && card.pp && (
               <div>
                 {lang === 'de' ? 'Partizip II' : t('Past participle')}: <b>{card.pp}</b>

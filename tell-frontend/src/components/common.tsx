@@ -3,11 +3,29 @@ import { useState, type ReactNode } from 'react'
 import { api } from '../lib/api'
 import { useApp } from '../lib/context'
 import { gloss, pick, t } from '../lib/i18n'
-import { genderClass, LANGS, TYPE_TAG } from '../lib/lang'
+import { GENDER_NAME, genderClass, LANGS, TYPE_TAG } from '../lib/lang'
+import { hasCyrillic, translit } from '../lib/translit'
 import type { CheckResult, Entry, EntryType, Lang, Tense } from '../lib/types'
 
-/** The article coloured by gender, followed by the word. */
+/** How a Russian word reads in Latin letters, under it (nothing for other languages). */
+export function Reading({ lang, word }: { lang: Lang; word: string }) {
+  if (lang !== 'ru' || !hasCyrillic(word)) return null
+  return <div className="reading">{translit(word)}</div>
+}
+
+/** The article coloured by gender, followed by the word. Russian: the word, then its gender as a small tag. */
 export function Headword({ lang, art, word }: { lang: Lang; art: string; word: string }) {
+  if (LANGS[lang].tags)
+    return (
+      <>
+        {word}
+        {art && (
+          <sup className={'gtag ' + genderClass(lang, art)} title={t(GENDER_NAME[art] ?? art)}>
+            {art}
+          </sup>
+        )}
+      </>
+    )
   // Entries saved with the article in the word too ("der Horizont") show it once
   const bare = art && word.toLowerCase().startsWith(art.toLowerCase() + ' ') ? word.slice(art.length + 1) : word
   return (

@@ -68,7 +68,7 @@ src/tell_backend/
   api/          deps.py (SessionDep, CurrentUser, OwnedWord, OwnedSong) · router.py · routes/<area>.py
   llm/          prompts.py · tasks.py · pipeline.py · client.py (call_llm) · fake.py
   data/         languages, seed.py + seed_more.py + seed_everyday.py (≈1,600 German starters + verb parts),
-                seed_world.py + seed_world_more.py (≈200 starters each, A1–C1, in Spanish, Italian, Portuguese, Swedish, Dutch),
+                seed_world*.py + bulk/ (1,000+ starters each, A1–C1: Spanish, Italian, Portuguese, Swedish, Dutch, French, Russian),
                 adjectives_de.py (opposites, comparison exceptions), why_de.py (word parts),
                 exam layouts
   migrations/   Alembic env.py + versions/
