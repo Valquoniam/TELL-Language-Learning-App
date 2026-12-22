@@ -5,9 +5,11 @@ They don't store anything, but they need a signed-in user so strangers can't use
 
 import random
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 
 from ... import crud
+from ...data.languages import split_article
+from ...data.seed import starters
 from ...llm.pipeline import run_task
 from ...schemas.ai import (
     AutofillIn,
@@ -27,6 +29,7 @@ from ...schemas.ai import (
     TranslateOut,
 )
 from ...services import activity, grammar_de, known_de
+from ...services.explain_de import explain
 from ...services.vocab import lang_vars
 from ..deps import CurrentUser, SessionDep, TimeZone, bind_ai_choice
 
@@ -69,17 +72,51 @@ def autofill(data: AutofillIn):
     return run_task("autofill", text=data.text.strip(), **lang_vars(data.lang))
 
 
+def _taken(words: list[str], lang: str) -> set[str]:
+    """The deck's words, lowercased and without an article saved in the word ("der Horizont")."""
+    return {split_article(lang, w)[1].lower() for w in words}
+
+
+def _fresh_starter(lang: str, type_: str, lvl: str, taken: set[str]) -> dict | None:
+    """A starter entry of that level and type that isn't in the deck yet: checked by hand, and no AI call."""
+    kinds = ("word", "verb", "adj") if type_ == "word" else (type_,)
+    pool = [
+        e
+        for e in starters(lang)
+        if e["type"] in kinds and (not lvl or e["lvl"] == lvl) and e["word"].lower() not in taken
+    ]
+    if not pool:
+        return None
+    e = random.choice(pool)
+    why = explain(e["word"], e["type"], e["art"], e["en"]) if lang == "de" else ""
+    return {k: e.get(k, "") for k in ("type", "word", "art", "plural", "lvl", "en", "fr", "de", "it", "note")} | {
+        "why": why or "",
+        "sentences": [x for x in e.get("sents", "").split("\n") if x.strip()],
+    }
+
+
 @router.post("/suggest-word", response_model=Entry)
 def suggest_word(data: SuggestWordIn, session: SessionDep, user: CurrentUser):
-    """Propose a useful entry that isn't in the deck yet."""
-    deck = [w.word for w in crud.words.for_lang(session, user.id, data.lang)][-200:]
-    r = run_task(
-        "suggest_word",
-        kind=SUGGEST_KIND[data.type],
-        lvl=data.lvl,
-        avoid=", ".join(deck + data.avoid[-50:]),
-        **lang_vars(data.lang),
-    )
+    """Propose a useful entry that isn't in the deck yet: a starter word first, else one from the AI (checked
+    against the whole deck, asked again if it is already there)."""
+    deck = [w.word for w in crud.words.for_lang(session, user.id, data.lang)]
+    taken = _taken(deck + data.avoid, data.lang)
+    if r := _fresh_starter(data.lang, data.type, data.lvl, taken):
+        return r
+    avoid = deck[-200:] + data.avoid[-50:]
+    for _ in range(3):
+        r = run_task(
+            "suggest_word",
+            kind=SUGGEST_KIND[data.type],
+            lvl=data.lvl,
+            avoid=", ".join(avoid),
+            **lang_vars(data.lang),
+        )
+        if r["word"].lower() not in taken:
+            break
+        avoid.append(r["word"])  # already in the deck: ask again, naming it
+    else:
+        raise HTTPException(409, "No new word found this time: try again, or another level or type")
     # The type is the one of what was suggested (a verb is a verb, whatever was picked in the form). Only a phrase
     # the model labelled a plain "word" while an idiom or construction was asked for keeps the requested type.
     if data.type in ("idiom", "pattern") and r["type"] == "word" and not r["art"]:

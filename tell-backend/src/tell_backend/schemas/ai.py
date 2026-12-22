@@ -92,6 +92,8 @@ class Entry(SQLModel):
     lvl: OptLevel
     en: str
     fr: str
+    de: str = ""
+    it: str = ""
     note: str
     why: str = ""
     sentences: list[str]
