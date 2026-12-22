@@ -164,7 +164,10 @@ def test_hand_edited_verb_forms(client):
 
 
 def test_suggested_entry_keeps_its_real_type(client, monkeypatch):
+    from tell_backend.api.routes import ai
     from tell_backend.llm import pipeline
+
+    monkeypatch.setattr(ai, "_fresh_starter", lambda *a: None)  # the AI's suggestions, not the starter lists
 
     def reply(text):
         monkeypatch.setattr(pipeline.GatewayLLM, "_call", lambda self, prompt, *a, **k: text)
@@ -173,15 +176,36 @@ def test_suggested_entry_keeps_its_real_type(client, monkeypatch):
         return client.post("/api/ai/suggest-word", json={"lang": "de", "type": type_}).json()
 
     # Asked for a word, the model proposes a verb (and even calls it a "word"): it is a verb
-    reply('{"type": "word", "word": "fahren", "en": "to drive", "fr": "conduire"}')
+    reply('{"type": "word", "word": "wegzaubern", "en": "to magic away", "fr": "faire disparaître"}')
     assert suggest("word")["type"] == "verb"
     # Asked for a verb, it proposes a noun: it is a word, with its article
-    reply('{"type": "word", "word": "Tisch", "art": "der", "plural": "Tische"}')
+    reply('{"type": "word", "word": "Zaubertisch", "art": "der", "plural": "Zaubertische"}')
     r = suggest("verb")
     assert r["type"] == "word" and r["art"] == "der"
     # An idiom labelled "word" stays an idiom
     reply('{"type": "word", "word": "Daumen drücken"}')
     assert suggest("idiom")["type"] == "idiom"
+
+
+def test_suggestions_are_never_already_in_the_deck(client, monkeypatch):
+    from tell_backend.api.routes import ai
+    from tell_backend.llm import pipeline
+
+    # A starter word not in the deck yet comes first: with its translations, no AI needed
+    deck = {w["word"].lower() for w in client.get("/api/words", params={"lang": "de"}).json()}
+    for _ in range(5):
+        r = client.post("/api/ai/suggest-word", json={"lang": "de", "type": "verb", "lvl": "A1"}).json()
+        assert r["type"] == "verb" and r["lvl"] == "A1" and r["en"] and r["word"].lower() not in deck
+
+    # No starter left: the AI's answer is checked against the whole deck, and asked again when it is there
+    monkeypatch.setattr(ai, "_fresh_starter", lambda *a: None)
+    client.post("/api/words", json={"lang": "de", "type": "verb", "word": "anfangen", "en": "to begin"})
+    replies = iter(['{"type": "verb", "word": "anfangen"}', '{"type": "verb", "word": "aufhören", "en": "to stop"}'])
+    monkeypatch.setattr(pipeline.GatewayLLM, "_call", lambda self, prompt, *a, **k: next(replies))
+    assert client.post("/api/ai/suggest-word", json={"lang": "de", "type": "verb"}).json()["word"] == "aufhören"
+
+    monkeypatch.setattr(pipeline.GatewayLLM, "_call", lambda self, p, *a, **k: '{"type": "verb", "word": "anfangen"}')
+    assert client.post("/api/ai/suggest-word", json={"lang": "de", "type": "verb"}).status_code == 409
 
 
 def test_duplicate_word_points_to_the_existing_entry(client):
