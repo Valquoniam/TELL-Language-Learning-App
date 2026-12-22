@@ -541,6 +541,7 @@ LISTS = {
     "pt": PT + more.PT,
     "sv": SV + more.SV,
     "nl": more.NL,
+    "fr": more.FR,
 }
 
 
@@ -548,18 +549,18 @@ def entries(lang: str) -> list[dict]:
     """The starter entries of one language, in the app's entry format."""
     out = []
     for line in filter(str.strip, LISTS[lang].splitlines()):
-        lvl, kind, art, word, plural, en, fr, sent = (x.strip() for x in line.split("|"))
+        lvl, kind, art, word, plural, en, fr, sent = ("" if x.strip() == "-" else x.strip() for x in line.split("|"))
         out.append(
             {
                 "lvl": lvl,
                 "type": _KINDS[kind],
                 "art": art,
                 "word": word,
-                "plural": "" if plural == "-" else plural,
+                "plural": plural,
                 "en": en,
                 "fr": fr,
                 "note": "",
-                "sents": "" if sent == "-" else sent,
+                "sents": sent,
             }
         )
     return out
