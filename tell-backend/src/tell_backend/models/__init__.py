@@ -1,0 +1,9 @@
+"""ORM tables. Importing this package registers every table on SQLModel.metadata (used by Alembic)."""
+
+from .activity import DailyActivity
+from .exam_score import ExamScore
+from .song import Song, SongBase
+from .user import User
+from .word import Word, WordBase
+
+__all__ = ["DailyActivity", "ExamScore", "Song", "SongBase", "User", "Word", "WordBase"]
