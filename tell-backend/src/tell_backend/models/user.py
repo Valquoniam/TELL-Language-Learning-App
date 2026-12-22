@@ -1,0 +1,22 @@
+from sqlalchemy import BigInteger, Text
+from sqlmodel import Field, SQLModel
+
+from ._base import new_id, now_ms
+
+
+class User(SQLModel, table=True):
+    """Someone signed in with Google (or the single local user when sign-in is off)."""
+
+    __tablename__ = "app_user"  # "user" is a reserved word in Postgres
+
+    id: str = Field(default_factory=new_id, primary_key=True, max_length=32)
+    google_sub: str | None = Field(default=None, unique=True, index=True, max_length=64)  # Google's account id
+    email: str = Field(default="", max_length=320)
+    name: str = Field(default="", max_length=200)
+    picture: str = Field(default="", max_length=1000)
+    created_at: int = Field(default_factory=now_ms, sa_type=BigInteger)
+    # AI chosen in Settings: provider id from llm/providers.py and model name. "" = the server defaults.
+    ai_provider: str = Field(default="", max_length=20)
+    ai_model: str = Field(default="", max_length=100)
+    # API keys / URLs the user pasted in Settings, as encrypted JSON (core/crypto.py). Never sent back whole.
+    ai_secrets: str = Field(default="", sa_type=Text)
