@@ -543,12 +543,14 @@ LISTS = {
     "sv": SV + more.SV,
     "nl": more.NL,
     "fr": more.FR,
+    "ru": "",  # Russian has only the big list (data/bulk/ru*.py)
 }
 
 
 def entries(lang: str) -> list[dict]:
     """The starter entries of one language, in the app's entry format: the first lists (8 columns, with an example
-    sentence), then the big one (9 columns, with German and Italian). A word already listed keeps its first entry."""
+    sentence), then the big one (9 columns, with German and Italian, and a 10th with an example sentence). A word
+    already listed keeps its first entry. A verb's "plural" column holds a note (Russian: its aspect partner)."""
     out: list[dict] = []
     seen: set[str] = set()
     for line in filter(str.strip, (LISTS.get(lang, "") + "\n" + bulk.text(lang)).splitlines()):
@@ -557,11 +559,14 @@ def entries(lang: str) -> list[dict]:
             lvl, kind, art, word, plural, en, fr, sent = cols
             de = it = ""
         else:
-            lvl, kind, art, word, plural, en, fr, de, it = cols
-            sent = ""
+            lvl, kind, art, word, plural, en, fr, de, it = cols[:9]
+            sent = cols[9] if len(cols) > 9 else ""
         if word.lower() in seen:
             continue
         seen.add(word.lower())
+        note = ""
+        if kind == "v" and plural:
+            note, plural = plural, ""
         out.append(
             {
                 "lvl": lvl,
@@ -573,7 +578,7 @@ def entries(lang: str) -> list[dict]:
                 "fr": fr,
                 "de": de,
                 "it": it,
-                "note": "",
+                "note": note,
                 "sents": sent,
             }
         )

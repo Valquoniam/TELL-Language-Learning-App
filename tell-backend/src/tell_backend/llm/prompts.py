@@ -14,9 +14,10 @@ def _t(text: str) -> PromptTemplate:
 _ENTRY_JSON = """{"type":"word, verb, adj, idiom or pattern",
 "word":"{{ N }} base form: singular noun without article, infinitive for a verb, base form of an adjective,
 an idiom in its base form, or a construction with … for the gaps",
-"art":"definite article if it is a noun, otherwise empty","plural":"plural without article, empty if none",
+"art":"{{ art_hint }}","plural":"plural without article, empty if none",
 "lvl":"CEFR level A1, A2, B1, B2 or C1","en":"English meaning","fr":"French meaning",
-"note":"for an idiom its literal translation, for a construction its structure rule, otherwise empty",
+"note":"for an idiom its literal translation, for a construction its structure rule{% if is_ru %}, for a verb its
+aspect and partner (e.g. impf., pf. прочитать){% endif %}, otherwise empty",
 "why":"why it means what it means, from its parts or its origin, in English, one line: e.g. ab (off, away) +
 holen (to fetch) → to pick up; for an idiom where the image comes from; empty for a simple word with no parts",
 "sentences":["two natural {{ N }} example sentences suited to that level"]}"""
@@ -137,7 +138,7 @@ TRANSLATE = _t(
 LEVEL_WORDS = _t(
     """List 15 essential {{ N }} vocabulary items for CEFR level {{ lvl }} (mix of nouns, verbs, adjectives and common
     expressions, as in official CEFR word lists). Do not include: {{ have or "none" }}.
-    Reply ONLY with JSON: {"items":[one object per item, like {"art":"{{ arts }} (definite article) for nouns, empty otherwise",
+    Reply ONLY with JSON: {"items":[one object per item, like {"art":"{% if is_ru %}m, f or n (the gender; pl if plural only){% else %}{{ arts }} (definite article){% endif %} for nouns, empty otherwise",
     "word":"","plural":"plural form without article, empty if none","type":"adj for adjectives, empty otherwise",
     "en":"English","fr":"French","sentence":"natural example sentence at level {{ lvl }}"}]}"""
 )
@@ -179,7 +180,7 @@ BUDDY_CHAT = _t(
 
 LOOKUP = _t(
     """A learner studying {{ N }} tapped the word "{{ word }}" in this line: "{{ line }}". Explain only that word: its
-    {{ N }} base form (infinitive for a verb, singular for a noun), the definite article if it is a noun, the plural,
+    {{ N }} base form (infinitive for a verb, singular for a noun), {{ art_hint }}, the plural,
     its meaning in this context in English and French, a CEFR level and the word type. Also give one short example
     sentence of your own (not the line itself). Do not translate or repeat the line.
     Reply ONLY with JSON: {"type":"word, verb, adj, idiom or pattern","word":"","art":"","plural":"","lvl":"",
@@ -192,7 +193,7 @@ KEY_VOCAB = _t(
     verb (anmachen, not angemacht), the singular of a noun WITHOUT its article in "word" (the article goes in "art"),
     an adjective without ending. Do NOT quote or translate whole lines: give only the items. Song text: \"\"\"{{ text }}\"\"\"
     Reply ONLY with JSON: {"items":[one object per item, like {"type":"word, verb, adj, idiom or pattern","word":"",
-    "art":"article if it is a noun, else empty","plural":"","lvl":"CEFR level","en":"English meaning",
+    "art":"{{ art_hint }}","plural":"","lvl":"CEFR level","en":"English meaning",
     "fr":"French meaning"}]}"""
 )
 

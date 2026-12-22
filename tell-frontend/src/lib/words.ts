@@ -1,4 +1,5 @@
-import type { Word } from './types'
+import { LANGS } from './lang'
+import type { Lang, Word } from './types'
 import { t } from './i18n'
 
 /** The same rule as the server: same spelling (any case, extra spaces ignored) and the same article. */
@@ -55,7 +56,8 @@ export function needsForms(w: Pick<Word, 'type' | 'conj' | 'pp'>): boolean {
 }
 
 /** What the front of a flashcard asks for: only what its back will show. */
-export function cardHint(w: Pick<Word, 'type' | 'art' | 'plural' | 'conj' | 'pp'>): string {
+export function cardHint(w: Pick<Word, 'type' | 'art' | 'plural' | 'conj' | 'pp'> & { lang?: Lang }): string {
+  if (w.art && w.lang && LANGS[w.lang].tags) return w.plural ? t('Gender? Plural?') + ' ' : t('Gender?') + ' '
   if (w.art) return w.plural ? t('Article? Plural?') + ' ' : t('Article?') + ' '
   if (w.type === 'verb') return t('Conjugation?') + ' '
   if (w.type !== 'adj') return ''

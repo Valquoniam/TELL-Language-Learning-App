@@ -228,6 +228,7 @@ TALK_GUIDE = {
 }
 BUDDY_NAME = {
     "de": "Lena", "es": "Lucía", "it": "Giulia", "pt": "Inês", "sv": "Astrid", "nl": "Sanne", "fr": "Camille",
+    "ru": "Катя",
 }  # fmt: skip
 
 

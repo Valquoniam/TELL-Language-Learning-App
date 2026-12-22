@@ -6,7 +6,7 @@ from typing import Any
 from sqlmodel import Session
 
 from .. import crud
-from ..data.languages import VERB_TENSES, clean_article, lang_name
+from ..data.languages import LANGS, VERB_TENSES, clean_article, lang_name
 from ..llm.pipeline import LLMTaskError, run_task
 from ..models import Word
 from ..schemas.word import WordCreate, WordUpdate
@@ -30,7 +30,18 @@ class DuplicateWordError(Exception):
 def lang_vars(lang: str) -> dict[str, Any]:
     """Variables every prompt can use."""
     # The learner writes in French or English; someone learning French writes in English
-    return {"lang": lang, "N": lang_name(lang), "is_de": lang == "de", "is_fr": lang == "fr"}
+    tags = LANGS[lang].get("tags")
+    return {
+        "lang": lang,
+        "N": lang_name(lang),
+        "is_de": lang == "de",
+        "is_fr": lang == "fr",
+        "is_ru": lang == "ru",
+        # What goes in "art": Russian has no articles, its nouns get their gender
+        "art_hint": "the gender of a noun: m, f or n (pl for a plural-only noun; no article); empty otherwise"
+        if tags
+        else "definite article if it is a noun, otherwise empty",
+    }
 
 
 def _clean(values: dict[str, Any], lang: str, type_: str) -> dict[str, Any]:

@@ -5,7 +5,7 @@ import { DeleteButton, Forms, Headword, TypeTag, Why } from '../components/commo
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { gloss, t, uiLang, UI_LANGS } from '../lib/i18n'
-import { LANGS, LEVELS, TYPE_LABEL, TYPE_TAG } from '../lib/lang'
+import { GENDER_NAME, LANGS, LEVELS, TYPE_LABEL, TYPE_TAG } from '../lib/lang'
 import type { EntryType, OptLevel, Word, WordInput } from '../lib/types'
 import { findSame } from '../lib/words'
 
@@ -212,9 +212,11 @@ export default function WordsTab({ goTo }: TabProps) {
           <div className="row">
             {isWord && (
               <select value={f.art} onChange={(e) => set('art', e.target.value)}>
-                <option value="">{t('— (no article)')}</option>
+                <option value="">{LANGS[lang].tags ? t('— (gender)') : t('— (no article)')}</option>
                 {Object.keys(LANGS[lang].arts).map((a) => (
-                  <option key={a}>{a}</option>
+                  <option key={a} value={a}>
+                    {LANGS[lang].tags ? `${a} · ${t(GENDER_NAME[a])}` : a}
+                  </option>
                 ))}
               </select>
             )}

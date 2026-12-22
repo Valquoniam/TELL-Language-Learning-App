@@ -6,7 +6,7 @@ from typing import Literal
 UiLang = Literal["en", "fr", "de", "it"]
 UI_LANGS: tuple[str, ...] = ("en", "fr", "de", "it")
 
-LangCode = Literal["de", "es", "it", "pt", "sv", "nl", "fr"]
+LangCode = Literal["de", "es", "it", "pt", "sv", "nl", "fr", "ru"]
 Level = Literal["A1", "A2", "B1", "B2", "C1"]
 EntryType = Literal["word", "verb", "adj", "idiom", "pattern"]
 
@@ -28,6 +28,15 @@ LANGS: dict[str, dict] = {
     "sv": {"label": "Svenska", "name": "Swedish", "tts": "sv-SE", "arts": {"en": "", "ett": "n"}},
     "nl": {"label": "Nederlands", "name": "Dutch", "tts": "nl-NL", "arts": {"de": "", "het": "n"}},
     "fr": {"label": "Français", "name": "French", "tts": "fr-FR", "arts": {"le": "m", "la": "f", "l’": ""}},
+    # Russian has no articles: a noun's "article" is its gender, m, f or n (pl: plural only, like деньги), shown as a
+    # small tag after the word
+    "ru": {
+        "label": "Русский",
+        "name": "Russian",
+        "tts": "ru-RU",
+        "arts": {"m": "m", "f": "f", "n": "n", "pl": ""},
+        "tags": True,
+    },
 }
 
 
@@ -56,6 +65,13 @@ VERB_TENSES: dict[str, list[str]] = {
         "Voorwaardelijke wijs",
         "Gebiedende wijs",
     ],
+    "ru": [
+        "Настоящее время",
+        "Прошедшее время",
+        "Будущее время",
+        "Повелительное наклонение",
+        "Сослагательное наклонение",
+    ],
 }
 
 
@@ -63,9 +79,16 @@ def lang_name(lang: str) -> str:
     return LANGS[lang]["name"]
 
 
+# How models write a Russian noun's gender: "masculine", "m.", "м", "мужской", "plural"…
+_GENDER = {"m": "m", "f": "f", "n": "n", "м": "m", "ж": "f", "с": "n", "ср": "n", "pl": "pl", "мн": "pl"}
+
+
 def clean_article(lang: str, art: object) -> str:
-    """Keep the article only if it is one of the language's definite articles."""
+    """Keep the article only if it is one of the language's definite articles (Russian: the gender, m, f or n)."""
     a = str(art or "").strip().replace("'", "’")
+    if LANGS[lang].get("tags") and a:
+        low = a.lower().rstrip(".")
+        return _GENDER.get(low) or _GENDER.get(low[:2]) or _GENDER.get(low[:1], "")
     return a if a in LANGS[lang]["arts"] else ""
 
 
@@ -74,6 +97,8 @@ def split_article(lang: str, word: str) -> tuple[str, str]:
 
     Only a single noun after the article: "der Groschen fällt" is an idiom and stays whole."""
     w = word.strip().replace("'", "’")
+    if LANGS[lang].get("tags"):  # no articles to split off
+        return "", w
     for a in LANGS[lang]["arts"]:
         if a.endswith("’") and w.lower().startswith(a) and " " not in w[len(a) :] and len(w) > len(a):
             return a, w[len(a) :]
