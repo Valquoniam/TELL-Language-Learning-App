@@ -1,4 +1,5 @@
-"""Starter vocabulary per CEFR level (German only for now): about 800 entries from A1 to B2, plus some C1.
+"""Starter vocabulary per CEFR level: about 1,600 German entries (A1 to C1) here, about 200 per other language in
+seed_world.py.
 
 More blocks in the same format live in seed_more.py.
 

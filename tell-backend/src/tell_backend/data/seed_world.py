@@ -1,8 +1,11 @@
-"""Starter lists for Spanish, Italian, Portuguese (European) and Swedish: the everyday core, A1–B1.
+"""Starter lists for Spanish, Italian, Portuguese (European), Swedish and Dutch: the everyday core here, the rest up
+to C1 in seed_world_more.py (about 200 entries per language).
 
 One entry per line: level|kind|article|word|plural|English|French|example sentence ("-" = empty).
 kind: n = noun, v = verb (infinitive), a = adjective, i = idiom, p = construction. Verb tables and other forms come
 from the AI when a card is opened (only German has rule-based forms)."""
+
+from . import seed_world_more as more
 
 ES = """
 A1|n|la|casa|casas|house|maison|-
@@ -532,13 +535,19 @@ A2|p||har just + supinum||to have just done|venir de + infinitif|Jag har just ko
 """
 
 _KINDS = {"n": "word", "v": "verb", "a": "adj", "i": "idiom", "p": "pattern"}
-LISTS = {"es": ES, "it": IT, "pt": PT, "sv": SV}
+LISTS = {
+    "es": ES + more.ES,
+    "it": IT + more.IT,
+    "pt": PT + more.PT,
+    "sv": SV + more.SV,
+    "nl": more.NL,
+}
 
 
 def entries(lang: str) -> list[dict]:
     """The starter entries of one language, in the app's entry format."""
     out = []
-    for line in LISTS[lang].strip().splitlines():
+    for line in filter(str.strip, LISTS[lang].splitlines()):
         lvl, kind, art, word, plural, en, fr, sent = (x.strip() for x in line.split("|"))
         out.append(
             {

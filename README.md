@@ -11,6 +11,10 @@ Port of the *Wortschatz* single-file prototype to a **Python backend** (FastAPI 
 | [`bruno/`](bruno/) | Every API call as a Bruno collection + automatic runner | npm · Bruno CLI | [README](bruno/README.md) |
 | [`Makefile`](Makefile) | One entry point for every command below | make | `make help` |
 
+**Other languages:** Spanish, Italian, Portuguese (European), Swedish and Dutch each come with about 200 starter
+entries from A1 to C1 (nouns with article and plural, verbs, adjectives, idioms and constructions), for every user,
+also in **Levels**.
+
 **German content built in:** about 1,600 starter entries from A1 to C1, the vocabulary of everyday life (720 nouns
 with article and plural, 420 verbs, 250 adjectives, 90 small words such as heute, mit, warum, 65 idioms and 65 phrases
 and sentence constructions), one click away in **Levels → Add every level**. Their verbs come with eight tenses

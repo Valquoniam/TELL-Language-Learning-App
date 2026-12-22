@@ -53,7 +53,7 @@ def _starters_json(lang: str) -> tuple[bytes, str]:
 
 @router.get("/starters")
 def list_starters(request: Request, lang: LangCode = "de"):
-    """The built-in starter list (German only so far). It only changes with a new version of the app, so the browser
+    """The built-in starter list of a language (from A1 to C1). It only changes with a new version of the app, so the browser
     keeps it a day and then just checks it is still the same (ETag → 304, no body)."""
     body, etag = _starters_json(lang)
     headers = {"ETag": etag, "Cache-Control": "public, max-age=86400"}
