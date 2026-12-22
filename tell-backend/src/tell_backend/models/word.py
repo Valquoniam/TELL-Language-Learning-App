@@ -15,6 +15,8 @@ class WordBase(SQLModel):
     plural: str = Field(default="", max_length=200)
     en: str = Field(default="", max_length=500)
     fr: str = Field(default="", max_length=500)
+    de: str = Field(default="", max_length=500)  # German and Italian translations, for learners who speak those
+    it: str = Field(default="", max_length=500)
     note: str = Field(default="", max_length=1000)
     # How the parts build the meaning: "ab (off, away) + holen (to fetch) → to pick up"
     why: str = Field(default="", max_length=1000)

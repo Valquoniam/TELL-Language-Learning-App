@@ -11,6 +11,7 @@ export const LANGS: Record<Lang, { label: string; name: string; tts: string; art
   // Swedish: en (common gender) / ett (neuter); the definite article is a suffix (hunden)
   sv: { label: 'Svenska', name: 'Swedish', tts: 'sv-SE', arts: { en: '', ett: 'n' } },
   nl: { label: 'Nederlands', name: 'Dutch', tts: 'nl-NL', arts: { de: '', het: 'n' } },
+  fr: { label: 'Français', name: 'French', tts: 'fr-FR', arts: { le: 'm', la: 'f', 'l’': '' } },
 }
 
 export const TYPE_LABEL: Record<EntryType, string> = {

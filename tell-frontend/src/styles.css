@@ -157,6 +157,20 @@ header select {
   font-weight: 700;
   padding: 6px 34px 6px 12px;
 }
+/* The app's own language: smaller than the language being learned, with a globe */
+header .ui-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mu);
+  flex-shrink: 0;
+}
+header .ui-lang select {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 24px 4px 8px;
+}
 header .count {
   font-weight: 600;
   white-space: nowrap;
@@ -1616,4 +1630,18 @@ header .streak.lit,
   justify-content: space-between;
   gap: 8px;
   margin-top: 4px;
+}
+
+/* Small phones: room for the two language pickers, the streak and the buttons in one header line */
+@media (max-width: 480px) {
+  header {
+    gap: 6px;
+  }
+  header .ui-lang svg {
+    display: none;
+  }
+  header > select {
+    font-size: 1.1rem;
+    padding-right: 28px;
+  }
 }

@@ -519,3 +519,209 @@ C1|a||grondig|-|thorough|approfondi|-
 C1|i||om de hete brij heen draaien|-|to beat about the bush|tourner autour du pot|Draai er niet omheen!
 C1|p||tenzij|-|unless|à moins que|Ik kom, tenzij het regent.
 """
+
+# French, for learners who speak English, German or Italian: the French column stays empty (German and Italian
+# translations are in data/translations/fr.py).
+FR = """
+A1|n|la|maison|maisons|house|-|-
+A1|n|le|chien|chiens|dog|-|-
+A1|n|le|chat|chats|cat|-|-
+A1|n|le|livre|livres|book|-|-
+A1|n|la|table|tables|table|-|-
+A1|n|la|chaise|chaises|chair|-|-
+A1|n|la|voiture|voitures|car|-|-
+A1|n|la|ville|villes|city, town|-|-
+A1|n|la|rue|rues|street|-|-
+A1|n|le|magasin|magasins|shop|-|-
+A1|n|le|travail|travaux|work, job|-|-
+A1|n|l’|école|écoles|school|-|-
+A1|n|l’|ami|amis|friend|-|-
+A1|n|la|famille|familles|family|-|-
+A1|n|la|mère|mères|mother|-|-
+A1|n|le|père|pères|father|-|-
+A1|n|le|frère|frères|brother|-|-
+A1|n|la|sœur|sœurs|sister|-|-
+A1|n|l’|enfant|enfants|child|-|-
+A1|n|le|jour|jours|day|-|-
+A1|n|la|nuit|nuits|night|-|-
+A1|n|le|matin|matins|morning|-|-
+A1|n|la|semaine|semaines|week|-|-
+A1|n|le|mois|mois|month|-|-
+A1|n|l’|année|années|year|-|-
+A1|n|l’|heure|heures|hour; time (o’clock)|-|-
+A1|n|l’|eau|eaux|water|-|-
+A1|n|le|pain|pains|bread|-|-
+A1|n|le|lait|-|milk|-|-
+A1|n|le|café|cafés|coffee; café|-|-
+A1|n|la|bière|bières|beer|-|-
+A1|n|le|vin|vins|wine|-|-
+A1|n|la|pomme|pommes|apple|-|-
+A1|n|l’|argent|-|money; silver|-|-
+A1|n|la|fenêtre|fenêtres|window|-|-
+A1|n|la|porte|portes|door|-|-
+A1|n|le|lit|lits|bed|-|-
+A1|n|la|cuisine|cuisines|kitchen; cooking|-|-
+A1|n|la|chambre|chambres|bedroom|-|-
+A1|n|le|train|trains|train|-|-
+A1|n|le|vélo|vélos|bicycle|-|-
+A1|n|le|pays|pays|country|-|-
+A1|n|la|langue|langues|language; tongue|-|-
+A1|n|la|question|questions|question|-|-
+A1|n|la|main|mains|hand|-|-
+A1|n|la|tête|têtes|head|-|-
+A1|v||être|-|to be|-|Je suis fatigué.
+A1|v||avoir|-|to have|-|J’ai un frère.
+A1|v||faire|-|to do, to make|-|Qu’est-ce que tu fais ?
+A1|v||aller|-|to go|-|On va à la plage.
+A1|v||venir|-|to come|-|Je viens de Berlin.
+A1|v||pouvoir|-|can, to be able to|-|Tu peux m’aider ?
+A1|v||vouloir|-|to want|-|Je voudrais un café.
+A1|v||savoir|-|to know (a fact)|-|Je ne sais pas.
+A1|v||dire|-|to say|-|Qu’est-ce qu’il dit ?
+A1|v||parler|-|to speak|-|Vous parlez anglais ?
+A1|v||manger|-|to eat|-|On mange à midi.
+A1|v||boire|-|to drink|-|Tu veux boire quelque chose ?
+A1|v||habiter|-|to live (somewhere)|-|J’habite à Lyon.
+A1|v||travailler|-|to work|-|Elle travaille dans un magasin.
+A1|v||apprendre|-|to learn|-|J’apprends le français.
+A1|v||acheter|-|to buy|-|J’achète du pain.
+A1|v||s’appeler|-|to be called|-|Comment tu t’appelles ?
+A1|v||lire|-|to read|-|Je lis un livre.
+A1|v||écrire|-|to write|-|Écris ton nom ici.
+A1|v||voir|-|to see|-|On se voit demain !
+A1|v||prendre|-|to take|-|Je prends le train.
+A1|v||dormir|-|to sleep|-|Le bébé dort.
+A1|v||comprendre|-|to understand|-|Je ne comprends pas.
+A1|v||payer|-|to pay|-|Je peux payer par carte ?
+A1|v||aimer|-|to like, to love|-|J’aime la musique.
+A1|a||grand|-|big, tall|-|-
+A1|a||petit|-|small|-|-
+A1|a||bon|-|good|-|-
+A1|a||mauvais|-|bad|-|-
+A1|a||nouveau|-|new|-|-
+A1|a||vieux|-|old|-|-
+A1|a||cher|-|expensive; dear|-|-
+A1|a||facile|-|easy|-|-
+A1|a||difficile|-|difficult|-|-
+A1|a||beau|-|beautiful, handsome|-|-
+A1|a||fatigué|-|tired|-|-
+A1|a||content|-|happy, pleased|-|-
+A1|a||chaud|-|hot, warm|-|-
+A1|a||froid|-|cold|-|-
+A1|a||rapide|-|fast|-|-
+A2|n|la|gare|gares|(train) station|-|-
+A2|n|l’|aéroport|aéroports|airport|-|-
+A2|n|le|quartier|quartiers|neighbourhood|-|-
+A2|n|la|santé|-|health|-|-
+A2|n|le|rendez-vous|rendez-vous|appointment, date|-|-
+A2|n|le|temps libre|-|free time|-|-
+A2|n|le|temps|-|weather; time|-|-
+A2|n|le|voyage|voyages|trip, journey|-|-
+A2|n|la|montagne|montagnes|mountain|-|-
+A2|n|la|plage|plages|beach|-|-
+A2|n|la|mer|mers|sea|-|-
+A2|n|la|réponse|réponses|answer|-|-
+A2|n|le|problème|problèmes|problem|-|-
+A2|n|l’|œil|yeux|eye|-|-
+A2|n|le|cœur|cœurs|heart|-|-
+A2|n|le|médecin|médecins|doctor|-|-
+A2|n|l’|hôpital|hôpitaux|hospital|-|-
+A2|n|l’|addition|additions|bill (restaurant)|-|-
+A2|n|le|billet|billets|ticket; banknote|-|-
+A2|n|la|clé|clés|key|-|-
+A2|n|la|chaussure|chaussures|shoe|-|-
+A2|n|le|cadeau|cadeaux|present|-|-
+A2|n|le|prix|prix|price; prize|-|-
+A2|n|le|journal|journaux|newspaper; diary|-|-
+A2|v||louer|-|to rent|-|On loue un appartement à Nice.
+A2|v||oublier|-|to forget|-|J’ai oublié mes clés.
+A2|v||changer|-|to change|-|Il faut changer de train à Lyon.
+A2|v||chercher|-|to look for|-|Je cherche la gare.
+A2|v||trouver|-|to find|-|Je ne trouve pas mon téléphone.
+A2|v||penser|-|to think|-|Je pense que oui.
+A2|v||aider|-|to help|-|Je peux vous aider ?
+A2|v||attendre|-|to wait (for)|-|Attends-moi !
+A2|v||ouvrir|-|to open|-|Le magasin ouvre à neuf heures.
+A2|v||fermer|-|to close|-|Ferme la fenêtre, s’il te plaît.
+A2|v||commencer|-|to begin|-|Le film commence à huit heures.
+A2|v||connaître|-|to know (a person, a place)|-|Tu connais Marie ?
+A2|v||sortir|-|to go out|-|On sort ce soir ?
+A2|a||occupé|-|busy, taken|-|Je suis très occupé aujourd’hui.
+A2|a||calme|-|calm, quiet|-|C’est un quartier calme.
+A2|a||lent|-|slow|-|-
+A2|a||plein|-|full|-|-
+A2|a||vide|-|empty|-|-
+A2|a||moche|-|ugly (informal)|-|-
+A2|a||sympa|-|nice, friendly (informal)|-|Ton frère est sympa.
+A2|a||triste|-|sad|-|-
+A2|a||malade|-|ill, sick|-|-
+A2|p||aller + infinitif|-|going to (near future)|-|Je vais partir demain.
+A2|p||il faut + infinitif|-|one must, it is necessary to|-|Il faut partir maintenant.
+A2|p||venir de + infinitif|-|to have just done|-|Je viens d’arriver.
+A2|i||ça ne fait rien|-|it doesn’t matter|-|Tu as oublié ? Ça ne fait rien.
+B1|n|l’|avantage|avantages|advantage|-|-
+B1|n|l’|inconvénient|inconvénients|drawback|-|-
+B1|n|l’|environnement|-|environment|-|-
+B1|n|l’|entreprise|entreprises|company|-|-
+B1|n|le|salaire|salaires|salary|-|-
+B1|n|l’|entretien|entretiens|(job) interview; upkeep|-|-
+B1|n|l’|habitude|habitudes|habit|-|-
+B1|n|le|souvenir|souvenirs|memory; souvenir|-|-
+B1|n|la|plainte|plaintes|complaint|-|-
+B1|n|la|réussite|réussites|success|-|-
+B1|n|le|but|buts|goal, aim|-|-
+B1|n|le|choix|choix|choice|-|-
+B1|v||réussir|-|to succeed; to pass (an exam)|-|J’ai réussi mon examen.
+B1|v||développer|-|to develop|-|Ils développent une application.
+B1|v||améliorer|-|to improve|-|Je veux améliorer mon français.
+B1|v||choisir|-|to choose|-|Tu as choisi ?
+B1|v||proposer|-|to suggest, to offer|-|Je propose qu’on parte tôt.
+B1|v||se rendre compte|-|to realize|-|Je ne me suis pas rendu compte de l’heure.
+B1|v||se plaindre|-|to complain|-|Il se plaint toujours du temps.
+B1|v||manquer|-|to miss; to be lacking|-|Tu me manques.
+B1|v||profiter de|-|to make the most of|-|Profite du soleil !
+B1|v||décider|-|to decide|-|On a décidé de rester.
+B1|a||disponible|-|available|-|-
+B1|a||gentil|-|kind, nice|-|C’est très gentil.
+B1|a||fier|-|proud|-|Je suis fier de toi.
+B1|a||sûr|-|sure; safe|-|Tu es sûr ?
+B1|a||actuel|-|current (not actual)|-|-
+B1|a||drôle|-|funny|-|-
+B1|a||génial|-|great, brilliant|-|C’était génial !
+B1|i||avoir le cafard|-|to feel down|-|J’ai le cafard depuis lundi.
+B1|i||poser un lapin|-|to stand someone up|-|Il m’a posé un lapin hier soir.
+B1|i||coûter les yeux de la tête|-|to cost an arm and a leg|-|Cette voiture coûte les yeux de la tête.
+B1|i||avoir la flemme|-|can’t be bothered|-|J’ai la flemme de sortir.
+B1|p||être en train de + infinitif|-|to be (doing)|-|Je suis en train de cuisiner.
+B1|p||arrêter de + infinitif|-|to stop doing|-|J’ai arrêté de fumer.
+B2|n|le|développement|développements|development|-|-
+B2|n|la|recherche|recherches|research; search|-|-
+B2|n|l’|inégalité|inégalités|inequality|-|-
+B2|n|l’|engagement|engagements|commitment|-|-
+B2|n|le|défi|défis|challenge|-|-
+B2|n|la|grève|grèves|strike|-|-
+B2|n|l’|impôt|impôts|tax|-|-
+B2|v||atteindre|-|to reach, to achieve|-|Nous avons atteint notre objectif.
+B2|v||souligner|-|to underline, to stress|-|Je voudrais souligner un point.
+B2|v||favoriser|-|to promote, to favour|-|-
+B2|v||s’attaquer à|-|to tackle|-|Il faut s’attaquer au problème.
+B2|v||tenir compte de|-|to take into account|-|Il faut tenir compte des coûts.
+B2|v||mener à bien|-|to carry out|-|-
+B2|a||indispensable|-|essential|-|-
+B2|a||durable|-|sustainable; lasting|-|-
+B2|a||insuffisant|-|insufficient|-|-
+B2|a||controversé|-|controversial|-|-
+B2|i||faire d’une pierre deux coups|-|to kill two birds with one stone|-|Comme ça, on fait d’une pierre deux coups.
+B2|i||en avoir marre|-|to be fed up|-|J’en ai marre de ce bruit !
+B2|p||avoir beau + infinitif|-|however much one …|-|J’ai beau chercher, je ne trouve pas.
+C1|n|la|nuance|nuances|nuance|-|-
+C1|n|l’|approche|approches|approach|-|-
+C1|n|le|fossé|fossés|gap; ditch|-|-
+C1|v||entraîner|-|to entail; to train|-|Ce projet entraîne des risques.
+C1|v||entrevoir|-|to glimpse|-|On entrevoit une solution.
+C1|v||exercer|-|to practise (a profession), to exert|-|Elle exerce le métier d’avocate.
+C1|a||incontournable|-|unmissable, unavoidable|-|-
+C1|a||approfondi|-|thorough, in-depth|-|-
+C1|i||tourner autour du pot|-|to beat about the bush|-|Arrête de tourner autour du pot !
+C1|p||à moins que + subjonctif|-|unless|-|J’irai, à moins qu’il ne pleuve.
+"""

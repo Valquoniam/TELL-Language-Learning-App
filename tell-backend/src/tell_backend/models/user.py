@@ -15,6 +15,9 @@ class User(SQLModel, table=True):
     name: str = Field(default="", max_length=200)
     picture: str = Field(default="", max_length=1000)
     created_at: int = Field(default_factory=now_ms, sa_type=BigInteger)
+    # The user's own language (en, fr, de, it): the app's menus and the translation shown on cards. "" = not chosen
+    # yet (the app takes the browser's language, or Google's, then saves it).
+    ui_lang: str = Field(default="", max_length=5)
     # AI chosen in Settings: provider id from llm/providers.py and model name. "" = the server defaults.
     ai_provider: str = Field(default="", max_length=20)
     ai_model: str = Field(default="", max_length=100)

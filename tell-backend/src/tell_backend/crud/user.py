@@ -68,3 +68,11 @@ def set_ai_secrets(session: Session, user: User, encrypted: str) -> User:
     session.commit()
     session.refresh(user)
     return user
+
+
+def set_ui_lang(session: Session, user: User, lang: str) -> User:
+    user.ui_lang = lang
+    session.add(user)
+    session.commit()
+    session.refresh(user)
+    return user

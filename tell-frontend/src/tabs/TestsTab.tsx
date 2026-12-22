@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { TabProps } from '../App'
 import { api, errMsg } from '../lib/api'
 import { useApp } from '../lib/context'
+import { pick, t } from '../lib/i18n'
 import { LEVELS } from '../lib/lang'
 import type { ExamMark, ExamModule, ExamPart, ExamSpec, ExamWriting, Level } from '../lib/types'
 
@@ -46,7 +47,7 @@ function Clock({ left }: { left: number }) {
   return (
     <span className={'clock' + (left < 300 ? ' low' : '')}>
       <Hourglass className="i" />
-      {left > 0 ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : 'Time’s up'}
+      {left > 0 ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : t('Time’s up')}
     </span>
   )
 }
@@ -84,8 +85,8 @@ function ExamRunner({
   // The clock only runs while a part is on screen (paused while the AI prepares or marks it).
   useEffect(() => {
     if (!running) return
-    const t = setInterval(() => setLeft((s) => s - 1), 1000)
-    return () => clearInterval(t)
+    const timer = setInterval(() => setLeft((s) => s - 1), 1000)
+    return () => clearInterval(timer)
   }, [running])
 
   useEffect(() => stopSpeech, [])
@@ -148,7 +149,7 @@ function ExamRunner({
 
   const submitWriting = async () => {
     const d = data as ExamWriting
-    if (!texts.some((t) => t?.trim())) return toast('Write your texts first')
+    if (!texts.some((x) => x?.trim())) return toast(t('Write your texts first'))
     setMarking(true)
     try {
       const mark = await api.exams.mark(
@@ -167,27 +168,28 @@ function ExamRunner({
     if (err)
       return (
         <>
-          <p className="mu">Couldn’t create this part: {err}</p>
+          <p className="mu">{t('Couldn’t create this part: {err}', { err })}</p>
           <button
             onClick={() => {
               setErr('')
               setAttempt((a) => a + 1)
             }}
           >
-            Try again
+            {t('Try again')}
           </button>
         </>
       )
-    if (!data) return <p className="mu">Preparing the tasks… this can take up to a minute. The timer is paused.</p>
+    if (!data)
+      return <p className="mu">{t('Preparing the tasks… this can take up to a minute. The timer is paused.')}</p>
 
     if ('tasks' in data)
       return (
         <div className="narrow">
-          {data.tasks.map((t, k) => {
+          {data.tasks.map((task, k) => {
             const v = texts[k] ?? ''
             return (
               <div className="box" key={k}>
-                <div className="tx">{t}</div>
+                <div className="tx">{task}</div>
                 <textarea
                   rows={7}
                   value={v}
@@ -200,12 +202,12 @@ function ExamRunner({
                     })
                   }
                 />
-                <div className="mu">{v.split(/\s+/).filter(Boolean).length} words</div>
+                <div className="mu">{t('{n} words', { n: v.split(/\s+/).filter(Boolean).length })}</div>
               </div>
             )
           })}
           <button className="wide" onClick={submitWriting} disabled={marking}>
-            {marking ? 'Marking…' : 'Submit for marking'}
+            {t(marking ? 'Marking…' : 'Submit for marking')}
           </button>
         </div>
       )
@@ -223,16 +225,16 @@ function ExamRunner({
                 <button
                   disabled={!plays}
                   onClick={() => {
-                    if (!window.speechSynthesis) return toast('No audio on this device')
+                    if (!window.speechSynthesis) return toast(t('No audio on this device'))
                     setPlays((p) => p - 1)
                     say(data.text, spec.speechRate[level])
                   }}
                 >
                   <Play className="i" />
-                  Play ({plays} left)
+                  {t('Play ({n} left)', { n: plays })}
                 </button>{' '}
                 <button className="g" onClick={() => setShowText(true)}>
-                  No sound? Show text
+                  {t('No sound? Show text')}
                 </button>
               </>
             )}
@@ -265,7 +267,7 @@ function ExamRunner({
             </div>
           ))}
           <button className="wide" onClick={nextPart}>
-            {last ? 'Finish' : 'Next part'}
+            {t(last ? 'Finish' : 'Next part')}
           </button>
         </div>
       </div>
@@ -278,11 +280,11 @@ function ExamRunner({
         <div>
           <b>
             {level} {module}
-            {!writing && ` · part ${i + 1}/${parts.length}`}
+            {!writing && ` · ${t('part {i}/{n}', { i: i + 1, n: parts.length })}`}
           </b>
           {data && 'questions' in data && (
             <div className="mu">
-              {choice.filter((c) => c !== undefined).length}/{data.questions.length} answered
+              {t('{k}/{n} answered', { k: choice.filter((c) => c !== undefined).length, n: data.questions.length })}
             </div>
           )}
         </div>
@@ -294,7 +296,7 @@ function ExamRunner({
             onQuit()
           }}
         >
-          Quit
+          {t('Quit')}
         </button>
       </div>
       {body()}
@@ -307,9 +309,9 @@ function ResultView({ r, passMark, onBack }: { r: Result; passMark: number; onBa
     <div className="narrow">
       <div className="box">
         <div className="score">{r.pc}%</div>
-        <b>{r.pc >= passMark ? 'Passed' : `Not yet (${passMark}% needed)`}</b>
+        <b>{r.pc >= passMark ? t('Passed') : t('Not yet ({n}% needed)', { n: passMark })}</b>
         <div className="mu">
-          {r.level} {r.module}, {r.kind === 'quiz' ? `${r.ok} of ${r.n} correct` : 'estimated mark'}
+          {r.level} {r.module}, {r.kind === 'quiz' ? t('{k} of {n} correct', { k: r.ok, n: r.n }) : t('estimated mark')}
         </div>
       </div>
       {r.kind === 'quiz'
@@ -317,7 +319,7 @@ function ResultView({ r, passMark, onBack }: { r: Result; passMark: number; onBa
             <div key={i}>
               <details className="box">
                 <summary>
-                  Part {i + 1}: {r.module === 'Hören' ? 'transcript' : 'text'}
+                  {t('Part {n}:', { n: i + 1 })} {t(r.module === 'Hören' ? 'transcript' : 'text')}
                 </summary>
                 <div className="tx">{p.data.text}</div>
               </details>
@@ -327,33 +329,34 @@ function ResultView({ r, passMark, onBack }: { r: Result; passMark: number; onBa
                 return (
                   <div className="box" key={k}>
                     {right ? (
-                      <Check className="i ok-ic" aria-label="Right" />
+                      <Check className="i ok-ic" aria-label={t('Right')} />
                     ) : (
-                      <X className="i bad-ic" aria-label="Wrong" />
+                      <X className="i bad-ic" aria-label={t('Wrong')} />
                     )}
                     <b>{q.q}</b>
-                    {!right && <div>Your answer: {a < 0 ? 'none' : q.options[a]}</div>}
-                    <div>Correct: {q.options[q.answer]}</div>
+                    {!right && (
+                      <div>
+                        {t('Your answer:')} {a < 0 ? t('none') : q.options[a]}
+                      </div>
+                    )}
+                    <div>
+                      {t('Correct:')} {q.options[q.answer]}
+                    </div>
                     <div className="mu">{q.why}</div>
                   </div>
                 )
               })}
             </div>
           ))
-        : r.mark.tasks.map((t, k) => (
+        : r.mark.tasks.map((task, k) => (
             <div className="box" key={k}>
-              <b>Task {k + 1}</b>
-              <p className="tx">{t.corrected}</p>
-              <p>
-                <span className="lc">EN</span> {t.en}
-              </p>
-              <p>
-                <span className="lc">FR</span> {t.fr}
-              </p>
+              <b>{t('Task {n}', { n: k + 1 })}</b>
+              <p className="tx">{task.corrected}</p>
+              <p>{pick(task.en, task.fr)}</p>
             </div>
           ))}
       <button className="wide" onClick={onBack}>
-        Back to tests
+        {t('Back to tests')}
       </button>
     </div>
   )
@@ -381,8 +384,8 @@ export default function TestsTab(_props: TabProps) {
   }, [toast, loadScores])
 
   if (lang !== 'de')
-    return <p className="mu">Exam tests are available for German only so far. Switch the language at the top.</p>
-  if (!spec) return <p className="mu">Loading…</p>
+    return <p className="mu">{t('Exam tests are available for German only so far. Switch the language at the top.')}</p>
+  if (!spec) return <p className="mu">{t('Loading…')}</p>
 
   if (running)
     return (
@@ -408,7 +411,7 @@ export default function TestsTab(_props: TabProps) {
   return (
     <div className="narrow">
       <div className="box">
-        <b>Mock exam</b>
+        <b>{t('Mock exam')}</b>
         <div className="row">
           <select value={setup.level} onChange={(e) => setSetup((s) => ({ ...s, level: e.target.value as Level }))}>
             {LEVELS.map((l) => (
@@ -421,22 +424,25 @@ export default function TestsTab(_props: TabProps) {
           >
             {MODULES.map((m) => (
               <option key={m.id} value={m.id}>
-                {m.label}
+                {t(m.label)}
               </option>
             ))}
           </select>
         </div>
         <p className="mu">
-          {minutes} min, {parts.length} parts{setup.module === 'Schreiben' ? '' : `, ${questions} questions`}. Pass mark{' '}
-          {spec.passMark}%.{myBest != null && ` Your best: ${myBest}%.`}
+          {t('{m} min, {n} parts', { m: minutes, n: parts.length })}
+          {setup.module === 'Schreiben' ? '' : ', ' + t('{n} questions', { n: questions })}.{' '}
+          {t('Pass mark {n}%.', { n: spec.passMark })}
+          {myBest != null && ' ' + t('Your best: {n}%.', { n: myBest })}
         </p>
         <button className="wide" onClick={() => setRunning(true)}>
-          Start
+          {t('Start')}
         </button>
       </div>
       <p className="mu">
-        Modelled on the Goethe-Zertifikat, with new AI-written tasks each time, so treat scores as estimates. Speaking
-        isn’t included.
+        {t(
+          'Modelled on the Goethe-Zertifikat, with new AI-written tasks each time, so treat scores as estimates. Speaking isn’t included.',
+        )}
       </p>
     </div>
   )

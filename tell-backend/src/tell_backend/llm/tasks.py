@@ -13,7 +13,7 @@ from typing import Any
 
 from langchain_core.prompts import PromptTemplate
 
-from ..data.languages import ENTRY_TYPES, LEVELS, clean_article
+from ..data.languages import ENTRY_TYPES, LEVELS, clean_article, split_article
 from ..services import known_de
 from ..services.nouns_de import guess_noun
 from . import prompts as P
@@ -119,10 +119,17 @@ def entry(r: Any, lang: str) -> dict:
         sents = [example(s(r.get("sentence")))] if example(s(r.get("sentence"))) else []
     type_ = r.get("type") if r.get("type") in ENTRY_TYPES else "word"
     art = clean_article(lang, r.get("art"))
+    word = s(r["word"])
+    # Models sometimes put the article in the word too ("der Horizont" with art "der"): keep it once.
+    if type_ == "word" and (split := split_article(lang, word))[0] and art in ("", split[0]):
+        art, word = split
+    r = {**r, "word": word}
     # Models sometimes call any word "word": an infinitive is a verb, whatever the reply said.
     if lang == "de" and type_ == "word" and looks_like_de_verb(s(r["word"]), art):
         type_ = "verb"
     plural = s(r.get("plural")) if type_ == "word" else ""
+    if plural and (p_art := split_article(lang, plural))[0]:
+        plural = p_art[1]  # "die Horizonte" → "Horizonte"
     if lang == "de":
         word = s(r["word"])
         if checked := known_de.known(word, any_case=False):  # a starter word: its checked type and article win

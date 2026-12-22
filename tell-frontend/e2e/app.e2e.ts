@@ -16,10 +16,9 @@ test('add, edit, review and delete a word', async ({ page }, info) => {
   // Add
   await t.getByPlaceholder(/Word \(e\.g\. Hund\)/).fill(word)
   await t.getByPlaceholder('English', { exact: true }).fill('test word')
-  await t.getByPlaceholder('Français', { exact: true }).fill('mot de test')
   await t.getByRole('button', { name: 'Save' }).click()
   const row = t.locator('.it', { hasText: word })
-  await expect(row).toContainText('test word / mot de test')
+  await expect(row).toContainText('test word')
 
   // Edit
   await row.getByRole('button', { name: 'Edit' }).click()
@@ -53,7 +52,7 @@ test('auto-fill an entry with the (fake) LLM', async ({ page }) => {
 test('translator: French is translated, German is corrected and scored', async ({ page }) => {
   await goTo(page, /Trad/)
   const t = tab(page)
-  const input = t.getByPlaceholder(/Français, English/)
+  const input = t.getByPlaceholder(/English, Deutsch/)
   const go = t.getByRole('button', { name: /Translate \/ Correct/ })
 
   await input.fill("Je suis très fatigué aujourd'hui.")

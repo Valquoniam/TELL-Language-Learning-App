@@ -29,7 +29,8 @@ class DuplicateWordError(Exception):
 
 def lang_vars(lang: str) -> dict[str, Any]:
     """Variables every prompt can use."""
-    return {"lang": lang, "N": lang_name(lang), "is_de": lang == "de"}
+    # The learner writes in French or English; someone learning French writes in English
+    return {"lang": lang, "N": lang_name(lang), "is_de": lang == "de", "is_fr": lang == "fr"}
 
 
 def _clean(values: dict[str, Any], lang: str, type_: str) -> dict[str, Any]:

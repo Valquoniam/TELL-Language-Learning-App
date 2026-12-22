@@ -292,7 +292,7 @@ def test_starters_are_cached_by_the_browser(client):
     assert client.get("/api/levels/starters?lang=de", headers={"If-None-Match": r.headers["etag"]}).status_code == 304
 
 
-@pytest.mark.parametrize("lang", ["es", "it", "pt", "sv", "nl"])
+@pytest.mark.parametrize("lang", ["es", "it", "pt", "sv", "nl", "fr"])
 def test_every_language_has_its_starter_list(client, lang):
     """Every language has about 200 starters from A1 to C1, with valid articles, served like German's."""
     from tell_backend.data.languages import LANGS
@@ -302,7 +302,7 @@ def test_every_language_has_its_starter_list(client, lang):
     assert {e["type"] for e in items} == {"word", "verb", "adj", "idiom", "pattern"}
     assert {e["lvl"] for e in items} == {"A1", "A2", "B1", "B2", "C1"}
     for e in items:
-        assert e["en"] and e["fr"], e
+        assert e["en"] and (e["fr"] or lang == "fr"), e
         if e["type"] == "word":
             assert e["art"] in LANGS[lang]["arts"], e  # every noun has its article (Italian l’ included)
         else:

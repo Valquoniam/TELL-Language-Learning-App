@@ -3,6 +3,8 @@ import { useState } from 'react'
 import type { TabProps } from '../App'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
+import { pick, t, uiLang, UI_LANGS } from '../lib/i18n'
+import { LANGS } from '../lib/lang'
 import type { StyledText, TranslateResult } from '../lib/types'
 
 function StyleCard({ title, v }: { title: string; v: StyledText | null }) {
@@ -17,6 +19,9 @@ function StyleCard({ title, v }: { title: string; v: StyledText | null }) {
 }
 
 /** Translate French/English into the target language, or correct and score a sentence written in it. */
+/** The user's language, by its English name (t() gives it in the app's language) */
+const NAME = { en: 'English', fr: 'French', de: 'German', it: 'Italian' } as const
+
 export default function TranslatorTab(_props: TabProps) {
   const { lang, toast } = useApp()
   const [text, setText] = useState('')
@@ -25,12 +30,12 @@ export default function TranslatorTab(_props: TabProps) {
   const [busy, run] = useAction()
 
   const go = () => {
-    const t = text.trim()
-    if (!t) return toast('Write a sentence first')
+    const sentence = text.trim()
+    if (!sentence) return toast(t('Write a sentence first'))
     setR(null)
     run(async () => {
-      setR(await api.ai.translate(lang, t))
-      setAsked(t)
+      setR(await api.ai.translate(lang, sentence))
+      setAsked(sentence)
     })
   }
 
@@ -40,24 +45,27 @@ export default function TranslatorTab(_props: TabProps) {
     <div className="split">
       <div className="split-a sticky">
         <div className="box">
-          <b>Translator</b>
+          <b>{t('Translator')}</b>
           <div className="mu">
-            Write in French or English to translate, or in the language you’re learning to get corrected and scored.
+            {t('Write in {mine} to translate, or in {lang} to get corrected and scored.', {
+              mine: [...new Set([NAME[uiLang()], 'English'])].map((n) => t(n)).join(t(' or ')),
+              lang: t(LANGS[lang].name),
+            })}
           </div>
           <textarea
             rows={4}
             value={text}
-            placeholder="Français, English, Deutsch…"
+            placeholder={[...new Set([UI_LANGS[uiLang()], 'English', LANGS[lang].label])].join(', ') + '…'}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) go()
             }}
           />
           <button className="wide" onClick={go} disabled={busy}>
-            {busy ? 'Working…' : 'Translate / Correct'}
+            {busy ? t('Working…') : t('Translate / Correct')}
           </button>
           <div className="mu desk" style={{ marginTop: 6 }}>
-            <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to send
+            <kbd>Ctrl</kbd> + <kbd>Enter</kbd> {t('to send')}
           </div>
         </div>
       </div>
@@ -65,7 +73,7 @@ export default function TranslatorTab(_props: TabProps) {
       <div className="split-b">
         {!r && (
           <div className="box placeholder desk">
-            {busy ? 'Working…' : 'Your translation or correction appears here.'}
+            {busy ? t('Working…') : t('Your translation or correction appears here.')}
           </div>
         )}
         {r && (
@@ -74,11 +82,11 @@ export default function TranslatorTab(_props: TabProps) {
               <div className="box">
                 <div className="row">
                   <div>
-                    <div className="mu">Naturalness</div>
+                    <div className="mu">{t('Naturalness')}</div>
                     <div className="score">{r.naturalness}/100</div>
                   </div>
                   <div>
-                    <div className="mu">Your sentence level</div>
+                    <div className="mu">{t('Your sentence level')}</div>
                     <div className="score">{r.level}</div>
                   </div>
                 </div>
@@ -86,20 +94,16 @@ export default function TranslatorTab(_props: TabProps) {
                 <p>
                   <b>
                     {same ? <Check className="i ok-ic" /> : <PenLine className="i" />}
-                    {same ? 'No mistakes' : 'Correction'}
+                    {same ? t('No mistakes') : t('Correction')}
                   </b>
                 </p>
                 {!same && <p className="big">{r.corrected}</p>}
                 <p>{r.fr}</p>
-                <p className="mu">
-                  <span className="lc">FR</span> {r.meaningFr}
-                  <br />
-                  <span className="lc">EN</span> {r.meaningEn}
-                </p>
+                <p className="mu">{pick(r.meaningEn, r.meaningFr, r.meaningMine)}</p>
               </div>
             )}
-            <StyleCard title="Written" v={r.written} />
-            <StyleCard title="Spoken" v={r.spoken} />
+            <StyleCard title={t('Written')} v={r.written} />
+            <StyleCard title={t('Spoken')} v={r.spoken} />
             {!r.target && r.fr && (
               <p className="mu">
                 <Lightbulb className="i" />

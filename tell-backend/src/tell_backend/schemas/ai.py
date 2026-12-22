@@ -4,6 +4,8 @@ from typing import Literal
 
 from sqlmodel import Field, SQLModel
 
+from tell_backend.data.languages import UiLang
+
 from .common import EntryType, LangCode, Level, OptLevel
 
 
@@ -43,14 +45,14 @@ class CheckSentenceIn(LangIn):
 
 
 class ExerciseIn(LangIn):
-    source: Literal["fr", "en"] = "fr"
+    source: UiLang = "fr"
     lvl: OptLevel = ""
     theme: str = Field(default="", max_length=100)
     history: list[str] = []
 
 
 class ExerciseCheckIn(LangIn):
-    source: Literal["fr", "en"] = "fr"
+    source: UiLang = "fr"
     lvl: OptLevel = ""
     src: str = Field(min_length=1, max_length=2000)
     reference: str = ""

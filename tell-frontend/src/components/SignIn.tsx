@@ -1,6 +1,7 @@
 import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google'
 import { useApp } from '../lib/context'
 import Logo from './Logo'
+import { t } from '../lib/i18n'
 
 /** Full-screen welcome with Google's official "Sign in with Google" button. */
 export default function SignIn({ clientId, error }: { clientId: string; error?: string }) {
@@ -16,8 +17,9 @@ export default function SignIn({ clientId, error }: { clientId: string; error?: 
         <h1>TELL</h1>
         <p className="tagline">The Educative Language Learner</p>
         <p className="mu">
-          Flashcards, corrections, translation practice, songs and mock exams. Sign in to keep your words in sync on all
-          your devices.
+          {t(
+            'Flashcards, corrections, translation practice, songs and mock exams. Sign in to keep your words in sync on all your devices.',
+          )}
         </p>
         <GoogleOAuthProvider clientId={clientId}>
           <div className="signin-button">

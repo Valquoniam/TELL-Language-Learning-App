@@ -15,8 +15,10 @@ Präteritum / Partizip II empty for regular (weak) verbs: services/conjugate_de.
 The same lines give DE_VERBS, so every starter verb is conjugated by rule, without a model.
 """
 
+from functools import cache
+
 from ..services.conjugate_de import VerbParts
-from . import seed_everyday, seed_more, seed_world
+from . import seed_everyday, seed_more, seed_world, translations
 
 _NOUNS = """A1|der|Hund|Hunde|dog|chien|Der Hund spielt im Garten.
 A1|die|Katze|Katzen|cat|chat|Die Katze schläft auf dem Sofa.
@@ -602,4 +604,10 @@ SEED: dict[str, list[dict]] = {"de": _STARTERS} | {lang: seed_world.entries(lang
 
 
 def starters(lang: str) -> list[dict]:
-    return SEED.get(lang, [])
+    """The starter entries of a language, with their German and Italian translations (data/translations)."""
+    return _with_translations(lang)
+
+
+@cache
+def _with_translations(lang: str) -> list[dict]:
+    return translations.add(lang, SEED.get(lang, []))

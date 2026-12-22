@@ -4,6 +4,7 @@ import type { TabProps } from '../App'
 import { DeleteButton, Forms, Headword, TypeTag, Why } from '../components/common'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
+import { gloss, t, uiLang } from '../lib/i18n'
 import { LANGS, LEVELS, TYPE_LABEL } from '../lib/lang'
 import type { EntryType, Level, Word, WordInput } from '../lib/types'
 import { family } from '../lib/words'
@@ -30,7 +31,8 @@ const STATUS_LABEL: Record<Exclude<Status, ''>, string> = {
 
 function matches(w: Word, f: Filters, now: number) {
   const needle = f.q.trim().toLowerCase()
-  if (needle && !`${w.art} ${w.word} ${w.plural} ${w.en} ${w.fr} ${w.note}`.toLowerCase().includes(needle)) return false
+  if (needle && !`${w.art} ${w.word} ${w.plural} ${w.en} ${gloss(w)} ${w.note}`.toLowerCase().includes(needle))
+    return false
   if (f.type && w.type !== f.type) return false
   if (f.lvl === 'none' ? w.lvl : f.lvl && w.lvl !== f.lvl) return false
   const box = w.box || 0
@@ -48,36 +50,36 @@ const SORTS: Record<Sort, (a: Word, b: Word) => number> = {
   strongest: (a, b) => b.box - a.box || a.word.localeCompare(b.word),
 }
 
-const SINGULAR: Record<EntryType | '', string> = {
-  '': 'entry',
-  word: 'word',
-  verb: 'verb',
-  adj: 'adjective',
-  idiom: 'idiom',
-  pattern: 'construction',
+const COUNT: Record<EntryType | '', [string, string]> = {
+  '': ['1 entry', '{n} entries'],
+  word: ['1 word', '{n} words'],
+  verb: ['1 verb', '{n} verbs'],
+  adj: ['1 adjective', '{n} adjectives'],
+  idiom: ['1 idiom', '{n} idioms'],
+  pattern: ['1 construction', '{n} constructions'],
 }
 
 /** "1 verb", "12 verbs", "3 entries" */
-function count(n: number, type: EntryType | '') {
-  if (n === 1) return `1 ${SINGULAR[type]}`
-  return `${n} ${type ? TYPE_LABEL[type].toLowerCase() : 'entries'}`
-}
-
-const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
+const count = (n: number, type: EntryType | '') => t(COUNT[type][n === 1 ? 0 : 1], { n })
 
 /** "due now", "due in 3 days"… */
 function dueText(due: number, now: number) {
-  if (!due || due <= now) return 'due now'
+  if (!due || due <= now) return t('due now')
+  const rtf = new Intl.RelativeTimeFormat(uiLang(), { numeric: 'auto' })
   const min = Math.round((due - now) / 60000)
-  if (min < 60) return 'due ' + rtf.format(min, 'minute')
-  if (min < 60 * 24) return 'due ' + rtf.format(Math.round(min / 60), 'hour')
-  return 'due ' + rtf.format(Math.round(min / 1440), 'day')
+  const when =
+    min < 60
+      ? rtf.format(min, 'minute')
+      : min < 60 * 24
+        ? rtf.format(Math.round(min / 60), 'hour')
+        : rtf.format(Math.round(min / 1440), 'day')
+  return t('due {when}', { when })
 }
 
 /** Learning progress: one leaf per Leitner box reached (0–5). */
 function Progress({ box }: { box: number }) {
   return (
-    <span className="progress" title={`Box ${box}/5`} aria-label={`Box ${box} of 5`}>
+    <span className="progress" title={t('Box {n}/5', { n: box })} aria-label={t('Box {n} of 5', { n: box })}>
       {[1, 2, 3, 4, 5].map((i) => (
         <i key={i} className={i <= box ? 'on' : ''} />
       ))}
@@ -97,7 +99,7 @@ function Chips<T extends string>({
   onChange: (v: T) => void
 }) {
   return (
-    <div className="chips" role="group" aria-label={label}>
+    <div className="chips" role="group" aria-label={t(label)}>
       {options.map(([v, text]) => (
         <button
           key={v || 'all'}
@@ -105,7 +107,7 @@ function Chips<T extends string>({
           aria-pressed={value === v}
           onClick={() => onChange(v)}
         >
-          {text}
+          {t(text)}
         </button>
       ))}
     </div>
@@ -118,20 +120,20 @@ function FormsEditor({ w, onDone }: { w: Word; onDone: () => void }) {
   const [busy, run] = useAction()
   const [pp, setPp] = useState(w.pp)
   const [aux, setAux] = useState(w.aux)
-  const [tables, setTables] = useState(() => (w.conj ?? []).map((t) => ({ name: t.name, text: t.forms.join('\n') })))
+  const [tables, setTables] = useState(() => (w.conj ?? []).map((g) => ({ name: g.name, text: g.forms.join('\n') })))
   const isVerb = w.type === 'verb'
 
   const save = () =>
     run(async () => {
       const conj = tables
-        .map((t) => ({
-          name: t.name,
-          forms: t.text
+        .map((g) => ({
+          name: g.name,
+          forms: g.text
             .split('\n')
             .map((x) => x.trim())
             .filter(Boolean),
         }))
-        .filter((t) => t.forms.length)
+        .filter((g) => g.forms.length)
       const body: Partial<WordInput> = {}
       if (isVerb && pp.trim() && pp.trim() !== w.pp) body.pp = pp.trim()
       if (isVerb && aux.trim() && aux.trim() !== w.aux) body.aux = aux.trim()
@@ -139,7 +141,7 @@ function FormsEditor({ w, onDone }: { w: Word; onDone: () => void }) {
       if (JSON.stringify(conj) !== JSON.stringify(w.conj ?? [])) body.conj = conj
       if (Object.keys(body).length) {
         upsert(await api.words.update(w.id, body))
-        toast('Forms saved')
+        toast(t('Forms saved'))
       }
       onDone()
     })
@@ -149,48 +151,49 @@ function FormsEditor({ w, onDone }: { w: Word; onDone: () => void }) {
       {isVerb && (
         <div className="row">
           <label className="fl">
-            <span>{lang === 'de' ? 'Partizip II' : 'Past participle'}</span>
+            <span>{lang === 'de' ? 'Partizip II' : t('Past participle')}</span>
             <input
               value={pp}
-              placeholder={lang === 'de' ? 'Partizip II' : 'Past participle'}
+              placeholder={lang === 'de' ? 'Partizip II' : t('Past participle')}
               onChange={(e) => setPp(e.target.value)}
             />
           </label>
           {lang === 'de' ? (
-            <select value={aux} onChange={(e) => setAux(e.target.value)} aria-label="Auxiliary">
+            <select value={aux} onChange={(e) => setAux(e.target.value)} aria-label={t('Auxiliary')}>
               <option value="haben">mit haben</option>
               <option value="sein">mit sein</option>
             </select>
           ) : (
             <label className="fl">
-              <span>Auxiliary</span>
-              <input value={aux} placeholder="Auxiliary" onChange={(e) => setAux(e.target.value)} />
+              <span>{t('Auxiliary')}</span>
+              <input value={aux} placeholder={t('Auxiliary')} onChange={(e) => setAux(e.target.value)} />
             </label>
           )}
         </div>
       )}
       <div className="cj cj-edit">
-        {tables.map((t, i) => (
-          <label key={t.name + i}>
-            <b>{t.name}</b>
+        {tables.map((g, i) => (
+          <label key={g.name + i}>
+            <b>{g.name}</b>
             <textarea
-              rows={Math.max(3, t.text.split('\n').length)}
-              value={t.text}
-              aria-label={t.name}
+              rows={Math.max(3, g.text.split('\n').length)}
+              value={g.text}
+              aria-label={g.name}
               onChange={(e) => setTables((x) => x.map((y, j) => (j === i ? { ...y, text: e.target.value } : y)))}
             />
           </label>
         ))}
       </div>
       <p className="mu small">
-        One form per line.{isVerb && ' Change the participle or auxiliary alone and the compound tenses follow.'}
+        {t('One form per line.')}
+        {isVerb && ' ' + t('Change the participle or auxiliary alone and the compound tenses follow.')}
       </p>
       <div className="row deck-actions">
         <button onClick={save} disabled={busy}>
-          {busy ? 'Saving…' : 'Save forms'}
+          {t(busy ? 'Saving…' : 'Save forms')}
         </button>
         <button className="g" onClick={onDone} disabled={busy}>
-          Cancel
+          {t('Cancel')}
         </button>
       </div>
     </div>
@@ -217,7 +220,7 @@ function DeckCard({ w, open, onToggle, onOpen, now }: CardProps) {
     runExplain(async () => {
       const r = await api.words.explain(w.id)
       upsert(r)
-      if (!r.why) toast('Nothing to take apart: it’s a simple word')
+      if (!r.why) toast(t('Nothing to take apart: it’s a simple word'))
     })
   const [editing, setEditing] = useState(false)
   const hasForms = w.type === 'verb' || w.type === 'adj'
@@ -226,7 +229,7 @@ function DeckCard({ w, open, onToggle, onOpen, now }: CardProps) {
   const regenerate = () =>
     run(async () => {
       upsert(await api.words.enrich(w.id, !!w.conj?.length))
-      toast(w.type === 'verb' ? 'Conjugation updated' : 'Forms updated')
+      toast(t(w.type === 'verb' ? 'Conjugation updated' : 'Forms updated'))
     })
 
   const remove = async () => {
@@ -259,7 +262,7 @@ function DeckCard({ w, open, onToggle, onOpen, now }: CardProps) {
           </b>
           <TypeTag type={w.type} />
           {w.lvl && <span className="lvl">{w.lvl}</span>}
-          <div className="mu deck-meaning">{[w.en, w.fr].filter(Boolean).join(' / ') || <i>no translation yet</i>}</div>
+          <div className="mu deck-meaning">{gloss(w) || <i>{t('no translation yet')}</i>}</div>
         </div>
         <div className="deck-side">
           <Progress box={w.box || 0} />
@@ -272,7 +275,7 @@ function DeckCard({ w, open, onToggle, onOpen, now }: CardProps) {
         <div className="deck-body">
           {w.plural && (
             <p>
-              Plural:{' '}
+              {t('Plural')}:{' '}
               <b>
                 {lang === 'de' ? 'die ' : ''}
                 {w.plural}
@@ -281,15 +284,16 @@ function DeckCard({ w, open, onToggle, onOpen, now }: CardProps) {
           )}
           {w.type === 'verb' && w.pp && (
             <p>
-              {lang === 'de' ? 'Partizip II' : 'Past participle'}: <b>{w.pp}</b>
-              {w.aux && <span className="mu"> · auxiliary {w.aux}</span>}
+              {lang === 'de' ? 'Partizip II' : t('Past participle')}: <b>{w.pp}</b>
+              {w.aux && (
+                <span className="mu">
+                  {' '}
+                  · {t('auxiliary')} {w.aux}
+                </span>
+              )}
             </p>
           )}
-          <p className="meanings">
-            <span className="lc">EN</span> {w.en || '—'}
-            <br />
-            <span className="lc">FR</span> {w.fr || '—'}
-          </p>
+          <p className="meanings">{gloss(w) || '—'}</p>
           {w.note && (
             <p className="mu">
               <Lightbulb className="i" />
@@ -299,7 +303,7 @@ function DeckCard({ w, open, onToggle, onOpen, now }: CardProps) {
           <Why why={w.why} />
           {kin.length > 0 && (
             <div className="family">
-              <span className="lc">FAMILY</span>
+              <span className="lc">{t('FAMILY')}</span>
               {kin.map((x) => (
                 <button key={x.id} className="chip" onClick={() => onOpen(x.id)}>
                   {x.word}
@@ -310,7 +314,7 @@ function DeckCard({ w, open, onToggle, onOpen, now }: CardProps) {
           {editing ? (
             <FormsEditor w={w} onDone={() => setEditing(false)} />
           ) : (
-            hasForms && (w.conj?.length ? <Forms conj={w.conj} /> : <p className="mu">No forms yet.</p>)
+            hasForms && (w.conj?.length ? <Forms conj={w.conj} /> : <p className="mu">{t('No forms yet.')}</p>)
           )}
           {sents.length > 0 && (
             <div className="sents">
@@ -326,28 +330,26 @@ function DeckCard({ w, open, onToggle, onOpen, now }: CardProps) {
               {!w.why && (
                 <button className="g" onClick={explain} disabled={explaining}>
                   <Sparkles className="i" />
-                  {explaining ? 'Explaining…' : 'Why does it mean that?'}
+                  {t(explaining ? 'Explaining…' : 'Why does it mean that?')}
                 </button>
               )}
               {hasForms && !!w.conj?.length && (
                 <button className="g" onClick={() => setEditing(true)}>
                   <Pencil className="i" />
-                  Edit forms
+                  {t('Edit forms')}
                 </button>
               )}
               {hasForms && (
                 <button className="g" onClick={regenerate} disabled={busy}>
                   {busy ? (
-                    'Working…'
+                    t('Working…')
                   ) : w.conj?.length ? (
                     <>
                       <RotateCw className="i" />
-                      Regenerate {w.type === 'verb' ? 'conjugation' : 'forms'}
+                      {t(w.type === 'verb' ? 'Regenerate conjugation' : 'Regenerate forms')}
                     </>
-                  ) : w.type === 'verb' ? (
-                    'Conjugate'
                   ) : (
-                    'Add forms'
+                    t(w.type === 'verb' ? 'Conjugate' : 'Add forms')
                   )}
                 </button>
               )}
@@ -403,19 +405,26 @@ export default function DeckTab({ goTo, focus }: TabProps) {
 
   const list = words.filter((w) => matches(w, f, now)).sort(SORTS[f.sort])
   const filtered = JSON.stringify(f) !== JSON.stringify({ ...EMPTY, sort: f.sort })
-  const summary = [filtered || list.length < 2 ? count(list.length, f.type) : `All ${count(list.length, '')}`]
-  if (f.lvl) summary.push(f.lvl === 'none' ? 'no level' : f.lvl)
-  if (f.status) summary.push(STATUS_LABEL[f.status].replace(/ \(.*\)/, '').toLowerCase())
+  const summary = [
+    filtered || list.length < 2 ? count(list.length, f.type) : t('All {list}', { list: count(list.length, '') }),
+  ]
+  if (f.lvl) summary.push(f.lvl === 'none' ? t('no level') : f.lvl)
+  if (f.status)
+    summary.push(
+      t(STATUS_LABEL[f.status])
+        .replace(/ \(.*\)/, '')
+        .toLowerCase(),
+    )
 
   return (
     <div className="split deck">
       <div className="split-a sticky">
         <div className="box deck-filters">
-          <b>Your deck</b>
+          <b>{t('Your deck')}</b>
           <input
             type="search"
             value={f.q}
-            placeholder={`Search a ${LANGS[lang].name} word, a meaning, a note…`}
+            placeholder={t('Search a {lang} word, a meaning, a note…', { lang: t(LANGS[lang].name) })}
             onChange={(e) => set('q', e.target.value)}
           />
           <Chips
@@ -431,45 +440,49 @@ export default function DeckTab({ goTo, focus }: TabProps) {
             options={[['', 'All levels'], ...LEVELS.map((l) => [l, l] as [Level, string]), ['none', 'No level']]}
           />
           <div className="row">
-            <select value={f.status} onChange={(e) => set('status', e.target.value as Status)} aria-label="Progress">
-              <option value="">Any progress</option>
+            <select
+              value={f.status}
+              onChange={(e) => set('status', e.target.value as Status)}
+              aria-label={t('Progress')}
+            >
+              <option value="">{t('Any progress')}</option>
               {Object.entries(STATUS_LABEL).map(([k, v]) => (
                 <option key={k} value={k}>
-                  {v}
+                  {t(v)}
                 </option>
               ))}
             </select>
-            <select value={f.sort} onChange={(e) => set('sort', e.target.value as Sort)} aria-label="Sort">
+            <select value={f.sort} onChange={(e) => set('sort', e.target.value as Sort)} aria-label={t('Sort')}>
               <option value="az">A → Z</option>
-              <option value="newest">Newest first</option>
-              <option value="weakest">Least known first</option>
-              <option value="strongest">Best known first</option>
+              <option value="newest">{t('Newest first')}</option>
+              <option value="weakest">{t('Least known first')}</option>
+              <option value="strongest">{t('Best known first')}</option>
             </select>
           </div>
           {filtered && (
             <button className="g small" onClick={() => setF({ ...EMPTY, sort: f.sort })}>
               <X className="i" />
-              Clear filters
+              {t('Clear filters')}
             </button>
           )}
         </div>
       </div>
 
       <div className="split-b">
-        <p className="mu deck-summary">{ready ? summary.join(' · ') : 'Loading…'}</p>
+        <p className="mu deck-summary">{ready ? summary.join(' · ') : t('Loading…')}</p>
         {ready && !words.length && (
           <div className="box placeholder">
-            Your deck is empty.
+            {t('Your deck is empty.')}
             <div className="row" style={{ marginTop: 12 }}>
-              <button onClick={() => goTo('words')}>Add a word</button>
+              <button onClick={() => goTo('words')}>{t('Add a word')}</button>
               <button className="g" onClick={() => goTo('levels')}>
-                Load a level
+                {t('Load a level')}
               </button>
             </div>
           </div>
         )}
         {ready && !!words.length && !list.length && (
-          <div className="box placeholder">Nothing matches these filters.</div>
+          <div className="box placeholder">{t('Nothing matches these filters.')}</div>
         )}
         <div className="deck-list">
           {list.slice(0, limit).map((w) => (
@@ -488,7 +501,7 @@ export default function DeckTab({ goTo, focus }: TabProps) {
         </div>
         {list.length > limit && (
           <button className="g wide" onClick={() => setLimit((n) => n + PAGE)}>
-            Show {Math.min(PAGE, list.length - limit)} more ({list.length - limit} left)
+            {t('Show {n} more ({left} left)', { n: Math.min(PAGE, list.length - limit), left: list.length - limit })}
           </button>
         )}
       </div>

@@ -359,7 +359,7 @@ describe('Wortschatz app', () => {
   it('translates and scores a sentence', async () => {
     const { user, nav } = setup()
     await nav(/Trad/)
-    await user.type(await screen.findByPlaceholderText(/Français, English/), 'Ich bin müde')
+    await user.type(await screen.findByPlaceholderText(/English, Deutsch/), 'Ich bin müde')
     await user.click(screen.getByRole('button', { name: /Translate \/ Correct/ }))
     expect(await screen.findByText('80/100')).toBeTruthy()
     expect(screen.getByText('Written')).toBeTruthy()

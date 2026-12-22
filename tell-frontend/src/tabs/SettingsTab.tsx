@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
+import { t, UI_LANGS, type UiLang, uiLang } from '../lib/i18n'
 import { LANGS } from '../lib/lang'
 import type { AIProvider, AISettings, AITest, Lang, ProviderId, Settings } from '../lib/types'
 import { needsForms } from '../lib/words'
@@ -26,18 +27,23 @@ export default function SettingsTab({ active }: TabProps) {
   }, [active])
 
   if (error) return <p className="mu">{error}</p>
-  if (!s) return <p className="mu">Loading…</p>
+  if (!s) return <p className="mu">{t('Loading…')}</p>
   return (
     <div className="split settings">
       <div>
         <Profile s={s} />
+        <AppLanguage />
         <DeckTools />
       </div>
       <AIPicker
         ai={s.ai}
         onSaved={(ai) => {
           setS({ ...s, ai })
-          toast(`Now using ${ai.providers.find((p) => p.id === ai.activeProvider)?.label ?? ai.activeProvider}`)
+          toast(
+            t('Now using {ai}', {
+              ai: ai.providers.find((p) => p.id === ai.activeProvider)?.label ?? ai.activeProvider,
+            }),
+          )
         }}
         onKeys={(ai) => setS({ ...s, ai })}
       />
@@ -56,23 +62,48 @@ function DeckTools() {
     run(async () => {
       const { updated } = await api.words.completeMissing(lang)
       await refresh()
-      toast(updated ? `Completed ${updated} entries` : 'Nothing more the rules can add')
+      toast(updated ? t('Completed {n} entries', { n: updated }) : t('Nothing more the rules can add'))
     })
 
   return (
     <div className="box deck-tools">
-      <h2>Your deck</h2>
+      <h2>{t('Your deck')}</h2>
       <p className="mu small">
-        {noForms > 0 && `${noForms} verbs or adjectives have no forms yet. `}
+        {noForms > 0 && t('{n} verbs or adjectives have no forms yet.', { n: noForms }) + ' '}
         {noWhy
-          ? `${noWhy} of ${words.length} entries have no “why” yet: mostly simple words with nothing to take apart (Hund, Tisch).`
-          : 'Every entry explains why it means what it means.'}{' '}
-        This fills in everything the built-in rules know (conjugations, comparison and opposites, prefixes, compounds);
-        for the rest, use “Why does it mean that?” or “Regenerate” on the entry in the Deck.
+          ? t(
+              '{n} of {total} entries have no “why” yet: mostly simple words with nothing to take apart (Hund, Tisch).',
+              {
+                n: noWhy,
+                total: words.length,
+              },
+            )
+          : t('Every entry explains why it means what it means.')}{' '}
+        {t(
+          'This fills in everything the built-in rules know (conjugations, comparison and opposites, prefixes, compounds); for the rest, use “Why does it mean that?” or “Regenerate” on the entry in the Deck.',
+        )}
       </p>
       <button className="g" disabled={busy || !(noWhy || noForms)} onClick={completeAll}>
-        {busy ? 'Working…' : 'Complete my deck'}
+        {t(busy ? 'Working…' : 'Complete my deck')}
       </button>
+    </div>
+  )
+}
+
+/** The language of the app itself (menus, messages, the translation on cards). */
+function AppLanguage() {
+  const { uiLang: current, setUiLang } = useApp()
+  return (
+    <div className="box">
+      <h2>{t('App language')}</h2>
+      <p className="mu small">{t('Menus, messages and the translation shown on your cards.')}</p>
+      <select aria-label={t('App language')} value={current} onChange={(e) => setUiLang(e.target.value as UiLang)}>
+        {Object.entries(UI_LANGS).map(([code, name]) => (
+          <option key={code} value={code}>
+            {name}
+          </option>
+        ))}
+      </select>
     </div>
   )
 }
@@ -80,7 +111,7 @@ function DeckTools() {
 function Profile({ s }: { s: Settings }) {
   const { signOut } = useApp()
   const { profile: p, stats } = s
-  const since = new Date(p.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+  const since = new Date(p.createdAt).toLocaleDateString(uiLang(), { year: 'numeric', month: 'long', day: 'numeric' })
   const langs = Object.entries(stats.byLang).sort((a, b) => b[1] - a[1])
   return (
     <div className="box profile">
@@ -91,23 +122,23 @@ function Profile({ s }: { s: Settings }) {
           <span className="avatar big">{(p.name || p.email || '?').slice(0, 1).toUpperCase()}</span>
         )}
         <div>
-          <h2>{p.name || 'Local user'}</h2>
+          <h2>{p.name || t('Local user')}</h2>
           {p.email && <div className="mu">{p.email}</div>}
-          <div className="mu small">Learning since {since}</div>
+          <div className="mu small">{t('Learning since {date}', { date: since })}</div>
         </div>
       </div>
       <div className="stat-row">
         <div>
           <b>{stats.words}</b>
-          <span>{stats.words === 1 ? 'entry' : 'entries'}</span>
+          <span>{t(stats.words === 1 ? 'entry' : 'entries')}</span>
         </div>
         <div>
           <b>{stats.known}</b>
-          <span>well known</span>
+          <span>{t('well known')}</span>
         </div>
         <div>
           <b>{stats.songs}</b>
-          <span>{stats.songs === 1 ? 'song' : 'songs'}</span>
+          <span>{t(stats.songs === 1 ? 'song' : 'songs')}</span>
         </div>
       </div>
       {langs.length > 0 && (
@@ -123,12 +154,13 @@ function Profile({ s }: { s: Settings }) {
       {p.signInEnabled ? (
         <button className="g" onClick={signOut}>
           <LogOut className="i" />
-          Sign out
+          {t('Sign out')}
         </button>
       ) : (
         <p className="mu small">
-          Google sign-in is off, so there is one local user. Set TELL_GOOGLE_CLIENT_ID in tell-backend/.env to turn it
-          on.
+          {t(
+            'Google sign-in is off, so there is one local user. Set TELL_GOOGLE_CLIENT_ID in tell-backend/.env to turn it on.',
+          )}
         </p>
       )}
     </div>
@@ -169,13 +201,13 @@ function AIPicker({
 
   return (
     <div className="box ai-picker">
-      <h2>Your AI</h2>
+      <h2>{t('Your AI')}</h2>
       <p className="mu">
-        Answering now: <b>{ai.providers.find((x) => x.id === ai.activeProvider)?.label}</b> · {ai.activeModel}
-        {ai.provider === '' && ' (server default)'}
+        {t('Answering now:')} <b>{ai.providers.find((x) => x.id === ai.activeProvider)?.label}</b> · {ai.activeModel}
+        {ai.provider === '' && ` (${t('server default')})`}
       </p>
 
-      <div className="providers" role="radiogroup" aria-label="AI provider">
+      <div className="providers" role="radiogroup" aria-label={t('AI provider')}>
         {ai.providers.map((x) => (
           <button
             key={x.id}
@@ -186,7 +218,7 @@ function AIPicker({
           >
             <span className="provider-top">
               <b>{x.label}</b>
-              <span className={'pill' + (x.available ? ' ready' : '')}>{x.available ? 'Ready' : 'Not set up'}</span>
+              <span className={'pill' + (x.available ? ' ready' : '')}>{t(x.available ? 'Ready' : 'Not set up')}</span>
             </span>
             <span className="mu small">{x.available ? x.description : x.setupHint}</span>
           </button>
@@ -206,14 +238,16 @@ function AIPicker({
 
       {p && p.id !== 'fake' && (
         <label className="field">
-          <span>Model</span>
+          <span>{t('Model')}</span>
           <input
             value={model}
             onChange={(e) => {
               setModel(e.target.value)
               setTest(null)
             }}
-            placeholder={p.defaultModel ? `${p.defaultModel} (default)` : 'The model the server is running (default)'}
+            placeholder={
+              p.defaultModel ? `${p.defaultModel} (${t('default')})` : t('The model the server is running (default)')
+            }
             list={`models-${p.id}`}
             spellCheck={false}
             autoComplete="off"
@@ -228,11 +262,11 @@ function AIPicker({
 
       <div className="row">
         <button onClick={save} disabled={saving || !changed || !p?.available}>
-          {saving ? 'Saving…' : 'Save choice'}
+          {t(saving ? 'Saving…' : 'Save choice')}
         </button>
         <button className="g" onClick={check} disabled={testing || !p?.available}>
           <Plug className="i" />
-          {testing ? 'Asking…' : 'Test'}
+          {t(testing ? 'Asking…' : 'Test')}
         </button>
       </div>
 
@@ -241,7 +275,7 @@ function AIPicker({
           {test.ok ? <Check className="i ok-ic" /> : <X className="i bad-ic" />}
           {test.ok ? (
             <>
-              <b>{test.model}</b> answered in {(test.ms / 1000).toFixed(1)} s: <i>{test.reply}</i>
+              <b>{test.model}</b> {t('answered in {s} s:', { s: (test.ms / 1000).toFixed(1) })} <i>{test.reply}</i>
             </>
           ) : (
             test.error
@@ -249,8 +283,9 @@ function AIPicker({
         </div>
       )}
       <p className="mu small">
-        Keys you paste are stored encrypted with your account and never shown again in full. Without one, the server’s
-        key is used if it has one.
+        {t(
+          'Keys you paste are stored encrypted with your account and never shown again in full. Without one, the server’s key is used if it has one.',
+        )}
       </p>
     </div>
   )
@@ -275,11 +310,11 @@ function KeyForm({ p, onSaved }: { p: AIProvider; onSaved: (ai: AISettings) => v
     <div className="key-form">
       {p.hasUrlField && (
         <label className="field">
-          <span>{selfHosted ? 'Server address' : 'API address (optional)'}</span>
+          <span>{t(selfHosted ? 'Server address' : 'API address (optional)')}</span>
           <input
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            placeholder={p.url && !p.urlIsOwn ? `${p.url} (server default)` : example}
+            placeholder={p.url && !p.urlIsOwn ? `${p.url} (${t('server default')})` : example}
             spellCheck={false}
             autoComplete="off"
             inputMode="url"
@@ -288,15 +323,15 @@ function KeyForm({ p, onSaved }: { p: AIProvider; onSaved: (ai: AISettings) => v
       )}
       {p.hasKeyField && (
         <label className="field">
-          <span>{selfHosted ? 'Access token (optional)' : 'API key'}</span>
+          <span>{t(selfHosted ? 'Access token (optional)' : 'API key')}</span>
           {p.key && (
             <span className="key-saved">
               <KeyRound className="i" />
               <code>{p.key.masked}</code>
-              <span className="mu small">{p.key.own ? 'yours' : 'from the server'}</span>
+              <span className="mu small">{t(p.key.own ? 'yours' : 'from the server')}</span>
               {p.key.own && (
                 <button className="g small" onClick={() => save({ apiKey: '' })} disabled={busy}>
-                  Remove
+                  {t('Remove')}
                 </button>
               )}
             </span>
@@ -305,7 +340,7 @@ function KeyForm({ p, onSaved }: { p: AIProvider; onSaved: (ai: AISettings) => v
             type="password"
             value={key}
             onChange={(e) => setKey(e.target.value)}
-            placeholder={p.key ? 'Paste a new key to replace it' : `Paste your ${p.label} key`}
+            placeholder={p.key ? t('Paste a new key to replace it') : t('Paste your {name} key', { name: p.label })}
             autoComplete="off"
             spellCheck={false}
           />
@@ -316,7 +351,7 @@ function KeyForm({ p, onSaved }: { p: AIProvider; onSaved: (ai: AISettings) => v
         onClick={() => save({ apiKey: key.trim() || undefined, url: urlChanged ? url.trim() : undefined })}
         disabled={busy || (!key.trim() && !urlChanged)}
       >
-        {busy ? 'Saving…' : p.hasKeyField && !selfHosted ? 'Save key' : 'Save'}
+        {t(busy ? 'Saving…' : p.hasKeyField && !selfHosted ? 'Save key' : 'Save')}
       </button>
     </div>
   )

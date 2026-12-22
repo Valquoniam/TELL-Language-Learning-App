@@ -47,7 +47,7 @@ EXERCISE_GUIDE = {
     "B2": "18–26 words with two clauses, e.g. passive, relative clause or conditional",
     "C1": "20–30 words, nuanced and sophisticated, with idiomatic phrasing and complex syntax",
 }
-SOURCE = {"fr": "French", "en": "English"}
+SOURCE = {"fr": "French", "en": "English", "de": "German", "it": "Italian"}
 
 
 def _label(art: str, word: str) -> str:
@@ -138,13 +138,18 @@ def _with_rules(r: dict, lang: str, text: str, word: str = "") -> dict:
     }
 
 
+def _source(lang: str, source: str) -> str:
+    """Never from the language being learned (a French sentence into French makes no sense): English then."""
+    return "en" if lang == source else source
+
+
 @router.post("/exercise", response_model=ExerciseOut)
 def exercise(data: ExerciseIn, session: SessionDep, user: CurrentUser):
     """A French or English sentence to translate, using some of the learner's own words."""
     pool = [w.word for w in crud.words.for_lang(session, user.id, data.lang) if not data.lvl or w.lvl == data.lvl]
     return run_task(
         "exercise_generate",
-        source=SOURCE[data.source],
+        source=SOURCE[_source(data.lang, data.source)],
         lvl=data.lvl,
         theme=data.theme.strip(),
         guide=EXERCISE_GUIDE.get(data.lvl, EXERCISE_GUIDE["B1"]),
@@ -158,7 +163,7 @@ def exercise(data: ExerciseIn, session: SessionDep, user: CurrentUser):
 def exercise_check(data: ExerciseCheckIn, session: SessionDep, user: CurrentUser, tz: TimeZone):
     r = run_task(
         "exercise_check",
-        source=SOURCE[data.source],
+        source=SOURCE[_source(data.lang, data.source)],
         lvl=data.lvl,
         src=data.src,
         reference=data.reference,
@@ -184,7 +189,9 @@ TALK_GUIDE = {
     "B2": "natural, fluent speech with varied vocabulary, idioms and complex sentences",
     "C1": "rich, idiomatic, native-like speech, as you would talk with a friend",
 }
-BUDDY_NAME = {"de": "Lena", "es": "Lucía", "it": "Giulia", "pt": "Inês", "sv": "Astrid", "nl": "Sanne"}
+BUDDY_NAME = {
+    "de": "Lena", "es": "Lucía", "it": "Giulia", "pt": "Inês", "sv": "Astrid", "nl": "Sanne", "fr": "Camille",
+}  # fmt: skip
 
 
 @router.post("/chat", response_model=ChatOut)

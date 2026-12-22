@@ -30,7 +30,7 @@ _CHECK_JSON = """{"meaningEn":"what their sentence, exactly as written (mistakes
 # ---------------------------------------------------------------- vocabulary
 
 AUTOFILL = _t(
-    """A learner is adding vocabulary for {{ N }}. They typed "{{ text }}", which may be French, English or {{ N }}.
+    """A learner is adding vocabulary for {{ N }}. They typed "{{ text }}", which may be {% if is_fr %}English or French{% else %}French, English or {{ N }}{% endif %}.
     Find the {{ N }} entry it stands for (keep it if it is already {{ N }}; choose the most common sense).
     Reply ONLY with JSON: """
     + _ENTRY_JSON
@@ -118,15 +118,16 @@ EXERCISE_CHECK = _t(
 )
 
 TRANSLATE = _t(
-    """You are a native {{ N }} speaker and teacher helping a French-speaking learner. Text: \"\"\"{{ text }}\"\"\".
-    Detect its language. If it is French or English: translate it into {{ N }} in a written style and in a spoken
-    everyday style (what a native would really say aloud). If it is {{ N }} (even with many mistakes or a few French
-    or English words): correct it with minimal changes, translate the intended meaning, give a written and a spoken
+    """You are a native {{ N }} speaker and teacher helping a {{ "English" if is_fr else "French" }}-speaking learner.
+    Text: \"\"\"{{ text }}\"\"\".
+    Detect its language. If it is {{ "English" if is_fr else "French or English" }}: translate it into {{ N }} in a
+    written style and in a spoken everyday style (what a native would really say aloud). If it is {{ N }} (even with
+    many mistakes or a few {{ "English" if is_fr else "French or English" }} words): correct it with minimal changes, translate the intended meaning, give a written and a spoken
     version, and rate the learner's ORIGINAL text: naturalness 0-100 (90+ exactly what a native would say; 70-89
     natural with small oddities; 40-69 understandable but clearly non-native; under 40 hard to understand; casual
     spoken phrasing counts as natural) and its CEFR level from the vocabulary and structures actually used.
     Reply ONLY with JSON: {"target":true if the text is {{ N }} else false,"corrected":"","naturalness":0,
-    "level":"A1-C2","fr":"in French: if target, explain each mistake and why it sounds natural or not; otherwise the
+    "level":"A1-C2","fr":"in {{ "English" if is_fr else "French" }}: if target, explain each mistake and why it sounds natural or not; otherwise the
     difference between the two styles","meaningFr":"","meaningEn":"","written":{"text":"","level":"A1-C2"},
     "spoken":{"text":"","level":"A1-C2"}}"""
 )
@@ -187,8 +188,9 @@ LOOKUP = _t(
 
 KEY_VOCAB = _t(
     """A learner studying {{ N }} pasted the text of a song to study. Pick the 10 most useful vocabulary items, idioms
-    or grammar constructions for them to learn (base forms). Do NOT quote or translate whole lines: give only the
-    items. Song text: \"\"\"{{ text }}\"\"\"
+    or grammar constructions for them to learn. Give base forms, not the forms in the song: the infinitive of a
+    verb (anmachen, not angemacht), the singular of a noun WITHOUT its article in "word" (the article goes in "art"),
+    an adjective without ending. Do NOT quote or translate whole lines: give only the items. Song text: \"\"\"{{ text }}\"\"\"
     Reply ONLY with JSON: {"items":[one object per item, like {"type":"word, verb, adj, idiom or pattern","word":"",
     "art":"article if it is a noun, else empty","plural":"","lvl":"CEFR level","en":"English meaning",
     "fr":"French meaning"}]}"""
