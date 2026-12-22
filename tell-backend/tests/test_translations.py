@@ -5,7 +5,7 @@ import pytest
 from tell_backend.data import translations
 from tell_backend.data.seed import SEED, starters
 
-DONE = ["fr"]  # languages whose starters are all translated so far
+DONE = ["fr", "es", "it", "pt", "sv"]  # languages whose starters are all translated so far
 
 
 @pytest.mark.parametrize("lang", list(SEED))
