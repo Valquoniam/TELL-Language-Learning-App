@@ -230,3 +230,4 @@ node_modules/
 .env.deploy.yaml
 .firebase/
 .claude/
+firebase-debug.log
