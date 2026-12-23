@@ -1,6 +1,7 @@
-import { Check, Copy, ExternalLink, KeyRound, LogOut, Plug, Signpost, Sparkles, X } from 'lucide-react'
+import { Check, Copy, ExternalLink, KeyRound, LogOut, Plug, ShieldCheck, Signpost, Sparkles, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
+import Feedback from '../components/Feedback'
 import { startTour } from '../components/Tour'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
@@ -10,7 +11,7 @@ import type { AIProvider, AISettings, AITest, Lang, ProviderId, Settings } from 
 import { needsForms } from '../lib/words'
 
 /** Profile, a few numbers, and which AI answers (Claude, OpenAI, Ollama or the demo). Opened from the header. */
-export default function SettingsTab({ active }: TabProps) {
+export default function SettingsTab({ active, goTo }: TabProps) {
   const { toast } = useApp()
   const [s, setS] = useState<Settings | null>(null)
   const [error, setError] = useState('')
@@ -33,7 +34,7 @@ export default function SettingsTab({ active }: TabProps) {
     <div className="split settings">
       <div>
         <Profile s={s} />
-        <AppLanguage />
+        <AppLanguage goTo={goTo} />
         <DeckTools />
       </div>
       <AIPicker
@@ -92,8 +93,8 @@ function DeckTools() {
 }
 
 /** The language of the app itself (menus, messages, the translation on cards). */
-function AppLanguage() {
-  const { uiLang: current, setUiLang } = useApp()
+function AppLanguage({ goTo }: Pick<TabProps, 'goTo'>) {
+  const { uiLang: current, setUiLang, auth } = useApp()
   return (
     <div className="box">
       <h2>{t('App language')}</h2>
@@ -109,6 +110,14 @@ function AppLanguage() {
         <Signpost className="i" aria-hidden />
         {t('Replay the tutorial')}
       </button>
+      {/* Also in the header, where phones have no room for them */}
+      <Feedback page="settings" wide />
+      {auth.status === 'signedIn' && auth.user.isAdmin && (
+        <button className="g wide" onClick={() => goTo('admin')}>
+          <ShieldCheck className="i" aria-hidden />
+          {t('Admin')}
+        </button>
+      )}
     </div>
   )
 }

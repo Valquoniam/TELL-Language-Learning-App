@@ -14,10 +14,12 @@ import {
   Music,
   PenLine,
   Settings,
+  ShieldCheck,
   Sun,
   Target,
 } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
+import Feedback from './components/Feedback'
 import Logo from './components/Logo'
 import Tour from './components/Tour'
 import { api } from './lib/api'
@@ -31,6 +33,7 @@ import type { Lang } from './lib/types'
 import WordsTab from './tabs/WordsTab'
 
 // Every tab but Words is loaded the first time it is opened (smaller first download).
+const AdminTab = lazy(() => import('./tabs/AdminTab'))
 const CardsTab = lazy(() => import('./tabs/CardsTab'))
 const DeckTab = lazy(() => import('./tabs/DeckTab'))
 const LessonsTab = lazy(() => import('./tabs/LessonsTab'))
@@ -62,6 +65,7 @@ const TABS = [
 const HEADER_PAGES = [
   { id: 'progress', C: ProgressTab },
   { id: 'settings', C: SettingsTab },
+  { id: 'admin', C: AdminTab },
 ] as const
 
 /** The nav tabs, plus Progress and Settings (opened from the header). */
@@ -119,6 +123,7 @@ function Shell() {
   // An entry to open when going to the Deck ("Already in your deck: open it"); n makes the same id open again.
   const [focus, setFocus] = useState<Focus | null>(null)
   const user = auth.status === 'signedIn' && auth.authRequired ? auth.user : null
+  const isAdmin = auth.status === 'signedIn' && !!auth.user.isAdmin
   const [theme, toggleTheme] = useTheme()
   // On a phone the tab bar scrolls sideways: keep the open tab in view (also when a link elsewhere opens it).
   useEffect(() => {
@@ -156,6 +161,17 @@ function Shell() {
         </label>
         <span className="mu count">{words.length ? t('{n} entries', { n: words.length }) : ''}</span>
         <StreakBadge tab={tab} on={tab === 'progress'} open={() => go('progress')} />
+        <Feedback page={tab} />
+        {isAdmin && (
+          <button
+            className={'g small icon admin-btn' + (tab === 'admin' ? ' sel' : '')}
+            onClick={() => go('admin')}
+            aria-label={t('Admin')}
+            title={t('Admin')}
+          >
+            <ShieldCheck size={17} aria-hidden />
+          </button>
+        )}
         <button
           className="g small icon theme-toggle"
           onClick={toggleTheme}

@@ -43,6 +43,10 @@ def verify_google_token(credential: str) -> dict:
     return id_token.verify_oauth2_token(credential, google_requests.Request(), settings.google_client_id)
 
 
+def email_is_admin(email: str) -> bool:
+    return bool(email) and email.lower() in {e.lower() for e in settings.admin_emails}
+
+
 def email_allowed(email: str) -> bool:
     allowed = {e.lower() for e in settings.allowed_emails}
     return not allowed or email.lower() in allowed

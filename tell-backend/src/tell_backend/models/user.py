@@ -26,3 +26,7 @@ class User(SQLModel, table=True):
     ai_models: str = Field(default="", sa_type=Text)
     # API keys / URLs the user pasted in Settings, as encrypted JSON (core/crypto.py). Never sent back whole.
     ai_secrets: str = Field(default="", sa_type=Text)
+    # Sees the admin page (usage, users, feedback) and can make others admin. Emails in TELL_ADMIN_EMAILS always are.
+    is_admin: bool = False
+    # Last request, in ms (updated at most every few minutes): "who was here, and when"
+    last_seen_at: int = Field(default=0, sa_type=BigInteger)

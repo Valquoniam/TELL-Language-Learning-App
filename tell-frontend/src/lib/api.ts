@@ -1,4 +1,7 @@
 import type {
+  AdminStats,
+  AdminUser,
+  FeedbackItem,
   AISettings,
   AITest,
   ProviderId,
@@ -59,6 +62,8 @@ export interface User {
   picture: string
   /** The user's own language (en, fr, de, it); "" = not chosen yet. */
   ui_lang: string
+  /** Sees the admin page. */
+  isAdmin?: boolean
 }
 
 /** The user's time zone, so the server counts progress per local day (a review at 23:30 counts for that evening). */
@@ -206,6 +211,17 @@ export const api = {
     themeQuiz: (b: { lang: Lang; lvl: LessonLevel; theme: string; ui: string }) => post<ThemeQuiz>('/lessons/quiz', b),
     checkWriting: (b: { lang: Lang; lvl: LessonLevel; task: string; text: string; ui: string }) =>
       post<CheckResult>('/lessons/check-writing', b).then((r) => ({ ...r, text: b.text })),
+  },
+  feedback: {
+    send: (b: { text: string; page: string; lang: Lang }) => post<{ ok: boolean }>('/feedback', b),
+  },
+  admin: {
+    stats: () => req<AdminStats>('/admin/stats'),
+    users: () => req<AdminUser[]>('/admin/users'),
+    setAdmin: (id: string, admin: boolean) => req<void>(`/admin/users/${id}/admin`, 'PUT', { admin }),
+    feedback: () => req<FeedbackItem[]>('/admin/feedback'),
+    setDone: (id: string, done: boolean) => req<void>(`/admin/feedback/${id}`, 'PATCH', { done }),
+    removeFeedback: (id: string) => req<void>(`/admin/feedback/${id}`, 'DELETE'),
   },
   songs: {
     list: (lang: Lang) => req<Song[]>(`/songs?lang=${lang}`),
