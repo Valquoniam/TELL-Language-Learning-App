@@ -1,6 +1,7 @@
 import { Check, Lightbulb, PenLine } from 'lucide-react'
 import { useState } from 'react'
 import type { TabProps } from '../App'
+import { Speaker, Spoken } from '../components/common'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { pick, t, uiLang, UI_LANGS } from '../lib/i18n'
@@ -13,7 +14,9 @@ function StyleCard({ title, v }: { title: string; v: StyledText | null }) {
     <div className="box">
       <b>{title}</b>
       <span className="tag">{v.level}</span>
-      <p className="big">{v.text}</p>
+      <p className="big">
+        {v.text} <Speaker text={v.text} />
+      </p>
     </div>
   )
 }
@@ -52,15 +55,17 @@ export default function TranslatorTab(_props: TabProps) {
               lang: t(LANGS[lang].name),
             })}
           </div>
-          <textarea
-            rows={4}
-            value={text}
-            placeholder={[...new Set([UI_LANGS[uiLang()], 'English', LANGS[lang].label])].join(', ') + '…'}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) go()
-            }}
-          />
+          <Spoken text={text}>
+            <textarea
+              rows={4}
+              value={text}
+              placeholder={[...new Set([UI_LANGS[uiLang()], 'English', LANGS[lang].label])].join(', ') + '…'}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) go()
+              }}
+            />
+          </Spoken>
           <button className="wide" onClick={go} disabled={busy}>
             {busy ? t('Working…') : t('Translate / Correct')}
           </button>
@@ -97,7 +102,11 @@ export default function TranslatorTab(_props: TabProps) {
                     {same ? t('No mistakes') : t('Correction')}
                   </b>
                 </p>
-                {!same && <p className="big">{r.corrected}</p>}
+                {!same && (
+                  <p className="big">
+                    {r.corrected} <Speaker text={r.corrected} />
+                  </p>
+                )}
                 <p>{r.fr}</p>
                 <p className="mu">{pick(r.meaningEn, r.meaningFr, r.meaningMine)}</p>
               </div>

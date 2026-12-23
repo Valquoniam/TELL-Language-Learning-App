@@ -1,9 +1,10 @@
-import { Check, PenLine, X } from 'lucide-react'
+import { Check, PenLine, Square, Volume2, X } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { api } from '../lib/api'
 import { useApp } from '../lib/context'
 import { gloss, pick, t } from '../lib/i18n'
 import { genderClass, LANGS, tagMeaning, TYPE_TAG } from '../lib/lang'
+import { speak, stopSpeaking } from '../lib/speech'
 import { hasCyrillic, translit } from '../lib/translit'
 import type { CheckResult, Entry, EntryType, Lang, Tense } from '../lib/types'
 
@@ -34,6 +35,44 @@ export function Headword({ lang, art, word }: { lang: Lang; art: string; word: s
       {art && <span className={genderClass(lang, art)}>{art} </span>}
       {bare}
     </>
+  )
+}
+
+/** A speaker button: reads the text aloud with a voice of the language being learned; pressed again, it stops.
+ * When the device has no voice for the language, it says so instead of reading with a wrong-language voice. */
+export function Speaker({ text, className = '' }: { text: string; className?: string }) {
+  const { lang, toast } = useApp()
+  const [on, setOn] = useState(false)
+  const name = t(LANGS[lang].name)
+  const click = async () => {
+    if (on) return stopSpeaking()
+    const r = await speak(text, LANGS[lang].tts, () => setOn(false))
+    if (r === 'ok') setOn(true)
+    else if (r === 'noaudio') toast(t('No audio on this device'))
+    else
+      toast(t('No {lang} voice on this device: add one in your system’s speech or language settings.', { lang: name }))
+  }
+  return (
+    <button
+      type="button"
+      className={'g icon small speaker ' + className}
+      onClick={click}
+      disabled={!text.trim()}
+      aria-label={t(on ? 'Stop' : 'Listen')}
+      title={on ? t('Stop') : t('Listen in {lang}', { lang: name })}
+    >
+      {on ? <Square size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />}
+    </button>
+  )
+}
+
+/** A text box with a speaker in its corner, to hear what was written in the language being learned. */
+export function Spoken({ text, children }: { text: string; children: ReactNode }) {
+  return (
+    <div className="spoken">
+      {children}
+      <Speaker text={text} className="corner" />
+    </div>
   )
 }
 
@@ -111,7 +150,9 @@ export function Correction({ r, children }: { r: CheckResult; children?: ReactNo
       {fixed && (
         <div className="fixed">
           <div className="mu small">{t('The correct way to say it')}</div>
-          <p className="big">{fixed}</p>
+          <p className="big">
+            {fixed} <Speaker text={fixed} />
+          </p>
         </div>
       )}
       <div className="mu small">{r.ok ? t('Feedback') : t('Why')}</div>

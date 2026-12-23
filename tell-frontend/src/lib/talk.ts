@@ -90,18 +90,6 @@ export function findInDeck(index: FormIndex, word: string, after: string[] = [])
   return (hits.find((h) => !h.particle) ?? hits[0]).w
 }
 
-/** Read a text aloud in the language being learned (when the device can). */
-export function speak(text: string, tts: string): boolean {
-  const synth = window.speechSynthesis
-  if (!synth) return false
-  synth.cancel()
-  const u = new SpeechSynthesisUtterance(text)
-  u.lang = tts
-  u.rate = 0.95
-  synth.speak(u)
-  return true
-}
-
 type Recognition = {
   lang: string
   interimResults: boolean

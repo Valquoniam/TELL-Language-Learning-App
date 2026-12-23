@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
-import { Correction, Headword, TypeTag } from '../components/common'
+import { Correction, Headword, Spoken, TypeTag } from '../components/common'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { gloss, t } from '../lib/i18n'
@@ -69,7 +69,14 @@ export default function WriteTab(_props: TabProps) {
           <div className="mu">
             {p ? [gloss(p), p.note].filter(Boolean).join(' / ') : t('Add words, or generate some in Levels first.')}
           </div>
-          <textarea rows={3} value={text} placeholder={t('Your sentence…')} onChange={(e) => setText(e.target.value)} />
+          <Spoken text={text}>
+            <textarea
+              rows={3}
+              value={text}
+              placeholder={t('Your sentence…')}
+              onChange={(e) => setText(e.target.value)}
+            />
+          </Spoken>
           <div className="row">
             <button onClick={check} disabled={checking || !p}>
               {checking ? t('Checking…') : t('Check')}
