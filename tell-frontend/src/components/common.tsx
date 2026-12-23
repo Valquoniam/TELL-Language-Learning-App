@@ -4,6 +4,7 @@ import { api } from '../lib/api'
 import { useApp } from '../lib/context'
 import { gloss, pick, t } from '../lib/i18n'
 import { genderClass, LANGS, tagMeaning, TYPE_TAG } from '../lib/lang'
+import { useSentenceTranslation } from '../lib/sentences'
 import { speak, stopSpeaking } from '../lib/speech'
 import { hasCyrillic, translit } from '../lib/translit'
 import { inDeck } from '../lib/words'
@@ -185,6 +186,18 @@ export function Modal({ open, onClose, children }: { open: boolean; onClose: () 
   )
 }
 
+/** An example sentence, with its translation in the app's language under it (once it comes). */
+export function Example({ text, className = '' }: { text: string; className?: string }) {
+  const { lang, uiLang } = useApp()
+  const tr = useSentenceTranslation(lang, uiLang, text)
+  return (
+    <div className={('example ' + className).trim()}>
+      <i>{text}</i>
+      {tr && <div className="ex-tr">{tr}</div>}
+    </div>
+  )
+}
+
 /** An AI-proposed entry with an "Add to deck" button. */
 export function EntryCard({ e, sentence }: { e: Entry; sentence?: string }) {
   const { lang, words, upsert } = useApp()
@@ -234,11 +247,7 @@ export function EntryCard({ e, sentence }: { e: Entry; sentence?: string }) {
         {gloss(e)}
         {e.lvl && ' · ' + e.lvl}
       </div>
-      {ex && (
-        <div className="mu" style={{ margin: '6px 0' }}>
-          <i>{ex}</i>
-        </div>
-      )}
+      {ex && <Example text={ex} className="mu" />}
       <button
         className="g"
         style={{ marginTop: 6 }}

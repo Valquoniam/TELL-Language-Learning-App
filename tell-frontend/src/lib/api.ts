@@ -174,6 +174,8 @@ export const api = {
       fr: string
       existing: string[]
     }) => post<{ sentence: string }>('/ai/suggest-sentence', b),
+    sentenceTranslations: (b: { lang: Lang; ui: UiLang; sentences: string[] }) =>
+      post<{ target: UiLang; translations: Record<string, string> }>('/ai/sentence-translations', b),
     checkSentence: (b: {
       lang: Lang
       type: EntryType

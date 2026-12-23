@@ -242,6 +242,12 @@ at this size (6 secret versions and 10,000 reads a month are free; then a few ce
 in the console: Security → Secret Manager. `TELL_SESSION_SECRET` and `TELL_SECRET_KEY` must stay the same forever (the
 app refuses to start without the first; changing the second makes saved API keys unreadable).
 
+**Example sentences are translated into the app's language** under each sentence on the cards. Each one is
+translated by the AI the first time someone sees it, and kept in the database for everyone (the starters' sentences
+are the same for all), so it is paid for once. `make translate-starters` counts what's left, and
+`make translate-starters GO=1` translates all the starters' sentences ahead with the server's AI (about 10,000
+sentences into 3 or 4 languages: some 950 calls; it can be stopped and run again).
+
 **Old images are deleted.** Each deploy builds a new image of the app in Artifact Registry
 (`cloud-run-source-deploy/tell`), and stored images are paid for. After a successful deploy, only the 5 newest are
 kept (`KEEP_IMAGES` in the script); a revision whose image is gone can no longer be rolled back to.

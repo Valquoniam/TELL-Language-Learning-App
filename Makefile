@@ -10,7 +10,7 @@ FRONT := cd tell-frontend &&
 
 .DEFAULT_GOAL := help
 .PHONY: help install dev back front vllm vllm-install deploy domain firebase prod \
-        db-upgrade db-downgrade db-current db-history db-revision \
+        db-upgrade db-downgrade db-current db-history db-revision translate-starters \
         format lint typecheck test test-back test-front e2e api-test test-ai check
 
 help: ## List the commands
@@ -54,6 +54,9 @@ vllm: ## Serve the local model on http://localhost:8001/v1 (first run downloads 
 # ── Database (uses TELL_DATABASE_URL from tell-backend/.env) ─────────
 db-upgrade: ## Apply all migrations
 	$(BACK) uv run alembic upgrade head
+
+translate-starters: ## Translate the starters' example sentences ahead (counts first; GO=1 to run, uses your AI)
+	$(BACK) uv run python scripts/translate_starters.py $(if $(GO),--go)
 
 db-downgrade: ## Undo the last migration
 	$(BACK) uv run alembic downgrade -1

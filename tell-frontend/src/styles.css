@@ -1222,8 +1222,18 @@ button.provider.on {
   font-family: var(--serif);
   font-size: 1.12rem;
 }
-.sents p {
-  margin: 4px 0;
+.sents .example {
+  margin: 6px 0;
+}
+/* An example sentence's translation, under it */
+.ex-tr {
+  margin-top: 1px;
+  font-family: var(--sans);
+  font-size: 0.9em;
+  color: var(--mu);
+}
+.example + .example {
+  margin-top: 4px;
 }
 .deck-actions {
   margin-top: 10px;

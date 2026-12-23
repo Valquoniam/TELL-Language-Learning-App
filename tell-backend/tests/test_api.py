@@ -127,7 +127,7 @@ def test_song_lifecycle(client):
 
 
 def test_a_song_is_translated_line_by_line_into_the_page_language(client, monkeypatch):
-    from tell_backend.llm import fake
+    from tell_backend.llm import providers
 
     text = "Hast du etwas Zeit für mich\n\nDann singe ich ein Lied für dich"
     s = client.post("/api/songs", json={"lang": "de", "title": "99 Luftballons", "text": text}).json()
@@ -138,13 +138,14 @@ def test_a_song_is_translated_line_by_line_into_the_page_language(client, monkey
     assert client.post(f"/api/songs/{s['id']}/translate", json={"ui": "de"}).json()["target"] == "en"
 
     calls = []
-    real = fake.fake_response
-    monkeypatch.setattr(fake, "fake_response", lambda t, p: calls.append(t) or real(t, p))
+    real = providers.fake_response
+    monkeypatch.setattr(providers, "fake_response", lambda t, p: calls.append(t) or real(t, p))
     client.post(f"/api/songs/{s['id']}/translate", json={"ui": "it"})
     assert "song_translation" not in calls  # kept with the song: made once
     client.patch(f"/api/songs/{s['id']}", json={"text": "Neunundneunzig Luftballons"})
     r = client.post(f"/api/songs/{s['id']}/translate", json={"ui": "it"}).json()
     assert r["lines"] == ["[fake] Neunundneunzig Luftballons"]  # new lyrics, new translation
+    assert "song_translation" in calls
 
 
 def test_exams(client):

@@ -23,12 +23,14 @@ from ...schemas.ai import (
     ExerciseOut,
     LookupIn,
     SentenceOut,
+    SentenceTranslationsIn,
+    SentenceTranslationsOut,
     SuggestSentenceIn,
     SuggestWordIn,
     TranslateIn,
     TranslateOut,
 )
-from ...services import activity, grammar_de, known_de
+from ...services import activity, grammar_de, known_de, sentences
 from ...services.explain_de import explain
 from ...services.vocab import lang_vars, ui_vars
 from ..deps import CurrentUser, SessionDep, TimeZone, bind_ai_choice
@@ -264,3 +266,13 @@ def lookup(data: LookupIn):
     if data.lang == "de" and (e := known_de.base_form(data.word)):
         return e
     return run_task("lookup", word=data.word, line=data.line, **lang_vars(data.lang))
+
+
+@router.post("/sentence-translations", response_model=SentenceTranslationsOut)
+def sentence_translations(data: SentenceTranslationsIn, session: SessionDep):
+    """Example sentences translated into the app's language, to show under them on the cards: kept for everyone once
+    made (services/sentences.py), so most come back at once."""
+    target = sentences.target_for(data.lang, data.ui)
+    done = sentences.translate(session, data.lang, target, data.sentences)
+    out = {s: tr for s in data.sentences if (tr := done.get(sentences.norm(s))) and tr != sentences.norm(s)}
+    return SentenceTranslationsOut(target=target, translations=out)

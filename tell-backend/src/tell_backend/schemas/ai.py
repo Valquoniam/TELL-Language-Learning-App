@@ -1,6 +1,6 @@
 """Bodies and answers of the AI endpoints."""
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from sqlmodel import Field, SQLModel
 
@@ -155,3 +155,13 @@ class TranslateOut(SQLModel):
     meaningEn: str
     written: StyledText | None
     spoken: StyledText | None
+
+
+class SentenceTranslationsIn(LangIn):
+    ui: UiLang = "en"  # the app's language; sentences in that very language are translated into English
+    sentences: list[Annotated[str, Field(max_length=1000)]] = Field(default_factory=list, max_length=200)
+
+
+class SentenceTranslationsOut(SQLModel):
+    target: UiLang
+    translations: dict[str, str]  # sentence (as sent) → its translation; missing when it couldn't be made

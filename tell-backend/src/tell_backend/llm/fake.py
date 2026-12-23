@@ -350,6 +350,11 @@ def _lesson_in_my_language(p: str) -> dict:
     return {"texts": ["[fake] " + t for t in texts]}
 
 
+def _numbered(p: str) -> dict:
+    """Numbered lines ({"1": "…"}) given back under the same numbers, marked [fake]."""
+    return {"lines": {n: "[fake] " + t for n, t in json.loads(_grab(r"as JSON\): (\{.*\})\s*Reply", p, "{}")).items()}}
+
+
 def _meanings(p: str) -> dict:
     rows = re.findall(r"(\d+)\|[^|]+\|([^|]+)\|([a-z,]+)", p)
     return {"items": [{"id": i, **{k: f"[fake {k}] {en.strip()}" for k in ks.split(",")}} for i, en, ks in rows]}
@@ -378,8 +383,7 @@ _FAKES = {
     "theme_quiz": _theme_quiz,
     "check_writing": _check,
     "lesson_in_my_language": _lesson_in_my_language,
-    "song_translation": lambda p: {
-        "lines": {n: "[fake] " + t for n, t in json.loads(_grab(r"as JSON\): (\{.*\})\s*Reply", p, "{}")).items()}
-    },
+    "song_translation": lambda p: _numbered(p),
+    "translate_sentences": lambda p: _numbered(p),
     "translate_meanings": _meanings,
 }
