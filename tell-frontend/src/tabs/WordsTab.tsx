@@ -1,7 +1,7 @@
 import { Pencil, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import type { TabProps } from '../App'
-import { DeleteButton, Forms, Headword, TypeTag, Why } from '../components/common'
+import { DeleteButton, Forms, Headword, Spoken, TypeTag, Why } from '../components/common'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { gloss, t, uiLang, UI_LANGS } from '../lib/i18n'
@@ -231,17 +231,20 @@ export default function WordsTab({ goTo }: TabProps) {
           </div>
           <label className="fl">
             <span>{t(TYPE_TAG[f.type] ?? 'word')}</span>
-            <input
-              value={f.word}
-              placeholder={t(PLACEHOLDER[f.type])}
-              onChange={(e) => set('word', e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault()
-                  autofill()
-                }
-              }}
-            />
+            {/* Heard with its article (der Hund), not with a gender or class tag (Russian, Swahili) */}
+            <Spoken text={f.word.trim() && f.art && !LANGS[lang].tags ? `${f.art} ${f.word}` : f.word}>
+              <input
+                value={f.word}
+                placeholder={t(PLACEHOLDER[f.type])}
+                onChange={(e) => set('word', e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault()
+                    autofill()
+                  }
+                }}
+              />
+            </Spoken>
           </label>
           {same && (
             <div className="dup" role="status">
@@ -340,12 +343,14 @@ export default function WordsTab({ goTo }: TabProps) {
           </label>
           <label className="fl">
             <span>{t('Example sentences')}</span>
-            <textarea
-              rows={3}
-              value={f.sents}
-              placeholder={t('Example sentences (one per line)')}
-              onChange={(e) => set('sents', e.target.value)}
-            />
+            <Spoken text={f.sents}>
+              <textarea
+                rows={3}
+                value={f.sents}
+                placeholder={t('Example sentences (one per line)')}
+                onChange={(e) => set('sents', e.target.value)}
+              />
+            </Spoken>
           </label>
           <button className="g wide" style={{ marginBottom: 6 }} disabled={sentencing} onClick={suggestSentence}>
             {sentencing ? t('Suggesting…') : t('Suggest a sentence')}

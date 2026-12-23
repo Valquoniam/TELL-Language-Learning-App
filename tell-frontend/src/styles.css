@@ -2173,3 +2173,24 @@ svg.i.after {
     width: 400px;
   }
 }
+
+/* A text box with a speaker in its corner (hear what you wrote) */
+.spoken {
+  position: relative;
+}
+.spoken > input,
+.spoken > textarea {
+  padding-right: 42px;
+}
+.spoken > .speaker.corner {
+  position: absolute;
+  right: 6px;
+  bottom: 10px;
+}
+.spoken > input + .speaker.corner {
+  bottom: 50%;
+  transform: translateY(50%);
+}
+.speaker {
+  vertical-align: middle;
+}

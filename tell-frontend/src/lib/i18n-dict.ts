@@ -92,6 +92,13 @@ export const DICT: Record<string, [string, string, string]> = {
   Test: ['Tester', 'Testen', 'Prova'],
   Read: ['Lire', 'Lesen', 'Leggi'],
   Listen: ['Écouter', 'Anhören', 'Ascolta'],
+  Stop: ['Arrêter', 'Stopp', 'Ferma'],
+  'Listen in {lang}': ['Écouter en {lang}', 'Auf {lang} anhören', 'Ascolta in {lang}'],
+  'No {lang} voice on this device: add one in your system’s speech or language settings.': [
+    'Pas de voix en {lang} sur cet appareil : ajoutez-en une dans les réglages de synthèse vocale ou de langue du système.',
+    'Keine Stimme auf {lang} auf diesem Gerät: Füge eine in den Sprachausgabe- oder Spracheinstellungen des Systems hinzu.',
+    'Nessuna voce in {lang} su questo dispositivo: aggiungine una nelle impostazioni di sintesi vocale o lingua del sistema.',
+  ],
   'Working…': ['En cours…', 'Arbeitet…', 'In corso…'],
   'Generating…': ['Génération…', 'Wird erstellt…', 'Generazione…'],
   'Adding…': ['Ajout…', 'Wird hinzugefügt…', 'Aggiunta…'],

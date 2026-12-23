@@ -1,13 +1,14 @@
 import { Check, Languages, Mic, MicOff, RotateCcw, Send, Volume2, VolumeX, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { TabId, TabProps } from '../App'
-import { Forms, Headword, Modal, TypeTag, Why } from '../components/common'
+import { Forms, Headword, Modal, Spoken, TypeTag, Why } from '../components/common'
 import { api, errMsg } from '../lib/api'
 import { useApp } from '../lib/context'
 import { gloss, t } from '../lib/i18n'
 import { LANGS, LEVELS, store } from '../lib/lang'
 import { useIsDesktop } from '../lib/media'
-import { findInDeck, formIndex, recognition, speak, tokenize, type FormIndex } from '../lib/talk'
+import { speak } from '../lib/speech'
+import { findInDeck, formIndex, recognition, tokenize, type FormIndex } from '../lib/talk'
 import type { ChatTurn, Entry, Level, Word } from '../lib/types'
 import { findSame } from '../lib/words'
 
@@ -94,7 +95,7 @@ export default function TalkTab({ goTo }: TabProps) {
       const last = history[history.length - 1]
       const before = last?.role === 'me' ? [...history.slice(0, -1), { ...last, fix: r.fix, tip: r.tip }] : history
       setTurns([...before, { role: 'buddy', text: r.reply, en: r.en }])
-      if (voice) speak(r.reply, tts)
+      if (voice) void speak(r.reply, tts)
     } catch (e) {
       setFailed(true)
       toast(errMsg(e))
@@ -237,18 +238,21 @@ export default function TalkTab({ goTo }: TabProps) {
         </div>
 
         <div className="box talk-input">
-          <textarea
-            rows={2}
-            value={text}
-            placeholder={t('Write to {name} in {lang}…', { name: buddy, lang: t(LANGS[lang].name) })}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-                e.preventDefault()
-                send()
-              }
-            }}
-          />
+          <Spoken text={text}>
+            <textarea
+              rows={2}
+              value={text}
+              lang={tts}
+              placeholder={t('Write to {name} in {lang}…', { name: buddy, lang: t(LANGS[lang].name) })}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault()
+                  send()
+                }
+              }}
+            />
+          </Spoken>
           <div className="row">
             <button
               className={'g' + (listening ? ' sel' : '')}
@@ -328,7 +332,7 @@ function Bubble({
         <div className="msg-tools">
           <button
             className="g small icon"
-            onClick={() => speak(turn.text, tts)}
+            onClick={() => void speak(turn.text, tts)}
             aria-label={t('Listen')}
             title={t('Listen')}
           >

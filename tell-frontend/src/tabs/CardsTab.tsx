@@ -1,7 +1,7 @@
 import { Lightbulb, RotateCw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { TabProps } from '../App'
-import { Correction, Forms, Headword, Reading, TypeTag, Why } from '../components/common'
+import { Correction, Forms, Headword, Reading, Spoken, TypeTag, Why } from '../components/common'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { gloss, t, uiLang } from '../lib/i18n'
@@ -163,7 +163,9 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
 
       <div className="box">
         <div className="mu">{t('Write your own sentence with this card:')}</div>
-        <textarea rows={2} value={text} placeholder={t('Your sentence…')} onChange={(e) => setText(e.target.value)} />
+        <Spoken text={text}>
+          <textarea rows={2} value={text} placeholder={t('Your sentence…')} onChange={(e) => setText(e.target.value)} />
+        </Spoken>
         <button onClick={check} disabled={checking}>
           {t(checking ? 'Checking…' : 'Check')}
         </button>

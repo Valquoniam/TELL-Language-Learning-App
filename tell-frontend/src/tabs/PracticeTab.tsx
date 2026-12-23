@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { TabProps } from '../App'
-import { Correction } from '../components/common'
+import { Correction, Speaker, Spoken } from '../components/common'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { t, uiLang } from '../lib/i18n'
@@ -125,12 +125,14 @@ export default function PracticeTab(_props: TabProps) {
         {cur && (
           <div className="box">
             <div style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: 6 }}>{cur.src}</div>
-            <textarea
-              rows={3}
-              value={text}
-              placeholder={t('Your {lang} translation…', { lang: t(LANGS[lang].name) })}
-              onChange={(e) => setText(e.target.value)}
-            />
+            <Spoken text={text}>
+              <textarea
+                rows={3}
+                value={text}
+                placeholder={t('Your {lang} translation…', { lang: t(LANGS[lang].name) })}
+                onChange={(e) => setText(e.target.value)}
+              />
+            </Spoken>
             <div className="row">
               <button onClick={check} disabled={checking}>
                 {t(checking ? 'Checking…' : 'Check')}
@@ -147,7 +149,9 @@ export default function PracticeTab(_props: TabProps) {
             {shown && (
               <div className="box">
                 <b>{t('Answer')}</b>
-                <p>{cur.translation}</p>
+                <p>
+                  {cur.translation} <Speaker text={cur.translation} />
+                </p>
               </div>
             )}
           </div>

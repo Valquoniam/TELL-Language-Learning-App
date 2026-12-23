@@ -1,13 +1,12 @@
-import { ArrowLeft, ArrowRight, Check, Languages, Sparkles, Volume2, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Languages, Sparkles, X } from 'lucide-react'
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { TabProps } from '../App'
-import { Correction } from '../components/common'
+import { Correction, Speaker, Spoken } from '../components/common'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { t, UI_LANGS } from '../lib/i18n'
 import { LANGS } from '../lib/lang'
 import { judge, lessonScores, saveScore, shuffled } from '../lib/lessons'
-import { speak } from '../lib/talk'
 import type {
   CheckResult,
   Lang,
@@ -242,9 +241,7 @@ function LessonView({
         <ul className="examples">
           {x.examples.map((e, i) => (
             <li key={i}>
-              <button className="g icon small" onClick={() => speak(e.text, LANGS[lang].tts)} aria-label={t('Listen')}>
-                <Volume2 size={16} aria-hidden />
-              </button>
+              <Speaker text={e.text} />
               <span>
                 <span className="ex-t">{e.text}</span>
                 <span className="mu">{e.en}</span>
@@ -401,16 +398,18 @@ function TranslateOne({
           check()
         }}
       >
-        <input
-          value={text}
-          onChange={(e) => {
-            setText(e.target.value)
-            setVerdict(null)
-          }}
-          placeholder={t('Your translation')}
-          aria-label={t('Your translation')}
-          lang={LANGS[lang].tts}
-        />
+        <Spoken text={text}>
+          <input
+            value={text}
+            onChange={(e) => {
+              setText(e.target.value)
+              setVerdict(null)
+            }}
+            placeholder={t('Your translation')}
+            aria-label={t('Your translation')}
+            lang={LANGS[lang].tts}
+          />
+        </Spoken>
         <button className="g" disabled={!text.trim()}>
           {t('Check')}
         </button>
@@ -452,13 +451,15 @@ function WriteTask({ task, lvl }: { task: string; lvl: LessonLevel }) {
   return (
     <div className="write-task">
       <p className="task">{task}</p>
-      <textarea
-        rows={5}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        placeholder={t('Your text…')}
-        lang={LANGS[lang].tts}
-      />
+      <Spoken text={text}>
+        <textarea
+          rows={5}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder={t('Your text…')}
+          lang={LANGS[lang].tts}
+        />
+      </Spoken>
       <button onClick={check} disabled={busy}>
         {busy ? t('Checking…') : t('Correct my text')}
       </button>
