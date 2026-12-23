@@ -18,6 +18,7 @@ class UserRead(SQLModel):
     name: str
     picture: str
     ui_lang: str = ""
+    isAdmin: bool = False
 
 
 class LanguageIn(SQLModel):

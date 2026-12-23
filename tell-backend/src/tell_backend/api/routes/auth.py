@@ -13,8 +13,9 @@ from ... import crud
 from ...core import security
 from ...core.config import settings
 from ...data.languages import UI_LANGS
+from ...models import User
 from ...schemas.auth import AuthConfig, GoogleLoginIn, LanguageIn, UserRead
-from ..deps import CurrentUser, SessionDep
+from ..deps import CurrentUser, SessionDep, is_admin
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 log = logging.getLogger(__name__)
@@ -25,9 +26,13 @@ def config():
     return AuthConfig(googleClientId=settings.google_client_id, authRequired=security.auth_enabled())
 
 
+def user_read(user: User) -> UserRead:
+    return UserRead.model_validate(user).model_copy(update={"isAdmin": is_admin(user)})
+
+
 @router.get("/me", response_model=UserRead)
 def me(user: CurrentUser):
-    return user
+    return user_read(user)
 
 
 @router.post("/google", response_model=UserRead)
@@ -63,13 +68,13 @@ def google_login(data: GoogleLoginIn, response: Response, session: SessionDep):
         samesite="lax",
         secure=settings.cookie_secure,
     )
-    return user
+    return user_read(user)
 
 
 @router.put("/language", response_model=UserRead)
 def set_language(data: LanguageIn, user: CurrentUser, session: SessionDep):
     """The user's own language: the app's menus and the translation shown on cards."""
-    return crud.user.set_ui_lang(session, user, data.uiLang)
+    return user_read(crud.user.set_ui_lang(session, user, data.uiLang))
 
 
 def ui_lang_from(locale: str) -> str:

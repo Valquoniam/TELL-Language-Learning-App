@@ -317,3 +317,46 @@ export interface ThemeQuiz {
   quiz: QuizItem[]
   translate: TranslateItem[]
 }
+
+// ── Admin page
+
+export interface AdminStats {
+  users: number
+  activeToday: number
+  active7: number
+  active30: number
+  newUsers7: number
+  openFeedback: number
+  /** Users per day (UTC), oldest first. */
+  days: { day: string; users: number }[]
+  /** Main language learned (the one with the most words), and the app's language. */
+  learning: { lang: string; users: number }[]
+  appLangs: { lang: string; users: number }[]
+}
+
+export interface AdminUser {
+  id: string
+  name: string
+  email: string
+  picture: string
+  createdAt: number
+  lastSeenAt: number
+  uiLang: string
+  mainLang: string
+  words: Record<string, number>
+  daysActive: number
+  aiProvider: string
+  admin: boolean
+  adminByConfig: boolean
+}
+
+export interface FeedbackItem {
+  id: string
+  text: string
+  page: string
+  lang: string
+  createdAt: number
+  done: boolean
+  userName: string
+  userEmail: string
+}

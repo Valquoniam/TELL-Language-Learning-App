@@ -132,6 +132,7 @@ decide), and misses some case mistakes in Talk ("ein Hund" → einen). A bigger 
 | `TELL_LLM_URL`, `TELL_LLM_MODEL`, `TELL_LLM_API_KEY` | Your Ollama server on Google Cloud |
 | `TELL_VLLM_URL`, `TELL_VLLM_MODEL` | vLLM on your own GPU (default `http://localhost:8001/v1`, the model it serves) |
 | `TELL_GOOGLE_CLIENT_ID`, `TELL_SESSION_SECRET`, `TELL_ALLOWED_EMAILS` | Google sign-in (empty client ID = no accounts, single local user) |
+| `TELL_ADMIN_EMAILS` | Accounts that are always admins: the admin page (users per day, who uses the app, feedback) |
 
 Full list: [`tell-backend/.env.example`](tell-backend/.env.example). Never commit `.env` (it's git-ignored).
 

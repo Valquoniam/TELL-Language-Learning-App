@@ -52,6 +52,8 @@ class Settings(BaseSettings):
     google_client_id: str = ""
     # Only these Google accounts may sign in (recommended: your LLM server costs you). Empty = anyone.
     allowed_emails: list[str] = []
+    # These Google accounts are always admins (the admin page: usage, users, feedback). JSON list, like allowed_emails.
+    admin_emails: list[str] = []
     # Signs the session cookie. Set a long random value in production, or sessions end at each restart.
     session_secret: str = ""
     # Send the cookie over HTTPS only. Turn on in production.

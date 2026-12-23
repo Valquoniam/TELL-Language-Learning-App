@@ -1227,6 +1227,7 @@ button.provider.on {
 }
 .deck-actions {
   margin-top: 10px;
+  flex-wrap: wrap; /* long labels (French, German) go to the next line instead of out of the card */
 }
 .deck-actions > * {
   flex: 0 0 auto;
@@ -2171,7 +2172,8 @@ button.quiz-opt.dim {
     outline-color: color-mix(in srgb, var(--gold) 40%, transparent);
   }
 }
-.tour-replay {
+.tour-replay,
+.tour-replay ~ button {
   margin-top: 10px;
 }
 @media (min-width: 1024px) {
@@ -2258,4 +2260,51 @@ button.quiz-opt.dim {
 .correction .better {
   border-left-color: var(--gold);
   background: color-mix(in srgb, var(--gold) 7%, transparent);
+}
+
+/* ── Admin page and feedback */
+.feedback-form textarea {
+  margin: 8px 0;
+}
+.feedback-item {
+  padding: 10px 0;
+  border-top: 1px solid var(--bd);
+}
+.feedback-item:first-of-type {
+  border-top: 0;
+}
+.feedback-item p {
+  margin: 4px 0 8px;
+  white-space: pre-wrap;
+}
+.feedback-item.done p {
+  color: var(--mu);
+  text-decoration: line-through;
+}
+.admin-users {
+  overflow-x: auto;
+}
+.admin-users table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.admin-users th,
+.admin-users td {
+  padding: 8px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--bd);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.admin-users th {
+  color: var(--mu);
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  /* No room in a phone's header: Settings has them too */
+  header .feedback-btn,
+  header .admin-btn {
+    display: none;
+  }
 }

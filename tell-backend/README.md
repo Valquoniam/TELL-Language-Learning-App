@@ -48,6 +48,7 @@ Settings come from environment variables prefixed `TELL_`, or from `.env` (git-i
 | `TELL_SECRET_KEY` | empty | Encrypts the API keys users paste in Settings; required for that, keep it stable |
 | `TELL_GOOGLE_CLIENT_ID` | empty | Google OAuth client ID; empty = sign-in off, everyone is the `local` user |
 | `TELL_ALLOWED_EMAILS` | `[]` | JSON list of emails allowed to sign in; empty = any Google account |
+| `TELL_ADMIN_EMAILS` | `[]` | JSON list of emails that are always admins (admin page: usage, users, feedback; they can make others admin) |
 | `TELL_SESSION_SECRET` | empty | Signs the session cookie: `python3 -c "import secrets; print(secrets.token_urlsafe(48))"` |
 | `TELL_COOKIE_SECURE` | `false` | `true` when served over HTTPS |
 

@@ -130,3 +130,25 @@ test('changing the language keeps the open page', async ({ page }) => {
   await page.locator('header .ui-lang select').selectOption('en') // back, for the other tests
   await page.locator('header > select').selectOption('de')
 })
+
+test('feedback left from the header reaches the admin page', async ({ page }, info) => {
+  const msg = `Please add Japanese (${info.project.name} ${Date.now()})`
+  await page.goto('/')
+  // From Settings: phones have no room for it in the header
+  await page.locator('header .profile-btn').click()
+  await tab(page).getByRole('button', { name: 'Leave feedback' }).click()
+  await page.getByLabel('Your message…').fill(msg)
+  await page.getByRole('button', { name: 'Send', exact: true }).click()
+  await expect(page.getByText('Thank you! Your feedback was sent.')).toBeVisible()
+
+  // Sign-in off: the local user is the admin
+  await tab(page).getByRole('button', { name: 'Admin' }).click()
+  const admin = tab(page)
+  await expect(admin.getByText('Users per day')).toBeVisible()
+  const item = admin.locator('.feedback-item', { hasText: msg })
+  await expect(item).toBeVisible()
+  await item.getByRole('button', { name: 'Done' }).click()
+  await expect(item).toHaveClass(/done/)
+  await item.getByRole('button', { name: 'Delete' }).click()
+  await expect(item).toHaveCount(0)
+})

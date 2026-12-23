@@ -6,6 +6,7 @@ os.environ["TELL_DATABASE_URL"] = "sqlite:///" + os.path.join(tempfile.mkdtemp()
 os.environ["TELL_LLM_MODE"] = "fake"
 os.environ["TELL_GOOGLE_CLIENT_ID"] = ""
 os.environ["TELL_SECRET_KEY"] = "test-secret-key"
+os.environ["TELL_ADMIN_EMAILS"] = "[]"
 for _k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "LLM_URL", "LLM_API_KEY"):
     os.environ["TELL_" + _k] = ""  # the developer's own keys in .env must not leak into the tests
 
