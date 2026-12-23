@@ -2191,14 +2191,15 @@ button.quiz-opt.dim {
 .spoken > textarea {
   padding-right: 42px;
 }
+/* In a text area: the top-right corner, clear of the resize handle; in a one-line field: centred on its line. */
 .spoken > .speaker.corner {
   position: absolute;
-  right: 6px;
-  bottom: 10px;
+  top: 10px;
+  right: 8px;
 }
 .spoken > input + .speaker.corner {
-  bottom: 50%;
-  transform: translateY(50%);
+  top: 50%;
+  transform: translateY(-50%);
 }
 .speaker {
   vertical-align: middle;
