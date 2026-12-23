@@ -88,3 +88,13 @@ test('lessons: the list shows, and a lesson opens with its parts', async ({ page
   await rows.first().click()
   await expect(tab(page).locator('.lesson-section').first()).toBeVisible()
 })
+
+test('changing the language keeps the open page', async ({ page }) => {
+  await goTo(page, /Lessons/)
+  await page.locator('header .ui-lang select').selectOption('fr')
+  await expect(page.locator('nav').getByRole('button', { name: /Leçons/ })).toHaveAttribute('aria-current', 'page')
+  await page.locator('header > select').selectOption('it')
+  await expect(page.locator('nav').getByRole('button', { name: /Leçons/ })).toHaveAttribute('aria-current', 'page')
+  await page.locator('header .ui-lang select').selectOption('en') // back, for the other tests
+  await page.locator('header > select').selectOption('de')
+})
