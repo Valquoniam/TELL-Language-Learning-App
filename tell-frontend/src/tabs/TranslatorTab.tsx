@@ -2,21 +2,25 @@ import { Check, Lightbulb, PenLine, Sparkles, TriangleAlert } from 'lucide-react
 import { useState } from 'react'
 import type { TabProps } from '../App'
 import { Speaker, Spoken } from '../components/common'
+import { Lookup, TappableText } from '../components/Lookup'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { myLanguages, pick, t, uiLang } from '../lib/i18n'
 import { wordDiff } from '../lib/diff'
 import { LANGS } from '../lib/lang'
+import { useIsDesktop } from '../lib/media'
 import type { StyledText, TranslateResult } from '../lib/types'
 
-function StyleCard({ title, v }: { title: string; v: StyledText | null }) {
+type Pick = (word: string, line: string) => void
+
+function StyleCard({ title, v, onPick }: { title: string; v: StyledText | null; onPick: Pick }) {
   if (!v?.text) return null
   return (
     <div className="box">
       <b>{title}</b>
       <span className="tag">{v.level}</span>
       <p className="big">
-        {v.text} <Speaker text={v.text} />
+        <TappableText text={v.text} onPick={onPick} /> <Speaker text={v.text} />
       </p>
     </div>
   )
@@ -28,6 +32,10 @@ export default function TranslatorTab(_props: TabProps) {
   const { lang, toast } = useApp()
   const [text, setText] = useState('')
   const [r, setR] = useState<TranslateResult | null>(null)
+  // A word tapped in a translation: its base form and meaning, to add to the deck
+  const [tapped, setTapped] = useState<{ word: string; line: string } | null>(null)
+  const onPick: Pick = (word, line) => setTapped({ word, line })
+  const desktop = useIsDesktop()
   const [asked, setAsked] = useState('')
   const [busy, run] = useAction()
 
@@ -134,7 +142,7 @@ export default function TranslatorTab(_props: TabProps) {
                       {t('More natural')}
                     </b>
                     <p className="big">
-                      {r.suggestion} <Speaker text={r.suggestion} />
+                      <TappableText text={r.suggestion} onPick={onPick} /> <Speaker text={r.suggestion} />
                     </p>
                   </div>
                 )}
@@ -142,8 +150,18 @@ export default function TranslatorTab(_props: TabProps) {
                 <p className="mu">{pick(r.meaningEn, r.meaningFr, r.meaningMine)}</p>
               </div>
             )}
-            <StyleCard title={t('Written')} v={r.written} />
-            <StyleCard title={t('Spoken')} v={r.spoken} />
+            <StyleCard title={t('Written')} v={r.written} onPick={onPick} />
+            <StyleCard title={t('Spoken')} v={r.spoken} onPick={onPick} />
+            {(r.written?.text || r.spoken?.text || r.suggestion) && (
+              <p className="mu small">
+                {t(
+                  desktop
+                    ? 'Click any word to see its meaning and add it to your deck.'
+                    : 'Tap any word to see its meaning and add it to your deck.',
+                )}
+              </p>
+            )}
+            {tapped && <Lookup word={tapped.word} line={tapped.line} inline={false} onClose={() => setTapped(null)} />}
             {!r.target && r.fr && (
               <p className="mu">
                 <Lightbulb className="i" />

@@ -1,7 +1,8 @@
-import { ChevronLeft, Languages, Pencil, X } from 'lucide-react'
+import { ChevronLeft, Languages, Pencil } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
-import { DeleteButton, EntryCard, Modal } from '../components/common'
+import { DeleteButton, EntryCard } from '../components/common'
+import { Lookup, TappableText } from '../components/Lookup'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { t, uiLang } from '../lib/i18n'
@@ -28,57 +29,6 @@ function makeGaps(text: string): Token[][] {
       }
       return { text: t }
     }),
-  )
-}
-
-/** The meaning of a tapped word: in a modal on phones, in the side panel on desktop. */
-function Lookup({ word, line, inline, onClose }: { word: string; line: string; inline: boolean; onClose: () => void }) {
-  const [attempt, setAttempt] = useState(0)
-  const result = <LookupResult key={attempt} word={word} line={line} retry={() => setAttempt((a) => a + 1)} />
-  if (!inline)
-    return (
-      <Modal open onClose={onClose}>
-        {result}
-      </Modal>
-    )
-  return (
-    <div className="lookup-panel">
-      <button className="g small" onClick={onClose} aria-label={t('Close')}>
-        <X className="i" />
-      </button>
-      {result}
-    </div>
-  )
-}
-
-function LookupResult({ word, line, retry }: { word: string; line: string; retry: () => void }) {
-  const { lang } = useApp()
-  const [entry, setEntry] = useState<Entry | null>(null)
-  const [err, setErr] = useState('')
-
-  useEffect(() => {
-    let live = true
-    api.ai.lookup(lang, word, line).then(
-      (r) => live && setEntry(r),
-      (e) => live && setErr(errMsg(e)),
-    )
-    return () => {
-      live = false
-    }
-  }, [lang, word, line])
-
-  return entry ? (
-    <EntryCard e={entry} />
-  ) : (
-    <div className="box">
-      <b>{word}</b>
-      <div className="mu">{err ? t('Couldn’t look this up: {err}', { err }) : t('Looking up…')}</div>
-      {err && (
-        <button className="g" style={{ marginTop: 8 }} onClick={retry}>
-          Try again
-        </button>
-      )}
-    </div>
   )
 }
 
@@ -185,19 +135,7 @@ function SongView({ song, onBack, onEdit }: { song: Song; onBack: () => void; on
             {mode === 'read'
               ? song.text.split('\n').map((line, i) => (
                   <div className="line" key={i}>
-                    {line.split(/(\s+)/).map((t, j) =>
-                      /\S/.test(t) ? (
-                        <span
-                          key={j}
-                          className="sw"
-                          onClick={() => cleanWord(t) && setTapped({ word: cleanWord(t), line })}
-                        >
-                          {t}
-                        </span>
-                      ) : (
-                        t
-                      ),
-                    )}
+                    <TappableText text={line} onPick={(word) => setTapped({ word, line })} />
                     {showTranslation && translation?.target === target && translation.lines[i] && (
                       <div className="tl">{translation.lines[i]}</div>
                     )}
