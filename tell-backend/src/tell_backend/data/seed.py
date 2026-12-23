@@ -18,7 +18,7 @@ The same lines give DE_VERBS, so every starter verb is conjugated by rule, witho
 from functools import cache
 
 from ..services.conjugate_de import VerbParts
-from . import seed_everyday, seed_more, seed_world, translations
+from . import seed_everyday, seed_idioms, seed_more, seed_world, translations
 
 _NOUNS = """A1|der|Hund|Hunde|dog|chien|Der Hund spielt im Garten.
 A1|die|Katze|Katzen|cat|chat|Die Katze schläft auf dem Sofa.
@@ -571,12 +571,12 @@ def _parse() -> tuple[list[dict], dict[str, VerbParts]]:
     out: list[dict] = []
     verbs: dict[str, VerbParts] = {}
     nouns, verb_lines, adjectives, phrases = (
-        a.splitlines() + b.splitlines() + c.splitlines()
-        for a, b, c in (
+        [line for part in parts for line in part.splitlines()]
+        for parts in (
             (_NOUNS, seed_more.NOUNS, seed_everyday.NOUNS),
             (_VERBS, seed_more.VERBS, seed_everyday.VERBS),
             (_ADJECTIVES, seed_more.ADJECTIVES, seed_everyday.ADJECTIVES),
-            (_PHRASES, seed_more.PHRASES, seed_everyday.PHRASES),
+            (_PHRASES, seed_more.PHRASES, seed_everyday.PHRASES, seed_idioms.PHRASES),
         )
     )
     for line in nouns:
