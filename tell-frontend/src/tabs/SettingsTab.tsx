@@ -42,7 +42,7 @@ export default function SettingsTab({ active }: TabProps) {
           setS({ ...s, ai })
           toast(
             t('Now using {ai}', {
-              ai: ai.providers.find((p) => p.id === ai.activeProvider)?.label ?? ai.activeProvider,
+              ai: providerLabel(ai.providers.find((p) => p.id === ai.activeProvider)) ?? ai.activeProvider,
             }),
           )
         }}
@@ -210,15 +210,16 @@ function AIPicker({
       setTest(await api.settings.testAI(provider, model.trim()))
     })
 
+  const active = ai.providers.find((x) => x.id === ai.activeProvider)
   return (
     <div className="box ai-picker">
       <h2>{t('Your AI')}</h2>
       <p className="mu">
-        {t('Answering now:')} <b>{ai.providers.find((x) => x.id === ai.activeProvider)?.label}</b> · {ai.activeModel}
+        {t('Answering now:')} <b>{providerLabel(active)}</b> · {ai.activeModel}
         {ai.provider === '' && ` (${t('server default')})`}
       </p>
 
-      <GeminiGuide onUse={useGemini} />
+      {!(active && isGemini(active.url)) && <GeminiGuide onUse={useGemini} />}
 
       <div className="providers" role="radiogroup" aria-label={t('AI provider')}>
         {ai.providers.map((x) => (
@@ -230,7 +231,7 @@ function AIPicker({
             onClick={() => pick(x.id)}
           >
             <span className="provider-top">
-              <b>{x.label}</b>
+              <b>{providerLabel(x)}</b>
               <span className={'pill' + (x.available ? ' ready' : '')}>{t(x.available ? 'Ready' : 'Not set up')}</span>
             </span>
             <span className="mu small">{x.available ? x.description : x.setupHint}</span>
@@ -380,6 +381,8 @@ function KeyForm({ p, presetUrl, onSaved }: { p: AIProvider; presetUrl?: string;
 /** Google's OpenAI-compatible address: Gemini answers through the "OpenAI" provider. */
 const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/openai/'
 const isGemini = (url: string) => url.includes('generativelanguage.googleapis.com')
+/** A provider's name, except that "OpenAI" pointed at Google's address is Gemini. */
+const providerLabel = (p: AIProvider | undefined) => p && (p.id === 'openai' && isGemini(p.url) ? 'Gemini' : p.label)
 
 /** A step-by-step guide to a free (or very cheap) Gemini key from Google AI Studio, for users with no AI of their own. */
 function GeminiGuide({ onUse }: { onUse: () => void }) {
