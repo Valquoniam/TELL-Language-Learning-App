@@ -414,7 +414,7 @@ function GeminiGuide({ onUse }: { onUse: () => void }) {
         </li>
         <li>
           {t(
-            'Click “Create API key” (accept the terms if asked; it may create a Google Cloud project for you, that’s fine). Copy the key: it starts with “AIza”.',
+            'Click “Create API key” (accept the terms if asked). When it asks for a project, choose “Default Gemini Project”. Then copy the key.',
           )}
         </li>
         <li>
