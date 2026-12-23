@@ -183,6 +183,8 @@ export interface AIProvider {
   key: { masked: string; own: boolean } | null
   url: string
   urlIsOwn: boolean
+  /** The model last chosen or tested for it (per address, for OpenAI-compatible): '' = none yet. */
+  savedModel: string
 }
 
 export interface AISettings {

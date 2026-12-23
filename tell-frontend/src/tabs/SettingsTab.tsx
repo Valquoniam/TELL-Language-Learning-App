@@ -192,7 +192,7 @@ function AIPicker({
 
   const pick = (id: ProviderId) => {
     setProvider(id)
-    setModel(id === ai.provider ? ai.model : '')
+    setModel(ai.providers.find((x) => x.id === id)?.savedModel ?? '') // each provider keeps its own model
     setTest(null)
     setGeminiPreset(false)
   }
@@ -246,6 +246,7 @@ function AIPicker({
           presetUrl={geminiPreset ? GEMINI_URL : undefined}
           onSaved={(next) => {
             onKeys(next)
+            setModel(next.providers.find((x) => x.id === p.id)?.savedModel ?? '') // a new address brings its own model
             setTest(null)
             setGeminiPreset(false)
           }}

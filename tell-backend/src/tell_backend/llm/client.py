@@ -41,8 +41,8 @@ def resolve(choice: AIChoice | None = None) -> tuple[str, str]:
         # server default instead of failing every request (the choice is kept for when you're back on your PC)
         provider = settings.llm_mode
         p = PROVIDERS.get(provider)
-        return provider, (p.default_model() if p else "")
-    return provider, (choice.model or (p.default_model() if p else ""))
+        return provider, (p.default_model(choice.creds) if p else "")
+    return provider, (choice.model or (p.default_model(choice.creds) if p else ""))
 
 
 def call_llm(prompt: str, *, task: str = "", json_mode: bool = True, choice: AIChoice | None = None) -> str:

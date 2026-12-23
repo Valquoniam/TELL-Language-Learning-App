@@ -49,6 +49,7 @@ const provider = (id: string, label: string, available: boolean, defaultModel: s
   key: savedKeys[id] ? { masked: savedKeys[id].slice(0, 6) + '…' + savedKeys[id].slice(-4), own: true } : null,
   url: '',
   urlIsOwn: false,
+  savedModel: '',
 })
 const aiSettings = () => ({
   provider: aiChoice.provider,

@@ -21,5 +21,8 @@ class User(SQLModel, table=True):
     # AI chosen in Settings: provider id from llm/providers.py and model name. "" = the server defaults.
     ai_provider: str = Field(default="", max_length=20)
     ai_model: str = Field(default="", max_length=100)
+    # The model last chosen for each provider (and address), as JSON {"openai@api.openai.com": "gpt-5-mini", …}:
+    # switching back to a provider brings its model back.
+    ai_models: str = Field(default="", sa_type=Text)
     # API keys / URLs the user pasted in Settings, as encrypted JSON (core/crypto.py). Never sent back whole.
     ai_secrets: str = Field(default="", sa_type=Text)

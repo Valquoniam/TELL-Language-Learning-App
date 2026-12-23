@@ -16,7 +16,7 @@ from ...core.crypto import SecretKeyMissingError, decrypt_json, encrypt_json, ma
 from ...core.security import auth_enabled
 from ...llm.client import AIChoice, call_llm, resolve
 from ...llm.pipeline import parse_json
-from ...llm.providers import PROVIDERS, SELF_HOSTED, Creds, LLMUnavailableError
+from ...llm.providers import PROVIDERS, SELF_HOSTED, Creds, LLMUnavailableError, model_slot
 from ...models import Song, User, Word
 from ...schemas.settings import (
     AIChoiceIn,
@@ -48,11 +48,12 @@ def _ai(user: User) -> AISettings:
     choice = user_ai_choice(user)
     provider, model = resolve(choice)
     creds = choice.creds
+    saved = crud.user.remembered_models(user)
     out = []
     for p in PROVIDERS.values():
         # Asking a self-hosted server for its models takes a request: only for the one in use.
         models = p.suggested_models(creds) if p.id not in SELF_HOSTED or provider == p.id else []
-        default = p.default_model() or next(iter(models), "")  # vLLM: the model it is serving
+        default = p.default_model(creds) or next(iter(models), "")  # vLLM: the model it is serving
         out.append(
             ProviderOut(
                 id=p.id,
@@ -61,6 +62,7 @@ def _ai(user: User) -> AISettings:
                 available=p.configured(creds),
                 setupHint=p.setup_hint,
                 defaultModel=default,
+                savedModel=saved.get(model_slot(p.id, creds), ""),
                 models=models or [m for m in [default] if m],
                 hasKeyField=bool(p.key_field),
                 hasUrlField=bool(p.url_field),
@@ -111,7 +113,8 @@ def read_settings(user: CurrentUser, session: SessionDep):
 def choose_ai(data: AIChoiceIn, user: CurrentUser, session: SessionDep):
     if data.provider and data.provider not in PROVIDERS:
         raise HTTPException(422, f"Unknown AI provider {data.provider!r}")
-    user = crud.user.set_ai_choice(session, user, data.provider, data.model.strip())
+    slot = model_slot(data.provider, user_ai_choice(user).creds) if data.provider else ""
+    user = crud.user.set_ai_choice(session, user, data.provider, data.model.strip(), slot)
     return _ai(user)
 
 
@@ -136,11 +139,17 @@ def save_ai_keys(data: AIKeysIn, user: CurrentUser, session: SessionDep):
         user = crud.user.set_ai_secrets(session, user, encrypt_json(saved))
     except SecretKeyMissingError as e:
         raise HTTPException(503, str(e)) from None
+    if user.ai_provider == p.id:
+        # A new address (OpenAI → Gemini) brings back the model last used there, else its default
+        slot = model_slot(p.id, user_ai_choice(user).creds)
+        model = crud.user.remembered_models(user).get(slot, "")
+        if model != user.ai_model:
+            user = crud.user.set_ai_choice(session, user, p.id, model)
     return _ai(user)
 
 
 @router.post("/ai/test", response_model=AITestOut)
-def test_ai(data: AIChoiceIn, user: CurrentUser):
+def test_ai(data: AIChoiceIn, user: CurrentUser, session: SessionDep):
     """Send a tiny prompt to the given provider/model (or the saved choice if empty) and time the answer."""
     if data.provider and data.provider not in PROVIDERS:
         raise HTTPException(422, f"Unknown AI provider {data.provider!r}")
@@ -160,6 +169,8 @@ def test_ai(data: AIChoiceIn, user: CurrentUser):
         return AITestOut(
             ok=False, provider=provider, model=model, ms=_ms(start), error=f"It answered, but not in JSON: {raw[:200]}"
         )
+    if data.provider and data.model.strip():  # a model typed in that answers is kept for that provider
+        crud.user.remember_model(session, user, model_slot(data.provider, choice.creds), data.model.strip())
     return AITestOut(ok=True, provider=provider, model=model, ms=_ms(start), reply=reply)
 
 

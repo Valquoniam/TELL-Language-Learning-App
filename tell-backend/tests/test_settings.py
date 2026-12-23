@@ -15,6 +15,12 @@ def reset_choice(client):
     client.put("/api/settings/ai", json={"provider": "", "model": ""})
     for p in ("claude", "openai", "ollama", "vllm"):
         client.put("/api/settings/ai/keys", json={"provider": p, "apiKey": "", "url": ""})
+    with Session(engine) as s:  # forget the models remembered per provider
+        user = s.get(User, "local")
+        if user:
+            user.ai_models = ""
+            s.add(user)
+            s.commit()
 
 
 def test_read_settings(client):
@@ -230,3 +236,76 @@ def test_settings_suggest_the_models_the_api_really_offers(monkeypatch):
     gemini = pv.Creds(openai_key="k", openai_url="https://generativelanguage.googleapis.com/v1beta/openai/")
     assert pv.PROVIDERS["openai"].suggested_models(gemini) == ["gemini-3.5-flash-lite", "gemini-3.5-pro"]
     assert pv.openai_models(pv.Creds()) == []  # no key: nothing asked
+
+
+GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai/"
+
+
+def _no_model_list(monkeypatch):
+    from tell_backend.llm import providers as pv
+
+    pv._model_cache.clear()
+    monkeypatch.setattr(httpx, "get", lambda *a, **k: (_ for _ in ()).throw(httpx.ConnectError("offline")))
+
+
+def test_each_provider_keeps_its_own_model(client, reset_choice, monkeypatch):
+    """A model typed for OpenAI comes back after trying another provider, and saving a choice keeps it."""
+    _no_model_list(monkeypatch)
+    oa = lambda ai: next(p for p in ai["providers"] if p["id"] == "openai")
+    client.put("/api/settings/ai/keys", json={"provider": "openai", "apiKey": "sk-mine-1234567890"})
+    client.put("/api/settings/ai", json={"provider": "openai", "model": "gpt-5-nano"})
+    ai = client.put("/api/settings/ai", json={"provider": "claude", "model": "claude-haiku-5-5"}).json()
+    assert oa(ai)["savedModel"] == "gpt-5-nano"  # still remembered for OpenAI
+    claude = next(p for p in ai["providers"] if p["id"] == "claude")
+    assert claude["savedModel"] == "claude-haiku-5-5"
+
+
+def test_a_model_that_answers_a_test_is_remembered(client, reset_choice, monkeypatch):
+    _no_model_list(monkeypatch)
+    client.put("/api/settings/ai/keys", json={"provider": "openai", "apiKey": "sk-mine-1234567890"})
+
+    def fake_post(url, *, headers, json, timeout):
+        reply = {"choices": [{"message": {"content": '{"ok": true, "reply": "Hi"}'}}]}
+        return httpx.Response(200, json=reply, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    assert client.post("/api/settings/ai/test", json={"provider": "openai", "model": "gpt-5-nano"}).json()["ok"]
+    ai = client.get("/api/settings").json()["ai"]
+    assert next(p for p in ai["providers"] if p["id"] == "openai")["savedModel"] == "gpt-5-nano"
+
+
+def test_moving_openai_to_gemini_brings_the_model_used_there(client, reset_choice, monkeypatch):
+    """A gpt-… model means nothing to Google: each address keeps its own model, and Gemini's default is cheap."""
+    _no_model_list(monkeypatch)
+    client.put("/api/settings/ai/keys", json={"provider": "openai", "apiKey": "sk-mine-1234567890"})
+    client.put("/api/settings/ai", json={"provider": "openai", "model": "gpt-5-nano"})
+    ai = client.put("/api/settings/ai/keys", json={"provider": "openai", "url": GEMINI}).json()
+    assert ai["model"] == "" and ai["activeModel"] == settings.gemini_model  # not gpt-5-nano, not gpt-5-mini
+    client.put("/api/settings/ai", json={"provider": "openai", "model": "gemini-3.5-flash"})
+    ai = client.put("/api/settings/ai/keys", json={"provider": "openai", "url": ""}).json()
+    assert ai["model"] == "gpt-5-nano"  # back on OpenAI, its model is back
+    ai = client.put("/api/settings/ai/keys", json={"provider": "openai", "url": GEMINI}).json()
+    assert ai["model"] == "gemini-3.5-flash"
+
+
+def test_the_cheapest_gemini_is_the_newest_stable_flash_lite():
+    from tell_backend.llm.providers import cheapest_gemini
+
+    offered = ["gemini-3.5-pro", "gemini-3.5-flash", "gemini-3.0-flash-lite", "gemini-3.5-flash-lite"]
+    offered += ["gemini-4.0-flash-lite-preview-09", "gemini-3.5-flash-lite-001", "gemini-flash-lite-latest"]
+    assert cheapest_gemini(offered) == "gemini-3.5-flash-lite"
+    assert cheapest_gemini(["gemini-3.5-pro"]) == settings.gemini_model  # Google's alias when none is listed
+
+
+def test_gemini_settings_suggest_the_cheapest_first(monkeypatch):
+    from tell_backend.llm import providers as pv
+
+    def fake_get(url, headers=None, timeout=None):
+        data = [{"id": f"models/{m}"} for m in ("gemini-3.5-pro", "gemini-3.5-flash", "gemini-3.5-flash-lite")]
+        return httpx.Response(200, json={"data": data}, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(httpx, "get", fake_get)
+    pv._model_cache.clear()
+    gemini = pv.Creds(openai_key="k", openai_url=GEMINI)
+    assert pv.PROVIDERS["openai"].default_model(gemini) == "gemini-3.5-flash-lite"
+    assert pv.PROVIDERS["openai"].suggested_models(gemini)[0] == "gemini-3.5-flash-lite"
