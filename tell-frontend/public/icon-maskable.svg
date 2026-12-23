@@ -1,10 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <!-- TELL maskable icon: full bleed, the leaf inside the safe zone. -->
-  <rect width="512" height="512" fill="#1f6b4d"/>
-  <g transform="translate(106 94) scale(8)" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M10 30 C10 16 19 7 33 7 C33 21 24 30 10 30 Z" stroke-width="2.1" fill="#ffffff" fill-opacity=".2"/>
+  <!-- TELL maskable icon (Android crops it to a circle or squircle, so: full bleed, no frame, leaf in the safe zone): a parchment leaf on forest green, framed by a thin gold filet with curled corners. -->
+  <defs>
+    <radialGradient id="bg" cx="38%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#3f8660"/>
+      <stop offset=".55" stop-color="#2f6b4a"/>
+      <stop offset="1" stop-color="#1b3f2b"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6efdd" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#f6efdd" stop-opacity=".38"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+
+  <!-- the leaf (same drawing as the logo, scaled) -->
+  <g transform="translate(106 94) scale(8)" stroke="#f6efdd" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 30 C10 16 19 7 33 7 C33 21 24 30 10 30 Z" stroke-width="2.1" fill="url(#leaf)"/>
     <path d="M10 30 L27 13" stroke-width="1.6"/>
     <path d="M15.5 24.5 L21.5 26 M15.5 24.5 L14 18.5 M21 19 L27 20.5 M21 19 L19.5 13" stroke-width="1.2"/>
     <path d="M10 30 C8 33 4.5 33.5 4.5 30.5 C4.5 28.5 7.5 28.5 7.5 30.5" stroke-width="1.6"/>
   </g>
+  <!-- a small gold star, like the one in the background filigree -->
+  <path fill="#d1ad5b" d="M360 356 l4 -12 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 z"/>
 </svg>
