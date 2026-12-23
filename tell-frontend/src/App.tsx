@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import Logo from './components/Logo'
+import Tour from './components/Tour'
 import { api } from './lib/api'
 import SignIn from './components/SignIn'
 import { useApp } from './lib/context'
@@ -225,6 +226,7 @@ function Shell() {
           ))}
         </div>
       </nav>
+      <Tour go={go} />
     </>
   )
 }

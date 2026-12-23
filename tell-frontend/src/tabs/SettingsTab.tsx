@@ -1,6 +1,7 @@
-import { Check, Copy, ExternalLink, KeyRound, LogOut, Plug, Sparkles, X } from 'lucide-react'
+import { Check, Copy, ExternalLink, KeyRound, LogOut, Plug, Signpost, Sparkles, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
+import { startTour } from '../components/Tour'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { t, UI_LANGS, type UiLang, uiLang } from '../lib/i18n'
@@ -104,6 +105,10 @@ function AppLanguage() {
           </option>
         ))}
       </select>
+      <button className="g wide tour-replay" onClick={startTour}>
+        <Signpost className="i" aria-hidden />
+        {t('Replay the tutorial')}
+      </button>
     </div>
   )
 }

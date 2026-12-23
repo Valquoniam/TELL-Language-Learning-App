@@ -966,4 +966,77 @@ export const DICT: Record<string, [string, string, string]> = {
     'Lies die Lektion noch einmal und versuch es erneut.',
     'Rileggi la lezione e riprova.',
   ],
+
+  // ── First-visit tutorial
+  Tutorial: ['Tutoriel', 'Einführung', 'Tutorial'],
+  'Step {n} of {total}': ['Étape {n} sur {total}', 'Schritt {n} von {total}', 'Passo {n} di {total}'],
+  'Close the tutorial': ['Fermer le tutoriel', 'Einführung schließen', 'Chiudi il tutorial'],
+  Next: ['Suivant', 'Weiter', 'Avanti'],
+  Skip: ['Passer', 'Überspringen', 'Salta'],
+  "Let's go": ["C'est parti", "Los geht's", 'Iniziamo'],
+  'Replay the tutorial': ['Revoir le tutoriel', 'Einführung noch einmal ansehen', 'Rivedi il tutorial'],
+  'A1 is in your deck': ['Le A1 est dans votre paquet', 'A1 ist in deiner Kartei', "L'A1 è nel tuo mazzo"],
+  'Add the A1 starters ({language})': [
+    'Ajouter les mots de départ A1 ({language})',
+    'A1-Startwörter hinzufügen ({language})',
+    'Aggiungi le parole di base A1 ({language})',
+  ],
+  'Welcome to TELL': ['Bienvenue sur TELL', 'Willkommen bei TELL', 'Benvenuto su TELL'],
+  "Choose the language you are learning here. The small menu next to it is the app's own language.": [
+    "Choisissez ici la langue que vous apprenez. Le petit menu à côté est la langue de l'application.",
+    'Wähle hier die Sprache, die du lernst. Das kleine Menü daneben ist die Sprache der App.',
+    "Scegli qui la lingua che stai imparando. Il piccolo menu accanto è la lingua dell'app.",
+  ],
+  'Start with the starters': [
+    'Commencez par les mots de départ',
+    'Fang mit den Startwörtern an',
+    'Inizia dalle parole di base',
+  ],
+  'Each level has a ready-made list of common words, with their translation and an example sentence. Add the A1 list to your deck in one tap, or pick another level below.':
+    [
+      "Chaque niveau a une liste toute prête de mots courants, avec leur traduction et une phrase d'exemple. Ajoutez la liste A1 à votre paquet en un clic, ou choisissez un autre niveau plus bas.",
+      'Jedes Niveau hat eine fertige Liste häufiger Wörter, mit Übersetzung und Beispielsatz. Füge die A1-Liste mit einem Tipp zu deiner Kartei hinzu oder wähle unten ein anderes Niveau.',
+      'Ogni livello ha una lista pronta di parole comuni, con traduzione e frase di esempio. Aggiungi la lista A1 al tuo mazzo con un tocco, o scegli un altro livello qui sotto.',
+    ],
+  'Add your own words': ['Ajoutez vos propres mots', 'Füge eigene Wörter hinzu', 'Aggiungi le tue parole'],
+  'Type a word you met and press Auto-fill: the translation, plural and examples are filled in for you.': [
+    'Tapez un mot rencontré et appuyez sur Remplir : la traduction, le pluriel et les exemples sont remplis pour vous.',
+    'Tippe ein Wort ein, das dir begegnet ist, und drücke Automatisch ausfüllen: Übersetzung, Plural und Beispiele werden für dich ergänzt.',
+    'Scrivi una parola che hai incontrato e premi Compila: traduzione, plurale ed esempi vengono compilati per te.',
+  ],
+  'Review a little every day': [
+    'Révisez un peu chaque jour',
+    'Wiederhole jeden Tag ein bisschen',
+    'Ripassa un po’ ogni giorno',
+  ],
+  'Flashcards: say whether you knew the word. The ones you miss come back sooner, the ones you know come back later.': [
+    'Les cartes : dites si vous connaissiez le mot. Ceux que vous ratez reviennent plus tôt, ceux que vous savez reviennent plus tard.',
+    'Karteikarten: Sag, ob du das Wort wusstest. Was du nicht wusstest, kommt früher wieder, was du kannst, später.',
+    'Flashcard: di’ se conoscevi la parola. Quelle che sbagli tornano prima, quelle che sai tornano più tardi.',
+  ],
+  'Every entry with its meaning, examples and conjugation. Filter by type, level or progress.': [
+    'Chaque entrée avec son sens, ses exemples et sa conjugaison. Filtrez par type, niveau ou progression.',
+    'Jeder Eintrag mit Bedeutung, Beispielen und Konjugation. Filtere nach Art, Niveau oder Fortschritt.',
+    'Ogni voce con significato, esempi e coniugazione. Filtra per tipo, livello o progressi.',
+  ],
+  'Lessons from A1 to C2': ['Des leçons de A1 à C2', 'Lektionen von A1 bis C2', 'Lezioni dall’A1 al C2'],
+  'The basics, a precise subject, sentences to translate, a writing task and a quiz. Or type any theme and get a quiz on it.':
+    [
+      'Les bases, un sujet précis, des phrases à traduire, un exercice d’écriture et un quiz. Ou tapez un thème et obtenez un quiz dessus.',
+      'Die Grundlagen, ein genaues Thema, Sätze zum Übersetzen, eine Schreibaufgabe und ein Quiz. Oder gib ein beliebiges Thema ein und bekomme ein Quiz dazu.',
+      'Le basi, un argomento preciso, frasi da tradurre, un esercizio di scrittura e un quiz. Oppure scrivi un tema qualsiasi e ricevi un quiz.',
+    ],
+  'Practise with the AI': ["Pratiquez avec l'IA", 'Übe mit der KI', "Esercitati con l'IA"],
+  'Talk with a buddy, write and get corrected, translate, learn with songs and try mock exams: they are all in the menu.':
+    [
+      'Discutez avec un partenaire, écrivez et faites-vous corriger, traduisez, apprenez avec des chansons et passez des examens blancs : tout est dans le menu.',
+      'Unterhalte dich mit einem Gesprächspartner, schreib und lass dich korrigieren, übersetze, lerne mit Liedern und mach Probeprüfungen: Alles steht im Menü.',
+      'Parla con un compagno, scrivi e fatti correggere, traduci, impara con le canzoni e prova gli esami simulati: è tutto nel menu.',
+    ],
+  'Progress and settings': ['Progression et réglages', 'Fortschritt und Einstellungen', 'Progressi e impostazioni'],
+  'Your streak is at the top. In Settings you choose which AI to use, and you can replay this tutorial.': [
+    "Votre série de jours est en haut. Dans les Réglages, vous choisissez l'IA à utiliser et pouvez revoir ce tutoriel.",
+    'Deine Serie steht oben. In den Einstellungen wählst du die KI und kannst diese Einführung noch einmal ansehen.',
+    'La tua serie è in alto. Nelle Impostazioni scegli quale IA usare e puoi rivedere questo tutorial.',
+  ],
 }
