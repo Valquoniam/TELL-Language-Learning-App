@@ -26,11 +26,12 @@ holen (to fetch) → to pick up; for an idiom where the image comes from; empty 
 
 # First what the sentence really says (so a learner sees when it doesn't say what they meant), then the verdict.
 _CHECK_JSON = """{"meaningEn":"what their sentence, exactly as written (mistakes included), means in English",
-"meaningFr":"the same in French","ok":true|false,"corrected":"THEIR sentence with only its mistakes fixed: keep
+"meaningFr":"the same meaning in natural, correct French, as a French speaker would say it (right genders and
+articles), not word for word","ok":true|false,"corrected":"THEIR sentence with only its mistakes fixed: keep
 their words, word choice and structure (their sentence unchanged if ok)","better":"a more natural sentence a native
 would write with the word asked for, or empty if theirs already is","en":"short explanation of each mistake in
 English, or praise",
-"fr":"the same explanation in French"}"""
+"fr":"the same explanation, written directly in natural, correct French (not translated word for word)"}"""
 
 # ---------------------------------------------------------------- vocabulary
 
@@ -57,11 +58,13 @@ SUGGEST_SENTENCE = _t(
 
 CHECK_SENTENCE = _t(
     """You are a friendly {{ N }} teacher. The learner{% if lvl %} (CEFR {{ lvl }}){% endif %} must write one {{ N }} sentence
-    using the {{ kind }} "{{ label }}". Their sentence: \"\"\"{{ text }}\"\"\".
+    using the {{ kind }} "{{ label }}"{% if meaning %} (meaning: {{ meaning }}){% endif %}. Their sentence: \"\"\"{{ text }}\"\"\".
     Check spelling, grammar, gender, case, word order and whether it is used correctly and naturally. An unfinished
     sentence (missing its verb, object or end) is a mistake: ok is false. If they used another word instead of
     "{{ label }}" itself (a compound containing it, a synonym), say so in the explanation, but still correct their
-    sentence as written. Only state grammar facts you are sure of: never say a word has a gender or needs an article
+    sentence as written. If the sentence is correct and natural, ok is true and you praise it: never invent a mistake.
+    In the explanations, quote only words from their sentence, your correction or your better sentence, never another
+    word "instead". Only state grammar facts you are sure of: never say a word has a gender or needs an article
     that it does not.{% if is_de %} The article follows the gender: der (masculine), die (feminine), das (neuter) in the
     nominative.{% endif %}{% if facts %}
     Dictionary facts about their words (reliable: they override what you think): {{ facts }}.{% endif %}

@@ -44,13 +44,14 @@ def test_prompts_render_user_text_verbatim():
             "N": "German",
             "kind": "word",
             "label": "der Hund",
+            "meaning": "dog",
             "text": "{{ evil }} {% x %}",
             "lvl": "A1",
             "facts": "",
             "is_de": True,
         }
     ).to_string()
-    assert "{{ evil }} {% x %}" in out and "(CEFR A1)" in out
+    assert "{{ evil }} {% x %}" in out and "(CEFR A1)" in out and '"der Hund" (meaning: dog)' in out
     assert "Dictionary facts" not in out  # nothing known: no empty line for it
 
 

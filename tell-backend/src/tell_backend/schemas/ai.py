@@ -42,6 +42,8 @@ class CheckSentenceIn(LangIn):
     art: str = ""
     lvl: OptLevel = ""
     text: str = Field(min_length=1, max_length=2000)
+    en: str = Field("", max_length=300)  # the word's meaning, so the AI translates the sentence with it
+    fr: str = Field("", max_length=300)
 
 
 class ExerciseIn(LangIn):
