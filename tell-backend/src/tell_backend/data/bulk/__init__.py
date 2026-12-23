@@ -4,7 +4,8 @@ One or more modules per language learned (`es.py`, `es_2.py`… hold Spanish), o
 level|kind|article|word|plural|English|French|German|Italian ("-" = empty: the French column of French words,
 the German one of German words…). Kinds: n noun, v verb, a adjective, i idiom, p construction.
 An optional 10th column holds an example sentence. Russian: the "article" is the noun's gender (m, f, n) and a
-verb's "plural" its aspect partner ("pf. прочитать"), shown as the entry's note."""
+verb's "plural" its aspect partner ("pf. прочитать"), shown as the entry's note. Swahili: the "article" is the noun
+class (ki-vi, m-wa…), an adjective that agrees is a stem (-zuri) and a verb's "plural" an optional note."""
 
 from importlib import import_module
 

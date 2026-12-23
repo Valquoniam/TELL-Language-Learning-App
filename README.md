@@ -11,11 +11,12 @@ Port of the *Wortschatz* single-file prototype to a **Python backend** (FastAPI 
 | [`bruno/`](bruno/) | Every API call as a Bruno collection + automatic runner | npm · Bruno CLI | [README](bruno/README.md) |
 | [`Makefile`](Makefile) | One entry point for every command below | make | `make help` |
 
-**Other languages:** Spanish, Italian, Portuguese (European), Swedish, Dutch, French and Russian each come with over
-1,000 starter entries from A1 to C1 (nouns with article and plural, verbs, adjectives, idioms and constructions), with
-English, French, German and Italian translations, for every user, also in **Levels**. Russian nouns show their gender
-(m, f, n, or pl for plural-only nouns) instead of an article, verbs their aspect partner, and cards how a word reads in
-Latin letters.
+**Other languages:** Spanish, Italian, Portuguese (European), Swedish, Dutch, French, Russian and Swahili each come
+with over 1,000 starter entries from A1 to C1 (nouns with article and plural, verbs, adjectives, idioms and
+constructions), with English, French, German and Italian translations, for every user, also in **Levels**. Russian nouns
+show their gender (m, f, n, or pl for plural-only nouns) instead of an article, verbs their aspect partner, and cards how
+a word reads in Latin letters. Swahili nouns show their noun class (ki-vi, m-wa, ji-ma, n…) with their plural, and
+adjectives that agree are given as a stem (-zuri).
 
 **German content built in:** about 1,600 starter entries from A1 to C1, the vocabulary of everyday life (720 nouns
 with article and plural, 420 verbs, 250 adjectives, 90 small words such as heute, mit, warum, 65 idioms and 65 phrases

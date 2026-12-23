@@ -317,7 +317,7 @@ def test_starters_are_cached_by_the_browser(client):
     assert client.get("/api/levels/starters?lang=de", headers={"If-None-Match": r.headers["etag"]}).status_code == 304
 
 
-@pytest.mark.parametrize("lang", ["es", "it", "pt", "sv", "nl", "fr", "ru"])
+@pytest.mark.parametrize("lang", ["es", "it", "pt", "sv", "nl", "fr", "ru", "sw"])
 def test_every_language_has_its_starter_list(client, lang):
     """Every language has over 1,000 starters from A1 to C1, with valid articles, served like German's."""
     from tell_backend.data.languages import LANGS

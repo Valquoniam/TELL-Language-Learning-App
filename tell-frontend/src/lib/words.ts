@@ -57,6 +57,8 @@ export function needsForms(w: Pick<Word, 'type' | 'conj' | 'pp'>): boolean {
 
 /** What the front of a flashcard asks for: only what its back will show. */
 export function cardHint(w: Pick<Word, 'type' | 'art' | 'plural' | 'conj' | 'pp'> & { lang?: Lang }): string {
+  if (w.art && w.lang && LANGS[w.lang].classes)
+    return w.plural ? t('Noun class? Plural?') + ' ' : t('Noun class?') + ' '
   if (w.art && w.lang && LANGS[w.lang].tags) return w.plural ? t('Gender? Plural?') + ' ' : t('Gender?') + ' '
   if (w.art) return w.plural ? t('Article? Plural?') + ' ' : t('Article?') + ' '
   if (w.type === 'verb') return t('Conjugation?') + ' '

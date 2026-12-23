@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { gloss, pick, setUiLang, t } from './i18n'
 import { DICT } from './i18n-dict'
 import { tKeys } from './i18n-keys'
-import { LANGS, TYPE_LABEL, TYPE_TAG } from './lang'
+import { CLASS_NAME, GENDER_NAME, LANGS, TYPE_LABEL, TYPE_TAG } from './lang'
 
 // Every source file of the app as text (tests and the i18n files themselves left out)
 const FILES = import.meta.glob<string>(['../**/*.{ts,tsx}', '!../**/*.test.*', '!./i18n*'], {
@@ -20,6 +20,7 @@ describe('the dictionary', () => {
     // Texts given to t() through a variable
     for (const l of Object.values(LANGS)) keys.add(l.name)
     for (const v of [...Object.values(TYPE_LABEL), ...Object.values(TYPE_TAG)]) keys.add(v)
+    for (const v of [...Object.values(GENDER_NAME), ...Object.values(CLASS_NAME)]) keys.add(v)
     expect(keys.size).toBeGreaterThan(300)
     const missing = [...keys].filter((k) => !DICT[k] || DICT[k].some((x) => !x.trim()))
     expect(missing).toEqual([])
