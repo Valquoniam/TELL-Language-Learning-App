@@ -72,3 +72,14 @@ export function cardHint(w: Pick<Word, 'type' | 'art' | 'plural' | 'conj' | 'pp'
 export function missingMeanings(w: Pick<Word, 'lang' | 'en' | 'fr' | 'de' | 'it'>): string[] {
   return (['en', 'fr', 'de', 'it'] as const).filter((k) => k !== w.lang && !(w[k] ?? '').trim())
 }
+
+/** The server's rule for "the same word" (crud/word.py same_key): spelled alike ignoring case and spaces, same article.
+ * "die Bank" twice, but not "der See" and "die See", nor the verb "essen" and the noun "das Essen". */
+export const sameKey = (word: string, art = '') =>
+  word.split(/\s+/).filter(Boolean).join(' ').toLowerCase() + '|' + art.trim()
+
+/** Whether the deck already holds this word. */
+export const inDeck = (words: { word: string; art: string }[], word: string, art = '') => {
+  const key = sameKey(word, art)
+  return words.some((w) => sameKey(w.word, w.art) === key)
+}
