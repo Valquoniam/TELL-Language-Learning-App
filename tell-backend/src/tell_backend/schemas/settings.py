@@ -11,6 +11,7 @@ class ProviderOut(SQLModel):
     available: bool  # configured on the server
     setupHint: str  # what to add to .env when it isn't
     defaultModel: str
+    savedModel: str = ""  # the model last chosen for it (at its current address), "" = the default
     models: list[str]  # suggestions; any model name can be typed
     hasKeyField: bool  # Settings shows an API key input
     hasUrlField: bool  # … and a server URL input
