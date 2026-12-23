@@ -671,6 +671,11 @@ export const DICT: Record<string, [string, string, string]> = {
     'Titel und Liedtext angeben',
     'Aggiungi un titolo e il testo',
   ],
+  'Couldn’t load your words:': [
+    'Impossible de charger vos mots :',
+    'Deine Wörter konnten nicht geladen werden:',
+    'Impossibile caricare le tue parole:',
+  ],
   'Couldn’t load songs': [
     'Impossible de charger les chansons',
     'Lieder konnten nicht geladen werden',

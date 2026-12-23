@@ -383,7 +383,7 @@ function WordPanel({
   return (
     <div className="lookup-panel">
       {onClose && (
-        <button className="g small" onClick={onClose} aria-label="Close">
+        <button className="g small" onClick={onClose} aria-label={t('Close')}>
           <X className="i" />
         </button>
       )}

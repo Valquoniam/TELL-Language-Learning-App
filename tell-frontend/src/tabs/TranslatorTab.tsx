@@ -4,7 +4,7 @@ import type { TabProps } from '../App'
 import { Speaker, Spoken } from '../components/common'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
-import { pick, t, uiLang, UI_LANGS } from '../lib/i18n'
+import { myLanguages, pick, t, uiLang } from '../lib/i18n'
 import { wordDiff } from '../lib/diff'
 import { LANGS } from '../lib/lang'
 import type { StyledText, TranslateResult } from '../lib/types'
@@ -23,8 +23,6 @@ function StyleCard({ title, v }: { title: string; v: StyledText | null }) {
 }
 
 /** Translate French/English into the target language, or correct and score a sentence written in it. */
-/** The user's language, by its English name (t() gives it in the app's language) */
-const NAME = { en: 'English', fr: 'French', de: 'German', it: 'Italian' } as const
 
 export default function TranslatorTab(_props: TabProps) {
   const { lang, toast } = useApp()
@@ -52,7 +50,7 @@ export default function TranslatorTab(_props: TabProps) {
           <b>{t('Translator')}</b>
           <div className="mu">
             {t('Write in {mine} to translate, or in {lang} to get corrected and scored.', {
-              mine: [...new Set([NAME[uiLang()], 'English'])].map((n) => t(n)).join(t(' or ')),
+              mine: myLanguages(t(' or ')),
               lang: t(LANGS[lang].name),
             })}
           </div>
@@ -60,7 +58,7 @@ export default function TranslatorTab(_props: TabProps) {
             <textarea
               rows={4}
               value={text}
-              placeholder={[...new Set([UI_LANGS[uiLang()], 'English', LANGS[lang].label])].join(', ') + '…'}
+              placeholder={myLanguages(', ') + ', ' + t(LANGS[lang].name) + '…'}
               onChange={(e) => setText(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) go()

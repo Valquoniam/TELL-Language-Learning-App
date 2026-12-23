@@ -2,7 +2,7 @@ import { googleLogout } from '@react-oauth/google'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, ApiError, errMsg, setUnauthorizedHandler, type User } from './api'
 import { deckCache, merge } from './deckCache'
-import { setUiLang as applyUiLang, uiLang as currentUiLang, type UiLang } from './i18n'
+import { setUiLang as applyUiLang, uiLang as currentUiLang, t, type UiLang } from './i18n'
 import { LANGS, store } from './lang'
 import type { Lang, Word } from './types'
 import { missingMeanings } from './words'
@@ -174,7 +174,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setWords(all.words)
         deckCache.set(key, { words: all.words, syncedAt: all.now })
       } catch (e) {
-        toast('Couldn’t load your words: ' + errMsg(e))
+        toast(t('Couldn’t load your words:') + ' ' + errMsg(e))
       }
       setReady(true)
     },
