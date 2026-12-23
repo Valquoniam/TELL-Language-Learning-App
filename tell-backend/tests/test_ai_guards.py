@@ -150,6 +150,8 @@ def test_grammar_facts_for_the_prompts():
     assert facts("Ich habe ein Hund.") == "Hund: der Hund (masculine)"
     assert "Perfekt with sein" in facts("Ich habe gestern nach Berlin gefahren.")
     assert facts("Hallo!") == ""
+    # Not in the list: a compound takes its last part's gender (the model said "das Taxifahrt" was right)
+    assert facts("Das Taxifahrt ist lang und teuer !") == "Taxifahrt: die Taxifahrt (feminine)"
 
 
 def test_the_check_route_overrules_a_wrong_correct(client):

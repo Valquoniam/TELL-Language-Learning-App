@@ -2253,3 +2253,9 @@ button.quiz-opt.dim {
   font-family: var(--serif);
   font-size: 1.3rem;
 }
+
+/* The more natural version, under the correction: a quieter accent than the correction itself */
+.correction .better {
+  border-left-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 7%, transparent);
+}

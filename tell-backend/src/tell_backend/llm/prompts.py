@@ -26,8 +26,10 @@ holen (to fetch) → to pick up; for an idiom where the image comes from; empty 
 
 # First what the sentence really says (so a learner sees when it doesn't say what they meant), then the verdict.
 _CHECK_JSON = """{"meaningEn":"what their sentence, exactly as written (mistakes included), means in English",
-"meaningFr":"the same in French","ok":true|false,"corrected":"the correct, natural way to say what they meant
-(their sentence unchanged if ok)","en":"short explanation of each mistake in English, or praise",
+"meaningFr":"the same in French","ok":true|false,"corrected":"THEIR sentence with only its mistakes fixed: keep
+their words, word choice and structure (their sentence unchanged if ok)","better":"a more natural sentence a native
+would write with the word asked for, or empty if theirs already is","en":"short explanation of each mistake in
+English, or praise",
 "fr":"the same explanation in French"}"""
 
 # ---------------------------------------------------------------- vocabulary
@@ -57,8 +59,12 @@ CHECK_SENTENCE = _t(
     """You are a friendly {{ N }} teacher. The learner{% if lvl %} (CEFR {{ lvl }}){% endif %} must write one {{ N }} sentence
     using the {{ kind }} "{{ label }}". Their sentence: \"\"\"{{ text }}\"\"\".
     Check spelling, grammar, gender, case, word order and whether it is used correctly and naturally. An unfinished
-    sentence (missing its verb, object or end) is a mistake: ok is false.{% if facts %}
-    Dictionary facts about their words (reliable: use them): {{ facts }}.{% endif %}
+    sentence (missing its verb, object or end) is a mistake: ok is false. If they used another word instead of
+    "{{ label }}" itself (a compound containing it, a synonym), say so in the explanation, but still correct their
+    sentence as written. Only state grammar facts you are sure of: never say a word has a gender or needs an article
+    that it does not.{% if is_de %} The article follows the gender: der (masculine), die (feminine), das (neuter) in the
+    nominative.{% endif %}{% if facts %}
+    Dictionary facts about their words (reliable: they override what you think): {{ facts }}.{% endif %}
     Reply ONLY with JSON: """
     + _CHECK_JSON
 )

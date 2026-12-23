@@ -106,7 +106,8 @@ class SentenceOut(SQLModel):
 
 class CheckResult(SQLModel):
     ok: bool
-    corrected: str  # the correct way to say it (= their text when ok)
+    corrected: str  # their text with its mistakes fixed (= their text when ok)
+    better: str = ""  # a more natural sentence with the asked word, when theirs could be better
     en: str  # explanation of the mistakes, or praise
     fr: str
     meaningEn: str = ""  # what their text, exactly as written, means

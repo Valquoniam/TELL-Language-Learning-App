@@ -12,12 +12,28 @@ _SUFFIXES = (
 )  # fmt: skip
 
 
+# Common last parts of compounds that aren't starters themselves: without them, die Taxifahrt or der Zeitplan had
+# no known gender (and the AI guessed "das Taxifahrt")
+_HEADS = {
+    "Fahrt": ("die", "Fahrten"), "Raum": ("der", "Räume"), "Bahn": ("die", "Bahnen"), "Werk": ("das", "Werke"),
+    "Zeug": ("das", "Zeuge"), "Mittel": ("das", "Mittel"), "Ball": ("der", "Bälle"), "Feier": ("die", "Feiern"),
+    "Plan": ("der", "Pläne"), "Amt": ("das", "Ämter"), "Dienst": ("der", "Dienste"), "Kraft": ("die", "Kräfte"),
+    "Schein": ("der", "Scheine"), "Wort": ("das", "Wörter"), "Satz": ("der", "Sätze"), "Ort": ("der", "Orte"),
+    "Gebiet": ("das", "Gebiete"), "Essen": ("das", "Essen"), "Frucht": ("die", "Früchte"),
+    "Wagen": ("der", "Wagen"), "Rad": ("das", "Räder"), "Flug": ("der", "Flüge"), "Halle": ("die", "Hallen"),
+    "Hof": ("der", "Höfe"), "Netz": ("das", "Netze"), "Leitung": ("die", "Leitungen"), "Schüler": ("der", "Schüler"),
+    "Fall": ("der", "Fälle"), "Form": ("die", "Formen"), "Punkt": ("der", "Punkte"), "Linie": ("die", "Linien"),
+    "Rand": ("der", "Ränder"), "Feuer": ("das", "Feuer"), "Erde": ("die", ""),
+}  # fmt: skip
+
+
 @cache
 def _nouns() -> dict[str, tuple[str, str]]:
-    """{"Schirm": ("der", "Schirme"), …} from the ~1,600 starter entries."""
+    """{"Schirm": ("der", "Schirme"), …} from the ~1,600 starter entries, and the common compound parts above."""
     from ..data.seed import starters  # late import: the seed module uses services
 
-    return {e["word"]: (e["art"], e.get("plural") or "") for e in starters("de") if e["type"] == "word" and e["art"]}
+    known = {e["word"]: (e["art"], e.get("plural") or "") for e in starters("de") if e["type"] == "word" and e["art"]}
+    return _HEADS | known  # the starter list wins
 
 
 def guess_noun(word: str) -> tuple[str, str] | None:

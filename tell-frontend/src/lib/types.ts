@@ -73,6 +73,8 @@ export interface Starter {
 }
 
 export interface CheckResult {
+  /** A more natural sentence with the asked word, when theirs could be better (empty otherwise) */
+  better?: string
   ok: boolean
   /** The correct way to say it (= their text when ok) */
   corrected: string
