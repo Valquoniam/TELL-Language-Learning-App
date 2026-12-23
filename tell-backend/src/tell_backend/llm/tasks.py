@@ -172,7 +172,9 @@ def _check(r: Any, _: dict) -> dict:
     ok = r["ok"] is True or str(r["ok"]).lower() == "true"  # not bool("false")
     out = {"ok": ok, "corrected": s(r.get("corrected")), "en": s(r.get("en")), "fr": s(r.get("fr"))}
     _need(ok or bool(out["corrected"]), 'a mistake without "corrected": give the correct way to say it')
-    return out | {"meaningEn": s(r.get("meaningEn")), "meaningFr": s(r.get("meaningFr"))}
+    better = s(r.get("better"))
+    better = "" if better in (out["corrected"], "") else better
+    return out | {"meaningEn": s(r.get("meaningEn")), "meaningFr": s(r.get("meaningFr")), "better": better}
 
 
 # Prefixes after which a Partizip II takes no ge- (besucht, verstanden; wieder-/um- when inseparable: wiederholt)

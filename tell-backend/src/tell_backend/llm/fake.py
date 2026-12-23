@@ -111,6 +111,7 @@ def _check(p: str) -> dict:
     return {
         "ok": ok,
         "corrected": text if ok else text + ".",
+        "better": "" if ok else "[fake] Ein besserer Satz.",
         "en": "[fake] Well done!" if ok else "[fake] A German sentence ends with a full stop.",
         "fr": "[fake] Bravo !" if ok else "[fake] Une phrase se termine par un point.",
         "meaningEn": f"[fake] what “{text}” means",

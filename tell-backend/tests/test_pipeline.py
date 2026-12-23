@@ -40,7 +40,15 @@ def test_prompts_render_user_text_verbatim():
     from tell_backend.llm.prompts import CHECK_SENTENCE
 
     out = CHECK_SENTENCE.invoke(
-        {"N": "German", "kind": "word", "label": "der Hund", "text": "{{ evil }} {% x %}", "lvl": "A1", "facts": ""}
+        {
+            "N": "German",
+            "kind": "word",
+            "label": "der Hund",
+            "text": "{{ evil }} {% x %}",
+            "lvl": "A1",
+            "facts": "",
+            "is_de": True,
+        }
     ).to_string()
     assert "{{ evil }} {% x %}" in out and "(CEFR A1)" in out
     assert "Dictionary facts" not in out  # nothing known: no empty line for it

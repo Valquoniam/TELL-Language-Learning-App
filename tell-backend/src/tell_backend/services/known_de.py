@@ -8,6 +8,7 @@ from functools import cache
 
 from .adjectives_de import compare, stem
 from .conjugate_de import conjugate_known
+from .nouns_de import guess_noun
 
 _PRONOUNS = ("ich ", "du ", "er/sie/es ", "wir ", "ihr ", "sie/Sie ")
 _SIMPLE = ("Präsens", "Präteritum", "Konjunktiv I")  # one-word forms (the compound tenses repeat haben/sein/werden)
@@ -115,6 +116,12 @@ def facts(text: str, limit: int = 8) -> str:
     for tok in dict.fromkeys(t.strip(" .,!?;:\"'“”„«»()") for t in text.split()):
         e = base_form(tok) if tok else None
         if not e:
+            # Not in the list: a compound takes its last part's gender (Taxifahrt ← die Fahrt), and some endings
+            # give it (-ung, -heit, -chen…)
+            if tok and (g := guess_noun(tok)) and g[0] in _GENDER:
+                out.append(f"{tok}: {g[0]} {tok} ({_GENDER[g[0]]})")
+            if len(out) >= limit:
+                break
             continue
         if e["type"] == "word" and e["art"] in _GENDER:
             out.append(f"{tok}: {e['art']} {e['word']} ({_GENDER[e['art']]})")

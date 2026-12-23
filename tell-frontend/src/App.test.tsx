@@ -192,6 +192,7 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
     return json({
       ok: done,
       corrected: done ? text : 'Jetzt sind wir sogar fertig.',
+      better: done ? '' : 'Jetzt sind wir endlich fertig.',
       en: done ? 'Well done!' : 'The sentence is unfinished.',
       fr: done ? 'Bravo !' : 'La phrase est inachevée.',
       meaningEn: done ? 'Now we are even done.' : 'Now we are even',
@@ -412,12 +413,15 @@ describe('Wortschatz app', () => {
     expect(screen.getByText('The correct way to say it')).toBeTruthy()
     expect(screen.getByText('Jetzt sind wir sogar fertig.')).toBeTruthy()
     expect(screen.getByText(/The sentence is unfinished/)).toBeTruthy()
+    expect(screen.getByText('More natural')).toBeTruthy() // their sentence fixed, then a better one
+    expect(screen.getByText('Jetzt sind wir endlich fertig.')).toBeTruthy()
 
     await user.clear(box)
     await user.type(box, 'Jetzt sind wir sogar fertig.')
     await user.click(screen.getByRole('button', { name: 'Check' }))
     expect(await screen.findByText('Correct!')).toBeTruthy()
     expect(screen.queryByText('The correct way to say it')).toBeNull() // nothing to correct
+    expect(screen.queryByText('More natural')).toBeNull()
     expect(screen.getByText(/Now we are even done/)).toBeTruthy() // the meaning is shown when right too
   })
 

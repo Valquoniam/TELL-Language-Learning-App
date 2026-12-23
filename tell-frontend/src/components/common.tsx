@@ -155,6 +155,14 @@ export function Correction({ r, children }: { r: CheckResult; children?: ReactNo
           </p>
         </div>
       )}
+      {r.better && r.better.trim() !== text?.trim() && r.better !== fixed && (
+        <div className="fixed better">
+          <div className="mu small">{t('More natural')}</div>
+          <p className="big">
+            {r.better} <Speaker text={r.better} />
+          </p>
+        </div>
+      )}
       <div className="mu small">{r.ok ? t('Feedback') : t('Why')}</div>
       <p>{why}</p>
       {children}
