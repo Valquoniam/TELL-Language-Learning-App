@@ -65,6 +65,28 @@ test('translator: French is translated, German is corrected and scored', async (
   await expect(t.getByText(/\d+\/100/)).toBeVisible()
 })
 
+test('songs: pasted lyrics are translated under each line, and the translation hides again', async ({ page }, info) => {
+  const title = `Luftballons ${info.project.name}`
+  await goTo(page, /Songs/)
+  const t = tab(page)
+  await t.getByPlaceholder('Title').fill(title)
+  await t.getByPlaceholder(/Paste the lyrics/).fill('Hast du etwas Zeit für mich\n\nDann singe ich ein Lied für dich')
+  await t.getByRole('button', { name: 'Save song' }).click()
+  const row = t.locator('.it', { hasText: title })
+  await row.getByRole('button', { name: 'Open' }).click()
+
+  await t.getByRole('button', { name: 'Translate into English' }).click()
+  const lines = t.locator('.lyrics .tl')
+  await expect(lines).toHaveText(['[fake] Hast du etwas Zeit für mich', '[fake] Dann singe ich ein Lied für dich'])
+  await t.getByRole('button', { name: 'Hide the translation' }).click()
+  await expect(lines).toHaveCount(0)
+
+  await t.getByRole('button', { name: 'Back' }).click()
+  await row.getByRole('button', { name: 'Delete' }).click()
+  await row.getByRole('button', { name: 'Delete?' }).click()
+  await expect(row).toHaveCount(0)
+})
+
 test('every tab opens', async ({ page }) => {
   for (const name of [/Lessons/, /Cards/, /Write/, /Practice/, /Talk/, /Trad/, /Levels/, /Songs/, /Tests/, /Words/]) {
     await goTo(page, name)

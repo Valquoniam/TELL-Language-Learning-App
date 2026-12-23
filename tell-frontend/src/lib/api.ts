@@ -22,12 +22,14 @@ import type {
   OptLevel,
   Progress,
   Song,
+  SongTranslation,
   Starter,
   ThemeQuiz,
   TranslateResult,
   Word,
   WordInput,
 } from './types'
+import type { UiLang } from './i18n'
 
 const BASE = (import.meta.env.VITE_API_URL ?? '') + '/api'
 
@@ -201,6 +203,7 @@ export const api = {
     create: (s: Omit<Song, 'id'>) => post<Song>('/songs', s),
     remove: (id: string) => req<void>(`/songs/${id}`, 'DELETE'),
     keyVocab: (id: string) => post<Entry[]>(`/songs/${id}/key-vocab`),
+    translate: (id: string, ui: UiLang) => post<SongTranslation>(`/songs/${id}/translate`, { ui }),
   },
   exams: {
     spec: () => req<ExamSpec>('/exams/spec'),
