@@ -149,6 +149,7 @@ def check_sentence(data: CheckSentenceIn, session: SessionDep, user: CurrentUser
         "check_sentence",
         kind=KIND_LABEL.get(data.type, "word"),
         label=_label(data.art, data.word),
+        meaning=" / ".join(x for x in (data.en.strip(), data.fr.strip()) if x),
         lvl=data.lvl,
         text=data.text.strip(),
         facts=_facts(data.lang, data.text),

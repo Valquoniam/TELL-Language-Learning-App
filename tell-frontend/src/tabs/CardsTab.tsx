@@ -84,7 +84,16 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
     if (!text.trim()) return toast(t('Write a sentence first'))
     runCheck(async () =>
       setRes(
-        await api.ai.checkSentence({ lang, type: card.type, word: card.word, art: card.art, lvl: card.lvl, text }),
+        await api.ai.checkSentence({
+          lang,
+          type: card.type,
+          word: card.word,
+          art: card.art,
+          lvl: card.lvl,
+          text,
+          en: card.en,
+          fr: card.fr,
+        }),
       ),
     )
   }

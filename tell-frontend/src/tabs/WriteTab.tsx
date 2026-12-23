@@ -47,7 +47,18 @@ export default function WriteTab(_props: TabProps) {
     if (!p) return
     if (!text.trim()) return toast(t('Write a sentence first'))
     runCheck(async () =>
-      setRes(await api.ai.checkSentence({ lang, type: p.type, word: p.word, art: p.art, lvl: p.lvl, text })),
+      setRes(
+        await api.ai.checkSentence({
+          lang,
+          type: p.type,
+          word: p.word,
+          art: p.art,
+          lvl: p.lvl,
+          text,
+          en: p.en,
+          fr: p.fr,
+        }),
+      ),
     )
   }
 

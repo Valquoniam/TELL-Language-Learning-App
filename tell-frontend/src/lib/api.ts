@@ -169,8 +169,16 @@ export const api = {
       fr: string
       existing: string[]
     }) => post<{ sentence: string }>('/ai/suggest-sentence', b),
-    checkSentence: (b: { lang: Lang; type: EntryType; word: string; art: string; lvl: OptLevel; text: string }) =>
-      post<CheckResult>('/ai/check-sentence', b).then((r) => ({ ...r, text: b.text })),
+    checkSentence: (b: {
+      lang: Lang
+      type: EntryType
+      word: string
+      art: string
+      lvl: OptLevel
+      text: string
+      en?: string
+      fr?: string
+    }) => post<CheckResult>('/ai/check-sentence', b).then((r) => ({ ...r, text: b.text })),
     exercise: (b: { lang: Lang; source: 'en' | 'fr' | 'de' | 'it'; lvl: OptLevel; theme: string; history: string[] }) =>
       post<Exercise>('/ai/exercise', b),
     checkExercise: (b: {
