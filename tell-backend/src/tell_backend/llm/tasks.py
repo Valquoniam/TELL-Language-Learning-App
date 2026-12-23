@@ -411,7 +411,7 @@ def _check_writing(r: Any, i: dict) -> dict:
     return out | {"mine": s(r.get("mine")), "meaningMine": s(r.get("meaningMine"))} if i.get("mine") else out
 
 
-def _lesson_texts(r: Any, i: dict) -> list[str]:
+def _same_count_texts(r: Any, i: dict) -> list[str]:
     texts = _list(r)
     _need(len(texts) == i["count"], f"expected {i['count']} texts, got {len(texts)}")
     return [str(x) for x in texts]
@@ -442,6 +442,7 @@ TASKS: dict[str, Task] = {
         Task("exam_mark", P.EXAM_MARK, _exam_mark),
         Task("theme_quiz", P.THEME_QUIZ, _theme_quiz),
         Task("check_writing", P.CHECK_WRITING, _check_writing),
-        Task("lesson_in_my_language", P.LESSON_IN_MY_LANGUAGE, _lesson_texts),
+        Task("lesson_in_my_language", P.LESSON_IN_MY_LANGUAGE, _same_count_texts),
+        Task("song_translation", P.SONG_TRANSLATION, _same_count_texts),
     ]
 }

@@ -739,6 +739,15 @@ nav button:focus-visible {
   min-height: 1.2em;
   margin: 2px 0;
 }
+/* The translation under each line, quieter than the lyrics */
+.lyrics .tl {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--mu);
+  font-style: italic;
+  margin: 0 0 8px;
+}
 .sw {
   cursor: pointer;
   border-radius: 4px;

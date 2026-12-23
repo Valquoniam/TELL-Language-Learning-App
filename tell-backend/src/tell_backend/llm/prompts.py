@@ -268,6 +268,15 @@ CHECK_WRITING = _t(
     "mine":"the explanation in {{ ui_name }}"{% endif %}}"""
 )
 
+SONG_TRANSLATION = _t(
+    """A learner studying {{ N }} pasted the lyrics of a song from their own copy, to understand them. Translate each
+    line into {{ target_name }}, faithfully and naturally, keeping its meaning, tone and images; where a line plays on
+    words or uses slang, give what it means. Keep the lines apart: one translation per line, in the same order, even
+    when a sentence runs over several lines.
+    Lines (a list of {{ count }} strings, as JSON): {{ lines }}
+    Reply ONLY with JSON: {"lines":[the {{ count }} translated lines, in the same order]}"""
+)
+
 LESSON_IN_MY_LANGUAGE = _t(
     """Translate the texts of a {{ N }} lesson from English into {{ ui_name }}. Translate only the English: keep every
     {{ N }} word, sentence and example, and the ** markers, exactly as they are. A text with no English stays as it is.

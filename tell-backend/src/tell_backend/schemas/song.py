@@ -1,7 +1,7 @@
 from sqlmodel import Field, SQLModel
 
 from ..models.song import SongBase
-from .common import LangCode
+from .common import LangCode, UiLang
 
 
 class SongCreate(SongBase):
@@ -19,3 +19,12 @@ class SongUpdate(SQLModel):
 class SongRead(SongBase):
     id: str
     created_at: int
+
+
+class SongTranslateIn(SQLModel):
+    ui: UiLang = "en"  # the page language; a song in that very language is translated into English
+
+
+class SongTranslation(SQLModel):
+    target: UiLang
+    lines: list[str]  # one per line of the lyrics, "" for an empty line

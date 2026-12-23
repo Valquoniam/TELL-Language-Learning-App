@@ -364,4 +364,5 @@ _FAKES = {
     "theme_quiz": _theme_quiz,
     "check_writing": _check,
     "lesson_in_my_language": _lesson_in_my_language,
+    "song_translation": lambda p: {"lines": _lesson_in_my_language(p)["texts"]},
 }

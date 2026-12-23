@@ -122,6 +122,12 @@ export interface Song {
   text: string
 }
 
+/** The lyrics translated line by line ("" for an empty line), into the page language or English. */
+export interface SongTranslation {
+  target: 'en' | 'fr' | 'de' | 'it'
+  lines: string[]
+}
+
 export type ExamModule = 'Lesen' | 'Hören' | 'Schreiben'
 
 export interface ExamPartSpec {

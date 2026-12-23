@@ -680,6 +680,8 @@ export const DICT: Record<string, [string, string, string]> = {
   'Fill the gaps': ['Texte à trous', 'Lückentext', 'Riempi i vuoti'],
   'Find key vocabulary': ['Trouver le vocabulaire clé', 'Wichtige Vokabeln finden', 'Trova il lessico chiave'],
   'Analysing…': ['Analyse…', 'Wird analysiert…', 'Analisi…'],
+  'Translate into {lang}': ['Traduire en {lang}', 'Auf {lang} übersetzen', 'Traduci in {lang}'],
+  'Hide the translation': ['Masquer la traduction', 'Übersetzung ausblenden', 'Nascondi la traduzione'],
   'Click any word to see its meaning and add it to your deck.': [
     'Cliquez sur un mot pour voir son sens et l’ajouter à votre paquet.',
     'Klick auf ein Wort, um seine Bedeutung zu sehen und es zu deiner Kartei hinzuzufügen.',

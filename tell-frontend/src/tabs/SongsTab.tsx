@@ -1,15 +1,18 @@
-import { ChevronLeft, X } from 'lucide-react'
+import { ChevronLeft, Languages, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
 import { DeleteButton, EntryCard, Modal } from '../components/common'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
-import { t } from '../lib/i18n'
+import { t, uiLang } from '../lib/i18n'
 import { cleanWord } from '../lib/lang'
 import { useIsDesktop } from '../lib/media'
-import type { Entry, Song } from '../lib/types'
+import type { Entry, Song, SongTranslation } from '../lib/types'
 
-// Lyrics are pasted by the learner from their own copy; the AI never writes or translates whole lines.
+// Lyrics are pasted by the learner from their own copy; the AI never writes them. On request it translates them, line
+// by line, into the page language, to read under the original.
+
+const LANG_NAME = { en: 'English', fr: 'French', de: 'German', it: 'Italian' } as const
 
 type Token = { text: string } | { pre: string; answer: string; post: string; gap: number }
 
@@ -88,7 +91,21 @@ function SongView({ song, onBack }: { song: Song; onBack: () => void }) {
   const [tapped, setTapped] = useState<{ word: string; line: string } | null>(null)
   const [vocab, setVocab] = useState<Entry[]>([])
   const [analysing, runVocab] = useAction()
+  const [translation, setTranslation] = useState<SongTranslation | null>(null)
+  const [showTranslation, setShowTranslation] = useState(false)
+  const [translating, runTranslate] = useAction()
   const desktop = useIsDesktop()
+  // A song in the page's own language is translated into English
+  const target = uiLang() === song.lang ? 'en' : uiLang()
+
+  const translate = () => {
+    setMode('read')
+    if (translation) return setShowTranslation((v) => !v)
+    runTranslate(async () => {
+      setTranslation(await api.songs.translate(song.id, uiLang()))
+      setShowTranslation(true)
+    })
+  }
 
   const startGaps = () => {
     setGaps(makeGaps(song.text))
@@ -139,6 +156,14 @@ function SongView({ song, onBack }: { song: Song; onBack: () => void }) {
         <button disabled={analysing} onClick={() => runVocab(async () => setVocab(await api.songs.keyVocab(song.id)))}>
           {t(analysing ? 'Analysing…' : 'Find key vocabulary')}
         </button>
+        <button className="g" disabled={translating} onClick={translate}>
+          <Languages className="i" />
+          {translating
+            ? t('Translating…')
+            : showTranslation && mode === 'read'
+              ? t('Hide the translation')
+              : t('Translate into {lang}', { lang: t(LANG_NAME[target]) })}
+        </button>
       </div>
 
       <p className="mu">
@@ -169,6 +194,7 @@ function SongView({ song, onBack }: { song: Song; onBack: () => void }) {
                         t
                       ),
                     )}
+                    {showTranslation && translation?.lines[i] && <div className="tl">{translation.lines[i]}</div>}
                   </div>
                 ))
               : gaps.map((line, i) => (
