@@ -876,11 +876,11 @@ export const DICT: Record<string, [string, string, string]> = {
     'Öffne Google AI Studio und melde dich mit deinem Google-Konto an:',
     'Apri Google AI Studio e accedi con il tuo account Google:',
   ],
-  'Click “Create API key” (accept the terms if asked; it may create a Google Cloud project for you, that’s fine). Copy the key: it starts with “AIza”.':
+  'Click “Create API key” (accept the terms if asked). When it asks for a project, choose “Default Gemini Project”. Then copy the key.':
     [
-      'Cliquez sur « Create API key » (acceptez les conditions si on vous le demande ; un projet Google Cloud peut être créé pour vous, c’est normal). Copiez la clé : elle commence par « AIza ».',
-      'Klicke auf „Create API key“ (akzeptiere die Bedingungen, falls gefragt; dabei kann ein Google-Cloud-Projekt für dich angelegt werden, das ist in Ordnung). Kopiere den Schlüssel: Er beginnt mit „AIza“.',
-      'Clicca su “Create API key” (accetta i termini se richiesto; potrebbe essere creato un progetto Google Cloud per te, va bene così). Copia la chiave: inizia con “AIza”.',
+      'Cliquez sur « Create API key » (acceptez les conditions si on vous le demande). Quand un projet est demandé, choisissez « Default Gemini Project ». Copiez ensuite la clé.',
+      'Klicke auf „Create API key“ (akzeptiere die Bedingungen, falls gefragt). Wenn nach einem Projekt gefragt wird, wähle „Default Gemini Project“. Kopiere dann den Schlüssel.',
+      'Clicca su “Create API key” (accetta i termini se richiesto). Quando ti chiede un progetto, scegli “Default Gemini Project”. Poi copia la chiave.',
     ],
   'Back here, pick “OpenAI” below: it talks to any OpenAI-compatible API, and Gemini is one. The button does it and fills in Gemini’s address for you.':
     [
