@@ -141,7 +141,7 @@ export default function Tour({ go }: { go: (t: TabId) => void }) {
         </span>
         <button className="small" onClick={last ? close : () => setStep(step + 1)}>
           {t(last ? "Let's go" : 'Next')}
-          {!last && <ArrowRight className="i after" aria-hidden />}
+          {!last && <ArrowRight className="i" aria-hidden />}
         </button>
       </div>
     </aside>

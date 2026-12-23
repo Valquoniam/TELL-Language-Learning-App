@@ -395,23 +395,26 @@ svg.i {
   margin-right: 0.4em;
   stroke-width: 2.2;
 }
-button.icon svg.i,
-svg.i:only-child {
-  margin-right: 0; /* no gap to keep when there is no text after the icon */
+button.icon svg.i {
+  margin-right: 0;
 }
-/* A button with an icon: centre icon and text on the same line, whatever the font's own line metrics.
+/* A button with an icon: centre icon and text on the same line, whatever the font's own line metrics. The gap
+   only exists between icon and text, so an icon-only button (Edit, Delete) keeps its icon in the middle.
    :where() keeps this at zero specificity, so a button's own layout still wins. */
 :where(button:has(> svg.i)) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.4em;
 }
 :where(.ab:has(> svg.i)) {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.4em;
 }
 :where(button:has(> svg.i), .ab:has(> svg.i)) > svg.i {
+  margin: 0;
   vertical-align: 0;
   flex: 0 0 auto;
 }
@@ -2147,9 +2150,6 @@ button.quiz-opt.dim {
 .tour-dots i.on {
   background: var(--ac);
 }
-svg.i.after {
-  margin: 0 0 0 0.4em;
-}
 /* What the current step talks about */
 .tour-spot {
   outline: 2px solid var(--gold) !important;
@@ -2193,4 +2193,53 @@ svg.i.after {
 }
 .speaker {
   vertical-align: middle;
+}
+
+/* ── Translator: the correction, what was wrong, a more natural way ───── */
+.corrected mark {
+  background: color-mix(in srgb, var(--ac) 18%, transparent);
+  color: inherit;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+.mistakes,
+.suggestion {
+  margin: 14px 0 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--bd-2);
+}
+.mistakes ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.mistakes li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 0;
+}
+.mistakes li + li {
+  border-top: 1px solid var(--bd);
+}
+.fix-pair {
+  font-size: 1.05rem;
+}
+.fix-pair del {
+  color: var(--die);
+  text-decoration-thickness: 1.5px;
+}
+.fix-pair ins {
+  color: var(--ac);
+  font-weight: 700;
+  text-decoration: none;
+}
+.mistakes .why-line {
+  color: var(--mu);
+  font-size: 0.92rem;
+}
+.suggestion .big {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: 1.3rem;
 }

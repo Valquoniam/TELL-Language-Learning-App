@@ -30,7 +30,7 @@ from ...schemas.ai import (
 )
 from ...services import activity, grammar_de, known_de
 from ...services.explain_de import explain
-from ...services.vocab import lang_vars
+from ...services.vocab import lang_vars, ui_vars
 from ..deps import CurrentUser, SessionDep, TimeZone, bind_ai_choice
 
 router = APIRouter(prefix="/ai", tags=["ai"], dependencies=[Depends(bind_ai_choice)])
@@ -215,7 +215,7 @@ def exercise_check(data: ExerciseCheckIn, session: SessionDep, user: CurrentUser
 @router.post("/translate", response_model=TranslateOut)
 def translate(data: TranslateIn):
     """Translate French/English, or correct and score a sentence in the language being learned."""
-    return run_task("translate", text=data.text.strip(), **lang_vars(data.lang))
+    return run_task("translate", text=data.text.strip(), **lang_vars(data.lang), **ui_vars(data.lang, data.ui))
 
 
 # How the buddy talks at each level

@@ -98,6 +98,11 @@ def test_ai_endpoints(client):
     assert "ok" in client.post("/api/ai/exercise/check", json=body).json()
     t = client.post("/api/ai/translate", json={"lang": "de", "text": "Ich bin müde"}).json()
     assert t["target"] and 0 <= t["naturalness"] <= 100
+    t = client.post("/api/ai/translate", json={"lang": "de", "text": "ich habe meine bewerbung gesendet", "ui": "en"})
+    t = t.json()
+    assert t["corrected"] == "ich habe meine Bewerbung gesendet"
+    assert t["mistakes"] == [{"wrong": "bewerbung", "right": "Bewerbung", "why": t["mistakes"][0]["why"]}]
+    assert t["suggestion"]
     assert (
         client.post("/api/ai/lookup", json={"lang": "de", "word": "Herz", "line": "Mein Herz"}).json()["word"] == "Herz"
     )

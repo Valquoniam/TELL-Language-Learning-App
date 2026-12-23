@@ -998,6 +998,9 @@ export const DICT: Record<string, [string, string, string]> = {
     'Rileggi la lezione e riprova.',
   ],
 
+  // ── Translator: what was wrong
+  'What was wrong': ["Ce qui n'allait pas", 'Was falsch war', 'Cosa non andava'],
+  'More natural': ['Plus naturel', 'Natürlicher', 'Più naturale'],
   // ── First-visit tutorial
   Tutorial: ['Tutoriel', 'Einführung', 'Tutorial'],
   'Step {n} of {total}': ['Étape {n} sur {total}', 'Schritt {n} von {total}', 'Passo {n} di {total}'],

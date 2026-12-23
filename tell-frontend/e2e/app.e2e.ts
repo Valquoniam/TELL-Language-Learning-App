@@ -63,6 +63,14 @@ test('translator: French is translated, German is corrected and scored', async (
   await input.fill('Ich bin heute sehr müde.')
   await go.click()
   await expect(t.getByText(/\d+\/100/)).toBeVisible()
+
+  // A mistake: the corrected word is marked, listed with why, and a more natural version is suggested
+  await input.fill('ich habe meine bewerbung gesendet')
+  await go.click()
+  await expect(t.locator('.corrected mark')).toHaveText('Bewerbung')
+  await expect(t.getByText('What was wrong')).toBeVisible()
+  await expect(t.locator('.mistakes li')).toContainText('bewerbung → Bewerbung')
+  await expect(t.getByText('More natural')).toBeVisible()
 })
 
 test('every tab opens', async ({ page }) => {

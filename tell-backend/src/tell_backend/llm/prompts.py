@@ -138,8 +138,13 @@ TRANSLATE = _t(
     version, and rate the learner's ORIGINAL text: naturalness 0-100 (90+ exactly what a native would say; 70-89
     natural with small oddities; 40-69 understandable but clearly non-native; under 40 hard to understand; casual
     spoken phrasing counts as natural) and its CEFR level from the vocabulary and structures actually used.
-    Reply ONLY with JSON: {"target":true if the text is {{ N }} else false,"corrected":"","naturalness":0,
-    "level":"A1-C2","fr":"in {{ "English" if is_fr else "French" }}: if target, explain each mistake and why it sounds natural or not; otherwise the
+    If it is {{ N }}, list EVERY mistake (spelling, capitals, gender, case, endings, word order, missing words,
+    punctuation, wrong word), each with the wrong part as written, the corrected part and a short explanation of the
+    rule in {{ ui_name }}; and if the corrected text is right but a native would say it differently, give that more
+    natural version as "suggestion" (else leave it empty).
+    Reply ONLY with JSON: {"target":true if the text is {{ N }} else false,"corrected":"","suggestion":"",
+    "mistakes":[{"wrong":"","right":"","why":"in {{ ui_name }}"}],"naturalness":0,
+    "level":"A1-C2","fr":"in {{ ui_name }}: if target, a short overall comment on how natural it sounds; otherwise the
     difference between the two styles","meaningFr":"","meaningEn":"","written":{"text":"","level":"A1-C2"},
     "spoken":{"text":"","level":"A1-C2"}}"""
 )

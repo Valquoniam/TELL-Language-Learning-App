@@ -27,6 +27,15 @@ class DuplicateWordError(Exception):
         self.existing = existing
 
 
+UI_NAME = {"en": "English", "fr": "French", "de": "German", "it": "Italian"}
+
+
+def ui_vars(lang: str, ui: str) -> dict[str, Any]:
+    """The learner's language for explanations: English when it is the one they learn (French learners)."""
+    ui = "en" if ui == lang else ui
+    return {"ui_name": UI_NAME[ui], "mine": ui in ("de", "it")}
+
+
 def lang_vars(lang: str) -> dict[str, Any]:
     """Variables every prompt can use."""
     # The learner writes in French or English; someone learning French writes in English

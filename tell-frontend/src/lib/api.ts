@@ -178,7 +178,7 @@ export const api = {
       reference: string
       text: string
     }) => post<CheckResult>('/ai/exercise/check', b).then((r) => ({ ...r, text: b.text })),
-    translate: (lang: Lang, text: string) => post<TranslateResult>('/ai/translate', { lang, text }),
+    translate: (lang: Lang, text: string, ui: string) => post<TranslateResult>('/ai/translate', { lang, text, ui }),
     /** Remembered for the session: tapping the same word of the same line again costs no AI call. */
     lookup: (lang: Lang, word: string, line: string) =>
       once(`lookup:${lang}:${word.toLowerCase()}:${line}`, () => post<Entry>('/ai/lookup', { lang, word, line })),

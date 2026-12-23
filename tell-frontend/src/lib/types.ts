@@ -94,9 +94,19 @@ export interface StyledText {
   level: string
 }
 
+export interface Mistake {
+  wrong: string
+  right: string
+  /** Why, in the user's language */
+  why: string
+}
+
 export interface TranslateResult {
   target: boolean
   corrected: string
+  /** A more natural way to say it (empty when the correction already is) */
+  suggestion?: string
+  mistakes?: Mistake[]
   naturalness: number
   level: string
   /** The explanation, in the user's language (the field kept its first name) */

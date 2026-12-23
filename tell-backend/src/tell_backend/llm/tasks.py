@@ -302,9 +302,18 @@ def _translate(r: Any, _: dict) -> dict:
     written, spoken = card(r.get("written")), card(r.get("spoken"))
     target = bool(r.get("target"))
     _need(target or bool(written or spoken), "no translation")
+    corrected = s(r.get("corrected"))
+    mistakes = [
+        {"wrong": s(m.get("wrong")), "right": s(m.get("right")), "why": s(m.get("why"))}
+        for m in r.get("mistakes") or []
+        if isinstance(m, dict) and s(m.get("wrong")) != s(m.get("right"))
+    ]
+    suggestion = s(r.get("suggestion"))
     return {
         "target": target,
-        "corrected": s(r.get("corrected")),
+        "corrected": corrected,
+        "suggestion": suggestion if target and suggestion != corrected else "",
+        "mistakes": mistakes if target else [],
         "naturalness": max(0, min(100, nat)),
         "level": s(r.get("level")),
         "fr": s(r.get("fr")),
