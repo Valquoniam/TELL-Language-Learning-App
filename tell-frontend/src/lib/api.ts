@@ -143,6 +143,7 @@ export const api = {
     explain: (id: string) => post<Word>(`/words/${id}/explain`),
     /** Fill in what the rules know for every entry missing it: conjugations, adjective forms, breakdowns (no AI). */
     completeMissing: (lang: Lang) => post<{ updated: number }>(`/words/complete-missing?lang=${lang}`),
+    translateMissing: (lang: Lang, ui: string) => post<{ updated: number }>('/words/translate-missing', { lang, ui }),
   },
   levels: {
     /** The built-in list: fetched once per language and shared (the browser also caches it a day). */

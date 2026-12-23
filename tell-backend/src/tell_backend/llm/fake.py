@@ -349,6 +349,11 @@ def _lesson_in_my_language(p: str) -> dict:
     return {"texts": ["[fake] " + t for t in texts]}
 
 
+def _meanings(p: str) -> dict:
+    rows = re.findall(r"(\w+)\|[^|]+\|([^|]+?)(?= \w+\||\s*Reply)", p)
+    return {"items": [{"id": i, "t": f"[fake] {en.strip()}"} for i, en in rows]}
+
+
 _FAKES = {
     "ping": lambda p: {"ok": True, "reply": "[demo] Hallo! Ich bin die Demo, kein echtes Modell."},
     "autofill": _autofill,
@@ -372,4 +377,5 @@ _FAKES = {
     "theme_quiz": _theme_quiz,
     "check_writing": _check,
     "lesson_in_my_language": _lesson_in_my_language,
+    "translate_meanings": _meanings,
 }

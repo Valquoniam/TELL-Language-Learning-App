@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlmodel import SQLModel
 
 from ... import crud
-from ...schemas.common import LangCode
+from ...schemas.common import LangCode, UiLang
 from ...schemas.word import ReviewIn, WordCreate, WordRead, WordUpdate
 from ...services import activity, srs, vocab
 from ...services.activity import KNOWN_BOX
@@ -15,6 +15,7 @@ router = APIRouter(prefix="/words", tags=["words"], dependencies=[Depends(bind_a
 
 @router.get("", response_model=list[WordRead])
 def list_words(session: SessionDep, user: CurrentUser, lang: LangCode = "de"):
+    vocab.fill_meanings(session, user.id, lang)
     return crud.words.for_lang(session, user.id, lang)
 
 
@@ -31,6 +32,7 @@ class ChangesOut(SQLModel):
 def word_changes(session: SessionDep, user: CurrentUser, since: int = Query(ge=0), lang: LangCode = "de"):
     """What changed in the deck since the last sync, so the app doesn't download the whole deck at each start.
     (Entries deleted elsewhere aren't listed: the count tells the app to reload in full.)"""
+    vocab.fill_meanings(session, user.id, lang)
     now = int(time.time() * 1000) - 2000  # a little overlap: a write landing during this query is sent again
     changed, count = crud.words.changes(session, user.id, lang, since)
     return ChangesOut(words=[WordRead.model_validate(w) for w in changed], count=count, now=now)
@@ -52,6 +54,17 @@ def complete_missing(session: SessionDep, user: CurrentUser, lang: LangCode = "d
     """Fill in what the rules know for every entry that lacks it: verb conjugations, adjective forms (comparison,
     endings, opposite) and breakdowns ("ab + holen → to pick up"). No AI, instant."""
     return ExplainedOut(updated=vocab.complete_missing(session, user.id, lang))
+
+
+class TranslateMissingIn(SQLModel):
+    lang: LangCode = "de"
+    ui: UiLang = "fr"
+
+
+@router.post("/translate-missing", response_model=ExplainedOut)
+def translate_missing(data: TranslateMissingIn, session: SessionDep, user: CurrentUser):
+    """Translate into the user's language the meanings no list has (up to 300 entries a call)."""
+    return ExplainedOut(updated=vocab.translate_meanings(session, user.id, data.lang, data.ui))
 
 
 @router.get("/{word_id}", response_model=WordRead)

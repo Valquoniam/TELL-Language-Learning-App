@@ -998,6 +998,14 @@ export const DICT: Record<string, [string, string, string]> = {
     'Rileggi la lezione e riprova.',
   ],
 
+  // ── Settings: meanings in the user's language
+  '{n} entries have no meaning in {language} yet: the AI can translate them.': [
+    "{n} entrées n'ont pas encore de sens en {language} : l'IA peut les traduire.",
+    '{n} Einträge haben noch keine Bedeutung auf {language}: Die KI kann sie übersetzen.',
+    "{n} voci non hanno ancora un significato in {language}: l'IA può tradurle.",
+  ],
+  'Translate the meanings': ['Traduire les sens', 'Bedeutungen übersetzen', 'Traduci i significati'],
+  'Translated {n} meanings': ['{n} sens traduits', '{n} Bedeutungen übersetzt', '{n} significati tradotti'],
   // ── Translator: what was wrong
   'What was wrong': ["Ce qui n'allait pas", 'Was falsch war', 'Cosa non andava'],
   'More natural': ['Plus naturel', 'Natürlicher', 'Più naturale'],

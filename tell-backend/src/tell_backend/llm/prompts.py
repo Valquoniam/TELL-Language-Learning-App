@@ -16,7 +16,7 @@ _ENTRY_JSON = """{"type":"word, verb, adj, idiom or pattern",
 an idiom in its base form, or a construction with … for the gaps{% if is_sw %} (Swahili: a verb with ku-, as kusoma;
 an adjective that agrees as its stem with a hyphen, as -zuri, one that never changes as it is, as safi){% endif %}",
 "art":"{{ art_hint }}","plural":"plural without article, empty if none",
-"lvl":"CEFR level A1, A2, B1, B2 or C1","en":"English meaning","fr":"French meaning",
+"lvl":"CEFR level A1, A2, B1, B2 or C1","en":"English meaning","fr":"French meaning"{% if lang != "de" %},"de":"German meaning"{% endif %}{% if lang != "it" %},"it":"Italian meaning"{% endif %},
 "note":"for an idiom its literal translation, for a construction its structure rule{% if is_ru %}, for a verb its
 aspect and partner (e.g. impf., pf. прочитать){% endif %}{% if is_sw %}, for a one-syllable verb that it keeps ku- in
 the main tenses (ninakula){% endif %}, otherwise empty",
@@ -156,7 +156,7 @@ LEVEL_WORDS = _t(
     expressions, as in official CEFR word lists). Do not include: {{ have or "none" }}.
     Reply ONLY with JSON: {"items":[one object per item, like {"art":"{% if is_ru %}m, f or n (the gender; pl if plural only){% elif is_sw %}m-wa, m-mi, ji-ma, ki-vi, n, u, ku or pa (the noun class){% else %}{{ arts }} (definite article){% endif %} for nouns, empty otherwise",
     "word":"","plural":"plural form without article, empty if none","type":"adj for adjectives, empty otherwise",
-    "en":"English","fr":"French","sentence":"natural example sentence at level {{ lvl }}"}]}"""
+    "en":"English meaning","fr":"French meaning"{% if lang != "de" %},"de":"German meaning"{% endif %}{% if lang != "it" %},"it":"Italian meaning"{% endif %},"sentence":"natural example sentence at level {{ lvl }}"}]}"""
 )
 
 LEVEL_IDIOMS = _t(
@@ -164,7 +164,7 @@ LEVEL_IDIOMS = _t(
     patterns{% if is_de %} like je … desto, sowohl … als auch, weder … noch, um … zu, zwar … aber{% endif %})
     suitable for CEFR level {{ lvl }}. Do not include: {{ have or "none" }}.
     Reply ONLY with JSON: {"items":[one object per item, like {"type":"idiom" or "pattern","text":"the idiom in its base form, or the
-    construction with … for the gaps","en":"English meaning","fr":"French meaning or equivalent",
+    construction with … for the gaps","en":"English meaning","fr":"French meaning or equivalent"{% if lang != "de" %},"de":"German meaning"{% endif %}{% if lang != "it" %},"it":"Italian meaning"{% endif %},
     "note":"for idioms the literal translation, for constructions the structure rule (word order, verb position, case)",
     "sentence":"natural example sentence"}]}"""
 )
@@ -197,10 +197,10 @@ BUDDY_CHAT = _t(
 LOOKUP = _t(
     """A learner studying {{ N }} tapped the word "{{ word }}" in this line: "{{ line }}". Explain only that word: its
     {{ N }} base form (infinitive for a verb, singular for a noun), {{ art_hint }}, the plural,
-    its meaning in this context in English and French, a CEFR level and the word type. Also give one short example
+    its meaning in this context in English, French, German and Italian, a CEFR level and the word type. Also give one short example
     sentence of your own (not the line itself). Do not translate or repeat the line.
     Reply ONLY with JSON: {"type":"word, verb, adj, idiom or pattern","word":"","art":"","plural":"","lvl":"",
-    "en":"","fr":"","sentence":""}"""
+    "en":"English meaning","fr":"French meaning"{% if lang != "de" %},"de":"German meaning"{% endif %}{% if lang != "it" %},"it":"Italian meaning"{% endif %},"sentence":""}"""
 )
 
 KEY_VOCAB = _t(
@@ -209,8 +209,7 @@ KEY_VOCAB = _t(
     verb (anmachen, not angemacht), the singular of a noun WITHOUT its article in "word" (the article goes in "art"),
     an adjective without ending. Do NOT quote or translate whole lines: give only the items. Song text: \"\"\"{{ text }}\"\"\"
     Reply ONLY with JSON: {"items":[one object per item, like {"type":"word, verb, adj, idiom or pattern","word":"",
-    "art":"{{ art_hint }}","plural":"","lvl":"CEFR level","en":"English meaning",
-    "fr":"French meaning"}]}"""
+    "art":"{{ art_hint }}","plural":"","lvl":"CEFR level","en":"English meaning","fr":"French meaning"{% if lang != "de" %},"de":"German meaning"{% endif %}{% if lang != "it" %},"it":"Italian meaning"{% endif %}}]}"""
 )
 
 # ---------------------------------------------------------------- exams
@@ -278,4 +277,13 @@ LESSON_IN_MY_LANGUAGE = _t(
     {{ N }} word, sentence and example, and the ** markers, exactly as they are. A text with no English stays as it is.
     Texts (a list of {{ count }} strings, as JSON): {{ texts }}
     Reply ONLY with JSON: {"texts":[the {{ count }} translated strings, in the same order]}"""
+)
+
+# ---------------------------------------------------------------- deck
+
+TRANSLATE_MEANINGS = _t(
+    """Translate the meaning of each {{ N }} vocabulary item into {{ ui_name }}: a short dictionary-style gloss (a word
+    or a few words, as on a flashcard), not a sentence. Each line is id|item|English meaning:
+    {{ items }}
+    Reply ONLY with JSON: {"items":[{"id":"","t":"the meaning in {{ ui_name }}"}]}"""
 )

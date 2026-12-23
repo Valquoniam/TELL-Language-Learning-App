@@ -3,10 +3,11 @@
 import logging
 from typing import Any
 
-from sqlmodel import Session
+from sqlmodel import Session, or_, select
 
 from .. import crud
 from ..data.languages import LANGS, VERB_TENSES, clean_article, lang_name
+from ..data.seed import starters
 from ..llm.pipeline import LLMTaskError, run_task
 from ..models import Word
 from ..schemas.word import WordCreate, WordUpdate
@@ -225,3 +226,50 @@ def complete_missing(session: Session, user_id: str, lang: str) -> int:
             changed += 1
     session.commit()
     return changed
+
+
+MEANINGS = ("en", "fr", "de", "it")
+
+
+def fill_meanings(session: Session, user_id: str, lang: str) -> int:
+    """Give entries the translations the starter list has and they lack (entries added before the list had German
+    and Italian, or made by the AI with fewer languages). Instant, no AI; run on each deck load, so it only finds
+    work once. Returns how many entries changed (their updated_at moves, so the app's next sync picks them up)."""
+    cols = [k for k in MEANINGS if k != lang]  # a German entry has no German meaning
+    empty = or_(*(getattr(Word, k) == "" for k in cols))
+    missing = session.exec(select(Word).where(Word.user_id == user_id, Word.lang == lang, empty)).all()
+    if not missing:
+        return 0
+    known = {x["word"].lower(): x for x in starters(lang)}
+    changed = 0
+    for w in missing:
+        ref = known.get(w.word.lower())
+        fill = {k: ref[k] for k in cols if ref and not getattr(w, k) and ref.get(k)}
+        if fill:
+            for k, v in fill.items():
+                setattr(w, k, v)
+            session.add(w)
+            changed += 1
+    if changed:
+        session.commit()
+    return changed
+
+
+def translate_meanings(session: Session, user_id: str, lang: str, ui: str, limit: int = 300) -> int:
+    """Have the AI translate into the user's language the meanings that no list has (their own entries). In batches
+    of 60, at most `limit` per call. Returns how many entries got one."""
+    if ui == lang or ui not in MEANINGS:
+        return 0
+    todo = [w for w in crud.words.for_lang(session, user_id, lang) if not getattr(w, ui) and (w.en or w.fr)]
+    done = 0
+    for i in range(0, min(len(todo), limit), 60):
+        batch = todo[i : i + 60]
+        items = " ".join(f"{n}|{w.word}|{(w.en or w.fr).replace('|', '/')}" for n, w in enumerate(batch))
+        got = run_task("translate_meanings", items=items, **lang_vars(lang), **ui_vars(lang, ui))
+        for n, w in enumerate(batch):
+            if t := got.get(str(n)):
+                setattr(w, ui, t[:200])
+                session.add(w)
+                done += 1
+        session.commit()
+    return done

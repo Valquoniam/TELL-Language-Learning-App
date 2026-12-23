@@ -9,6 +9,9 @@ import { LANGS } from '../lib/lang'
 import type { AIProvider, AISettings, AITest, Lang, ProviderId, Settings } from '../lib/types'
 import { needsForms } from '../lib/words'
 
+/** The app languages by their English names (t() gives them in the app's language). */
+const UI_NAME = { en: 'English', fr: 'French', de: 'German', it: 'Italian' } as const
+
 /** Profile, a few numbers, and which AI answers (Claude, OpenAI, Ollama or the demo). Opened from the header. */
 export default function SettingsTab({ active }: TabProps) {
   const { toast } = useApp()
@@ -56,6 +59,17 @@ export default function SettingsTab({ active }: TabProps) {
 function DeckTools() {
   const { lang, words, refresh, toast } = useApp()
   const [busy, run] = useAction()
+  const [translating, runTranslate] = useAction()
+  const ui = uiLang()
+  // Meanings not yet in the user's language (their own entries: the starters have theirs). None to do in English or
+  // in the language being learned.
+  const untranslated = ui === lang ? 0 : words.filter((w) => !(w[ui] ?? '').trim() && (w.en || w.fr)).length
+  const translateAll = () =>
+    runTranslate(async () => {
+      const { updated } = await api.words.translateMissing(lang, ui)
+      await refresh()
+      toast(t('Translated {n} meanings', { n: updated }))
+    })
   const noWhy = words.filter((w) => !w.why && w.type !== 'pattern').length
   const noForms = words.filter(needsForms).length
 
@@ -87,6 +101,19 @@ function DeckTools() {
       <button className="g" disabled={busy || !(noWhy || noForms)} onClick={completeAll}>
         {t(busy ? 'Working…' : 'Complete my deck')}
       </button>
+      {untranslated > 0 && (
+        <>
+          <p className="mu small" style={{ marginTop: 14 }}>
+            {t('{n} entries have no meaning in {language} yet: the AI can translate them.', {
+              n: untranslated,
+              language: t(UI_NAME[ui]),
+            })}
+          </p>
+          <button className="g" disabled={translating} onClick={translateAll}>
+            {t(translating ? 'Translating…' : 'Translate the meanings')}
+          </button>
+        </>
+      )}
     </div>
   )
 }

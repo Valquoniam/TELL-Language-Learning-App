@@ -147,6 +147,8 @@ def entry(r: Any, lang: str) -> dict:
         "lvl": r.get("lvl") if r.get("lvl") in LEVELS else "",
         "en": s(r.get("en")),
         "fr": s(r.get("fr")),
+        "de": s(r.get("de")) if lang != "de" else "",
+        "it": s(r.get("it")) if lang != "it" else "",
         "note": s(r.get("note")),
         "why": s(r.get("why"))[:1000],
         "sentences": sents,
@@ -324,6 +326,14 @@ def _translate(r: Any, _: dict) -> dict:
     }
 
 
+def _meanings(r: Any, _: dict) -> dict[str, str]:
+    """{id: meaning} for the items the model translated."""
+    out = {s(x.get("id")): s(x.get("t")) for x in _list(r) if isinstance(x, dict)}
+    out = {k: v for k, v in out.items() if k and v}
+    _need(bool(out), "no meanings")
+    return out
+
+
 def _level_words(r: Any, inp: dict) -> list[dict]:
     out = []
     for x in _entries(r, inp["lang"]):
@@ -452,5 +462,6 @@ TASKS: dict[str, Task] = {
         Task("theme_quiz", P.THEME_QUIZ, _theme_quiz),
         Task("check_writing", P.CHECK_WRITING, _check_writing),
         Task("lesson_in_my_language", P.LESSON_IN_MY_LANGUAGE, _lesson_texts),
+        Task("translate_meanings", P.TRANSLATE_MEANINGS, _meanings),
     ]
 }
