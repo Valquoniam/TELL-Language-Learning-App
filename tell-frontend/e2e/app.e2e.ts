@@ -52,7 +52,7 @@ test('auto-fill an entry with the (fake) LLM', async ({ page }) => {
 test('translator: French is translated, German is corrected and scored', async ({ page }) => {
   await goTo(page, /Trad/)
   const t = tab(page)
-  const input = t.getByPlaceholder(/English, Deutsch/)
+  const input = t.getByPlaceholder(/English, German/)
   const go = t.getByRole('button', { name: /Translate \/ Correct/ })
 
   await input.fill("Je suis très fatigué aujourd'hui.")

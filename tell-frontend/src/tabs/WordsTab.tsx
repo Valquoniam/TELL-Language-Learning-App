@@ -4,7 +4,7 @@ import type { TabProps } from '../App'
 import { DeleteButton, Forms, Headword, Spoken, TypeTag, Why } from '../components/common'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
-import { gloss, t, uiLang, UI_LANGS } from '../lib/i18n'
+import { gloss, myLanguages, t, uiLang, uiLangName } from '../lib/i18n'
 import { LANGS, LEVELS, tagMeaning, TYPE_LABEL, TYPE_TAG } from '../lib/lang'
 import type { EntryType, OptLevel, Word, WordInput } from '../lib/types'
 import { findSame } from '../lib/words'
@@ -46,6 +46,8 @@ const PLACEHOLDER: Record<EntryType, string> = {
   idiom: 'Idiom (e.g. Daumen drücken)',
   pattern: 'Construction (e.g. je … desto …)',
 }
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 export default function WordsTab({ goTo }: TabProps) {
   const { lang, words, ready, upsert, drop, toast } = useApp()
@@ -263,7 +265,7 @@ export default function WordsTab({ goTo }: TabProps) {
             {filling
               ? t('Filling in…')
               : t('Auto-fill from {from} / {lang}', {
-                  from: [...new Set([UI_LANGS[uiLang()], 'English'])].join(' / '),
+                  from: myLanguages(' / '),
                   lang: t(LANGS[lang].name),
                 })}
           </button>
@@ -317,8 +319,8 @@ export default function WordsTab({ goTo }: TabProps) {
           <div className="row">
             {[...new Set(['en', uiLang()] as const)].map((k) => (
               <label className="fl" key={k}>
-                <span>{UI_LANGS[k]}</span>
-                <input value={f[k]} placeholder={UI_LANGS[k]} onChange={(e) => set(k, e.target.value)} />
+                <span>{uiLangName(k)}</span>
+                <input value={f[k]} placeholder={cap(uiLangName(k))} onChange={(e) => set(k, e.target.value)} />
               </label>
             ))}
           </div>

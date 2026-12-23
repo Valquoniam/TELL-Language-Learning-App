@@ -61,3 +61,10 @@ export function gloss(x: { en?: string; fr?: string; de?: string; it?: string })
 
 /** For AI answers that come in English and French (feedback, meanings): the user's one, else English. */
 export const pick = (en: string, fr: string, mine?: string) => mine || (current === 'fr' ? fr || en : en || fr)
+
+/** An app language's name in the app's language: "anglais" in French, "Englisch" in German. */
+const UI_LANG_NAME: Record<UiLang, string> = { en: 'English', fr: 'French', de: 'German', it: 'Italian' }
+export const uiLangName = (l: UiLang) => t(UI_LANG_NAME[l])
+
+/** The languages someone can type a meaning in: theirs, then English. "français / anglais" in French. */
+export const myLanguages = (sep: string) => [...new Set([uiLang(), 'en' as const])].map(uiLangName).join(sep)

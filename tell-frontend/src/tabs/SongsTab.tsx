@@ -43,7 +43,7 @@ function Lookup({ word, line, inline, onClose }: { word: string; line: string; i
     )
   return (
     <div className="lookup-panel">
-      <button className="g small" onClick={onClose} aria-label="Close">
+      <button className="g small" onClick={onClose} aria-label={t('Close')}>
         <X className="i" />
       </button>
       {result}
