@@ -378,6 +378,8 @@ _FAKES = {
     "theme_quiz": _theme_quiz,
     "check_writing": _check,
     "lesson_in_my_language": _lesson_in_my_language,
-    "song_translation": lambda p: {"lines": _lesson_in_my_language(p)["texts"]},
+    "song_translation": lambda p: {
+        "lines": {n: "[fake] " + t for n, t in json.loads(_grab(r"as JSON\): (\{.*\})\s*Reply", p, "{}")).items()}
+    },
     "translate_meanings": _meanings,
 }

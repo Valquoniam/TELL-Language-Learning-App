@@ -48,17 +48,23 @@ def key_vocab(song: OwnedSong):
     return run_task("key_vocab", text=song.text[:6000], **lang_vars(song.lang))
 
 
+_VERSION = 2  # of the stored translations
+
+
 @router.post("/{song_id}/translate", response_model=SongTranslation)
 def translate_song(song: OwnedSong, data: SongTranslateIn, session: SessionDep):
     """The lyrics translated line by line into the page language (English for a song in that language), to read
     beside the original. Made once, then kept with the song."""
     target = "en" if data.ui == song.lang else data.ui
     done = song.translations or {}
+    if done.get("v") != _VERSION:
+        done = {"v": _VERSION}  # made before the lines were numbered: they could be one line off
     if target not in done:
         rows = song.text.split("\n")
         full = [i for i, line in enumerate(rows) if line.strip()]
         lines = [rows[i].strip() for i in full]
-        args = {"lines": json.dumps(lines, ensure_ascii=False), "count": len(lines), "target_name": UI_NAME[target]}
+        numbered = {str(n + 1): line for n, line in enumerate(lines)}
+        args = {"lines": json.dumps(numbered, ensure_ascii=False), "count": len(lines), "target_name": UI_NAME[target]}
         out = run_task("song_translation", **args, **lang_vars(song.lang)) if lines else []
         put = [""] * len(rows)
         for i, line in zip(full, out, strict=True):
