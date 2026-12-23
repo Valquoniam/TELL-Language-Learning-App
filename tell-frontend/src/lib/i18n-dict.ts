@@ -1116,4 +1116,7 @@ export const DICT: Record<string, [string, string, string]> = {
     'Wähle die KI (Gemini ist kostenlos), verwalte dein Konto und sieh dir diese Einführung hier noch einmal an.',
     'Scegli quale IA usare (Gemini è gratis), gestisci il tuo account e rivedi questo tutorial da qui.',
   ],
+  'Edit the song': ['Modifier la chanson', 'Lied bearbeiten', 'Modifica la canzone'],
+  'Save changes': ['Enregistrer les modifications', 'Änderungen speichern', 'Salva le modifiche'],
+  'Song updated': ['Chanson mise à jour', 'Lied aktualisiert', 'Canzone aggiornata'],
 }
