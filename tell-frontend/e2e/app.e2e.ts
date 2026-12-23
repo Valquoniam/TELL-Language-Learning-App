@@ -59,6 +59,13 @@ test('translator: French is translated, German is corrected and scored', async (
   await go.click()
   await expect(t.getByText(/Written/)).toBeVisible()
   await expect(t.getByText(/Spoken/)).toBeVisible()
+  // A word of the translation opens its card, to add it to the deck
+  await t.locator('.sw', { hasText: 'Schriftliche' }).first().click()
+  const modal = page.locator('.modal')
+  await expect(modal.getByText('Schriftliche').first()).toBeVisible()
+  await expect(modal.getByRole('button', { name: /Add to deck/ })).toBeVisible()
+  await modal.getByRole('button', { name: 'Close' }).last().click()
+  await expect(modal).toHaveCount(0)
 
   await input.fill('Ich bin heute sehr müde.')
   await go.click()

@@ -206,6 +206,8 @@ BUDDY_CHAT = _t(
 LOOKUP = _t(
     """A learner studying {{ N }} tapped the word "{{ word }}" in this line: "{{ line }}". Explain only that word: its
     {{ N }} base form (infinitive for a verb, singular for a noun), {{ art_hint }}, the plural,
+    {%- if lang == "de" %} (a participle or a separable verb's part gives the whole infinitive: angetan → antun, "fängt
+    … an" → anfangen),{% endif %}
     its meaning in this context in English, French, German and Italian, a CEFR level and the word type. Also give one short example
     sentence of your own (not the line itself). Do not translate or repeat the line.
     Reply ONLY with JSON: {"type":"word, verb, adj, idiom or pattern","word":"","art":"","plural":"","lvl":"",
