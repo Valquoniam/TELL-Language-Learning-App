@@ -55,8 +55,8 @@ vllm: ## Serve the local model on http://localhost:8001/v1 (first run downloads 
 db-upgrade: ## Apply all migrations
 	$(BACK) uv run alembic upgrade head
 
-translate-starters: ## Translate the starters' example sentences ahead (counts first; GO=1 to run, uses your AI)
-	$(BACK) uv run python scripts/translate_starters.py $(if $(GO),--go)
+translate-starters: ## Translate the starters' example sentences ahead (counts first; GO=1 to run; AI=vllm to choose)
+	$(BACK) uv run python scripts/translate_starters.py $(if $(GO),--go) $(if $(AI),--ai $(AI))
 
 db-downgrade: ## Undo the last migration
 	$(BACK) uv run alembic downgrade -1
