@@ -1067,17 +1067,53 @@ export const DICT: Record<string, [string, string, string]> = {
       'Die Grundlagen, ein genaues Thema, Sätze zum Übersetzen, eine Schreibaufgabe und ein Quiz. Oder gib ein beliebiges Thema ein und bekomme ein Quiz dazu.',
       'Le basi, un argomento preciso, frasi da tradurre, un esercizio di scrittura e un quiz. Oppure scrivi un tema qualsiasi e ricevi un quiz.',
     ],
-  'Practise with the AI': ["Pratiquez avec l'IA", 'Übe mit der KI', "Esercitati con l'IA"],
-  'Talk with a buddy, write and get corrected, translate, learn with songs and try mock exams: they are all in the menu.':
+  'Write sentences': ['Écrire des phrases', 'Sätze schreiben', 'Scrivere frasi'],
+  'Get one of your words and write a sentence with it: the AI corrects it, explains what was wrong and suggests a more natural one.':
     [
-      'Discutez avec un partenaire, écrivez et faites-vous corriger, traduisez, apprenez avec des chansons et passez des examens blancs : tout est dans le menu.',
-      'Unterhalte dich mit einem Gesprächspartner, schreib und lass dich korrigieren, übersetze, lerne mit Liedern und mach Probeprüfungen: Alles steht im Menü.',
-      'Parla con un compagno, scrivi e fatti correggere, traduci, impara con le canzoni e prova gli esami simulati: è tutto nel menu.',
+      "Recevez un de vos mots et écrivez une phrase avec : l'IA la corrige, explique ce qui n'allait pas et propose une version plus naturelle.",
+      'Du bekommst eines deiner Wörter und schreibst einen Satz damit: Die KI korrigiert ihn, erklärt die Fehler und schlägt eine natürlichere Version vor.',
+      "Ricevi una delle tue parole e scrivi una frase: l'IA la corregge, spiega cosa non andava e ne propone una più naturale.",
     ],
-  'Progress and settings': ['Progression et réglages', 'Fortschritt und Einstellungen', 'Progressi e impostazioni'],
-  'Your streak is at the top. In Settings you choose which AI to use, and you can replay this tutorial.': [
-    "Votre série de jours est en haut. Dans les Réglages, vous choisissez l'IA à utiliser et pouvez revoir ce tutoriel.",
-    'Deine Serie steht oben. In den Einstellungen wählst du die KI und kannst diese Einführung noch einmal ansehen.',
-    'La tua serie è in alto. Nelle Impostazioni scegli quale IA usare e puoi rivedere questo tutorial.',
+  'Translate sentences': ['Traduire des phrases', 'Sätze übersetzen', 'Tradurre frasi'],
+  'Pick a level and a theme: you get a sentence to translate, then a correction of your translation.': [
+    'Choisissez un niveau et un thème : vous recevez une phrase à traduire, puis la correction de votre traduction.',
+    'Wähle ein Niveau und ein Thema: Du bekommst einen Satz zum Übersetzen und danach die Korrektur deiner Übersetzung.',
+    'Scegli un livello e un tema: ricevi una frase da tradurre, poi la correzione della tua traduzione.',
+  ],
+  'Talk with a buddy': ['Discuter avec un partenaire', 'Mit einem Gesprächspartner reden', 'Parlare con un compagno'],
+  'Chat with the AI in the language you learn, by writing or speaking. It answers at your level and corrects you.': [
+    "Discutez avec l'IA dans la langue que vous apprenez, à l'écrit ou à l'oral. Elle répond à votre niveau et vous corrige.",
+    'Unterhalte dich mit der KI in der Sprache, die du lernst, schriftlich oder mündlich. Sie antwortet auf deinem Niveau und korrigiert dich.',
+    "Chiacchiera con l'IA nella lingua che studi, scrivendo o parlando. Risponde al tuo livello e ti corregge.",
+  ],
+  'Translate anything, both ways. Write in the language you learn and see what was wrong and how to say it more naturally.':
+    [
+      "Traduisez n'importe quoi, dans les deux sens. Écrivez dans la langue que vous apprenez et voyez ce qui n'allait pas et comment le dire plus naturellement.",
+      'Übersetze alles, in beide Richtungen. Schreib in der Sprache, die du lernst, und sieh, was falsch war und wie man es natürlicher sagt.',
+      'Traduci qualsiasi cosa, in entrambi i sensi. Scrivi nella lingua che studi e scopri cosa non andava e come dirlo in modo più naturale.',
+    ],
+  'Learn with songs': ['Apprendre avec des chansons', 'Mit Liedern lernen', 'Imparare con le canzoni'],
+  'Find a song, read its lyrics with a translation, click a word to see its meaning and fill in the gaps.': [
+    'Trouvez une chanson, lisez ses paroles avec une traduction, cliquez sur un mot pour voir son sens et complétez les trous.',
+    'Such ein Lied, lies den Text mit Übersetzung, klick auf ein Wort, um seine Bedeutung zu sehen, und füll die Lücken aus.',
+    'Trova una canzone, leggi il testo con la traduzione, clicca su una parola per vederne il significato e completa gli spazi.',
+  ],
+  'Mock exams': ['Examens blancs', 'Probeprüfungen', 'Esami simulati'],
+  'Practise the official exams (Goethe for German): reading, listening, writing and speaking, with a timer and a mark.':
+    [
+      'Entraînez-vous aux examens officiels (Goethe pour l’allemand) : lecture, écoute, écriture et oral, avec un chrono et une note.',
+      'Übe die offiziellen Prüfungen (Goethe für Deutsch): Lesen, Hören, Schreiben und Sprechen, mit Zeitlimit und Note.',
+      'Esercitati con gli esami ufficiali (Goethe per il tedesco): lettura, ascolto, scrittura e parlato, con timer e voto.',
+    ],
+  'Your progress': ['Votre progression', 'Dein Fortschritt', 'I tuoi progressi'],
+  'Your streak, the words you know and what you did each day.': [
+    'Votre série de jours, les mots que vous connaissez et ce que vous avez fait chaque jour.',
+    'Deine Serie, die Wörter, die du kannst, und was du jeden Tag gemacht hast.',
+    'La tua serie, le parole che conosci e cosa hai fatto ogni giorno.',
+  ],
+  'Choose which AI to use (Gemini is free), change your account, and replay this tutorial from here.': [
+    "Choisissez l'IA à utiliser (Gemini est gratuit), gérez votre compte et revoyez ce tutoriel ici.",
+    'Wähle die KI (Gemini ist kostenlos), verwalte dein Konto und sieh dir diese Einführung hier noch einmal an.',
+    'Scegli quale IA usare (Gemini è gratis), gestisci il tuo account e rivedi questo tutorial da qui.',
   ],
 }

@@ -49,15 +49,45 @@ const STEPS: Step[] = [
     text: 'The basics, a precise subject, sentences to translate, a writing task and a quiz. Or type any theme and get a quiz on it.',
   },
   {
-    tab: 'talk',
-    title: 'Practise with the AI',
-    text: 'Talk with a buddy, write and get corrected, translate, learn with songs and try mock exams: they are all in the menu.',
+    tab: 'write',
+    title: 'Write sentences',
+    text: 'Get one of your words and write a sentence with it: the AI corrects it, explains what was wrong and suggests a more natural one.',
   },
   {
-    tab: 'words',
+    tab: 'practice',
+    title: 'Translate sentences',
+    text: 'Pick a level and a theme: you get a sentence to translate, then a correction of your translation.',
+  },
+  {
+    tab: 'talk',
+    title: 'Talk with a buddy',
+    text: 'Chat with the AI in the language you learn, by writing or speaking. It answers at your level and corrects you.',
+  },
+  {
+    tab: 'trad',
+    title: 'Translator',
+    text: 'Translate anything, both ways. Write in the language you learn and see what was wrong and how to say it more naturally.',
+  },
+  {
+    tab: 'songs',
+    title: 'Learn with songs',
+    text: 'Find a song, read its lyrics with a translation, click a word to see its meaning and fill in the gaps.',
+  },
+  {
+    tab: 'tests',
+    title: 'Mock exams',
+    text: 'Practise the official exams (Goethe for German): reading, listening, writing and speaking, with a timer and a mark.',
+  },
+  {
+    tab: 'progress',
+    title: 'Your progress',
+    text: 'Your streak, the words you know and what you did each day.',
+  },
+  {
+    tab: 'settings',
     spot: 'header .profile-btn',
-    title: 'Progress and settings',
-    text: 'Your streak is at the top. In Settings you choose which AI to use, and you can replay this tutorial.',
+    title: 'Settings',
+    text: 'Choose which AI to use (Gemini is free), change your account, and replay this tutorial from here.',
   },
 ]
 
