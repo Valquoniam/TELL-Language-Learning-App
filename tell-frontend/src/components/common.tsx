@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { api } from '../lib/api'
 import { useApp } from '../lib/context'
 import { gloss, pick, t } from '../lib/i18n'
-import { GENDER_NAME, genderClass, LANGS, TYPE_TAG } from '../lib/lang'
+import { genderClass, LANGS, tagMeaning, TYPE_TAG } from '../lib/lang'
 import { hasCyrillic, translit } from '../lib/translit'
 import type { CheckResult, Entry, EntryType, Lang, Tense } from '../lib/types'
 
@@ -13,14 +13,15 @@ export function Reading({ lang, word }: { lang: Lang; word: string }) {
   return <div className="reading">{translit(word)}</div>
 }
 
-/** The article coloured by gender, followed by the word. Russian: the word, then its gender as a small tag. */
+/** The article coloured by gender, followed by the word. Russian: the word, then its gender as a small tag;
+ * Swahili: its noun class. */
 export function Headword({ lang, art, word }: { lang: Lang; art: string; word: string }) {
   if (LANGS[lang].tags)
     return (
       <>
         {word}
         {art && (
-          <sup className={'gtag ' + genderClass(lang, art)} title={t(GENDER_NAME[art] ?? art)}>
+          <sup className={'gtag ' + genderClass(lang, art)} title={t(tagMeaning(lang, art))}>
             {art}
           </sup>
         )}

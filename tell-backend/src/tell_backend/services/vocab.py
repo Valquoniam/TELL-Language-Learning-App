@@ -37,11 +37,21 @@ def lang_vars(lang: str) -> dict[str, Any]:
         "is_de": lang == "de",
         "is_fr": lang == "fr",
         "is_ru": lang == "ru",
-        # What goes in "art": Russian has no articles, its nouns get their gender
-        "art_hint": "the gender of a noun: m, f or n (pl for a plural-only noun; no article); empty otherwise"
+        "is_sw": lang == "sw",
+        # What goes in "art": Russian has no articles, its nouns get their gender; Swahili ones their noun class
+        "art_hint": _SW_CLASS
+        if lang == "sw"
+        else "the gender of a noun: m, f or n (pl for a plural-only noun; no article); empty otherwise"
         if tags
         else "definite article if it is a noun, otherwise empty",
     }
+
+
+_SW_CLASS = (
+    "the noun class of a noun, by its singular-plural prefixes: m-wa (mtu, watu), m-mi (mti, miti), ji-ma (jicho, macho;"
+    " also gari, magari), ki-vi (kitabu, vitabu), n (nyumba, nyumba), u (ukuta, kuta; uhuru), ku (kusoma as a noun) or"
+    " pa (mahali); no article; empty otherwise"
+)
 
 
 def _clean(values: dict[str, Any], lang: str, type_: str) -> dict[str, Any]:

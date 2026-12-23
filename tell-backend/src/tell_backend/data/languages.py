@@ -6,7 +6,7 @@ from typing import Literal
 UiLang = Literal["en", "fr", "de", "it"]
 UI_LANGS: tuple[str, ...] = ("en", "fr", "de", "it")
 
-LangCode = Literal["de", "es", "it", "pt", "sv", "nl", "fr", "ru"]
+LangCode = Literal["de", "es", "it", "pt", "sv", "nl", "fr", "ru", "sw"]
 Level = Literal["A1", "A2", "B1", "B2", "C1"]
 EntryType = Literal["word", "verb", "adj", "idiom", "pattern"]
 
@@ -36,6 +36,17 @@ LANGS: dict[str, dict] = {
         "tts": "ru-RU",
         "arts": {"m": "m", "f": "f", "n": "n", "pl": ""},
         "tags": True,
+    },
+    # Swahili has no articles and no gender: a noun belongs to a noun class, named by its singular/plural prefixes
+    # (ki-vi: kitabu, vitabu), which sets the agreement of everything around it. The class takes the article's place,
+    # as a small tag after the word, like Russian's gender. Adjectives that agree are written as a stem (-zuri).
+    "sw": {
+        "label": "Kiswahili",
+        "name": "Swahili",
+        "tts": "sw-KE",
+        "arts": {"m-wa": "", "m-mi": "", "ji-ma": "", "ki-vi": "", "n": "", "u": "", "ku": "", "pa": ""},
+        "tags": True,
+        "classes": True,
     },
 }
 
@@ -72,6 +83,16 @@ VERB_TENSES: dict[str, list[str]] = {
         "Повелительное наклонение",
         "Сослагательное наклонение",
     ],
+    "sw": [
+        "Wakati uliopo (-na-)",
+        "Wakati uliopita (-li-)",
+        "Wakati ujao (-ta-)",
+        "Hali timilifu (-me-)",
+        "Mazoea (hu-)",
+        "Masharti (-nge-)",
+        "Dhamira tegemezi",
+        "Amri",
+    ],
 }
 
 
@@ -82,10 +103,32 @@ def lang_name(lang: str) -> str:
 # How models write a Russian noun's gender: "masculine", "m.", "м", "мужской", "plural"…
 _GENDER = {"m": "m", "f": "f", "n": "n", "м": "m", "ж": "f", "с": "n", "ср": "n", "pl": "pl", "мн": "pl"}
 
+# How models write a Swahili noun class: "ki-vi", "KI/VI", "7/8", "class 7", "ngeli ya ki-vi", "n-n", "i-zi"…
+_NOUN_CLASS = {
+    "m-wa": "m-wa", "a-wa": "m-wa", "1": "m-wa", "2": "m-wa", "1-2": "m-wa",
+    "m-mi": "m-mi", "u-i": "m-mi", "3": "m-mi", "4": "m-mi", "3-4": "m-mi",
+    "ji-ma": "ji-ma", "li-ya": "ji-ma", "ma": "ji-ma", "5": "ji-ma", "6": "ji-ma", "5-6": "ji-ma",
+    "ki-vi": "ki-vi", "7": "ki-vi", "8": "ki-vi", "7-8": "ki-vi",
+    "n": "n", "n-n": "n", "i-zi": "n", "9": "n", "10": "n", "9-10": "n",
+    "u": "u", "u-n": "u", "u-zi": "u", "u-ya": "u", "u-ma": "u", "11": "u", "11-10": "u", "14": "u", "11-14": "u",
+    "ku": "ku", "15": "ku",
+    "pa": "pa", "pa-ku-mu": "pa", "16": "pa", "17": "pa", "18": "pa",
+}  # fmt: skip
+
+
+def _noun_class(a: str) -> str:
+    low = a.lower().replace("/", "-").replace(" ", "")
+    for noise in ("ngeliya", "ngeli", "nounclass", "class", "(", ")", "."):
+        low = low.replace(noise, "")
+    return _NOUN_CLASS.get(low.strip("-"), "")
+
 
 def clean_article(lang: str, art: object) -> str:
-    """Keep the article only if it is one of the language's definite articles (Russian: the gender, m, f or n)."""
+    """Keep the article only if it is one of the language's definite articles (Russian: the gender, m, f or n;
+    Swahili: the noun class, ki-vi, m-wa…)."""
     a = str(art or "").strip().replace("'", "’")
+    if LANGS[lang].get("classes"):
+        return _noun_class(a) if a else ""
     if LANGS[lang].get("tags") and a:
         low = a.lower().rstrip(".")
         return _GENDER.get(low) or _GENDER.get(low[:2]) or _GENDER.get(low[:1], "")

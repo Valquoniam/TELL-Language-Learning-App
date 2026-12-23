@@ -13,11 +13,13 @@ def _t(text: str) -> PromptTemplate:
 
 _ENTRY_JSON = """{"type":"word, verb, adj, idiom or pattern",
 "word":"{{ N }} base form: singular noun without article, infinitive for a verb, base form of an adjective,
-an idiom in its base form, or a construction with … for the gaps",
+an idiom in its base form, or a construction with … for the gaps{% if is_sw %} (Swahili: a verb with ku-, as kusoma;
+an adjective that agrees as its stem with a hyphen, as -zuri, one that never changes as it is, as safi){% endif %}",
 "art":"{{ art_hint }}","plural":"plural without article, empty if none",
 "lvl":"CEFR level A1, A2, B1, B2 or C1","en":"English meaning","fr":"French meaning",
 "note":"for an idiom its literal translation, for a construction its structure rule{% if is_ru %}, for a verb its
-aspect and partner (e.g. impf., pf. прочитать){% endif %}, otherwise empty",
+aspect and partner (e.g. impf., pf. прочитать){% endif %}{% if is_sw %}, for a one-syllable verb that it keeps ku- in
+the main tenses (ninakula){% endif %}, otherwise empty",
 "why":"why it means what it means, from its parts or its origin, in English, one line: e.g. ab (off, away) +
 holen (to fetch) → to pick up; for an idiom where the image comes from; empty for a simple word with no parts",
 "sentences":["two natural {{ N }} example sentences suited to that level"]}"""
@@ -68,6 +70,11 @@ CONJUGATE_VERB = _t(
     {%- if is_de %} (du, ihr, Sie, e.g. "fahr!", "fahrt!", "fahren Sie!"){% endif %}.
     {%- if is_de %} Konjunktiv I is the indirect-speech form (er sei, er habe, er fahre); Konjunktiv II uses the
     simple form where it is common (wäre, hätte, könnte, käme) and "würde + infinitive" otherwise.{% endif %}
+    {%- if is_sw %} Write each form after its free pronoun, with subject prefix and tense marker joined to the stem
+    (mimi ninasoma, wewe unasoma, yeye anasoma, sisi tunasoma, ninyi mnasoma, wao wanasoma); a one-syllable verb keeps
+    ku- where it does (ninakula, nilikula, nitakula, nimekula). Mazoea is the habitual hu- form, the same for every
+    person (mimi husoma). Dhamira tegemezi is the subjunctive (nisome, usome…). Amri: soma!, someni!
+    Leave "pp" and "aux" empty.{% endif %}
     Compound tenses use the right auxiliary{% if is_de %} (haben or sein){% endif %}.
     Reply ONLY with JSON: {"tenses":[{"name":"","forms":["pronoun + form"]}],"en":"English meaning","fr":"French meaning",
     "pp":"past participle ({% if is_de %}Partizip II{% else %}participle{% endif %}), e.g. gelernt",
@@ -79,6 +86,10 @@ ADJECTIVE_FORMS = _t(
     """Give the key forms of the {{ N }} adjective "{{ word }}" for a learner.
     {% if is_de %}Three groups: "Steigerung" (positive, comparative, superlative with am), "Mit Nomen" (three short phrases
     showing the endings: after a definite article, after an indefinite article, without article), "Gegenteil" (the opposite).
+    {% elif is_sw %}Groups: "Upatanisho" (agreement: the adjective after a noun of each main class, singular and plural,
+    e.g. mtu mzuri, watu wazuri, mti mzuri, miti mizuri, tunda zuri, matunda mazuri, kitabu kizuri, vitabu vizuri,
+    nyumba nzuri; an adjective that never changes, like safi, shows that it stays the same), "Ulinganisho"
+    (comparison with kuliko and zaidi ya), "Kinyume" (the opposite).
     {% else %}Groups for gender and number agreement, comparison and opposite, named in {{ N }}.{% endif %}
     Leave out forms that do not exist.
     Reply ONLY with JSON: {"tenses":[{"name":"group name","forms":[""]}],"en":"English meaning","fr":"French meaning"}"""
@@ -138,7 +149,7 @@ TRANSLATE = _t(
 LEVEL_WORDS = _t(
     """List 15 essential {{ N }} vocabulary items for CEFR level {{ lvl }} (mix of nouns, verbs, adjectives and common
     expressions, as in official CEFR word lists). Do not include: {{ have or "none" }}.
-    Reply ONLY with JSON: {"items":[one object per item, like {"art":"{% if is_ru %}m, f or n (the gender; pl if plural only){% else %}{{ arts }} (definite article){% endif %} for nouns, empty otherwise",
+    Reply ONLY with JSON: {"items":[one object per item, like {"art":"{% if is_ru %}m, f or n (the gender; pl if plural only){% elif is_sw %}m-wa, m-mi, ji-ma, ki-vi, n, u, ku or pa (the noun class){% else %}{{ arts }} (definite article){% endif %} for nouns, empty otherwise",
     "word":"","plural":"plural form without article, empty if none","type":"adj for adjectives, empty otherwise",
     "en":"English","fr":"French","sentence":"natural example sentence at level {{ lvl }}"}]}"""
 )

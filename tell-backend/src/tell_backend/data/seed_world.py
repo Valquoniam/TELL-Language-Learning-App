@@ -544,6 +544,7 @@ LISTS = {
     "nl": more.NL,
     "fr": more.FR,
     "ru": "",  # Russian has only the big list (data/bulk/ru*.py)
+    "sw": "",  # so has Swahili (data/bulk/sw*.py)
 }
 
 

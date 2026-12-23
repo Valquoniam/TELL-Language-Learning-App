@@ -477,7 +477,8 @@ button:focus-visible,
 .n {
   color: var(--das);
 }
-/* Russian: the gender after the word (дом m), and how the word reads in Latin letters */
+/* Russian: the gender after the word (дом m), Swahili: the noun class (kitabu ki-vi); how Russian reads in Latin
+   letters */
 .gtag {
   font-family: var(--sans);
   font-size: 0.6em;
