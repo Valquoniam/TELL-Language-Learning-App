@@ -1,12 +1,13 @@
 """`make translate-starters`: translate the starter lists' example sentences ahead, into the app's languages.
 
 The app translates each sentence the first time someone sees it, and keeps it for everyone. This does it for all the
-starters at once, with the server's AI (TELL_LLM_MODE and its key in .env), into the database in .env. It only asks
-the AI for what isn't translated yet, so it can be stopped and run again.
+starters at once, into the database in .env, with the server's AI (TELL_LLM_MODE) or the one given with --ai (vllm:
+your GPU, started with `make vllm`; ollama, claude, openai: with their address or key in .env). It only asks the AI
+for what isn't translated yet, so it can be stopped and run again.
 
-    uv run python scripts/translate_starters.py              # count what's left, change nothing
-    uv run python scripts/translate_starters.py --go         # translate it all
-    uv run python scripts/translate_starters.py --go de fr   # only German sentences, only into French
+    uv run python scripts/translate_starters.py                     # count what's left, change nothing
+    uv run python scripts/translate_starters.py --go --ai vllm      # translate it all with your vLLM
+    uv run python scripts/translate_starters.py --go --ai vllm de fr  # only German sentences, only into French
 """
 
 import sys
@@ -15,7 +16,8 @@ from sqlmodel import Session
 
 from tell_backend.data.seed import SEED, starters
 from tell_backend.db import engine
-from tell_backend.llm.client import resolve
+from tell_backend.llm.client import AIChoice, ai_choice, resolve
+from tell_backend.llm.providers import PROVIDERS
 from tell_backend.services import sentences
 
 TARGETS = ["en", "fr", "de", "it"]
@@ -30,12 +32,25 @@ def todo(session: Session, lang: str, target: str) -> list[str]:
 
 
 def main() -> None:
-    args = [a for a in sys.argv[1:] if a != "--go"]
-    go = "--go" in sys.argv
+    args = sys.argv[1:]
+    go = "--go" in args
+    provider = ""
+    if "--ai" in args:
+        i = args.index("--ai")
+        provider = args[i + 1] if i + 1 < len(args) else ""
+        if provider not in PROVIDERS:
+            sys.exit(f"--ai: one of {', '.join(PROVIDERS)}")
+        del args[i : i + 2]
+        ai_choice.set(AIChoice(provider=provider))
+    args = [a for a in args if a != "--go"]
     langs = [args[0]] if args else list(SEED)
     targets = [args[1]] if len(args) > 1 else TARGETS
-    if go and resolve()[0] == "fake":
-        sys.exit("The server's AI is the demo (TELL_LLM_MODE=fake): set a real one in .env first.")
+    used, model = resolve()
+    if provider and used != provider:
+        sys.exit(f"{provider} isn't set up here (its address or key in .env), or isn't running.")
+    if go and used == "fake":
+        sys.exit("That's the demo AI (TELL_LLM_MODE=fake): choose a real one, e.g. --ai vllm.")
+    print(f"AI: {used} {model}".rstrip())
     total = 0
     with Session(engine) as session:
         for lang in langs:
