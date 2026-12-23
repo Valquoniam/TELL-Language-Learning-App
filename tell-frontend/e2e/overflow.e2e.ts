@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 // On a phone nothing may stick out on the right: the page would slide sideways.
-const TABS = [/Words/, /Lessons/, /Deck/, /Cards/, /Write/, /Practice/, /Talk/, /Trad/, /Levels/, /Songs/, /Tests/]
+const TABS = [/Words/, /Levels/, /Deck/, /Cards/, /Lessons/, /Write/, /Practice/, /Talk/, /Trad/, /Songs/, /Tests/]
 
 /** Elements wider than the screen (the innermost ones, which cause it), as "tag.class (right edge)". */
 const overflowing = (page: Page) =>

@@ -34,14 +34,14 @@ const STEPS: Step[] = [
     text: 'Type a word you met and press Auto-fill: the translation, plural and examples are filled in for you.',
   },
   {
-    tab: 'cards',
-    title: 'Review a little every day',
-    text: 'Flashcards: say whether you knew the word. The ones you miss come back sooner, the ones you know come back later.',
-  },
-  {
     tab: 'deck',
     title: 'Your deck',
     text: 'Every entry with its meaning, examples and conjugation. Filter by type, level or progress.',
+  },
+  {
+    tab: 'cards',
+    title: 'Review a little every day',
+    text: 'Flashcards: say whether you knew the word. The ones you miss come back sooner, the ones you know come back later.',
   },
   {
     tab: 'lessons',

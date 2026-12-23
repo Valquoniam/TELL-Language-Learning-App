@@ -46,14 +46,14 @@ const WriteTab = lazy(() => import('./tabs/WriteTab'))
 
 const TABS = [
   { id: 'words', Icon: BookOpen, label: 'Words', C: WordsTab },
-  { id: 'lessons', Icon: BookMarked, label: 'Lessons', C: LessonsTab },
+  { id: 'levels', Icon: Target, label: 'Levels', C: LevelsTab },
   { id: 'deck', Icon: LibraryBig, label: 'Deck', C: DeckTab },
   { id: 'cards', Icon: Layers, label: 'Cards', C: CardsTab },
+  { id: 'lessons', Icon: BookMarked, label: 'Lessons', C: LessonsTab },
   { id: 'write', Icon: PenLine, label: 'Write', C: WriteTab },
   { id: 'practice', Icon: MessagesSquare, label: 'Practice', C: PracticeTab },
   { id: 'talk', Icon: MessageCircle, label: 'Talk', C: TalkTab },
   { id: 'trad', Icon: Languages, label: 'Trad', C: TranslatorTab },
-  { id: 'levels', Icon: Target, label: 'Levels', C: LevelsTab },
   { id: 'songs', Icon: Music, label: 'Songs', C: SongsTab },
   { id: 'tests', Icon: GraduationCap, label: 'Tests', C: TestsTab },
 ] as const
