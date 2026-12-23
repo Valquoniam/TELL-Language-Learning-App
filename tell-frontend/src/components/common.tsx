@@ -6,6 +6,7 @@ import { gloss, pick, t } from '../lib/i18n'
 import { genderClass, LANGS, tagMeaning, TYPE_TAG } from '../lib/lang'
 import { speak, stopSpeaking } from '../lib/speech'
 import { hasCyrillic, translit } from '../lib/translit'
+import { inDeck } from '../lib/words'
 import type { CheckResult, Entry, EntryType, Lang, Tense } from '../lib/types'
 
 /** How a Russian word reads in Latin letters, under it (nothing for other languages). */
@@ -187,12 +188,14 @@ export function Modal({ open, onClose, children }: { open: boolean; onClose: () 
 /** An AI-proposed entry with an "Add to deck" button. */
 export function EntryCard({ e, sentence }: { e: Entry; sentence?: string }) {
   const { lang, words, upsert } = useApp()
-  const [state, setState] = useState<'idle' | 'busy' | 'added' | 'exists'>('idle')
+  const [state, setState] = useState<'idle' | 'busy' | 'added'>('idle')
   const art = e.art in LANGS[lang].arts ? e.art : ''
   const ex = sentence ?? e.sentences?.[0] ?? ''
+  // Known from the start: the deck is already loaded (and an entry added here then counts as in it)
+  const has = state !== 'added' && inDeck(words, e.word, art)
 
   const add = async () => {
-    if (words.some((w) => w.word === e.word)) return setState('exists')
+    if (has) return
     setState('busy')
     try {
       const w = await api.words.create({
@@ -236,8 +239,13 @@ export function EntryCard({ e, sentence }: { e: Entry; sentence?: string }) {
           <i>{ex}</i>
         </div>
       )}
-      <button className="g" style={{ marginTop: 6 }} disabled={state === 'busy' || state === 'added'} onClick={add}>
-        {state === 'added' ? t('Added') : state === 'exists' ? t('Already in your deck') : t('+ Add to deck')}
+      <button
+        className="g"
+        style={{ marginTop: 6 }}
+        disabled={state === 'busy' || state === 'added' || has}
+        onClick={add}
+      >
+        {state === 'added' ? t('Added') : has ? t('Already in your deck') : t('+ Add to deck')}
       </button>
     </div>
   )

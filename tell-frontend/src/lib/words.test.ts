@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cardHint, missingMeanings, needsForms } from './words'
+import { cardHint, inDeck, missingMeanings, needsForms } from './words'
 
 const g = (name: string, ...forms: string[]) => ({ name, forms })
 
@@ -26,5 +26,21 @@ describe('missingMeanings', () => {
     expect(missingMeanings({ lang: 'de', en: 'dog', fr: 'chien', de: '', it: '' })).toEqual(['it'])
     expect(missingMeanings({ lang: 'es', en: 'house', fr: '', de: 'Haus', it: 'casa' })).toEqual(['fr'])
     expect(missingMeanings({ lang: 'fr', en: 'cat', fr: '', de: 'Katze', it: 'gatto' })).toEqual([])
+  })
+})
+
+describe('inDeck', () => {
+  const deck = [
+    { word: 'Liebe', art: 'die' },
+    { word: 'essen', art: '' },
+    { word: 'den Faden  verlieren', art: '' },
+  ]
+  it('finds a word whatever its case and spacing, with the same article', () => {
+    expect(inDeck(deck, 'liebe', 'die')).toBe(true)
+    expect(inDeck(deck, 'Den Faden verlieren')).toBe(true)
+  })
+  it('tells apart the same spelling with another article or none', () => {
+    expect(inDeck(deck, 'Essen', 'das')).toBe(false)
+    expect(inDeck(deck, 'Herz', 'das')).toBe(false)
   })
 })

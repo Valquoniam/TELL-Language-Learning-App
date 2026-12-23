@@ -46,10 +46,15 @@ def test_deploy_puts_secrets_in_secret_manager_and_the_rest_in_plain_settings(tm
     d = _deploy_script()
     env = {
         "DATABASE_URL": "postgresql://u:p@h/db", "GOOGLE_CLIENT_ID": "id", "SESSION_SECRET": "sess-9f2e", "SECRET_KEY": "key-41ab",
-        "ALLOWED_EMAILS": "a@b.c,d@e.f", "LLM_MODE": "vllm", "OPENAI_API_KEY": "sk-x", "VLLM_URL": "http://localhost",
+        "ALLOWED_EMAILS": "a@b.c,d@e.f", "ADMIN_EMAILS": "a@b.c", "LLM_MODE": "vllm", "OPENAI_API_KEY": "sk-x", "VLLM_URL": "http://localhost",
     }  # fmt: skip
     plain, secrets = d.plan(env)
-    assert plain == {"TELL_GOOGLE_CLIENT_ID": "id", "TELL_ALLOWED_EMAILS": "a@b.c,d@e.f", "TELL_LLM_MODE": "fake"}
+    assert plain == {
+        "TELL_GOOGLE_CLIENT_ID": "id",
+        "TELL_ALLOWED_EMAILS": "a@b.c,d@e.f",
+        "TELL_ADMIN_EMAILS": "a@b.c",
+        "TELL_LLM_MODE": "fake",
+    }
     assert set(secrets) == {"TELL_DATABASE_URL", "TELL_SESSION_SECRET", "TELL_SECRET_KEY", "TELL_OPENAI_API_KEY"}
 
     cmd = d.deploy_command("europe-west1", tmp_path / "f.yaml", list(secrets))
@@ -77,3 +82,24 @@ def test_session_cookie_survives_firebase_hosting():
     from tell_backend.core.security import SESSION_COOKIE
 
     assert SESSION_COOKIE == "__session"  # Firebase Hosting drops every other cookie
+
+
+def test_deploy_keeps_only_the_newest_images(monkeypatch):
+    d = _deploy_script()
+    listed = "\n".join(
+        f"sha256:{i}" for i in range(8)
+    )  # newest first, as gcloud lists them with --sort-by=~CREATE_TIME
+    assert d.old_images(listed) == ["sha256:5", "sha256:6", "sha256:7"]
+    assert d.old_images("sha256:a\nsha256:b") == []
+
+    calls = []
+
+    def fake_gcloud(*args, **_):
+        calls.append(args)
+        out = listed if args[:4] == ("artifacts", "docker", "images", "list") else ""
+        return type("R", (), {"returncode": 0, "stdout": out, "stderr": ""})()
+
+    monkeypatch.setattr(d, "gcloud", fake_gcloud)
+    assert d.prune_images("proj", "europe-west1") == 3
+    deleted = [a[4] for a in calls if a[:4] == ("artifacts", "docker", "images", "delete")]
+    assert deleted == [f"europe-west1-docker.pkg.dev/proj/cloud-run-source-deploy/tell@sha256:{i}" for i in (5, 6, 7)]

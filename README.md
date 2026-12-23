@@ -235,12 +235,16 @@ reads `tell-backend/.env` and stores each secret (database URL, `TELL_SESSION_SE
 a Secret Manager secret (`tell-database-url`, `tell-session-secret`…). It adds a new version only when the value in
 `.env` changed, disables the old ones, and lets Cloud Run read them. Cloud Run loads them when it starts
 (`--set-secrets`), so they never show in the service's settings. Values are never printed or typed on a command line.
-The rest (Google client id, allowed emails, AI defaults) are plain settings. Local-only AI addresses (your
+The rest (Google client id, allowed and admin emails, AI defaults) are plain settings. Local-only AI addresses (your
 vLLM/Ollama) are left out. Nothing secret is uploaded with the code ([`.gcloudignore`](.gcloudignore)). Cost: free
 at this size (6 secret versions and 10,000 reads a month are free; then a few cents).
 `.env` stays the one place you edit: change a value there and `make deploy` again. To see or change a secret
 in the console: Security → Secret Manager. `TELL_SESSION_SECRET` and `TELL_SECRET_KEY` must stay the same forever (the
 app refuses to start without the first; changing the second makes saved API keys unreadable).
+
+**Old images are deleted.** Each deploy builds a new image of the app in Artifact Registry
+(`cloud-run-source-deploy/tell`), and stored images are paid for. After a successful deploy, only the 5 newest are
+kept (`KEEP_IMAGES` in the script); a revision whose image is gone can no longer be rolled back to.
 
 **Then**, once: Google Cloud Console → APIs & Services → Credentials → your OAuth client → **Authorized JavaScript
 origins** → add the `https://tell-….run.app` address that `make deploy` printed.
