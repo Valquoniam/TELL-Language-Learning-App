@@ -326,9 +326,13 @@ def _translate(r: Any, _: dict) -> dict:
     }
 
 
-def _meanings(r: Any, _: dict) -> dict[str, str]:
-    """{id: meaning} for the items the model translated."""
-    out = {s(x.get("id")): s(x.get("t")) for x in _list(r) if isinstance(x, dict)}
+def _meanings(r: Any, _: dict) -> dict[str, dict[str, str]]:
+    """{id: {language: meaning}} for the items the model translated."""
+    out = {
+        s(x.get("id")): {k: s(x.get(k)) for k in ("en", "fr", "de", "it") if s(x.get(k))}
+        for x in _list(r)
+        if isinstance(x, dict)
+    }
     out = {k: v for k, v in out.items() if k and v}
     _need(bool(out), "no meanings")
     return out

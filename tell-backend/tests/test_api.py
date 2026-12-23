@@ -359,8 +359,13 @@ def test_missing_meanings_are_filled(client):
     assert words["casa"]["it"] and words["casa"]["de"] and words["casa"]["fr"]
     assert not words["zzpalabra"]["it"]  # in no list
 
-    r = client.post("/api/words/translate-missing", json={"lang": "es", "ui": "it"}).json()
-    assert r["updated"] == 1
-    assert client.get(f"/api/words/{mine['id']}").json()["it"] == "[fake] made-up word"
+    r = client.post("/api/words/translate-missing", json={"lang": "es"}).json()
+    assert [w["word"] for w in r["words"]] == ["zzpalabra"] and r["left"] == 0
+    got = client.get(f"/api/words/{mine['id']}").json()
+    assert (got["fr"], got["de"], got["it"]) == (
+        "[fake fr] made-up word",
+        "[fake de] made-up word",
+        "[fake it] made-up word",
+    )
     for x in (w, mine):
         client.delete(f"/api/words/{x['id']}")

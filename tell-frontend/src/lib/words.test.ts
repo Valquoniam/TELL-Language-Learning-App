@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cardHint, needsForms } from './words'
+import { cardHint, missingMeanings, needsForms } from './words'
 
 const g = (name: string, ...forms: string[]) => ({ name, forms })
 
@@ -18,5 +18,13 @@ describe('flashcard front', () => {
     expect(needsForms({ type: 'adj', conj: [g('Gegenteil', 'voll')], pp: '' })).toBe(false)
     expect(needsForms({ type: 'verb', conj: [g('Präsens', 'ich gehe')], pp: '' })).toBe(true)
     expect(needsForms({ type: 'word', conj: null, pp: '' })).toBe(false)
+  })
+})
+
+describe('missingMeanings', () => {
+  it('lists the app languages without a meaning, never the entry’s own language', () => {
+    expect(missingMeanings({ lang: 'de', en: 'dog', fr: 'chien', de: '', it: '' })).toEqual(['it'])
+    expect(missingMeanings({ lang: 'es', en: 'house', fr: '', de: 'Haus', it: 'casa' })).toEqual(['fr'])
+    expect(missingMeanings({ lang: 'fr', en: 'cat', fr: '', de: 'Katze', it: 'gatto' })).toEqual([])
   })
 })

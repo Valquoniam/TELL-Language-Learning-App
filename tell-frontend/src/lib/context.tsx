@@ -5,6 +5,7 @@ import { deckCache, merge } from './deckCache'
 import { setUiLang as applyUiLang, uiLang as currentUiLang, type UiLang } from './i18n'
 import { LANGS, store } from './lang'
 import type { Lang, Word } from './types'
+import { missingMeanings } from './words'
 
 export type Auth =
   | { status: 'loading'; message?: string }
@@ -195,6 +196,30 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const t = setTimeout(() => deckCache.set(s.key, { words, syncedAt: s.at }), 1000)
     return () => clearTimeout(t)
   }, [words, cacheKey])
+
+  // Every entry gets its meaning in the four app languages: the starters have theirs (the server fills them in on
+  // load); the others (your own, older AI ones) are translated by the AI here, in the background, a few seconds
+  // after the deck changes. Silent: without an AI it simply tries again on the next change.
+  const untranslated = words.filter((w) => (w.en || w.fr) && missingMeanings(w).length).length
+  const tried = useRef('')
+  useEffect(() => {
+    const key = `${cacheKey}:${untranslated}`
+    if (!ready || !untranslated || tried.current === key) return
+    const timer = setTimeout(async () => {
+      tried.current = key
+      try {
+        for (let round = 0, left = untranslated; left > 0 && round < 20; round++) {
+          const r = await api.words.translateMissing(lang)
+          if (r.words.length) setWords((ws) => merge(ws, r.words))
+          if (!r.words.length || r.left >= left) break
+          left = r.left
+        }
+      } catch {
+        // no AI set up, or it failed: the meanings stay as they are
+      }
+    }, 3000)
+    return () => clearTimeout(timer)
+  }, [ready, untranslated, cacheKey, lang])
 
   const upsertMany = useCallback((changed: Word[]) => {
     if (changed.length) setWords((ws) => merge(ws, changed))

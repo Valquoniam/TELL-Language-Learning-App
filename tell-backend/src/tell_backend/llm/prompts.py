@@ -282,8 +282,9 @@ LESSON_IN_MY_LANGUAGE = _t(
 # ---------------------------------------------------------------- deck
 
 TRANSLATE_MEANINGS = _t(
-    """Translate the meaning of each {{ N }} vocabulary item into {{ ui_name }}: a short dictionary-style gloss (a word
-    or a few words, as on a flashcard), not a sentence. Each line is id|item|English meaning:
+    """Give the meaning of each {{ N }} vocabulary item in the languages asked for: a short dictionary-style gloss (a
+    word or a few words, as on a flashcard), not a sentence. Each line is id|item|English meaning|languages wanted
+    (en English, fr French, de German, it Italian):
     {{ items }}
-    Reply ONLY with JSON: {"items":[{"id":"","t":"the meaning in {{ ui_name }}"}]}"""
+    Reply ONLY with JSON: {"items":[{"id":"","en":"","fr":"","de":"","it":""}]} (only the languages wanted)"""
 )

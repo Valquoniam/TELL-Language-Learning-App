@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlmodel import SQLModel
 
 from ... import crud
-from ...schemas.common import LangCode, UiLang
+from ...schemas.common import LangCode
 from ...schemas.word import ReviewIn, WordCreate, WordRead, WordUpdate
 from ...services import activity, srs, vocab
 from ...services.activity import KNOWN_BOX
@@ -58,13 +58,20 @@ def complete_missing(session: SessionDep, user: CurrentUser, lang: LangCode = "d
 
 class TranslateMissingIn(SQLModel):
     lang: LangCode = "de"
-    ui: UiLang = "fr"
 
 
-@router.post("/translate-missing", response_model=ExplainedOut)
+class TranslatedOut(SQLModel):
+    words: list[WordRead]
+    left: int  # entries still missing a meaning: the app calls again while it goes down
+
+
+@router.post("/translate-missing", response_model=TranslatedOut)
 def translate_missing(data: TranslateMissingIn, session: SessionDep, user: CurrentUser):
-    """Translate into the user's language the meanings no list has (up to 300 entries a call)."""
-    return ExplainedOut(updated=vocab.translate_meanings(session, user.id, data.lang, data.ui))
+    """Give the entries no list covers their missing meanings (English, French, German, Italian) with the AI, up
+    to 120 entries a call. The app calls it by itself after loading a deck that has some."""
+    done = vocab.translate_meanings(session, user.id, data.lang)
+    left = sum(1 for w in crud.words.for_lang(session, user.id, data.lang) if vocab.missing_meanings(w, data.lang))
+    return TranslatedOut(words=[WordRead.model_validate(w) for w in done], left=left)
 
 
 @router.get("/{word_id}", response_model=WordRead)

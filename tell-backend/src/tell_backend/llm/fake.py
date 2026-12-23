@@ -350,8 +350,8 @@ def _lesson_in_my_language(p: str) -> dict:
 
 
 def _meanings(p: str) -> dict:
-    rows = re.findall(r"(\w+)\|[^|]+\|([^|]+?)(?= \w+\||\s*Reply)", p)
-    return {"items": [{"id": i, "t": f"[fake] {en.strip()}"} for i, en in rows]}
+    rows = re.findall(r"(\d+)\|[^|]+\|([^|]+)\|([a-z,]+)", p)
+    return {"items": [{"id": i, **{k: f"[fake {k}] {en.strip()}" for k in ks.split(",")}} for i, en, ks in rows]}
 
 
 _FAKES = {

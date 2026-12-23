@@ -255,21 +255,33 @@ def fill_meanings(session: Session, user_id: str, lang: str) -> int:
     return changed
 
 
-def translate_meanings(session: Session, user_id: str, lang: str, ui: str, limit: int = 300) -> int:
-    """Have the AI translate into the user's language the meanings that no list has (their own entries). In batches
-    of 60, at most `limit` per call. Returns how many entries got one."""
-    if ui == lang or ui not in MEANINGS:
-        return 0
-    todo = [w for w in crud.words.for_lang(session, user_id, lang) if not getattr(w, ui) and (w.en or w.fr)]
-    done = 0
-    for i in range(0, min(len(todo), limit), 60):
-        batch = todo[i : i + 60]
-        items = " ".join(f"{n}|{w.word}|{(w.en or w.fr).replace('|', '/')}" for n, w in enumerate(batch))
-        got = run_task("translate_meanings", items=items, **lang_vars(lang), **ui_vars(lang, ui))
+def missing_meanings(w: Word, lang: str) -> list[str]:
+    """The app languages an entry has no meaning in yet (never its own language)."""
+    return [k for k in MEANINGS if k != lang and not getattr(w, k).strip()]
+
+
+def translate_meanings(session: Session, user_id: str, lang: str, limit: int = 120) -> list[Word]:
+    """Have the AI give the entries no list covers (the learner's own, older AI ones) their missing meanings in the
+    four app languages. Batches of 40, at most `limit` entries per call (the app calls again while some are left).
+    Returns the entries that changed."""
+    todo = [w for w in crud.words.for_lang(session, user_id, lang) if missing_meanings(w, lang) and (w.en or w.fr)]
+    done: list[Word] = []
+    for i in range(0, min(len(todo), limit), 40):
+        batch = todo[i : i + 40]
+        items = " ".join(
+            f"{n}|{w.word}|{(w.en or w.fr).replace('|', '/')}|{','.join(missing_meanings(w, lang))}"
+            for n, w in enumerate(batch)
+        )
+        got = run_task("translate_meanings", items=items, **lang_vars(lang))
         for n, w in enumerate(batch):
-            if t := got.get(str(n)):
-                setattr(w, ui, t[:200])
+            row = got.get(str(n)) or {}
+            fill = {k: row[k][:200] for k in missing_meanings(w, lang) if row.get(k)}
+            if fill:
+                for k, v in fill.items():
+                    setattr(w, k, v)
                 session.add(w)
-                done += 1
+                done.append(w)
         session.commit()
+    for w in done:
+        session.refresh(w)
     return done
