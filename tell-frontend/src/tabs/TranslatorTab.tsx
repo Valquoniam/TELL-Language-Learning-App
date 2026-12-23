@@ -1,10 +1,11 @@
-import { Check, Lightbulb, PenLine } from 'lucide-react'
+import { Check, Lightbulb, PenLine, Sparkles, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import type { TabProps } from '../App'
 import { Speaker, Spoken } from '../components/common'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { pick, t, uiLang, UI_LANGS } from '../lib/i18n'
+import { wordDiff } from '../lib/diff'
 import { LANGS } from '../lib/lang'
 import type { StyledText, TranslateResult } from '../lib/types'
 
@@ -37,7 +38,7 @@ export default function TranslatorTab(_props: TabProps) {
     if (!sentence) return toast(t('Write a sentence first'))
     setR(null)
     run(async () => {
-      setR(await api.ai.translate(lang, sentence))
+      setR(await api.ai.translate(lang, sentence, uiLang()))
       setAsked(sentence)
     })
   }
@@ -103,11 +104,43 @@ export default function TranslatorTab(_props: TabProps) {
                   </b>
                 </p>
                 {!same && (
-                  <p className="big">
-                    {r.corrected} <Speaker text={r.corrected} />
+                  <p className="big corrected">
+                    {wordDiff(asked, r.corrected).map((p, i) =>
+                      p.changed ? <mark key={i}>{p.text}</mark> : <span key={i}>{p.text}</span>,
+                    )}{' '}
+                    <Speaker text={r.corrected} />
                   </p>
                 )}
-                <p>{r.fr}</p>
+                {!!r.mistakes?.length && (
+                  <div className="mistakes">
+                    <b>
+                      <TriangleAlert className="i" aria-hidden />
+                      {t('What was wrong')}
+                    </b>
+                    <ul>
+                      {r.mistakes.map((m, i) => (
+                        <li key={i}>
+                          <span className="fix-pair">
+                            <del>{m.wrong}</del> → <ins>{m.right}</ins>
+                          </span>
+                          {m.why && <span className="why-line">{m.why}</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {r.suggestion && (
+                  <div className="suggestion">
+                    <b>
+                      <Sparkles className="i" aria-hidden />
+                      {t('More natural')}
+                    </b>
+                    <p className="big">
+                      {r.suggestion} <Speaker text={r.suggestion} />
+                    </p>
+                  </div>
+                )}
+                {r.fr && <p>{r.fr}</p>}
                 <p className="mu">{pick(r.meaningEn, r.meaningFr, r.meaningMine)}</p>
               </div>
             )}

@@ -9,9 +9,8 @@ from ...llm.pipeline import run_task
 from ...schemas.ai import Entry
 from ...schemas.common import LangCode
 from ...schemas.song import SongCreate, SongRead, SongTranslateIn, SongTranslation, SongUpdate
-from ...services.vocab import lang_vars
+from ...services.vocab import UI_NAME, lang_vars
 from ..deps import CurrentUser, OwnedSong, SessionDep, bind_ai_choice
-from .lessons import UI_NAME
 
 router = APIRouter(prefix="/songs", tags=["songs"], dependencies=[Depends(bind_ai_choice)])
 

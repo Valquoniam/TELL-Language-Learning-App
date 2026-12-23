@@ -272,6 +272,7 @@ beforeEach(() => {
   savedKeys = {}
   db = [word({ word: 'Hund', art: 'der', plural: 'Hunde', en: 'dog', fr: 'chien' })]
   localStorage.clear()
+  sessionStorage.clear() // the open tab (App keeps it there)
   vi.stubGlobal(
     'fetch',
     vi.fn(async (i: RequestInfo | URL, o?: RequestInit) => fakeFetch(i, o)),

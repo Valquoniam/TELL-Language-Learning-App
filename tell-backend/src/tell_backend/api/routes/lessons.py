@@ -11,19 +11,13 @@ from ...schemas.ai import CheckResult
 from ...schemas.common import LangCode
 from ...schemas.lesson import Lesson, LessonSummary, MyLanguageIn, ThemeQuiz, ThemeQuizIn, WritingIn
 from ...services import activity
-from ...services.vocab import lang_vars
+from ...services.vocab import lang_vars, ui_vars
 from ..deps import CurrentUser, SessionDep, TimeZone, bind_ai_choice
 
 router = APIRouter(prefix="/lessons", tags=["lessons"])
 ai = APIRouter(prefix="/lessons", tags=["lessons"], dependencies=[Depends(bind_ai_choice)])
 
-UI_NAME = {"en": "English", "fr": "French", "de": "German", "it": "Italian"}
-
-
-def _ui(lang: str, ui: str) -> dict:
-    """The learner's language for explanations: English when it is the one they learn (French learners)."""
-    ui = "en" if ui == lang else ui
-    return {"ui_name": UI_NAME[ui], "mine": ui in ("de", "it")}
+_ui = ui_vars
 
 
 @router.get("", response_model=list[LessonSummary])

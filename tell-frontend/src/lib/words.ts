@@ -67,3 +67,8 @@ export function cardHint(w: Pick<Word, 'type' | 'art' | 'plural' | 'conj' | 'pp'
   const has = (name: string) => w.conj!.some((g) => g.name.toLowerCase() === name && g.forms.length)
   return (has('steigerung') ? t('Comparative?') + ' ' : '') + (has('gegenteil') ? t('Opposite?') + ' ' : '')
 }
+
+/** The app languages an entry has no meaning in yet (never the language it belongs to). */
+export function missingMeanings(w: Pick<Word, 'lang' | 'en' | 'fr' | 'de' | 'it'>): string[] {
+  return (['en', 'fr', 'de', 'it'] as const).filter((k) => k !== w.lang && !(w[k] ?? '').trim())
+}

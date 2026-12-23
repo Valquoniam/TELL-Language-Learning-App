@@ -98,6 +98,11 @@ def test_ai_endpoints(client):
     assert "ok" in client.post("/api/ai/exercise/check", json=body).json()
     t = client.post("/api/ai/translate", json={"lang": "de", "text": "Ich bin müde"}).json()
     assert t["target"] and 0 <= t["naturalness"] <= 100
+    t = client.post("/api/ai/translate", json={"lang": "de", "text": "ich habe meine bewerbung gesendet", "ui": "en"})
+    t = t.json()
+    assert t["corrected"] == "ich habe meine Bewerbung gesendet"
+    assert t["mistakes"] == [{"wrong": "bewerbung", "right": "Bewerbung", "why": t["mistakes"][0]["why"]}]
+    assert t["suggestion"]
     assert (
         client.post("/api/ai/lookup", json={"lang": "de", "word": "Herz", "line": "Mein Herz"}).json()["word"] == "Herz"
     )
@@ -363,3 +368,25 @@ def test_swedish_is_a_language(client):
     w = client.post("/api/words", json={"lang": "sv", "word": "hund", "art": "en", "plural": "hundar", "en": "dog"})
     assert w.status_code == 201 and w.json()["art"] == "en"
     client.delete(f"/api/words/{w.json()['id']}")
+
+
+def test_missing_meanings_are_filled(client):
+    """An entry with only its English meaning gets the starter list's German and Italian ones on the next load; an
+    entry no list has gets one from the AI, in the user's language."""
+    w = client.post("/api/words", json={"lang": "es", "word": "casa", "art": "la", "en": "house"}).json()
+    assert not w["it"]
+    mine = client.post("/api/words", json={"lang": "es", "word": "zzpalabra", "en": "made-up word"}).json()
+    words = {x["word"]: x for x in client.get("/api/words", params={"lang": "es"}).json()}
+    assert words["casa"]["it"] and words["casa"]["de"] and words["casa"]["fr"]
+    assert not words["zzpalabra"]["it"]  # in no list
+
+    r = client.post("/api/words/translate-missing", json={"lang": "es"}).json()
+    assert [w["word"] for w in r["words"]] == ["zzpalabra"] and r["left"] == 0
+    got = client.get(f"/api/words/{mine['id']}").json()
+    assert (got["fr"], got["de"], got["it"]) == (
+        "[fake fr] made-up word",
+        "[fake de] made-up word",
+        "[fake it] made-up word",
+    )
+    for x in (w, mine):
+        client.delete(f"/api/words/{x['id']}")

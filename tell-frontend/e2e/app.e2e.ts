@@ -63,6 +63,14 @@ test('translator: French is translated, German is corrected and scored', async (
   await input.fill('Ich bin heute sehr müde.')
   await go.click()
   await expect(t.getByText(/\d+\/100/)).toBeVisible()
+
+  // A mistake: the corrected word is marked, listed with why, and a more natural version is suggested
+  await input.fill('ich habe meine bewerbung gesendet')
+  await go.click()
+  await expect(t.locator('.corrected mark')).toHaveText('Bewerbung')
+  await expect(t.getByText('What was wrong')).toBeVisible()
+  await expect(t.locator('.mistakes li')).toContainText('bewerbung → Bewerbung')
+  await expect(t.getByText('More natural')).toBeVisible()
 })
 
 test('songs: pasted lyrics are translated under each line, and the translation hides again', async ({ page }, info) => {
@@ -101,4 +109,14 @@ test('lessons: the list shows, and a lesson opens with its parts', async ({ page
   await expect(rows.first()).toBeVisible()
   await rows.first().click()
   await expect(tab(page).locator('.lesson-section').first()).toBeVisible()
+})
+
+test('changing the language keeps the open page', async ({ page }) => {
+  await goTo(page, /Lessons/)
+  await page.locator('header .ui-lang select').selectOption('fr')
+  await expect(page.locator('nav').getByRole('button', { name: /Leçons/ })).toHaveAttribute('aria-current', 'page')
+  await page.locator('header > select').selectOption('it')
+  await expect(page.locator('nav').getByRole('button', { name: /Leçons/ })).toHaveAttribute('aria-current', 'page')
+  await page.locator('header .ui-lang select').selectOption('en') // back, for the other tests
+  await page.locator('header > select').selectOption('de')
 })

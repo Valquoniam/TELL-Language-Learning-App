@@ -145,6 +145,7 @@ export const api = {
     explain: (id: string) => post<Word>(`/words/${id}/explain`),
     /** Fill in what the rules know for every entry missing it: conjugations, adjective forms, breakdowns (no AI). */
     completeMissing: (lang: Lang) => post<{ updated: number }>(`/words/complete-missing?lang=${lang}`),
+    translateMissing: (lang: Lang) => post<{ words: Word[]; left: number }>('/words/translate-missing', { lang }),
   },
   levels: {
     /** The built-in list: fetched once per language and shared (the browser also caches it a day). */
@@ -180,7 +181,7 @@ export const api = {
       reference: string
       text: string
     }) => post<CheckResult>('/ai/exercise/check', b).then((r) => ({ ...r, text: b.text })),
-    translate: (lang: Lang, text: string) => post<TranslateResult>('/ai/translate', { lang, text }),
+    translate: (lang: Lang, text: string, ui: string) => post<TranslateResult>('/ai/translate', { lang, text, ui }),
     /** Remembered for the session: tapping the same word of the same line again costs no AI call. */
     lookup: (lang: Lang, word: string, line: string) =>
       once(`lookup:${lang}:${word.toLowerCase()}:${line}`, () => post<Entry>('/ai/lookup', { lang, word, line })),

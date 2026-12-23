@@ -15,6 +15,7 @@ router = APIRouter(prefix="/words", tags=["words"], dependencies=[Depends(bind_a
 
 @router.get("", response_model=list[WordRead])
 def list_words(session: SessionDep, user: CurrentUser, lang: LangCode = "de"):
+    vocab.fill_meanings(session, user.id, lang)
     return crud.words.for_lang(session, user.id, lang)
 
 
@@ -31,6 +32,7 @@ class ChangesOut(SQLModel):
 def word_changes(session: SessionDep, user: CurrentUser, since: int = Query(ge=0), lang: LangCode = "de"):
     """What changed in the deck since the last sync, so the app doesn't download the whole deck at each start.
     (Entries deleted elsewhere aren't listed: the count tells the app to reload in full.)"""
+    vocab.fill_meanings(session, user.id, lang)
     now = int(time.time() * 1000) - 2000  # a little overlap: a write landing during this query is sent again
     changed, count = crud.words.changes(session, user.id, lang, since)
     return ChangesOut(words=[WordRead.model_validate(w) for w in changed], count=count, now=now)
@@ -52,6 +54,24 @@ def complete_missing(session: SessionDep, user: CurrentUser, lang: LangCode = "d
     """Fill in what the rules know for every entry that lacks it: verb conjugations, adjective forms (comparison,
     endings, opposite) and breakdowns ("ab + holen → to pick up"). No AI, instant."""
     return ExplainedOut(updated=vocab.complete_missing(session, user.id, lang))
+
+
+class TranslateMissingIn(SQLModel):
+    lang: LangCode = "de"
+
+
+class TranslatedOut(SQLModel):
+    words: list[WordRead]
+    left: int  # entries still missing a meaning: the app calls again while it goes down
+
+
+@router.post("/translate-missing", response_model=TranslatedOut)
+def translate_missing(data: TranslateMissingIn, session: SessionDep, user: CurrentUser):
+    """Give the entries no list covers their missing meanings (English, French, German, Italian) with the AI, up
+    to 120 entries a call. The app calls it by itself after loading a deck that has some."""
+    done = vocab.translate_meanings(session, user.id, data.lang)
+    left = sum(1 for w in crud.words.for_lang(session, user.id, data.lang) if vocab.missing_meanings(w, data.lang))
+    return TranslatedOut(words=[WordRead.model_validate(w) for w in done], left=left)
 
 
 @router.get("/{word_id}", response_model=WordRead)

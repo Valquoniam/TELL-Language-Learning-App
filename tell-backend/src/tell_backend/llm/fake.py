@@ -142,9 +142,17 @@ def _translate(p: str) -> dict:
     text = _grab(r'Text: """(.*?)"""', p)
     target = bool(re.search(r"\b(ich|und|der|die|das|ist|nicht)\b", text, re.IGNORECASE))
     if target:
+        fixed = re.sub(r"\b(meine|die|der|das|eine) ([a-zäöü])", lambda m: f"{m[1]} {m[2].upper()}", text)
+        wrong = [w for w, f in zip(text.split(), fixed.split(), strict=False) if w != f]
+        right = [f for w, f in zip(text.split(), fixed.split(), strict=False) if w != f]
         return {
             "target": True,
-            "corrected": text,
+            "corrected": fixed,
+            "suggestion": "[fake] Ich habe meine Bewerbung abgeschickt." if wrong else "",
+            "mistakes": [
+                {"wrong": w, "right": r, "why": "[fake] Les noms prennent une majuscule en allemand."}
+                for w, r in zip(wrong, right, strict=False)
+            ],
             "naturalness": 78,
             "level": "B1",
             "fr": "[fake] Ta phrase est correcte et assez naturelle.",
@@ -341,6 +349,11 @@ def _lesson_in_my_language(p: str) -> dict:
     return {"texts": ["[fake] " + t for t in texts]}
 
 
+def _meanings(p: str) -> dict:
+    rows = re.findall(r"(\d+)\|[^|]+\|([^|]+)\|([a-z,]+)", p)
+    return {"items": [{"id": i, **{k: f"[fake {k}] {en.strip()}" for k in ks.split(",")}} for i, en, ks in rows]}
+
+
 _FAKES = {
     "ping": lambda p: {"ok": True, "reply": "[demo] Hallo! Ich bin die Demo, kein echtes Modell."},
     "autofill": _autofill,
@@ -365,4 +378,5 @@ _FAKES = {
     "check_writing": _check,
     "lesson_in_my_language": _lesson_in_my_language,
     "song_translation": lambda p: {"lines": _lesson_in_my_language(p)["texts"]},
+    "translate_meanings": _meanings,
 }

@@ -61,6 +61,7 @@ class ExerciseCheckIn(LangIn):
 
 class TranslateIn(LangIn):
     text: str = Field(min_length=1, max_length=4000)
+    ui: UiLang = "fr"  # the language the explanations are written in
 
 
 class ChatMessage(SQLModel):
@@ -132,9 +133,18 @@ class ChatOut(SQLModel):
     tip: str = ""
 
 
+class Mistake(SQLModel):
+    wrong: str  # the wrong part, as the learner wrote it
+    right: str  # the same part, corrected
+    why: str  # why, in the learner's language
+
+
 class TranslateOut(SQLModel):
     target: bool
     corrected: str
+    suggestion: str = ""
+    """A more natural way to say it, when the corrected sentence is right but not what a native would say."""
+    mistakes: list[Mistake] = []
     naturalness: int
     level: str
     fr: str

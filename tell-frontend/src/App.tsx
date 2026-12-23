@@ -100,12 +100,21 @@ export default function App() {
   )
 }
 
+const TAB_KEY = 'tell-tab'
+const TAB_IDS: readonly string[] = [...TABS, ...HEADER_PAGES].map((x) => x.id)
+function savedTab(): TabId {
+  const t = typeof sessionStorage === 'undefined' ? null : sessionStorage.getItem(TAB_KEY)
+  return t && TAB_IDS.includes(t) ? (t as TabId) : 'words'
+}
+
 /** The app itself, once someone is signed in. */
 function Shell() {
   const { auth, lang, setLang, words, signOut, uiLang, setUiLang } = useApp()
-  const [tab, setTab] = useState<TabId>('words')
+  // The open tab survives a change of app language (which re-creates the whole shell) and a reload
+  const [tab, setTab] = useState<TabId>(savedTab)
+  useEffect(() => sessionStorage.setItem(TAB_KEY, tab), [tab])
   // Tabs are mounted the first time they are opened, then kept (their state survives switching)
-  const [opened, setOpened] = useState<Set<TabId>>(() => new Set(['words']))
+  const [opened, setOpened] = useState<Set<TabId>>(() => new Set([tab]))
   if (!opened.has(tab)) setOpened(new Set(opened).add(tab))
   // An entry to open when going to the Deck ("Already in your deck: open it"); n makes the same id open again.
   const [focus, setFocus] = useState<Focus | null>(null)

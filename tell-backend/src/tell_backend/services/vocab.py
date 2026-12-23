@@ -3,10 +3,11 @@
 import logging
 from typing import Any
 
-from sqlmodel import Session
+from sqlmodel import Session, or_, select
 
 from .. import crud
 from ..data.languages import LANGS, VERB_TENSES, clean_article, lang_name
+from ..data.seed import starters
 from ..llm.pipeline import LLMTaskError, run_task
 from ..models import Word
 from ..schemas.word import WordCreate, WordUpdate
@@ -25,6 +26,15 @@ class DuplicateWordError(Exception):
     def __init__(self, existing: Word):
         super().__init__(f"“{existing.word}” is already in your deck")
         self.existing = existing
+
+
+UI_NAME = {"en": "English", "fr": "French", "de": "German", "it": "Italian"}
+
+
+def ui_vars(lang: str, ui: str) -> dict[str, Any]:
+    """The learner's language for explanations: English when it is the one they learn (French learners)."""
+    ui = "en" if ui == lang else ui
+    return {"ui_name": UI_NAME[ui], "mine": ui in ("de", "it")}
 
 
 def lang_vars(lang: str) -> dict[str, Any]:
@@ -216,3 +226,62 @@ def complete_missing(session: Session, user_id: str, lang: str) -> int:
             changed += 1
     session.commit()
     return changed
+
+
+MEANINGS = ("en", "fr", "de", "it")
+
+
+def fill_meanings(session: Session, user_id: str, lang: str) -> int:
+    """Give entries the translations the starter list has and they lack (entries added before the list had German
+    and Italian, or made by the AI with fewer languages). Instant, no AI; run on each deck load, so it only finds
+    work once. Returns how many entries changed (their updated_at moves, so the app's next sync picks them up)."""
+    cols = [k for k in MEANINGS if k != lang]  # a German entry has no German meaning
+    empty = or_(*(getattr(Word, k) == "" for k in cols))
+    missing = session.exec(select(Word).where(Word.user_id == user_id, Word.lang == lang, empty)).all()
+    if not missing:
+        return 0
+    known = {x["word"].lower(): x for x in starters(lang)}
+    changed = 0
+    for w in missing:
+        ref = known.get(w.word.lower())
+        fill = {k: ref[k] for k in cols if ref and not getattr(w, k) and ref.get(k)}
+        if fill:
+            for k, v in fill.items():
+                setattr(w, k, v)
+            session.add(w)
+            changed += 1
+    if changed:
+        session.commit()
+    return changed
+
+
+def missing_meanings(w: Word, lang: str) -> list[str]:
+    """The app languages an entry has no meaning in yet (never its own language)."""
+    return [k for k in MEANINGS if k != lang and not getattr(w, k).strip()]
+
+
+def translate_meanings(session: Session, user_id: str, lang: str, limit: int = 120) -> list[Word]:
+    """Have the AI give the entries no list covers (the learner's own, older AI ones) their missing meanings in the
+    four app languages. Batches of 40, at most `limit` entries per call (the app calls again while some are left).
+    Returns the entries that changed."""
+    todo = [w for w in crud.words.for_lang(session, user_id, lang) if missing_meanings(w, lang) and (w.en or w.fr)]
+    done: list[Word] = []
+    for i in range(0, min(len(todo), limit), 40):
+        batch = todo[i : i + 40]
+        items = " ".join(
+            f"{n}|{w.word}|{(w.en or w.fr).replace('|', '/')}|{','.join(missing_meanings(w, lang))}"
+            for n, w in enumerate(batch)
+        )
+        got = run_task("translate_meanings", items=items, **lang_vars(lang))
+        for n, w in enumerate(batch):
+            row = got.get(str(n)) or {}
+            fill = {k: row[k][:200] for k in missing_meanings(w, lang) if row.get(k)}
+            if fill:
+                for k, v in fill.items():
+                    setattr(w, k, v)
+                session.add(w)
+                done.append(w)
+        session.commit()
+    for w in done:
+        session.refresh(w)
+    return done
