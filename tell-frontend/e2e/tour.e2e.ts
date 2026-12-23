@@ -16,8 +16,8 @@ test('the tutorial walks through the app, and can be replayed from Settings', as
   await expect(page.locator('nav').getByRole('button', { name: /Levels/ })).toHaveAttribute('aria-current', 'page')
   await expect(tour.getByRole('button', { name: /A1/ })).toBeVisible()
 
-  for (let i = 0; i < 6; i++) await tour.getByRole('button', { name: 'Next' }).click()
-  await expect(tour).toContainText('Progress and settings')
+  for (let i = 0; i < 12; i++) await tour.getByRole('button', { name: 'Next' }).click()
+  await expect(tour).toContainText('replay this tutorial')
   await tour.getByRole('button', { name: "Let's go" }).click()
   await expect(tour).toHaveCount(0)
   await page.reload()
