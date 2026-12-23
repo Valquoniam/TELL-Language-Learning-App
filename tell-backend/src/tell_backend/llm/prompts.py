@@ -284,10 +284,12 @@ CHECK_WRITING = _t(
 SONG_TRANSLATION = _t(
     """A learner studying {{ N }} pasted the lyrics of a song from their own copy, to understand them. Translate each
     line into {{ target_name }}, faithfully and naturally, keeping its meaning, tone and images; where a line plays on
-    words or uses slang, give what it means. Keep the lines apart: one translation per line, in the same order, even
-    when a sentence runs over several lines.
-    Lines (a list of {{ count }} strings, as JSON): {{ lines }}
-    Reply ONLY with JSON: {"lines":[the {{ count }} translated lines, in the same order]}"""
+    words or uses slang, give what it means. The lines are numbered: translate each number on its own, under the same
+    number, even when a sentence runs over several lines (then translate each part where it stands). Never merge,
+    split, skip or move lines.
+    Lines ({{ count }} of them, numbered, as JSON): {{ lines }}
+    Reply ONLY with JSON: {"lines":{"1":"translation of line 1","2":"…", … one entry for each of the {{ count }}
+    numbers}}"""
 )
 
 LESSON_IN_MY_LANGUAGE = _t(

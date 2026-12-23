@@ -194,3 +194,15 @@ def test_an_impossible_participle_is_dropped_not_kept():
     assert r["pp"] == ""
     built = conjugate_from_parts("googeln", r["tenses"], r["pp"], r["aux"])
     assert built and built["pp"] == "gegoogelt"
+
+
+def test_song_lines_stay_on_their_number():
+    task = TASKS["song_translation"]
+    # Line 2 left out: line 3 stays line 3 instead of moving up
+    r = task.validate({"lines": {"1": "one", "3": "three", "4": "four"}}, {"count": 4})
+    assert r == ["one", "", "three", "four"]
+    assert task.validate({"lines": ["a", "b"]}, {"count": 2}) == ["a", "b"]
+    with pytest.raises(ValueError, match="expected 2 lines"):
+        task.validate({"lines": ["a"]}, {"count": 2})  # a list one short would shift
+    with pytest.raises(ValueError, match="most lines"):
+        task.validate({"lines": {"1": "a"}}, {"count": 4})

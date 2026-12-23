@@ -436,6 +436,19 @@ def _check_writing(r: Any, i: dict) -> dict:
     return out | {"mine": s(r.get("mine")), "meaningMine": s(r.get("meaningMine"))} if i.get("mine") else out
 
 
+def _numbered_lines(r: Any, i: dict) -> list[str]:
+    """Song lines, by their number: a model that merges or skips one cannot shift every line after it."""
+    r = _obj(r)
+    got = r.get("lines", r)
+    if isinstance(got, list):  # a plain list is only trusted when it has every line
+        _need(len(got) == i["count"], f"expected {i['count']} lines, got {len(got)}")
+        return [s(x) for x in got]
+    _need(isinstance(got, dict), "expected the lines by number")
+    out = [s(got.get(str(n + 1))) for n in range(i["count"])]
+    _need(sum(1 for x in out if x) * 2 >= i["count"], "most lines are missing")
+    return out
+
+
 def _same_count_texts(r: Any, i: dict) -> list[str]:
     texts = _list(r)
     _need(len(texts) == i["count"], f"expected {i['count']} texts, got {len(texts)}")
@@ -468,7 +481,7 @@ TASKS: dict[str, Task] = {
         Task("theme_quiz", P.THEME_QUIZ, _theme_quiz),
         Task("check_writing", P.CHECK_WRITING, _check_writing),
         Task("lesson_in_my_language", P.LESSON_IN_MY_LANGUAGE, _same_count_texts),
-        Task("song_translation", P.SONG_TRANSLATION, _same_count_texts),
+        Task("song_translation", P.SONG_TRANSLATION, _numbered_lines),
         Task("translate_meanings", P.TRANSLATE_MEANINGS, _meanings),
     ]
 }

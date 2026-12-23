@@ -100,7 +100,7 @@ function SongView({ song, onBack }: { song: Song; onBack: () => void }) {
 
   const translate = () => {
     setMode('read')
-    if (translation) return setShowTranslation((v) => !v)
+    if (translation?.target === target) return setShowTranslation((v) => !v) // another language: translate again
     runTranslate(async () => {
       setTranslation(await api.songs.translate(song.id, uiLang()))
       setShowTranslation(true)
@@ -160,7 +160,7 @@ function SongView({ song, onBack }: { song: Song; onBack: () => void }) {
           <Languages className="i" />
           {translating
             ? t('Translating…')
-            : showTranslation && mode === 'read'
+            : showTranslation && mode === 'read' && translation?.target === target
               ? t('Hide the translation')
               : t('Translate into {lang}', { lang: t(LANG_NAME[target]) })}
         </button>
@@ -194,7 +194,9 @@ function SongView({ song, onBack }: { song: Song; onBack: () => void }) {
                         t
                       ),
                     )}
-                    {showTranslation && translation?.lines[i] && <div className="tl">{translation.lines[i]}</div>}
+                    {showTranslation && translation?.target === target && translation.lines[i] && (
+                      <div className="tl">{translation.lines[i]}</div>
+                    )}
                   </div>
                 ))
               : gaps.map((line, i) => (
