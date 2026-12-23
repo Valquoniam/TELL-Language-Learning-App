@@ -294,6 +294,16 @@ SONG_TRANSLATION = _t(
     numbers}}"""
 )
 
+TRANSLATE_SENTENCES = _t(
+    """Translate these {{ N }} example sentences from a learner's flashcards into {{ target_name }}. The learner reads
+    each translation under the sentence to understand it: translate faithfully and naturally, as a native
+    {{ target_name }} speaker would say it (right genders, idioms rendered by their meaning, not word for word).
+    The sentences are numbered: give each translation under the same number, one for each.
+    Sentences ({{ count }} of them, numbered, as JSON): {{ sentences }}
+    Reply ONLY with JSON: {"lines":{"1":"translation of sentence 1","2":"…", … one entry for each of the
+    {{ count }} numbers}}"""
+)
+
 LESSON_IN_MY_LANGUAGE = _t(
     """Translate the texts of a {{ N }} lesson from English into {{ ui_name }}. Translate only the English: keep every
     {{ N }} word, sentence and example, and the ** markers, exactly as they are. A text with no English stays as it is.

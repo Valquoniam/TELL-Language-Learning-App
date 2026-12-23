@@ -1,7 +1,8 @@
 import { Lightbulb, RotateCw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { TabProps } from '../App'
-import { Correction, Forms, Headword, Reading, Spoken, TypeTag, Why } from '../components/common'
+import { Correction, Example, Forms, Headword, Reading, Spoken, TypeTag, Why } from '../components/common'
+import { prefetch, sentencesOf } from '../lib/sentences'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { gloss, t, uiLang } from '../lib/i18n'
@@ -135,14 +136,9 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
                 {card.note}
               </div>
             )}
-            {card.sents
-              .split('\n')
-              .filter(Boolean)
-              .map((s, i) => (
-                <div className="mu" key={i}>
-                  <i>{s}</i>
-                </div>
-              ))}
+            {sentencesOf(card.sents).map((s, i) => (
+              <Example key={i} text={s} className="mu" />
+            ))}
             {enriching && <div className="mu">{t('Loading the forms…')}</div>}
           </>
         ) : (
@@ -185,7 +181,7 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
 }
 
 export default function CardsTab({ active }: TabProps) {
-  const { words, upsert, toast } = useApp()
+  const { words, upsert, toast, lang, uiLang: ui } = useApp()
   const [f, setF] = useState<Filters>({ lvl: '', type: '', anyway: false, done: new Set() })
   const [firstMin, setFirstMin] = useState(() => store.get('wzi') || '10')
   const [curId, setCurId] = useState<string | null>(null)
@@ -194,8 +190,16 @@ export default function CardsTab({ active }: TabProps) {
   // The chosen card, or else (first visit, filters changed, card deleted) the most urgent one.
   const pool = words.filter((w) => inPool(w, f, now))
   const chosen = pool.find((w) => w.id === curId)
-  const cur =
-    chosen ?? [...pool].sort((a, b) => a.box - b.box || a.due - b.due || a.created_at - b.created_at)[0] ?? null
+  const order = [...pool].sort((a, b) => a.box - b.box || a.due - b.due || a.created_at - b.created_at)
+  const cur = chosen ?? order[0] ?? null
+  // The next cards' sentences are translated ahead (one request), so the back of each card shows its translation
+  const upcoming = order
+    .slice(0, 10)
+    .flatMap((w) => sentencesOf(w.sents))
+    .join('\n')
+  useEffect(() => {
+    if (active && upcoming) prefetch(lang, ui, upcoming.split('\n'))
+  }, [active, upcoming, lang, ui])
 
   const changeFilters = (patch: Partial<Filters>) => {
     setF((x) => ({ ...x, anyway: false, ...patch }))

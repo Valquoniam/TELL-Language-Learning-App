@@ -482,6 +482,7 @@ TASKS: dict[str, Task] = {
         Task("check_writing", P.CHECK_WRITING, _check_writing),
         Task("lesson_in_my_language", P.LESSON_IN_MY_LANGUAGE, _same_count_texts),
         Task("song_translation", P.SONG_TRANSLATION, _numbered_lines),
+        Task("translate_sentences", P.TRANSLATE_SENTENCES, _numbered_lines),
         Task("translate_meanings", P.TRANSLATE_MEANINGS, _meanings),
     ]
 }

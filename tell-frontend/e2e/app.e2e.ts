@@ -16,6 +16,7 @@ test('add, edit, review and delete a word', async ({ page }, info) => {
   // Add
   await t.getByPlaceholder(/Word \(e\.g\. Hund\)/).fill(word)
   await t.getByPlaceholder('English', { exact: true }).fill('test word')
+  await t.getByPlaceholder(/Example sentences/).fill('Das ist ein Testsatz.')
   await t.getByRole('button', { name: 'Save' }).click()
   const row = t.locator('.it', { hasText: word })
   await expect(row).toContainText('test word')
@@ -32,6 +33,8 @@ test('add, edit, review and delete a word', async ({ page }, info) => {
   await expect(card).toBeVisible()
   await card.click()
   await expect(card).toContainText('edited word')
+  // The example sentence, translated into the app's language under it
+  await expect(card.locator('.ex-tr')).toHaveText('[fake] Das ist ein Testsatz.')
   await tab(page).getByRole('button', { name: 'I knew it' }).click()
   await expect(tab(page).getByText(/All done for now/)).toBeVisible()
 
