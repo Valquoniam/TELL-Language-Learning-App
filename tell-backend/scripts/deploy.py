@@ -5,6 +5,8 @@
   not deleted. Cloud Run reads them at start (--set-secrets): they never appear in the service's settings.
 - The rest (Google client id, allowed emails, AI defaults) are plain settings (--env-vars-file, a gitignored file).
 - Local-only AI addresses (your vLLM or Ollama on this PC) are left out: the cloud can't reach them.
+- After a successful deploy, only the newest KEEP_IMAGES images of the app are kept in Artifact Registry (each deploy
+  adds one, and stored images are paid for). Older revisions then can't be rolled back to.
 
 No value is ever printed or put on a command line (gcloud reads them from stdin)."""
 
@@ -16,10 +18,13 @@ import time
 from pathlib import Path
 
 SECRETS = ["DATABASE_URL", "SESSION_SECRET", "SECRET_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY"]
-PLAIN = ["GOOGLE_CLIENT_ID", "ALLOWED_EMAILS", "LLM_MODE", "CLAUDE_MODEL", "OPENAI_URL", "OPENAI_MODEL"]
+PLAIN = ["GOOGLE_CLIENT_ID", "ALLOWED_EMAILS", "ADMIN_EMAILS", "LLM_MODE", "CLAUDE_MODEL", "OPENAI_URL", "OPENAI_MODEL"]
 REQUIRED = ["DATABASE_URL", "GOOGLE_CLIENT_ID", "SESSION_SECRET", "SECRET_KEY", "ALLOWED_EMAILS"]
 LOCAL_ONLY_MODES = ("vllm", "ollama")
 SERVICE = "tell"
+KEEP_IMAGES = 5
+# Where `gcloud run deploy --source` puts the images it builds
+IMAGE = "{region}-docker.pkg.dev/{project}/cloud-run-source-deploy/" + SERVICE
 RUN_FLAGS = [
     "--allow-unauthenticated", "--memory", "512Mi", "--cpu", "1", "--min-instances", "0", "--max-instances", "2",
     "--concurrency", "40", "--timeout", "300",
@@ -77,6 +82,27 @@ def gcloud(*args: str, stdin: str | None = None, check: bool = True) -> subproce
     return r
 
 
+def old_images(listed: str, keep: int = KEEP_IMAGES) -> list[str]:
+    """The digests to delete, from `gcloud artifacts docker images list` sorted newest first: all but the `keep` newest."""
+    digests = list(dict.fromkeys(listed.split()))  # one line per digest; the same digest twice counts once
+    return digests[keep:]
+
+
+def prune_images(project: str, region: str) -> int:
+    """Delete the app's images but the newest KEEP_IMAGES (the one just deployed is the newest). Returns how many."""
+    image = IMAGE.format(region=region, project=project)
+    listed = gcloud(
+        "artifacts", "docker", "images", "list", image, "--sort-by=~CREATE_TIME", "--format=value(version)", check=False
+    )
+    if listed.returncode != 0:
+        print(f"Couldn't list the old images, none deleted: {listed.stderr.strip()}", file=sys.stderr)
+        return 0
+    old = old_images(listed.stdout)
+    for digest in old:
+        gcloud("artifacts", "docker", "images", "delete", f"{image}@{digest}", "--delete-tags", "--quiet", check=False)
+    return len(old)
+
+
 def push_secret(name: str, value: str, account: str) -> str:
     """Create or update one secret; returns what was done (never the value)."""
     if gcloud("secrets", "describe", name, check=False).returncode != 0:
@@ -123,7 +149,11 @@ def main() -> None:
     print(f"Plain settings: {', '.join(plain)}")
 
     cmd = deploy_command(region, env_file, list(secrets))
-    sys.exit(subprocess.run(cmd, check=False, cwd=backend.parent).returncode)
+    code = subprocess.run(cmd, check=False, cwd=backend.parent).returncode
+    if code == 0:
+        n = prune_images(project, region)
+        print(f"Old images deleted: {n} (the newest {KEEP_IMAGES} are kept)")
+    sys.exit(code)
 
 
 if __name__ == "__main__":
