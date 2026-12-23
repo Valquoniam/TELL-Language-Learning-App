@@ -210,6 +210,7 @@ export const api = {
   songs: {
     list: (lang: Lang) => req<Song[]>(`/songs?lang=${lang}`),
     create: (s: Omit<Song, 'id'>) => post<Song>('/songs', s),
+    update: (id: string, s: Partial<Pick<Song, 'title' | 'artist' | 'text'>>) => req<Song>(`/songs/${id}`, 'PATCH', s),
     remove: (id: string) => req<void>(`/songs/${id}`, 'DELETE'),
     keyVocab: (id: string) => post<Entry[]>(`/songs/${id}/key-vocab`),
     translate: (id: string, ui: UiLang) => post<SongTranslation>(`/songs/${id}/translate`, { ui }),

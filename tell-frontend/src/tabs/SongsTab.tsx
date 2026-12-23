@@ -1,4 +1,4 @@
-import { ChevronLeft, Languages, X } from 'lucide-react'
+import { ChevronLeft, Languages, Pencil, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
 import { DeleteButton, EntryCard, Modal } from '../components/common'
@@ -82,7 +82,7 @@ function LookupResult({ word, line, retry }: { word: string; line: string; retry
   )
 }
 
-function SongView({ song, onBack }: { song: Song; onBack: () => void }) {
+function SongView({ song, onBack, onEdit }: { song: Song; onBack: () => void; onEdit: () => void }) {
   const { toast } = useApp()
   const [mode, setMode] = useState<'read' | 'gaps'>('read')
   const [gaps, setGaps] = useState<Token[][]>([])
@@ -137,6 +137,10 @@ function SongView({ song, onBack }: { song: Song; onBack: () => void }) {
           {song.title}
           {song.artist && ' – ' + song.artist}
         </b>
+        <button className="g small" onClick={onEdit}>
+          <Pencil className="i" aria-hidden />
+          {t('Edit')}
+        </button>
       </div>
       <a
         className="ab"
@@ -280,6 +284,7 @@ export default function SongsTab(_props: TabProps) {
   const [artist, setArtist] = useState('')
   const [lyrics, setLyrics] = useState('')
   const [saving, runSave] = useAction()
+  const [editing, setEditing] = useState<Song | null>(null)
 
   useEffect(() => {
     api.songs.list(lang).then(
@@ -288,11 +293,28 @@ export default function SongsTab(_props: TabProps) {
     )
   }, [lang, toast])
 
-  const clear = () => (setTitle(''), setArtist(''), setLyrics(''))
+  const clear = () => (setTitle(''), setArtist(''), setLyrics(''), setEditing(null))
+
+  // Fill the form with a song to correct its title, artist or lyrics
+  const edit = (s: Song) => {
+    setOpen(null)
+    setEditing(s)
+    setTitle(s.title)
+    setArtist(s.artist)
+    setLyrics(s.text)
+    requestAnimationFrame(() => document.getElementById('song-form')?.scrollIntoView({ behavior: 'smooth' }))
+  }
 
   const save = () => {
     if (!title.trim() || !lyrics.trim()) return toast(t('Add a title and the lyrics'))
     runSave(async () => {
+      if (editing) {
+        const s = await api.songs.update(editing.id, { title, artist, text: lyrics })
+        setSongs((l) => l.map((x) => (x.id === s.id ? s : x)))
+        clear()
+        toast(t('Song updated'))
+        return
+      }
       const s = await api.songs.create({ lang, title, artist, text: lyrics })
       setSongs((l) => [...l, s])
       clear()
@@ -304,12 +326,13 @@ export default function SongsTab(_props: TabProps) {
     try {
       await api.songs.remove(s.id)
       setSongs((l) => l.filter((x) => x.id !== s.id))
+      if (editing?.id === s.id) clear()
     } catch (e) {
       toast(errMsg(e))
     }
   }
 
-  if (open) return <SongView song={open} onBack={() => setOpen(null)} />
+  if (open) return <SongView song={open} onBack={() => setOpen(null)} onEdit={() => edit(open)} />
 
   return (
     <div className="split">
@@ -327,13 +350,16 @@ export default function SongsTab(_props: TabProps) {
             <button className="g" onClick={() => (setOpen(s), window.scrollTo(0, 0))}>
               {t('Open')}
             </button>
+            <button className="g small icon" onClick={() => edit(s)} aria-label={t('Edit')} title={t('Edit')}>
+              <Pencil size={16} aria-hidden />
+            </button>
             <DeleteButton onConfirm={() => remove(s)} />
           </div>
         ))}
       </div>
       <div className="split-b">
-        <div className="box">
-          <b>{t('Add a song')}</b>
+        <div className="box" id="song-form">
+          <b>{editing ? t('Edit the song') : t('Add a song')}</b>
           <div className="mu">{t('Paste the lyrics from your own copy. They’re saved privately on your server.')}</div>
           <input value={title} placeholder={t('Title')} onChange={(e) => setTitle(e.target.value)} />
           <input value={artist} placeholder={t('Artist')} onChange={(e) => setArtist(e.target.value)} />
@@ -345,10 +371,10 @@ export default function SongsTab(_props: TabProps) {
           />
           <div className="row">
             <button onClick={save} disabled={saving || !loaded}>
-              {t('Save song')}
+              {editing ? t('Save changes') : t('Save song')}
             </button>
             <button className="g" onClick={clear}>
-              {t('Clear')}
+              {editing ? t('Cancel') : t('Clear')}
             </button>
           </div>
         </div>

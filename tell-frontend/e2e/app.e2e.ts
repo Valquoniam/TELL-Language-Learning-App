@@ -89,6 +89,16 @@ test('songs: pasted lyrics are translated under each line, and the translation h
   await t.getByRole('button', { name: 'Hide the translation' }).click()
   await expect(lines).toHaveCount(0)
 
+  // A typo in the lyrics: edit the song, and its translation is made again for the new lyrics
+  await t.getByRole('button', { name: 'Edit' }).click()
+  await expect(t.getByText('Edit the song')).toBeVisible()
+  await t.getByPlaceholder(/Paste the lyrics/).fill('Hast du etwas Zeit für mich')
+  await t.getByRole('button', { name: 'Save changes' }).click()
+  await expect(t.getByText('Add a song')).toBeVisible()
+  await row.getByRole('button', { name: 'Open' }).click()
+  await t.getByRole('button', { name: 'Translate into English' }).click()
+  await expect(lines).toHaveText(['[fake] Hast du etwas Zeit für mich'])
+
   await t.getByRole('button', { name: 'Back' }).click()
   await row.getByRole('button', { name: 'Delete' }).click()
   await row.getByRole('button', { name: 'Delete?' }).click()
