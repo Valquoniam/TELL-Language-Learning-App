@@ -46,8 +46,8 @@ export default function LessonsTab(_props: TabProps) {
   const [section, setSection] = useState<Section>('lessons')
 
   useEffect(() => {
-    api.lessons.list(lang).then(setItems, () => setItems([]))
-  }, [lang])
+    api.lessons.list(lang, uiLang).then(setItems, () => setItems([]))
+  }, [lang, uiLang])
 
   const open = (v: View) => {
     setView(v)
@@ -62,6 +62,7 @@ export default function LessonsTab(_props: TabProps) {
         key={view.id}
         id={view.id}
         n={i + 1}
+        head={items?.[i]}
         best={grades[view.id]}
         onBack={() => open({ kind: 'list' })}
         onNext={next ? () => open({ kind: 'lesson', id: next.id }) : undefined}
@@ -195,6 +196,7 @@ function ThemeForm({ onReady }: { onReady: (q: ThemeQuiz, lvl: LessonLevel) => v
 function LessonView({
   id,
   n,
+  head,
   best,
   onBack,
   onNext,
@@ -203,6 +205,7 @@ function LessonView({
 }: {
   id: number
   n: number
+  head?: { title: string; summary: string } // the title and summary in the learner's language, from the list
   best?: number
   onBack: () => void
   onNext?: () => void
@@ -252,8 +255,8 @@ function LessonView({
       <div className="lesson-head">
         <span className="lvl">{x.lvl}</span>
         <span className="mu small">{t('Lesson {n}', { n: n || x.id })}</span>
-        <h2>{x.title}</h2>
-        <p className="lede">{x.summary}</p>
+        <h2>{showMine && mine ? x.title : (head?.title ?? x.title)}</h2>
+        <p className="lede">{showMine && mine ? x.summary : (head?.summary ?? x.summary)}</p>
       </div>
       <Section n={1} title={t('The basics')}>
         <Body blocks={x.body} />

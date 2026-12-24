@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from ...data import lessons as data
 from ...llm.pipeline import run_task
 from ...schemas.ai import CheckResult
-from ...schemas.common import LangCode
+from ...schemas.common import LangCode, UiLang
 from ...schemas.lesson import Lesson, LessonSummary, MyLanguageIn, ThemeQuiz, ThemeQuizIn, WritingIn
 from ...services import activity
 from ...services.vocab import lang_vars, ui_vars
@@ -21,9 +21,9 @@ _ui = ui_vars
 
 
 @router.get("", response_model=list[LessonSummary])
-def list_lessons(lang: LangCode = "de"):
-    """The lessons of a language, in order: A1 first."""
-    return [data.summary(x) for x in data.lessons(lang)]
+def list_lessons(lang: LangCode = "de", ui: UiLang = "en"):
+    """The lessons of a language, in order: A1 first, with their titles and summaries in the learner's language."""
+    return [data.summary(x) | data.in_ui(lang, x, ui) for x in data.lessons(lang)]
 
 
 @router.get("/{lang}/{n}", response_model=Lesson)

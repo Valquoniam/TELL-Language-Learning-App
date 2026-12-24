@@ -18,6 +18,7 @@ The final test of a lesson is its own "*" questions followed by its quiz questio
 of 20 on screen.
 
 Explanations and meanings are in English; the app has them put in the learner's language by the AI on request.
+The titles and summaries, shown in the list, are translated by hand in `ru_titles.py` and the like.
 """
 
 from functools import cache
@@ -122,6 +123,29 @@ def lessons(lang: str) -> list[dict]:
 
 def lesson(lang: str, n: int) -> dict | None:
     return next((x for x in lessons(lang) if x["id"] == n), None)
+
+
+@cache
+def titles(lang: str) -> dict[int, dict[str, tuple[str, str]]]:
+    """The titles and summaries of a language's lessons in the other languages of the app, from `{lang}_titles.py`
+    (one "id ui | title | summary" a line): {id: {ui: (title, summary)}}."""
+    try:
+        text = str(import_module(f"{__name__}.{lang}_titles").TEXT)
+    except ModuleNotFoundError:
+        return {}
+    out: dict[int, dict[str, tuple[str, str]]] = {}
+    for line in text.splitlines():
+        if line.strip():
+            head, title, summary_ = _cells(line)
+            n, ui = head.split()
+            out.setdefault(int(n), {})[ui] = (title, summary_)
+    return out
+
+
+def in_ui(lang: str, x: dict, ui: str) -> dict:
+    """A lesson's title and summary in the learner's language (English when there is no translation)."""
+    title, summary_ = titles(lang).get(x["id"], {}).get(ui, (x["title"], x["summary"]))
+    return {"title": title, "summary": summary_}
 
 
 def summary(x: dict) -> dict:
