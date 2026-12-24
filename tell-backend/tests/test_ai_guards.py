@@ -285,3 +285,19 @@ def test_a_declined_determiner_leads_to_its_entry(lang, form, word):
 def test_meinen_is_mein_only_before_a_noun(client, word, line, det):
     r = client.post("/api/ai/lookup", json={"lang": "de", "word": word, "line": line}).json()
     assert (r["word"] == "mein") is det
+
+
+@pytest.mark.parametrize(
+    ("lang", "word", "art", "want"),
+    [
+        ("de", "Frohe Weihnachten", "", "idiom"),  # a wish of two words, called a "word" by the model
+        ("fr", "à bientôt", "", "idiom"),
+        ("es", "fin de semana", "el", "word"),  # a noun of several words keeps its article and type
+        ("de", "Weihnachten", "", "word"),
+        ("de", "sich freuen", "", "verb"),
+        ("sw", "chumba cha kulala", "", "word"),  # no articles in Swahili: nouns of several words have none
+    ],
+)
+def test_a_set_phrase_of_several_words_is_an_idiom(lang, word, art, want):
+    r = entry({"type": "word", "word": word, "art": art, "en": "x"}, lang)
+    assert r["type"] == want
