@@ -1213,4 +1213,6 @@ export const DICT: Record<string, [string, string, string]> = {
   'Question {n} of {total}': ['Question {n} sur {total}', 'Frage {n} von {total}', 'Domanda {n} di {total}'],
   'Your answer': ['Votre réponse', 'Deine Antwort', 'La tua risposta'],
   'Almost: check the accents (half a point).': ['Presque : attention aux accents (un demi-point).', 'Fast: achte auf die Akzente (ein halber Punkt).', 'Quasi: attenzione agli accenti (mezzo punto).'],
+  '“{form}” is a form of': ['« {form} » est une forme de', '„{form}“ ist eine Form von', '«{form}» è una forma di'],
+  'already in your deck.': ['déjà dans votre paquet.', 'schon in deiner Kartei.', 'già nel tuo mazzo.'],
 }
