@@ -279,6 +279,8 @@ export interface LessonSummary {
   title: string
   summary: string
   exercises: number
+  /** Questions in its final test */
+  tested: number
 }
 
 /** A paragraph (text), a bullet list (items) or a table (rows, the first one its header). */
@@ -295,6 +297,8 @@ export interface QuizItem {
   /** Index of the right option */
   answer: number
   why: string
+  /** The accepted typed answers, when there are no options (final test only) */
+  answers?: string[]
 }
 
 export interface TranslateItem {
@@ -309,6 +313,8 @@ export interface Lesson extends LessonSummary {
   translate: TranslateItem[]
   quiz: QuizItem[]
   write: string[]
+  /** The final test, graded out of 20 */
+  test: QuizItem[]
 }
 
 /** A grammar reference sheet: tables and short explanations (data/grammar on the server). */

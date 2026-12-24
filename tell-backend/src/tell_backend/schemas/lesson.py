@@ -16,6 +16,7 @@ class LessonSummary(SQLModel):
     title: str
     summary: str
     exercises: int
+    tested: int = 0  # questions in its final test
 
 
 class Block(SQLModel):
@@ -39,9 +40,10 @@ class TranslateItem(SQLModel):
 
 class QuizItem(SQLModel):
     q: str
-    options: list[str]
+    options: list[str]  # empty for a typed answer (test questions only)
     answer: int  # index of the right option
     why: str = ""
+    answers: list[str] = []  # the accepted typed answers, when there are no options
 
 
 class Lesson(LessonSummary):
@@ -50,6 +52,7 @@ class Lesson(LessonSummary):
     translate: list[TranslateItem]
     quiz: list[QuizItem]
     write: list[str]
+    test: list[QuizItem] = []  # the final test: graded out of 20
 
 
 class ThemeQuizIn(SQLModel):
