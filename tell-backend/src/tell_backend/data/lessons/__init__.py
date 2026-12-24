@@ -129,8 +129,13 @@ def lesson(lang: str, n: int) -> dict | None:
 def titles(lang: str) -> dict[int, dict[str, tuple[str, str]]]:
     """The titles and summaries of a language's lessons in the other languages of the app, from `{lang}_titles.py`
     (one "id ui | title | summary" a line): {id: {ui: (title, summary)}}."""
+    return read_titles(f"{__name__}.{lang}_titles")
+
+
+def read_titles(module: str) -> dict[int, dict[str, tuple[str, str]]]:
+    """The translated titles of a `…_titles.py` module (see titles); none when there is no such module."""
     try:
-        text = str(import_module(f"{__name__}.{lang}_titles").TEXT)
+        text = str(import_module(module).TEXT)
     except ModuleNotFoundError:
         return {}
     out: dict[int, dict[str, tuple[str, str]]] = {}
@@ -142,9 +147,10 @@ def titles(lang: str) -> dict[int, dict[str, tuple[str, str]]]:
     return out
 
 
-def in_ui(lang: str, x: dict, ui: str) -> dict:
-    """A lesson's title and summary in the learner's language (English when there is no translation)."""
-    title, summary_ = titles(lang).get(x["id"], {}).get(ui, (x["title"], x["summary"]))
+def in_ui(lang: str, x: dict, ui: str, by_id: dict[int, dict[str, tuple[str, str]]] | None = None) -> dict:
+    """A lesson's (or a grammar sheet's, with by_id) title and summary in the learner's language (English when there
+    is no translation)."""
+    title, summary_ = (titles(lang) if by_id is None else by_id).get(x["id"], {}).get(ui, (x["title"], x["summary"]))
     return {"title": title, "summary": summary_}
 
 

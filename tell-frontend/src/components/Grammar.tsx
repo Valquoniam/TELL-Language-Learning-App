@@ -31,14 +31,14 @@ export function SectionSwitch({ value, onChange }: { value: Section; onChange: (
 }
 
 export function GrammarSheets({ onSection }: { onSection: (s: Section) => void }) {
-  const { lang } = useApp()
+  const { lang, uiLang } = useApp()
   const [items, setItems] = useState<GrammarSheet[] | null>(null)
   // The sheet open, for the language it was opened in (another language shows the list)
   const [open, setOpen] = useState<{ lang: string; id: number } | null>(null)
 
   useEffect(() => {
-    api.grammar.list(lang).then(setItems, () => setItems([]))
-  }, [lang])
+    api.grammar.list(lang, uiLang).then(setItems, () => setItems([]))
+  }, [lang, uiLang])
 
   const go = (id: number | null) => {
     setOpen(id === null ? null : { lang, id })

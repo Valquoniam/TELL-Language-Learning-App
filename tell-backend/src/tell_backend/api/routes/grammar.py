@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from ...data import grammar as data
 from ...llm.pipeline import run_task
-from ...schemas.common import LangCode
+from ...schemas.common import LangCode, UiLang
 from ...schemas.lesson import GrammarSheet, MyLanguageIn
 from ...services.vocab import lang_vars, ui_vars
 from ..deps import CurrentUser, bind_ai_choice
@@ -20,9 +20,10 @@ _translated: dict[tuple[str, int, str], dict] = {}
 
 
 @router.get("", response_model=list[GrammarSheet])
-def list_sheets(lang: LangCode = "de"):
-    """Every grammar sheet of a language, whole (they are short)."""
-    return data.sheets(lang)
+def list_sheets(lang: LangCode = "de", ui: UiLang = "en"):
+    """Every grammar sheet of a language, whole (they are short), with its title and summary in the learner's
+    language."""
+    return data.sheets_in(lang, ui)
 
 
 @ai.post("/in-my-language", response_model=GrammarSheet)

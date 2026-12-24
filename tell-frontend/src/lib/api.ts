@@ -218,7 +218,9 @@ export const api = {
       post<CheckResult>('/lessons/check-writing', b).then((r) => ({ ...r, text: b.text })),
   },
   grammar: {
-    list: (lang: Lang) => once(`grammar:${lang}`, () => req<GrammarSheet[]>(`/grammar?lang=${lang}`)),
+    /** Every sheet of a language, with its title and summary in the learner's language. */
+    list: (lang: Lang, ui: string) =>
+      once(`grammar:${lang}:${ui}`, () => req<GrammarSheet[]>(`/grammar?lang=${lang}&ui=${ui}`)),
     /** A sheet with its explanations and table headings in the learner's language (the AI translates it once). */
     inMyLanguage: (lang: Lang, id: number, ui: string) =>
       once(`grammar:${lang}:${id}:${ui}`, () => post<GrammarSheet>('/grammar/in-my-language', { lang, id, ui })),
