@@ -26,6 +26,21 @@ Irregular: **ser** (seja), **estar** (esteja), **ter** (tenha), **ir** (vá), **
 ? Acho que ele … razão. | tem | tenha | tiver | tivesse
 ? Não acho que … verdade. | seja | é | será | era
 ? Present subjunctive of «ir» (eu): | vá | vou | ia | vai
+* Quero que tu … (falar) | fales | falas | falarás | falasses
+* É importante que nós … (estudar) | estudemos | estudamos | estudaremos | estudássemos
+* Espero que ele … (ter) | tenha | tem | terá | tivesse
+* Present subjunctive of «ser» (eu): | seja | sou | sejo | fosse
+* Present subjunctive of «estar» (ela): | esteja | está | estiva | estivesse
+* Present subjunctive of «saber» (eles): | saibam | sabem | sabam | souberem
+* Present subjunctive of «dar» (eu): | dê | dou | da | desse
+* Embora … tarde, vou. (ser) | seja | é | será | fosse
+* «Talvez chova» means: | It might rain. | It's raining. | It will rain, surely. | It rained.
+* Which needs the subjunctive? | Duvido que | Acho que | Sei que | É verdade que
+* Type the subjunctive: Quero que tu … (vir) | venhas
+* Type the subjunctive: Espero que vocês … bem. (estar) | estejam
+* Type the subjunctive: É preciso que eu … (sair) | saia
+* Type the subjunctive: Talvez ele … (saber) | saiba
+* Type the subjunctive: Para que tu … (perceber) | percebas
 ! Write a message to a friend before an exam or a trip: what you hope, want and doubt (8 sentences with espero que, quero que, talvez, embora…).
 
 # B1 | Comparisons
@@ -54,6 +69,21 @@ In Portugal, **mais pequeno** is normal; **menor** is more formal or Brazilian.
 ? Ele tem … amigos como eu. | tantos | tão | tanto | tantas
 ? «caríssimo» means: | very expensive | dear friend | cheaper | the most expensive in the world
 ? É a cidade mais bonita … país. | do | que | como | de o
+* O Pedro é … alto do que o João. | mais | tão | muito | tanto
+* Ela é … inteligente como ele. | tão | tanto | mais | igual
+* Comparative of «mau»: | pior | mais mau | maior | péssimo do
+* Comparative of «grande»: | maior | mais grande | grandíssimo | máximo
+* Comparative of «pequeno» (both work): | menor / mais pequeno | pior | menos | mínimo
+* «Ótimo» / «óptimo» means: | excellent | optimistic | the minimum | quite bad
+* O Brasil é o país … grande da América do Sul. | mais | maior | tão | muito
+* Eu trabalho … do que tu. (more) | mais | mais de | maior | tanto
+* «É o melhor dia da minha vida» means: | It's the best day of my life. | It's a good day. | It's my worst day. | It's a better day.
+* Tenho menos … dez euros. (with a number) | de | do que | que | como
+* Type the comparative: «better» → … | melhor
+* Type the missing words: Ele é mais velho … … eu. (than) | do que
+* Type the missing word: Sou tão alto … tu. | como / quanto
+* Type the superlative: muito fácil → … (-íssimo) | facílimo / facilimo / facilíssimo
+* Type the comparative: «bigger» → … | maior
 ! Compare where you live with a Portuguese city (8 sentences): size, weather, food, people, prices.
 
 # B1 | The imperative
@@ -82,6 +112,21 @@ Polite requests often avoid the imperative: **Pode** fechar a porta? **Importa-s
 ? Imperative (tu) of «ser»: | sê | és | seja | sejas
 ? Negative with a pronoun: | Não te preocupes! | Não preocupes-te! | Não preocupa-te! | Preocupes-te não!
 ? Imperative (vocês) of «abrir»: | abram | abrem | abri | abrais
+* Imperative (tu) of «falar»: | fala | fale | falas | falai
+* Imperative (você) of «falar»: | fale | fala | falas | falem
+* Imperative (tu) of «comer»: | come | coma | comes | comei
+* Imperative (vocês) of «vir»: | venham | vêm | vinde | venhem
+* Imperative (tu) of «fazer»: | faz | faça | fazes | faze-te
+* Imperative (você) of «ir»: | vá | vai | ide | vão
+* Negative (tu) of «comer»: | não comas | não come | não comes | não coma tu
+* Imperative (tu) of «ter»: | tem | tenha | tens | teres
+* «Diga!» on the phone means: | Hello, go ahead! | Tell him! | Say it again! | Goodbye!
+* «Não se preocupe!» is: | polite (você / o senhor) | informal (tu) | plural only | past
+* Type the imperative (tu): … aqui! (vir) | vem
+* Type the imperative (você): … a porta, por favor. (fechar) | feche
+* Type the negative (tu): Não … ! (falar) | fales
+* Type the imperative (tu): … paciência! (ter) | tem
+* Type the imperative (vocês): … ! (entrar) | entrem
 ! Write directions from a train station to your home for a visitor (você), then six pieces of advice for a friend visiting Portugal (tu, affirmative and negative).
 
 # B2 | If-clauses and the imperfect subjunctive
@@ -112,6 +157,21 @@ The imperfeito do conjuntivo also follows past main verbs: Queria que **viesses*
 ? Se tivéssemos sabido, … vindo. | teríamos | tínhamos tido | tivéssemos | teremos
 ? Queria que tu … (vir) | viesses | venhas | vieres | vinhas
 ? «como se fosse» means: | as if it were | because it is | if it will be | when it was
+* Imperfect subjunctive of «ser» (eu): | fosse | seria | era | for
+* Imperfect subjunctive of «ter» (nós): | tivéssemos | teríamos | tínhamos | tivermos
+* Imperfect subjunctive of «estar» (tu): | estivesses | estarias | estavas | estiveres
+* Imperfect subjunctive of «poder» (ele): | pudesse | poderia | podesse | pôde
+* Se eu … rico, comprava uma casa. | fosse | for | seria | era
+* Se tivesse tempo, … contigo. | ia / iria | vou | fosse | irei
+* Se eu … sabido, não teria vindo. | tivesse | teria | tinha | tiver
+* «Quem me dera!» means: | If only! | Who gave me that? | Give it to me! | Who knows?
+* In spoken Portugal, the conditional after a se-clause is often replaced by: | the imperfeito (comprava) | the future | the present | the perfeito
+* Pediu-me que … (esperar) | esperasse | espere | esperava | esperaria
+* Type the imperfect subjunctive: Se eu … , dizia-te. (saber) | soubesse
+* Type the imperfect subjunctive: Se nós … mais, ganhávamos mais. (trabalhar) | trabalhássemos / trabalhassemos
+* Type the imperfect subjunctive: Se tu … , ficava feliz. (vir) | viesses
+* Type the conditional: Se pudesse, eu … (viajar) | viajaria / viajava
+* Type the auxiliary: Se … estudado, tinha passado. (eu) | tivesse
 ! Write what your life would be like if you lived in Portugal, and three things that would have happened if you had made different choices.
 
 # B2 | The future subjunctive
@@ -140,6 +200,21 @@ Careful: **ver → vir** (quando o vir = when I see him) versus **vir → vier**
 ? Quando ele … , avisa-me. (vir) | vier | vir | vem | viesse
 ? Quando chego a casa, janto. This is: | a habit | a future plan | a wish | an order
 ? Future subjunctive of «ser» (nós): | formos | sermos | fôssemos | somos
+* Future subjunctive of «ter» (eu): | tiver | tenha | terei | tivesse
+* Future subjunctive of «estar» (nós): | estivermos | estejamos | estaremos | estivéssemos
+* Future subjunctive of «fazer» (tu): | fizeres | faças | farás | fizesses
+* Future subjunctive of «poder» (ele): | puder | possa | poderá | pudesse
+* Future subjunctive of «ir» (eles): | forem | vão | irão | fossem
+* Quando … (tu) a Lisboa, visita-me. (vir) | vieres | venhas | virás | vens
+* Se … (vocês) tempo, venham jantar. (ter) | tiverem | tenham | terão | têm
+* «Seja o que for» means: | Whatever it is. | Be what you are. | It will be. | Whoever goes.
+* «Como quiseres» means: | As you like. | As you wanted. | How do you want? | Like the cheese.
+* Enquanto … (eu) aqui, ajudo-te. (estar) | estiver | esteja | estarei | estou
+* Type the future subjunctive: Se … bom tempo, vamos à praia. (fazer) | fizer
+* Type the future subjunctive: Quando eu … , ligo-te. (saber) | souber
+* Type the future subjunctive: Logo que nós … , jantamos. (chegar) | chegarmos
+* Type the future subjunctive: Se tu … , vem connosco. (querer) | quiseres
+* Type the future subjunctive: Quando eles … (sair) | saírem / sairem
 ! Write ten plans with conditions and times: Quando terminar…, Se tiver…, Assim que puder…, Enquanto estiver…
 
 # B2 | The personal infinitive
@@ -169,6 +244,21 @@ It often replaces a subjunctive clause: **para que leias** = **para leres**; **a
 ? «para leres» is equivalent to: | para que leias | para ler eu | porque lês | se leres
 ? Obrigado por … vindo. (tu) | teres | ter | tens | tiveres
 ? Personal infinitive of «ser» (eles): | serem | sejam | forem | são
+* É importante tu … (estudar) | estudares | estudas | estudar | estudes
+* Antes de nós … , vamos jantar. (sair) | sairmos | saímos | sair | saiamos
+* Depois de eles … , fechámos a porta. (entrar) | entrarem | entraram | entrar | entrem
+* Para vocês … , falo devagar. (perceber) | perceberem | percebam | perceber | percebem
+* Personal infinitive of «fazer» (tu): | fazeres | fizeres | fazes | faças
+* Personal infinitive of «ir» (nós): | irmos | formos | vamos | ir nós
+* «Ao chegarmos, telefonamos» means: | When we arrive, we'll call. | When they arrived, we called. | We call to arrive. | We arrived calling.
+* «É melhor ficarmos em casa» means: | We'd better stay at home. | It's better to stay home, says he. | Better stay at home, you. | We stayed at home.
+* The personal infinitive exists in: | Portuguese and Galician | Spanish and Italian | French | all Romance languages
+* Sem tu … , não sei. (dizer) | dizeres | disseres | dizes | digas
+* Type the personal infinitive: Obrigado por … vindo. (tu) | teres
+* Type the personal infinitive: É bom … aqui. (estar, nós) | estarmos
+* Type the personal infinitive: Até eles … , esperamos. (chegar) | chegarem
+* Type the personal infinitive: Para tu … (saber) | saberes
+* Type the personal infinitive: Depois de vocês … (comer) | comerem
 ! Rewrite these sentences with the personal infinitive: «Liguei para que tu saibas.» «É importante que nós estudemos.» «Antes que eles saiam, vamos falar.» Then write five sentences of your own.
 
 # B2 | The passive and the impersonal se
@@ -196,6 +286,21 @@ The passive is rarer in speech than in English; people often use **eles** with n
 ? Agent in the passive: | por | de | com | para
 ? Negative: | Não se fuma. | Não fuma-se. | Fuma-se não. | Se não fuma.
 ? «Disseram-me que…» is best translated: | I was told that… | They said me that… | I said that… | Someone will tell me…
+* A casa … construída em 1900. | foi | esteve | era sido | ficou sido
+* Os livros … vendidos amanhã. | serão | estarão | foram | são sido
+* «Fala-se português» means: | Portuguese is spoken. | He speaks Portuguese. | Speak Portuguese! | Portuguese speaks itself.
+* «Aluga-se» on a sign: | For rent | Sold | Closed | Rent paid
+* «Precisa-se de empregados» means: | Staff needed. | Employees need help. | We need a job. | Staff speaking.
+* «Vive-se bem aqui» means: | Life is good here. | He lives well here. | They live here. | Live well here!
+* O quadro foi pintado … um artista famoso. | por | de | com | a
+* «A porta está fechada» describes: | a state | an action being done | the past only | an order
+* «Venderam o carro» (no subject) means: | The car was sold. | They (we know who) sold it. | The car sold itself. | I sold the car.
+* «Não se pode fumar» means: | Smoking is not allowed. | He can't smoke. | You can't stop smoking. | Nobody smokes.
+* Type the auxiliary: O livro … escrito em 1572. (past) | foi
+* Type the preposition: Foi descoberto … Cabral. | por
+* Type the verb: … -se casas. (vender, plural) | Vendem
+* Type the participle: As cartas foram … (escrever) | escritas
+* Type the pronoun: Aqui não … fala inglês. | se
 ! Describe a monument, a festival or a traditional dish (8 sentences) using the passive and the se forms.
 
 # C1 | Compound tenses
@@ -223,6 +328,21 @@ The passive is rarer in speech than in English; people often use **eles** with n
 ? Quando chegámos, o filme já … começado. | tinha | tem | terá | teve
 ? «Terá perdido o comboio» can mean: | He must have missed the train. | He will lose the train. | He had lost the train. | He loses the train.
 ? «partira» is: | literary mais-que-perfeito | future | present subjunctive | imperative
+* «Tenho trabalhado muito» means: | I've been working a lot lately. | I have worked once. | I had worked. | I will work.
+* Mais-que-perfeito composto of «comer» (eu): | tinha comido | tenho comido | terei comido | teria comido
+* Quando cheguei, ele já … saído. | tinha | tem | terá | teria
+* Futuro composto of «acabar» (eu): | terei acabado | tinha acabado | teria acabado | tenho acabado
+* «Teria vindo, se pudesse» means: | I would have come if I could. | I had come. | I will have come. | I came.
+* «Nunca tinha visto o mar» means: | I had never seen the sea. | I have never seen the sea. | I'll never see the sea. | I never saw it again.
+* «Ele já terá chegado» can mean: | He has probably arrived by now. | He had arrived. | He has arrived, for sure. | He would arrive.
+* «Já foste a Paris?» — Portuguese uses the simple past for: | «have you ever» | «had you» | «will you» | «would you»
+* Até amanhã, … tudo. (fazer, nós, futuro composto) | teremos feito | tínhamos feito | temos feito | teríamos feito
+* «Tinha-me esquecido» means: | I had forgotten. | I have forgotten. | I forgot it now. | I'll forget.
+* Type the auxiliary: Quando chegámos, o comboio já … partido. | tinha
+* Type the participle: Tenho … muito. (ler) | lido
+* Type the auxiliary: Amanhã já … terminado. (eu, futuro composto) | terei
+* Type the participle: Ele tinha … a verdade. (dizer) | dito
+* Type the participle: Eles teriam … (vir) | vindo
 ! Write about your life over the last few months (tenho feito…) and something that had already happened before an important event (tinha feito…).
 
 # C1 | Reported speech
@@ -249,6 +369,21 @@ Time and place change: **hoje → naquele dia**, **amanhã → no dia seguinte**
 ? «Perdi as chaves.» → Disse que … as chaves. | tinha perdido | perdeu | perde | perderia
 ? «amanhã» in reported speech: | no dia seguinte | no dia anterior | ontem | hoje
 ? «Onde moras?» → Perguntou-me onde … | eu morava | moras | morarei | morasse tu
+* «Estou cansado.» → Diz que … cansado. | está | estava | esteve | estaria
+* «Estou cansado.» → Disse que … cansado. | estava | está | esteja | estará
+* «Comprei pão.» → Disse que … pão. | tinha comprado | compra | comprará | compraria pão
+* «Fala mais alto!» → Pediu-me que … mais alto. | falasse | fale | falava | falaria
+* «Vens?» → Perguntou-me … ia. | se | que | qual | quando
+* «Irei.» → Disse que … | iria | irá | vá | fosse
+* «hoje» in reported speech: | nesse dia | hoje mesmo | no dia seguinte | ontem
+* «aqui» in reported speech: | ali / lá | aqui | cá | acolá aqui
+* «ontem» in reported speech: | no dia anterior | no dia seguinte | nesse dia | amanhã
+* «este livro» in reported speech: | aquele livro / esse livro | este livro mesmo | o livro deste | nenhum livro
+* Type the form: «Moro em Faro.» → Disse que … em Faro. (morar) | morava
+* Type the word: «Tens fome?» → Perguntou-me … tinha fome. | se
+* Type the form: «Farei.» → Disse que … (fazer) | faria
+* Type the form: «Espera!» → Pediu-me que … (esperar) | esperasse
+* Type the words: «amanhã» → no dia … | seguinte
 ! Report a conversation you had recently (8 sentences): what the other person said, asked and asked you to do.
 
 # C1 | Connectors for formal writing
@@ -276,6 +411,21 @@ Formal letters: **Exmo. Senhor / Exma. Senhora** (Dear Sir / Madam), **Venho por
 ? «ou seja» means: | in other words | or else | that is to say no | either
 ? «Por isso» expresses: | consequence | contrast | addition | concession
 ? Formal opening of a letter: | Exmo. Senhor | Olá Senhor | Querido Senhor | Caro amigo
+* «no entanto» means: | however | in the meantime | in the inside | therefore
+* «portanto» means: | therefore | however | for example | although
+* «além disso» means: | moreover | besides that place | in spite of that | instead
+* «contudo» means: | however | with everything | therefore | finally
+* … chova, vamos sair. (Although) | Embora | Porque | Como | Portanto ~ embora always takes the subjunctive.
+* «Visto que» means: | given that, since | seen that | as soon as | even if
+* «Em suma» means: | in short | in sum, add | in summer | at the top
+* «Por um lado… por outro lado» means: | on the one hand… on the other hand | for one side only | by the side | from one to the other
+* Formal email closing: | Com os melhores cumprimentos | Beijinhos | Abraço, pá | Tchau
+* «Ou seja» introduces: | a rephrasing | a contrast | a cause | a time
+* Type the connector: Estou doente; …, não vou. (therefore) | portanto / por isso
+* Type the connector: É caro; …, vou comprá-lo. (however) | no entanto / contudo / todavia / mas
+* Type the connector: … de chover, saímos. (in spite of) | Apesar
+* Type the connector: Estudei … passar no exame. (in order to) | para
+* Type the connector: Não vou, … estou cansado. (because) | porque / pois
 ! Write a formal email (10 sentences) to a Portuguese university asking about a course, using at least six connectors.
 
 # C2 | European and Brazilian Portuguese
@@ -307,6 +457,21 @@ Same word, different meaning: **rapariga** (girl in Portugal, offensive in Brazi
 ? «telemóvel» is: | a mobile phone (PT) | a car (PT) | a TV (BR) | a phone booth
 ? A word that is harmless in Portugal but rude in Brazil: | rapariga | menina | criança | senhora
 ? «sumo» in Portugal is: | juice | sumo wrestling | sugar | soup
+* «bus» in Portugal: | autocarro | ônibus | bus | carro
+* «bus» in Brazil: | ônibus | autocarro | comboio | elétrico
+* «breakfast» in Portugal: | pequeno-almoço | café da manhã | almoço | lanche
+* «breakfast» in Brazil: | café da manhã | pequeno-almoço | jantar | merenda
+* «mobile phone» in Brazil: | celular | telemóvel | móvel | fone
+* «Fixe!» (Portugal) in Brazil is closer to: | Legal! | Fixo! | Firme! | Nada!
+* «a casa de banho» (Portugal) is: | the bathroom | a bath house | the bedroom | a swimming pool
+* In Brazil, «you» for friends is usually: | você | tu always | o senhor | vós
+* «o comboio» (Portugal) in Brazil is: | o trem | o bonde | o metrô | o ônibus
+* Unstressed vowels in Portugal are often: | almost swallowed | very clear | nasal | long
+* Type the Brazilian word for «train»: | trem
+* Type the Portuguese (Portugal) word for «mobile phone»: | telemóvel / telemovel
+* Type the Brazilian for «Estou a comer»: Estou … | comendo
+* Type the Brazilian word for «bus»: | ônibus / onibus
+* Type the Portugal word for «juice»: | sumo
 ! Write a short text (10 sentences) for a Brazilian friend who is moving to Lisbon, warning them about five words and two grammar differences.
 
 # C2 | Idioms and expressions
@@ -334,6 +499,21 @@ Proverbs: **Devagar se vai ao longe** (slowly you go far), **Quem não arrisca n
 ? «Quem não arrisca não petisca» corresponds to: | Nothing ventured, nothing gained. | Slow and steady wins the race. | Silence is golden. | Every cloud has a silver lining.
 ? «Ter lata» means: | to have a nerve | to have money | to be thirsty | to own a can
 ? «Fixe!» in Portugal means: | Cool! | Fixed! | Stop! | Careful!
+* «Ter macaquinhos no sótão» means: | to be a bit crazy | to have pets | to be messy | to be rich
+* «Custar os olhos da cara» means: | to cost an arm and a leg | to hurt the eyes | to be cheap | to be ugly
+* «Estar com a pulga atrás da orelha» means: | to be suspicious | to itch | to have fleas | to be distracted
+* «Meter o pé na argola» means: | to put your foot in it | to get married | to win | to run
+* «Ser a cereja no topo do bolo» means: | to be the icing on the cake | to be sweet | to be expensive | to be last
+* «Andar com a cabeça nas nuvens» means: | to have your head in the clouds | to be very tall | to fly | to be sad
+* «Dar com a língua nos dentes» means: | to let the cat out of the bag | to bite your tongue | to eat fast | to be silent
+* «Chover a cântaros» means: | to rain cats and dogs | to sing in the rain | to drizzle | to stop raining
+* «Água mole em pedra dura, tanto bate até que fura» means: | Persistence wins in the end. | Water is soft. | Stones are hard. | Don't waste water.
+* «Ir para o maneta» (Portugal) means: | to go wrong, to be ruined | to go by hand | to lose a hand | to go fishing
+* Type the missing word: Pagar o … (to take the blame) | pato
+* Type the missing word: Ter … (to have a nerve) | lata
+* Type the missing word: Quem não arrisca não … | petisca
+* Type the missing word: Estar com os … (to be in a bad mood) | azeites
+* Type the missing word: … ! (Portugal: Cool!) | Fixe
 ! Write a short dialogue between two friends in Lisbon on a rainy Monday (8–10 lines) using at least five of these expressions.
 
 # C2 | Diminutives and false friends
@@ -360,5 +540,20 @@ Diminutives soften requests: **Um minutinho!** **Espera só um bocadinho.** Adve
 ? «pretender» means: | to intend | to pretend | to prevent | to pray
 ? «um cafezinho» is: | a nice little coffee | a big coffee | a café owner | a coffee plantation
 ? «a livraria» is: | the bookshop | the library | the freedom | the delivery
+* «um bocadinho» means: | a little bit | a little mouth | a big piece | a small boat
+* «a casinha» is: | the little house | the big house | the casino | the kitchen
+* «um momentinho» means: | just a moment | a monument | a big moment | a moment ago
+* «um livrão» is: | a big book | a small book | a free book | a bookshop
+* «puxe» on a door means: | pull | push | open | closed
+* «empurre» on a door means: | push | pull | enter | exit
+* «a biblioteca» is: | the library | the bookshop | the bible | the bank
+* «o parente» is: | a relative | a parent | a stranger | a friend
+* «exquisito» / «esquisito» means: | strange, weird | exquisite | delicious | expensive
+* «actualmente» / «atualmente» means: | currently | actually | in fact | eventually
+* Type the diminutive: café → … | cafezinho
+* Type the diminutive: pouco → … | pouquinho
+* Type the Portuguese verb «to push»: | empurrar
+* Type the Portuguese for «parents»: os … | pais
+* Type the Portuguese for «to intend»: | pretender / tencionar
 ! Write ten sentences, each using either a diminutive or one of the false friends correctly.
 """

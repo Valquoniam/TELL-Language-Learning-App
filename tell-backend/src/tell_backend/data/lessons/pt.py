@@ -28,6 +28,21 @@ European Portuguese swallows unstressed vowels: **telefone** sounds like “t’
 ? In the afternoon you say: | Boa tarde | Bom dia | Boa noite | Bom tarde
 ? «s» at the end of «dois» sounds like: | sh | z | s | it is silent
 ? The answer to «Obrigado» is: | De nada. | Por favor. | Desculpe. | Adeus.
+* A woman says thank you: | obrigada | obrigado | obrigados | obriga
+* In the morning you say: | Bom dia | Boa tarde | Boa noite | Bom noite
+* «Boa noite» is said: | in the evening and at night | at noon | in the morning | only when leaving
+* «Até logo» means: | See you later | Good morning | Until never | Go away
+* «Desculpe» means: | Excuse me / Sorry (polite) | Thank you | You're welcome | Goodbye
+* «nh» in «vinho» sounds like: | ny (as in canyon) | n + h | ng | nh, both pronounced
+* «ç» in «coração» sounds like: | s | k | ch | z
+* «ão» in «pão» is: | a nasal sound | like «ow» in «cow», not nasal | like «a» in «cat» | silent
+* «Tudo bem?» means: | How's it going? / All good? | Everything is fine, goodbye | Is it all? | Good job!
+* «Prazer!» when you meet someone means: | Nice to meet you! | Please! | With pleasure, thanks! | Cheers!
+* Type the greeting for the afternoon: Boa … | tarde
+* Type the answer to «Obrigado!»: De … | nada
+* Type «please» (two words): por … | favor
+* Type the missing word: Como … chamas? | te
+* Type a word for «goodbye»: | Adeus / Tchau / Xau / Tchau!
 ! Write a short dialogue (6 lines) between you and a neighbour you meet in the morning in Lisbon.
 
 # A1 | Tu, você and o senhor
@@ -55,6 +70,21 @@ Polite question without a pronoun: **Fala inglês?** = Do you speak English?
 ? Plural «you» in Portugal today: | vocês | vós | tu | eles
 ? «Falamos» goes with: | nós | eu | eles | tu
 ? In Portugal, «você» can sound: | blunt | very warm | archaic only | childish
+* «ser» with «eu»: | sou | és | é | somos
+* «ser» with «nós»: | somos | são | sois | sou
+* «ser» with «eles»: | são | sam | somos | é
+* «você» takes the verb form of: | he / she (ele, ela) | tu | nós | eles
+* To a woman you don't know, politely: | A senhora | Tu | Você, menina | Ó pá
+* «A senhora é portuguesa?» means: | Are you Portuguese? (polite) | Is that lady Portuguese? only | Is she Portuguese, sir? | Are we Portuguese?
+* In Brazil, «você» is: | the normal, friendly «you» | rude | only in writing | only for old people
+* «Tu falas» — the -s ending goes with: | tu | eu | ele | nós
+* Eu … português. (falar) | falo | fala | falas | falamos
+* Vocês … aqui? (trabalhar) | trabalham | trabalhais | trabalhamos | trabalha
+* Type the form of ser: Tu … muito simpático. | és / es
+* Type the form of falar: Ela … inglês. | fala
+* Type the form of ser: Vocês … irmãos? | são / sao
+* Type the form of morar: Nós … em Lisboa. | moramos
+* Type the polite «you» for a man: o … | senhor
 ! Introduce yourself twice: once to a new colleague your age (tu) and once to your neighbour’s grandmother (a senhora).
 
 # A1 | Ser and estar
@@ -83,6 +113,21 @@ Location of fixed places often uses **ficar**: Onde **fica** a estação?
 ? «I’m reading» in Portugal: | Estou a ler. | Estou lendo. | Sou a ler. | Leio-estou.
 ? «Ele é aborrecido» means: | He is boring. | He is bored. | He is annoyed today. | He is sleepy.
 ? Onde … a farmácia? | fica | é ficar | estás | são
+* Ele … médico. | é | está | são | fica
+* Nós … cansados. | estamos | somos | ficamos | estão
+* O café … quente. (right now) | está | é | são | estão
+* A festa … em minha casa. (an event) | é | está | fica | estão ~ Events use ser for where they take place.
+* Onde … o hospital? (permanent location) | fica | está | é de | ficam
+* «Ela está bonita hoje» means: | She looks pretty today. | She is a pretty person. | She was pretty. | She will be pretty.
+* Hoje … segunda-feira. | é | está | fica | são
+* Os meus pais … de Coimbra. | são | estão | é | ficam
+* «Estou com fome» means: | I'm hungry. | I'm with hunger, ill. | I'm famous. | I'm cold.
+* «I'm working» in Brazil: | Estou trabalhando. | Estou a trabalhar. | Sou trabalhando. | Estou trabalhar.
+* Type the form of estar: Eu … bem, obrigado. | estou
+* Type the form of ser: Ela … alta. | é / e
+* Type the form of estar: Vocês … prontos? | estão / estao
+* Type the form of ser: Eu … estudante. | sou
+* Type the form (Portugal): Estou … ler. (I'm reading) | a
 ! Describe a friend: who they are (ser) and how they are today (estar). Then say what three people around you are doing right now (estar a).
 
 # A1 | Nouns, articles and contractions
@@ -113,6 +158,21 @@ Portuguese uses the article with possessives and names: **o meu carro**, **a Mar
 ? Plural of «mão»: | mãos | mães | mões | mãoes
 ? «problema» is: | masculine: o problema | feminine: a problema | both | neither
 ? Estou … praia. (em + a) | na | no | à | da
+* em + o = | no | em o | num | nos
+* de + a = | da | do | de a | dá
+* a + as = | às | as | aos | à
+* por + o = | pelo | por o | polo | pelos
+* em + um = | num | nume | em um only | nem
+* Plural of «o animal»: | os animais | os animals | os animales | os animaus
+* Plural of «a flor»: | as flores | as flors | as floris | as flor
+* Plural of «o pão»: | os pães | os pãos | os pões | os pans
+* Words ending in -dade (a cidade) are: | feminine | masculine | neuter | plural
+* «o dia» is: | masculine, though it ends in -a | feminine | neuter | plural
+* Type the contraction: Vivo … Porto. (em + o) | no
+* Type the contraction: o carro … Maria (de + a) | da
+* Type the contraction: Vou … praia. (a + a) | à / a
+* Type the article: … mapa (the) | o
+* Type the plural: o hotel → os … | hotéis / hoteis
 ! Describe your street and your flat (8 sentences): what is in the kitchen, on the table, near the window… Use no, na, do, da, ao, à.
 
 # A1 | The present tense of regular verbs
@@ -139,6 +199,21 @@ Negative: **não** before the verb: **Não** falo alemão.
 ? Eu … o trabalho. (fazer) | faço | fazo | faz | fazes
 ? Amanhã eu … estudar. (near future) | vou | vais | ir | vá
 ? Eu … (poder) | posso | podo | pode | poso
+* Eu … muito. (trabalhar) | trabalho | trabalha | trabalhas | trabalhamos
+* Tu … em Lisboa? (viver) | vives | vive | vivo | viveis
+* Ele … uma carta. (escrever) | escreve | escreves | escrevo | escrevem
+* Nós … a porta. (abrir) | abrimos | abremos | abrem | abriu
+* Eles … português. (falar) | falam | falem | falamos | fala
+* Eu … a verdade. (dizer) | digo | dizo | diz | dico
+* Ela … muito. (ler) | lê | le | leia | leu
+* Eu … sair. (querer) | quero | queiro | quer | quis
+* Vocês … café? (querer) | querem | queriam | quero | queremos
+* Eu … ao cinema. (ir) | vou | vai | vais | ia
+* Type the form: Eu … o comboio. (apanhar) | apanho
+* Type the form: Nós … cedo. (partir) | partimos
+* Type the form: Tu … ? (perceber) | percebes
+* Type the form: Eu … de Lisboa. (vir) | venho
+* Type the form: Ele … tudo. (saber) | sabe
 ! Describe a normal weekday (8–10 sentences): when you get up, eat, work, what you do in the evening.
 
 # A1 | Numbers, time and dates
@@ -163,6 +238,21 @@ Dates: **no dia 5 de maio**; months lower case: janeiro, fevereiro, março…
 ? «São cinco menos dez» means: | 4:50 | 5:10 | 10:05 | 5:50
 ? Two houses: | duas casas | dois casas | dues casas | duas casa
 ? «Faço anos» means: | It’s my birthday. | I’m making years. | I’m old. | I do a year.
+* 20: | vinte | vint | dois dez | vente
+* 21: | vinte e um | vinte um | vinteum | um e vinte
+* 19 in Portugal: | dezanove | dezenove | dez e nove | nove dez ~ Brazil says dezenove.
+* 100 exactly: | cem | cento | um cento | sento
+* 200: | duzentos | doiscentos | dois cem | duzentas mil
+* «Que horas são?» asks: | the time | the date | someone's age | the price
+* «São três e meia» is: | 3:30 | 2:30 | 3:15 | 3:45
+* «É meio-dia» means: | It's noon. | It's midnight. | It's half past. | It's the middle of the day off.
+* Days of the week in Portuguese mostly end in: | -feira | -dia | -semana | -tarde
+* «terça-feira» is: | Tuesday | Thursday | Wednesday | Monday
+* Type the number in words: 10 | dez
+* Type the number in words: 2 (feminine: two women) | duas
+* Type the number in words: 50 | cinquenta
+* Type the day: Saturday | sábado / sabado
+* Type the number in words: 12 | doze
 ! Write your weekly schedule: what you do each day and at what time (8 sentences).
 
 # A1 | Questions and possessives
@@ -190,6 +280,21 @@ Answer “because” = **porque**; “why?” at the end = **porquê?**
 ? Why? (at the end of a sentence) | porquê? | porque? | por quê? | porqué?
 ? my sister: | a minha irmã | o meu irmã | minha a irmã | a meu irmã
 ? … pessoas vêm? (how many) | Quantas | Quantos | Quanto | Qual
+* … é o teu nome? | Qual | Que | Quem | Como
+* … te chamas? | Como | Qual | Quem | Onde
+* … é aquele homem? | Quem | Que | Qual | Onde
+* … moras? — Em Braga. | Onde | Quando | Quem | Como
+* … custa? | Quanto | Qual | Como | Quantos é
+* our house: | a nossa casa | o nosso casa | nossas casa | a nosso casa
+* his car: | o carro dele | o carro dela | a carro dele | o seu dele carro
+* my books: | os meus livros | meus os livros | os minhas livros | o meu livros
+* «Porque» (written as one word, no accent) means: | because / why (question start) | why (at the end) | for what | whose
+* «É teu?» means: | Is it yours? | Is it tea? | Are you? | Is it there?
+* Type the question word: … anos tens? | Quantos
+* Type the possessive: a … mãe (my) | minha
+* Type the possessive: o … pai (your, tu) | teu
+* Type the words: the book of hers: o livro … | dela
+* Type the question word: … horas são? | Que
 ! Write ten questions you would ask a new Portuguese friend, and answer five of them about yourself.
 
 # A2 | The pretérito perfeito
@@ -217,6 +322,21 @@ The compound **tenho falado** is not a simple past: it means “I have been spea
 ? Ele … um bolo. (fazer) | fez | fazeu | fiz | faz
 ? «tenho estudado» means: | I have been studying lately. | I studied once. | I will study. | I had studied.
 ? Eles … tarde. (chegar) | chegaram | chegarão | chegam | chegou
+* Eu … muito ontem. (trabalhar) | trabalhei | trabalhou | trabalhava | trabalho
+* Ela … a carta. (escrever) | escreveu | escreveste | escrevi | escrevia
+* Tu … o filme? (ver) | viste | viu | vistes | vias
+* Nós … ao cinema. (ir) | fomos | fumos | íamos | vamos
+* Eles … muito. (comer) | comeram | comiam | comeu | comem
+* Eu … a verdade. (dizer) | disse | dizi | dissi | dizia
+* Ele … aqui. (estar) | esteve | estive | estava | estou
+* Eu … tempo. (ter) | tive | teve | tinha | tenho
+* Ela … dormir. (poder) | pôde | pode | pudi | podia
+* «Já comeste?» means: | Have you eaten yet? | You ate already, didn't you? | Do you eat? | Will you eat?
+* Type the perfeito: Eu … (ser) | fui
+* Type the perfeito: Ele … (fazer) | fez
+* Type the perfeito: Nós … (estar) | estivemos
+* Type the perfeito: Tu … (falar) | falaste
+* Type the perfeito: Eles … (vir) | vieram
 ! Write about your last holiday or weekend (8–10 sentences): where you went, what you did, what you ate.
 
 # A2 | The imperfeito
@@ -246,6 +366,21 @@ Uses:
 ? Estava a ler quando ele … | chegou | chegava | chega | chegará
 ? «Queria um café» is: | a polite request | a past wish only | rude | a question
 ? Imperfeito of «ser» (nós): | éramos | fomos | somos | seríamos
+* Imperfeito of «falar» (eu): | falava | falei | falaria | falo
+* Imperfeito of «comer» (nós): | comíamos | comemos | comeríamos | comamos
+* Imperfeito of «ir» (eles): | iam | foram | iriam | vão
+* Imperfeito of «vir» (ele): | vinha | veio | viria | vem
+* Imperfeito of «pôr» (eu): | punha | pus | poria | ponho
+* Quando eu … criança, morava no campo. (ser) | era | fui | sou | seria
+* «Chovia muito» describes: | the background | one event | the future | a wish
+* De repente, alguém … à porta. (bater) | bateu | batia | bate | bateria
+* «Podia ajudar-me?» is: | a polite request | a past fact | an order | the future
+* Enquanto eu …, ele chegou. (cozinhar) | cozinhava | cozinhei | cozinho | cozinharia
+* Type the imperfeito: Nós … crianças. (ser) | éramos / eramos
+* Type the imperfeito: Eu … muito. (ler) | lia
+* Type the imperfeito: Ela … sempre. (cantar) | cantava
+* Type the imperfeito: Eles … dois cães. (ter) | tinham
+* Type the imperfeito: Tu … aqui? (estar) | estavas
 ! Describe the house where you grew up and your habits as a child (8 sentences), then one special day (with the perfeito).
 
 # A2 | Reflexive verbs and pronoun position
@@ -276,6 +411,21 @@ Brazil places pronouns before the verb almost always (Me chamo…), which sounds
 ? «nós» + levantar-se: | levantamo-nos | levantamos-nos | nos levantamos-nos | levantam-nos
 ? Como … chamas? | te | se | me | lhe
 ? After «também», the pronoun goes: | before the verb | after the verb | at the end | nowhere
+* Eu … às sete. (levantar-se, Portugal) | levanto-me | me levanto | levanto me | levantome
+* Brazilian «Eu me chamo Ana» = Portugal: | Chamo-me Ana. | Me chamo Ana. | Chamo me Ana. | Eu chamo-me não.
+* Negative: «I don't get up early» | Não me levanto cedo. | Não levanto-me cedo. | Levanto-me não cedo. | Não levanto cedo me.
+* After a question word, the pronoun goes: | before the verb (Como te chamas?) | after the verb | at the end | nowhere
+* Ele … todos os dias. (barbear-se) | barbeia-se | se barbeia-se | barbeia-o | barbeia-lhe
+* Eles … muito. (zangar-se) | zangam-se | zangam-nos | se zangam-se | zangam-lhe
+* «Lembro-me disso» means: | I remember that. | Remind me of that. | I forget that. | I read that.
+* «Deitar-se» means: | to go to bed | to lie (tell lies) | to get up | to throw
+* After «já», the pronoun goes: | before the verb (Já me levantei.) | after the verb | at the end | it disappears
+* «Senta-te!» means: | Sit down! (tu) | Feel it! | Sit me down! | Sit down! (vocês)
+* Type the pronoun: Tu chamas-… Pedro? | te
+* Type the pronoun: Ela lava-… (herself) | se
+* Type the pronoun: Nós sentamo-… | nos
+* Type the pronoun: Não … preocupo. (I don't worry) | me
+* Type the pronoun: Vocês divertem-… ? | se
 ! Describe your morning routine (8 sentences) with reflexive verbs: acordar, levantar-se, lavar-se, vestir-se, sentar-se… Include two negative sentences.
 
 # A2 | Gostar de and other verbs with prepositions
@@ -301,6 +451,21 @@ Expressing likes: **adorar** (to love), **detestar / odiar** (to hate), **não g
 ? Moving to Lisbon for a year: | Vou para Lisboa. | Vou a Lisboa. | Vou em Lisboa. | Vou de Lisboa.
 ? Entrei … loja. (em + a) | na | da | à | pela
 ? I need you: | Preciso de ti. | Preciso ti. | Preciso a ti. | Preciso em ti.
+* Gostas … praia? (de + a) | da | de | à | na
+* Ela gosta … ler. | de | a | em | por
+* Preciso … ajuda. | de | a | em | por
+* Acredito … ti. | em | de | a | por
+* Vou … Portugal de férias. (short trip) | a | para | em | de
+* Chego … casa às seis. | a | em | para | de ~ In Portugal, chegar a; in Brazil, often chegar em.
+* «Gosto muito de ti» means: | I like you very much. / I love you. | I taste you. | I'm fond of tea. | I miss you.
+* «Sonhar com» means: | to dream of | to sleep with | to sing with | to wake up
+* «Concordo contigo» means: | I agree with you. | I'm coming with you. | I agree to come. | I depend on you.
+* Depende … tempo. (de + o) | do | de | ao | no
+* Type the preposition: Gosto … música. (de + a) | da
+* Type the preposition: Penso … ti. | em
+* Type the preposition: Ele mudou-se … Lisboa. (for good) | para
+* Type the preposition: Preciso … dormir. | de
+* Type the preposition: Entrei … casa. (em + a) | na
 ! Write about your tastes (8 sentences): what you love, like, hate, and what you need or always forget.
 
 # A2 | The future and the conditional
@@ -330,6 +495,21 @@ In speech, the **imperfeito** often replaces the conditional: **Gostava** de ir 
 ? Conditional of «falar» (nós): | falaríamos | falaremos | falávamos | falamos
 ? «dir-lhe-ei» is: | formal written future with a pronoun | a spelling mistake | a Brazilian form | the past
 ? Most common spoken future: | vou fazer | farei | faço-ei | fazerei
+* Future of «falar» (nós): | falaremos | falámos | falaríamos | falamos
+* Future of «dizer» (eu): | direi | dizerei | diria | digo
+* Future of «ter» (tu): | terás | tens | terias | tiveres
+* Conditional of «fazer» (ele): | faria | fará | fazia | fizesse
+* Conditional of «poder» (vocês): | poderiam | poderão | podiam | puderam
+* «Vou viajar amanhã» is: | the everyday spoken future | the conditional | the past | formal writing
+* «Gostaria de um café» means: | I'd like a coffee. | I liked a coffee. | I'll like a coffee. | I like coffee.
+* «Seriam umas dez horas» can mean: | It was probably about ten. | It will be ten. | It is ten. | It would never be ten.
+* In everyday Portugal, «gostava de» often replaces: | gostaria de | gosto de | gostei de | gostar de
+* Future of «trazer» (eu): | trarei | trazerei | traria | trago
+* Type the future: Eu … amanhã. (partir) | partirei
+* Type the future: Nós … tudo. (fazer) | faremos
+* Type the conditional: Eu … ir. (querer) | queria / quereria
+* Type the spoken future: Eu … comer. (ir) | vou
+* Type the conditional: Tu … ajudar-me? (poder) | podias / poderias
 ! Write about your plans for next year (vou + infinitive) and three things you would do if you had more time (condicional or gostava de).
 
 # B1 | Object pronouns: o, a, lhe
@@ -359,5 +539,20 @@ In speech, **lhe** is often replaced by **a ele / a ela** to be clear: Dei o liv
 ? Dou um presente à Ana. → Dou-… um presente. | lhe | a | o | la
 ? Negative: | Não o vejo. | Não vejo-o. | Vejo-o não. | Não vejo o.
 ? fiz + o = | fi-lo | fiz-o | fiz-lo | fi-o
+* Vejo o João. → Vejo-… | o | lhe | a | lo
+* Conheço as tuas irmãs. → Conheço-… | as | os | lhes | las
+* Telefono à Maria. → Telefono-… | lhe | a | la | o
+* Dou o livro aos meus pais. → Dou-… o livro. | lhes | os | lhe | los
+* comer + a = | comê-la | comer-a | come-a | comê-a
+* fazem + o = | fazem-no | fazem-o | fazem-lo | fazê-lo
+* Não … vi. (him) | o | lo | lhe | no
+* «Amo-te» means: | I love you. | I love tea. | Love yourself. | I loved you.
+* In Brazil, «I saw him» is usually: | Eu vi ele. / Eu o vi. | Vi-lho. | Vi-lhe. | Eu vi-o-lhe.
+* «Dá-mo!» means: | Give it to me! | Give me! (nothing else) | Give him! | Give it to him!
+* Type the pronoun: Compras o pão? — Sim, compro-… | o
+* Type the pronoun: Escreves à tua mãe? — Sim, escrevo-… | lhe
+* Type the pronoun: Viste as chaves? — Sim, vi-… | as
+* Type the form: ver + o = … | vê-lo / ve-lo
+* Type the pronoun: Ele ajuda-… (me) | me
 ! Answer these questions using pronouns: Viste o filme? Conheces os meus pais? Já ligaste à tua mãe? Vais comprar a casa? Deste o presente ao Rui?
 """
