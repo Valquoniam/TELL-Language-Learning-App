@@ -206,7 +206,9 @@ export const api = {
       post<ChatReply>('/ai/chat', b),
   },
   lessons: {
-    list: (lang: Lang) => once(`lessons:${lang}`, () => req<LessonSummary[]>(`/lessons?lang=${lang}`)),
+    /** The lessons of a language, with their titles and summaries in the learner's language. */
+    list: (lang: Lang, ui: string) =>
+      once(`lessons:${lang}:${ui}`, () => req<LessonSummary[]>(`/lessons?lang=${lang}&ui=${ui}`)),
     get: (lang: Lang, id: number) => once(`lesson:${lang}:${id}`, () => req<Lesson>(`/lessons/${lang}/${id}`)),
     /** The lesson with its explanations and questions in the learner's language (the AI translates it once). */
     inMyLanguage: (lang: Lang, id: number, ui: string) =>

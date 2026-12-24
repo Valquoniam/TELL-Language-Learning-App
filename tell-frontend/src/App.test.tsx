@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { AppProvider } from './lib/context'
+import { setUiLang } from './lib/i18n'
 import type { Word } from './lib/types'
 
 // A tiny in-memory stand-in for the backend.
@@ -154,8 +155,10 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
         sents: '',
       },
     ])
-  if (url === '/api/lessons?lang=de')
+  if (url === '/api/lessons?lang=de&ui=en')
     return json([{ id: 1, lvl: 'A1', title: 'Hallo!', summary: 'Greet people', exercises: 3 }])
+  if (url === '/api/lessons?lang=de&ui=fr')
+    return json([{ id: 1, lvl: 'A1', title: 'Hallo ! Saluer', summary: 'Dire bonjour', exercises: 3 }])
   if (url === '/api/lessons/de/1') return json(LESSON)
   if (url === '/api/lessons/quiz')
     return json({
@@ -347,6 +350,21 @@ describe('Wortschatz app', () => {
     await user.click(within(tab).getByRole('button', { name: 'Make a quiz' }))
     expect(await within(tab).findByText('Quiz: Küche')).toBeTruthy()
     expect(within(tab).getByRole('button', { name: 'ein Topf' })).toBeTruthy()
+  })
+
+  it("shows the lessons with their titles in the learner's language", async () => {
+    setUiLang('fr')
+    try {
+      const { user, nav } = setup()
+      await nav(/Leçons/)
+      const tab = document.querySelector('section.on') as HTMLElement
+      expect(await within(tab).findByText('Hallo ! Saluer')).toBeTruthy()
+      expect(within(tab).getByText('Dire bonjour')).toBeTruthy()
+      await user.click(within(tab).getByRole('button', { name: /Hallo ! Saluer/ }))
+      expect(await within(tab).findByRole('heading', { name: 'Hallo ! Saluer' })).toBeTruthy()
+    } finally {
+      setUiLang('en')
+    }
   })
 
   it('lists the deck and adds a word with auto-fill', async () => {

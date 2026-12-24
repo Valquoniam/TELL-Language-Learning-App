@@ -136,3 +136,28 @@ def test_a_lesson_is_put_in_the_learners_language_and_kept(client):
     assert client.post("/api/lessons/in-my-language", json={"lang": "ru", "id": 4, "ui": "fr"}).json() == x
     en = client.post("/api/lessons/in-my-language", json={"lang": "ru", "id": 4, "ui": "en"}).json()
     assert en["title"] == original["title"]  # English: no AI needed
+
+
+@pytest.mark.parametrize("lang", sorted(LANGS))
+def test_every_title_is_translated_by_hand_and_keeps_the_language_learned(lang):
+    xs = {x["id"]: x for x in lessons.lessons(lang)}
+    tr = lessons.titles(lang)
+    assert set(tr) == set(xs)  # every lesson, and no other
+    for n, by_ui in tr.items():
+        assert set(by_ui) == {"fr", "de", "it"} - {lang}, (lang, n)
+        en = xs[n]["title"] + " " + xs[n]["summary"]
+        # the words of the language learned (those with letters English doesn't have) stay as they are
+        plain = en.translate(str.maketrans("‘’“”«»—–…→", "''        "))
+        kept = {w.strip(".,:;!?()") for w in plain.split() if not w.isascii()}
+        for ui, (title, summary) in by_ui.items():
+            assert title and summary, (lang, n, ui)
+            for w in kept:
+                assert w in title + " " + summary, (lang, n, ui, w)
+
+
+def test_the_list_comes_in_the_learners_language(client):
+    fr = client.get("/api/lessons?lang=de&ui=fr").json()
+    assert fr[1]["title"] == "sein et haben"
+    assert fr[0]["summary"].startswith("Dire bonjour et au revoir")
+    assert client.get("/api/lessons?lang=de").json()[1]["title"] == "sein and haben"  # English by default
+    assert client.get("/api/lessons?lang=fr&ui=fr").json()[0]["title"] == "Greetings and the sounds of French"
