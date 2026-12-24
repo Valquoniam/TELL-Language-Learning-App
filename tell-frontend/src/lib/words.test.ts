@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { cardHint, inDeck, missingMeanings, needsForms } from './words'
+import { cardHint, findWord, inDeck, missingMeanings, needsForms } from './words'
+import type { Word } from './types'
 
 const g = (name: string, ...forms: string[]) => ({ name, forms })
 
@@ -42,5 +43,28 @@ describe('inDeck', () => {
   it('tells apart the same spelling with another article or none', () => {
     expect(inDeck(deck, 'Essen', 'das')).toBe(false)
     expect(inDeck(deck, 'Herz', 'das')).toBe(false)
+  })
+})
+
+describe('findWord', () => {
+  const w = (word: string, more: Partial<Word> = {}) =>
+    ({ id: word, word, art: '', plural: '', pp: '', conj: null, ...more }) as Word
+  const deck = [
+    w('Hund', { art: 'der', plural: 'Hunde' }),
+    w('fahren', { pp: 'gefahren', conj: [g('Präsens', 'ich fahre', 'du fährst', 'er fährt')] }),
+    w('sich freuen'),
+    w('ins Gras beißen'),
+  ]
+  it('finds the entry a word of a sentence stands for', () => {
+    expect(findWord(deck, 'hund')?.id).toBe('Hund')
+    expect(findWord(deck, 'Hunde')?.id).toBe('Hund')
+    expect(findWord(deck, 'fährt')?.id).toBe('fahren')
+    expect(findWord(deck, 'gefahren')?.id).toBe('fahren')
+    expect(findWord(deck, 'freuen')?.id).toBe('sich freuen')
+  })
+  it('finds nothing for a word the deck lacks, nor inside an idiom', () => {
+    expect(findWord(deck, 'Katze')).toBeUndefined()
+    expect(findWord(deck, 'Gras')).toBeUndefined()
+    expect(findWord(deck, '')).toBeUndefined()
   })
 })

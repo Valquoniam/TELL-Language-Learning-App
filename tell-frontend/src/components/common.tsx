@@ -4,12 +4,12 @@ import { api } from '../lib/api'
 import { markDiff, onlyDetails } from '../lib/diff'
 import { useApp } from '../lib/context'
 import { gloss, pick, t } from '../lib/i18n'
-import { genderClass, LANGS, tagMeaning, TYPE_TAG } from '../lib/lang'
-import { useSentenceTranslation } from '../lib/sentences'
+import { cleanWord, genderClass, LANGS, tagMeaning, TYPE_TAG } from '../lib/lang'
+import { sentencesOf, useSentenceTranslation } from '../lib/sentences'
 import { speak, stopSpeaking } from '../lib/speech'
 import { hasCyrillic, translit } from '../lib/translit'
 import { inDeck } from '../lib/words'
-import type { CheckResult, Entry, EntryType, Lang, Tense } from '../lib/types'
+import type { CheckResult, Entry, EntryType, Lang, Tense, Word } from '../lib/types'
 
 /** How a Russian word reads in Latin letters, under it (nothing for other languages). */
 export function Reading({ lang, word }: { lang: Lang; word: string }) {
@@ -261,14 +261,87 @@ export function Modal({ open, onClose, children }: { open: boolean; onClose: () 
   )
 }
 
-/** An example sentence, with its translation in the app's language under it (once it comes). */
-export function Example({ text, className = '' }: { text: string; className?: string }) {
+/** Text whose words can be tapped: each word calls onPick with itself (cleaned) and the whole text as context.
+ * A tap goes no further (a flashcard under it does not flip). */
+export function TappableText({ text, onPick }: { text: string; onPick: (word: string, line: string) => void }) {
+  return (
+    <>
+      {text.split(/(\s+)/).map((tok, j) =>
+        cleanWord(tok) ? (
+          <span
+            key={j}
+            className="sw"
+            onClick={(e) => {
+              e.stopPropagation()
+              onPick(cleanWord(tok), text)
+            }}
+          >
+            {tok}
+          </span>
+        ) : (
+          tok
+        ),
+      )}
+    </>
+  )
+}
+
+/** An example sentence, with its translation in the app's language under it (once it comes). With onPick, its
+ * words can be tapped. */
+export function Example({
+  text,
+  className = '',
+  onPick,
+}: {
+  text: string
+  className?: string
+  onPick?: (word: string, line: string) => void
+}) {
   const { lang, uiLang } = useApp()
   const tr = useSentenceTranslation(lang, uiLang, text)
   return (
     <div className={('example ' + className).trim()}>
-      <i>{text}</i>
+      <i>{onPick ? <TappableText text={text} onPick={onPick} /> : text}</i>
       {tr && <div className="ex-tr">{tr}</div>}
+    </div>
+  )
+}
+
+/** A word of the deck, as its card shows it: what it means, its forms, its examples, and how well it is known. */
+export function DeckWord({ w }: { w: Word }) {
+  const { lang } = useApp()
+  return (
+    <div className="box deck-word">
+      <div className="mu small">{t('In your deck')}</div>
+      <div className="w">
+        <Headword lang={lang} art={w.art} word={w.word} /> <Speaker text={(w.art ? w.art + ' ' : '') + w.word} />
+      </div>
+      <Reading lang={lang} word={w.word} />
+      <TypeTag type={w.type} />
+      {w.lvl && <span className="tag">{w.lvl}</span>}
+      {w.plural && (
+        <div>
+          {t('Plural')}:{' '}
+          <b>
+            {lang === 'de' ? 'die ' : ''}
+            {w.plural}
+          </b>
+        </div>
+      )}
+      {w.type === 'verb' && w.pp && (
+        <div>
+          {lang === 'de' ? 'Partizip II' : t('Past participle')}: <b>{w.pp}</b>
+          {w.aux && <span className="mu"> ({w.aux})</span>}
+        </div>
+      )}
+      <p className="meanings">{gloss(w) || '—'}</p>
+      <Why why={w.why} />
+      {w.note && <p className="mu">{w.note}</p>}
+      {!!w.conj?.length && <Forms conj={w.conj} />}
+      {sentencesOf(w.sents).map((s, i) => (
+        <Example key={i} text={s} className="mu" />
+      ))}
+      <div className="mu small">{t('Box {n}/5', { n: w.box || 0 })}</div>
     </div>
   )
 }

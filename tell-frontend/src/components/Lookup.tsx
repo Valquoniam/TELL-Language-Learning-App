@@ -1,30 +1,13 @@
-/** A tapped word: its meaning in context, as an entry (base form: the infinitive of a verb…) to add to the deck.
- * Used by Songs (the lyrics) and the Translator (the translations). */
+/** A tapped word: its meaning in context, as an entry (base form: the infinitive of a verb…) to add to the deck,
+ * or its card when the deck has it. Used by Songs (the lyrics), the Translator and the example sentences of cards. */
 import { X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { api, errMsg } from '../lib/api'
 import { useApp } from '../lib/context'
 import { t } from '../lib/i18n'
-import { cleanWord } from '../lib/lang'
+import { findSame, findWord } from '../lib/words'
 import type { Entry } from '../lib/types'
-import { EntryCard, Modal } from './common'
-
-/** Text whose words can be tapped: each word calls onPick with itself (cleaned) and the whole text as context. */
-export function TappableText({ text, onPick }: { text: string; onPick: (word: string, line: string) => void }) {
-  return (
-    <>
-      {text.split(/(\s+)/).map((tok, j) =>
-        cleanWord(tok) ? (
-          <span key={j} className="sw" onClick={() => onPick(cleanWord(tok), text)}>
-            {tok}
-          </span>
-        ) : (
-          tok
-        ),
-      )}
-    </>
-  )
-}
+import { DeckWord, EntryCard, Example, Modal } from './common'
 
 /** The meaning of a tapped word: in a modal on phones, in the side panel on desktop. */
 export function Lookup({
@@ -57,7 +40,7 @@ export function Lookup({
 }
 
 function LookupResult({ word, line, retry }: { word: string; line: string; retry: () => void }) {
-  const { lang } = useApp()
+  const { lang, words } = useApp()
   const [entry, setEntry] = useState<Entry | null>(null)
   const [err, setErr] = useState('')
 
@@ -72,6 +55,9 @@ function LookupResult({ word, line, retry }: { word: string; line: string; retry
     }
   }, [lang, word, line])
 
+  // Looked up as its base form ("ging" → gehen), the deck may have it after all: then its card
+  const mine = entry ? findSame(words, entry.word, entry.art) : undefined
+  if (mine) return <DeckWord w={mine} />
   return entry ? (
     <EntryCard e={entry} />
   ) : (
@@ -84,5 +70,29 @@ function LookupResult({ word, line, retry }: { word: string; line: string; retry
         </button>
       )}
     </div>
+  )
+}
+
+/** An example sentence whose words open their card when the deck has them, or else are looked up, to be added. */
+export function WordExample({ text, className }: { text: string; className?: string }) {
+  const { words } = useApp()
+  const [tapped, setTapped] = useState<{ word: string; line: string } | null>(null)
+  const known = tapped ? findWord(words, tapped.word) : undefined
+  return (
+    <>
+      <Example text={text} className={className} onPick={(word, line) => setTapped({ word, line })} />
+      {tapped && (
+        // Clicks in the popup stay in it (a flashcard under it does not flip)
+        <div onClick={(e) => e.stopPropagation()}>
+          {known ? (
+            <Modal open onClose={() => setTapped(null)}>
+              <DeckWord w={known} />
+            </Modal>
+          ) : (
+            <Lookup word={tapped.word} line={tapped.line} inline={false} onClose={() => setTapped(null)} />
+          )}
+        </div>
+      )}
+    </>
   )
 }
