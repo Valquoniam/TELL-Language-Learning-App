@@ -45,7 +45,9 @@ def test_only_admins_see_the_admin_page_and_can_make_admins(google, monkeypatch)
     bob.post("/api/feedback", json={"text": "Add Japanese please", "page": "words"})
     assert any(f["userEmail"] == "bob@example.com" for f in alice.get("/api/admin/feedback").json())
 
-    users = {u["email"]: u for u in alice.get("/api/admin/users").json()}
+    listed = alice.get("/api/admin/users").json()
+    assert all(u["id"] != "local" for u in listed)  # sign-in on: the local user (made by the tests above) is hidden
+    users = {u["email"]: u for u in listed}
     assert users["alice@example.com"]["adminByConfig"] and not users["bob@example.com"]["admin"]
     bob_id, alice_id = users["bob@example.com"]["id"], users["alice@example.com"]["id"]
     assert alice.put(f"/api/admin/users/{bob_id}/admin", json={"admin": True}).status_code == 204

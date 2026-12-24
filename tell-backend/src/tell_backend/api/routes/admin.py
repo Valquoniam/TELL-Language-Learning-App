@@ -6,7 +6,8 @@ from datetime import UTC, datetime, timedelta
 from fastapi import APIRouter, HTTPException
 from sqlmodel import col, func, select
 
-from ...core.security import email_is_admin
+from ...core.security import auth_enabled, email_is_admin
+from ...crud.user import LOCAL_USER_ID
 from ...models import Feedback, User, UserVisit, Word
 from ...schemas.admin import AdminSet, AdminStats, AdminUserRead, DayCount, FeedbackRead, FeedbackUpdate, LangCount
 from ..deps import AdminUser, SessionDep, is_admin
@@ -29,14 +30,25 @@ def _words_by_user(session: SessionDep) -> dict[str, Counter]:
     return out
 
 
+def _people(session: SessionDep, order: bool = False) -> list[User]:
+    """The users, without the local one when sign-in is on: it only holds what was done before signing in."""
+    q = select(User).order_by(col(User.last_seen_at).desc()) if order else select(User)
+    if auth_enabled():
+        q = q.where(User.id != LOCAL_USER_ID)
+    return list(session.exec(q).all())
+
+
 def _counts(values: list[str]) -> list[LangCount]:
     return [LangCount(lang=k, users=n) for k, n in Counter(v for v in values if v).most_common()]
 
 
 @router.get("/stats", response_model=AdminStats)
 def stats(_: AdminUser, session: SessionDep):
-    users = session.exec(select(User)).all()
-    visits = session.exec(select(UserVisit).where(UserVisit.day >= _since(_DAYS))).all()
+    users = _people(session)
+    ids = {u.id for u in users}
+    visits = [
+        v for v in session.exec(select(UserVisit).where(UserVisit.day >= _since(_DAYS))).all() if v.user_id in ids
+    ]
     per_day: dict[str, set[str]] = {}
     for v in visits:
         per_day.setdefault(v.day, set()).add(v.user_id)
@@ -67,7 +79,7 @@ def stats(_: AdminUser, session: SessionDep):
 def users(_: AdminUser, session: SessionDep):
     words = _words_by_user(session)
     days = Counter(uid for uid in session.exec(select(UserVisit.user_id).where(UserVisit.day >= _since(_DAYS))).all())
-    rows = session.exec(select(User).order_by(col(User.last_seen_at).desc())).all()
+    rows = _people(session, order=True)
     return [
         AdminUserRead(
             id=u.id,
