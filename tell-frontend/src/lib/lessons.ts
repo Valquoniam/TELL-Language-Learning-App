@@ -55,3 +55,35 @@ export function saveScore(lang: Lang, id: number, score: number): Record<number,
   store.set(KEY(lang), JSON.stringify(all))
   return all
 }
+
+/** The grade that validates a lesson's final test, out of 20. */
+export const PASS = 14
+
+/** A test grade out of 20, to the half point (French style), from the points scored out of a number of questions. */
+export function grade(points: number, total: number): number {
+  return total ? Math.round((points / total) * 40) / 2 : 0
+}
+
+/** 16.5 as the learner's language writes it ("16,5" in French). */
+export function fmtGrade(g: number, ui: string): string {
+  return new Intl.NumberFormat(ui, { maximumFractionDigits: 1 }).format(g)
+}
+
+/** Best final-test grade (out of 20) of each lesson tested, on this device: {lessonId: grade}. */
+const TKEY = (lang: Lang) => `tell-tests:${lang}`
+
+export function testGrades(lang: Lang): Record<number, number> {
+  try {
+    const v = JSON.parse(store.get(TKEY(lang)) ?? '{}')
+    return v && typeof v === 'object' ? v : {}
+  } catch {
+    return {}
+  }
+}
+
+export function saveGrade(lang: Lang, id: number, g: number): Record<number, number> {
+  const all = testGrades(lang)
+  all[id] = Math.max(all[id] ?? 0, g)
+  store.set(TKEY(lang), JSON.stringify(all))
+  return all
+}

@@ -10,7 +10,12 @@ Each lesson starts with a "# level | title" line, then one item a line, told apa
     = target sentence | English      an example and what it means
     > English | answer / other one   a sentence to translate, and the accepted answers
     ? question | right | wrong …     a quiz question: the right answer first (shuffled on screen), "~ why" at the end
+    * question | right | wrong …     a question of the final test, written like a quiz question; with a single
+    * question | answer / other one  answer, it is typed (accepted answers split by " / ")
     ! writing task                   something to write, corrected by the AI
+
+The final test of a lesson is its own "*" questions followed by its quiz questions: TEST_SIZE in all, graded out
+of 20 on screen.
 
 Explanations and meanings are in English; the app has them put in the learner's language by the AI on request.
 """
@@ -19,6 +24,7 @@ from functools import cache
 from importlib import import_module
 
 LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
+TEST_SIZE = 20
 
 
 def _text(lang: str) -> str:
@@ -54,6 +60,7 @@ def parse(text: str) -> list[dict]:
                 "examples": [],
                 "translate": [],
                 "quiz": [],
+                "test": [],
                 "write": [],
             }
             lessons.append(cur)
@@ -85,6 +92,14 @@ def parse(text: str) -> list[dict]:
             head, _, why = rest.partition(" ~ ")
             q, *options = _cells(head)
             cur["quiz"].append({"q": q, "options": options, "answer": 0, "why": why.strip()})
+        elif mark == "*" and line.startswith("* "):
+            head, _, why = rest.partition(" ~ ")
+            q, *options = _cells(head)
+            if len(options) == 1:  # typed: the accepted answers
+                accepted = [a.strip() for a in options[0].split(" / ")]
+                cur["test"].append({"q": q, "options": [], "answers": accepted, "answer": 0, "why": why.strip()})
+            else:
+                cur["test"].append({"q": q, "options": options, "answers": [], "answer": 0, "why": why.strip()})
         elif mark == "!":
             cur["write"].append(rest)
         else:
@@ -92,18 +107,25 @@ def parse(text: str) -> list[dict]:
     return lessons
 
 
+def test_of(x: dict) -> list[dict]:
+    """The final test of a lesson: its own test questions, then its quiz questions."""
+    return x["test"] + [q | {"answers": []} for q in x["quiz"]]
+
+
 @cache
 def lessons(lang: str) -> list[dict]:
-    """Every lesson of a language, in order (empty when none are written yet)."""
-    return parse(_text(lang))
+    """Every lesson of a language, A1 first. A lesson's id is its place in the files, which never changes (saved
+    scores use it), so lessons added later at a lower level come in their level with a higher id."""
+    items = parse(_text(lang))
+    return sorted(items, key=lambda x: LEVELS.index(x["lvl"]))
 
 
 def lesson(lang: str, n: int) -> dict | None:
-    items = lessons(lang)
-    return items[n - 1] if 1 <= n <= len(items) else None
+    return next((x for x in lessons(lang) if x["id"] == n), None)
 
 
 def summary(x: dict) -> dict:
     return {k: x[k] for k in ("id", "lvl", "title", "summary")} | {
-        "exercises": len(x["translate"]) + len(x["quiz"]) + len(x["write"])
+        "exercises": len(x["translate"]) + len(x["quiz"]) + len(x["write"]),
+        "tested": len(test_of(x)),
     }

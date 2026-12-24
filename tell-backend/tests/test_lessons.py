@@ -38,6 +38,31 @@ Greet **people**.
     assert x["write"] == ["Greet a friend."]
 
 
+def test_the_final_test_has_choices_and_typed_answers():
+    text = """
+# A1 | Hello
+? Which is a greeting? | Hallo | Tisch
+* Pick the greeting. | Hallo | Tisch | Stuhl ~ Hallo means hello.
+* Type the greeting: … ! | Hallo / Hi
+"""
+    [x] = lessons.parse(text)
+    choice, typed = x["test"]
+    assert choice == {
+        "q": "Pick the greeting.",
+        "options": ["Hallo", "Tisch", "Stuhl"],
+        "answers": [],
+        "answer": 0,
+        "why": "Hallo means hello.",
+    }
+    assert typed == {"q": "Type the greeting: … !", "options": [], "answers": ["Hallo", "Hi"], "answer": 0, "why": ""}
+    # the test is its own questions, then the quiz's
+    assert [q["q"] for q in lessons.test_of(x)] == [
+        "Pick the greeting.",
+        "Type the greeting: … !",
+        "Which is a greeting?",
+    ]
+
+
 @pytest.mark.parametrize("lang", DONE)
 def test_every_lesson_is_complete(lang):
     items = lessons.lessons(lang)
@@ -54,6 +79,17 @@ def test_every_lesson_is_complete(lang):
         assert len(x["quiz"]) >= 4 and x["write"], where
         for q in x["quiz"]:
             assert len(q["options"]) >= 2 and len(set(q["options"])) == len(q["options"]), (where, q["q"])
+        test = lessons.test_of(x)
+        assert len(test) == lessons.TEST_SIZE, (where, len(test))
+        assert len({q["q"] for q in test}) == len(test), where  # no question twice
+        typed = [q for q in test if not q["options"]]
+        assert 3 <= len(typed) <= 10, (where, len(typed))  # some typed answers, mostly choices
+        for q in test:
+            assert q["q"], where
+            if q["options"]:
+                assert len(q["options"]) >= 3 and len(set(q["options"])) == len(q["options"]), (where, q["q"])
+            else:
+                assert q["answers"] and all(q["answers"]), (where, q["q"])
         for b in x["body"]:
             if b["type"] == "table":
                 assert len({len(r) for r in b["rows"]}) == 1, (where, b["rows"])  # every row the same width
@@ -93,6 +129,10 @@ def test_a_lesson_is_put_in_the_learners_language_and_kept(client):
     assert x["examples"][0]["text"] == original["examples"][0]["text"]  # the Russian stays as it is
     assert x["examples"][0]["en"].startswith("[fake] ")
     assert x["translate"][0]["answers"] == original["translate"][0]["answers"]
+    assert len(x["test"]) == len(original["test"]) == lessons.TEST_SIZE
+    assert x["test"][0]["q"].startswith("[fake] ")
+    typed = next(i for i, q in enumerate(original["test"]) if not q["options"])
+    assert x["test"][typed]["answers"] == original["test"][typed]["answers"]  # answers stay in Russian
     assert client.post("/api/lessons/in-my-language", json={"lang": "ru", "id": 4, "ui": "fr"}).json() == x
     en = client.post("/api/lessons/in-my-language", json={"lang": "ru", "id": 4, "ui": "en"}).json()
     assert en["title"] == original["title"]  # English: no AI needed

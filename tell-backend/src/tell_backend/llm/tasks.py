@@ -127,6 +127,10 @@ def entry(r: Any, lang: str) -> dict:
     # Models sometimes call any word "word": an infinitive is a verb, whatever the reply said.
     if lang == "de" and type_ == "word" and looks_like_de_verb(s(r["word"]), art):
         type_ = "verb"
+    # …and a set phrase of several words without an article ("Frohe Weihnachten", "à bientôt") is an idiom. Not in
+    # the languages with no articles, where a noun of several words has none either (Swahili chumba cha kulala).
+    if type_ == "word" and not art and len(word.split()) > 1 and lang not in ("ru", "sw"):
+        type_ = "idiom"
     plural = s(r.get("plural")) if type_ == "word" else ""
     if plural and (p_art := split_article(lang, plural))[0]:
         plural = p_art[1]  # "die Horizonte" → "Horizonte"

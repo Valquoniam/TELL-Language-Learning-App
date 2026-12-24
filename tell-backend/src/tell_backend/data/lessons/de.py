@@ -25,6 +25,21 @@ Time of day: **Guten Morgen** (until about 11), **Guten Tag**, **Guten Abend**, 
 ? «Sie» meaning polite “you” is written: | always with a capital S | always small | with a capital only at the start of a sentence | in italics
 ? It is 9 pm, you arrive at a restaurant: | Guten Abend! | Gute Nacht! | Guten Morgen! | Grüß dich!
 ? «Ich wohne in Wien» means: | I live in Vienna. | I come from Vienna. | I am going to Vienna. | I like Vienna.
+* You meet your new boss for the first time. You ask: | Wie heißen Sie? | Wie heißt du? | Wer bist du? | Wie heißen du?
+* A child asks your name. You answer the child's question «Wie heißt du?» with: | Ich heiße Anna. | Ich heißt Anna. | Mich heiße Anna. | Ich heißen Anna.
+* «Guten Abend» is said: | in the evening | in the morning | at night, going to bed | at lunchtime
+* Which goodbye is the most relaxed? | Tschüss! | Auf Wiedersehen! | Auf Wiederhören! | Guten Tag!
+* «Auf Wiederhören» is said: | at the end of a phone call | when leaving a shop | at a funeral | when going to bed
+* Wie geht es Ihnen? — the polite answer and question back: | Gut, danke. Und Ihnen? | Gut, danke. Und dir? | Gut, danke. Und du? | Gut, bitte. Und Sie?
+* Polite «you» is always written: | Sie, with a capital S | sie, all small | Du, with a capital D | SIE, in capitals
+* «Woher kommen Sie?» asks: | where you come from | where you live | where you are going | how old you are
+* Ich komme … Frankreich. | aus | von | nach | in
+* Ich wohne … Berlin. | in | aus | nach | bei
+* Type the missing word: Wie … du? (to be called) | heißt ~ du heißt: the -s- of heißen and the -t of du merge.
+* Type the missing word: Wie … es dir? | geht
+* Type the polite form: «Where do you live?» (to a stranger, three words) | Wo wohnen Sie? / Wo wohnen Sie
+* Type the missing word: Freut … ! (Nice to meet you!) | mich
+* Type the greeting for the morning (two words): | Guten Morgen / Guten Morgen!
 ! Write a short message to a new German pen friend: say hello, give your name, where you come from, where you live, and say goodbye.
 
 # A1 | sein and haben
@@ -52,6 +67,21 @@ German uses **haben** for age-free expressions where English uses “to be”: *
 ? How do you say “I’m 30”? | Ich bin 30. | Ich habe 30. | Ich habe 30 Jahre. | Mir ist 30.
 ? «Sie sind» can mean: | they are / you (polite) are | she is | we are | she has
 ? «Ich habe Durst» means: | I’m thirsty. | I have a thirst for life. | I’m hungry. | I have doubts.
+* Ich … müde. | bin | habe | ist | sind
+* Du … einen Bruder. | hast | habst | bist | habt
+* Wir … aus Spanien. | sind | seid | ist | haben
+* Ihr … Hunger, oder? | habt | hat | seid | haben
+* Er … 30 Jahre alt. | ist | hat | sind | habt ~ Age takes sein in German: Ich bin 30.
+* «I'm hungry» in German is: | Ich habe Hunger. | Ich bin Hunger. | Ich bin hungrig habe. | Ich habe hungrig.
+* Sie (they) … Zeit. | haben | hat | habt | sind
+* Which pronoun goes with «seid»? | ihr | wir | sie | du
+* Which pronoun goes with «hat»? | er / sie / es | ich | wir | ihr
+* «sie sind» means: | they are | she is | you are (du) | we are
+* Type the form of sein: Du … sehr nett. | bist
+* Type the form of haben: Ich … eine Katze. | habe / hab
+* Type the form of sein: Sie (she) … Lehrerin. | ist
+* Type the form of haben: Wir … keine Zeit. | haben
+* Type the form of sein: Ihr … zu spät! | seid
 ! Describe yourself and your family in five sentences with sein and haben (age, job, pets, siblings…).
 
 # A1 | der, die, das: gender and articles
@@ -81,6 +111,21 @@ In a compound noun, the last word decides: **die Tür** + **der Schlüssel** →
 ? Which article does «Kühlschrank» take? | der (der Schrank) | die (die Kühlung) | das | it has none ~ The last word decides: der Schrank.
 ? “a cat” is: | eine Katze | ein Katze | einen Katze | der Katze
 ? «kein» means: | no, not a | a | the | some
+* Nouns ending in -ung are: | feminine (die) | masculine (der) | neuter (das) | any gender
+* … Zeitung | die | der | das | den
+* … Fräulein (old word for a young woman) | das | die | der | den ~ -lein, like -chen, makes every noun neuter.
+* … Gesundheit | die | der | das | den ~ -heit and -keit are always feminine.
+* … Frühling | der | die | das | den ~ Seasons, months and days are masculine.
+* The plural article for every gender is: | die | der | das | den
+* Which compound gets its gender right? (Haus + Tür) | die Haustür | das Haustür | der Haustür | den Haustür ~ A compound takes the gender of its last part: die Tür.
+* «ein» goes with: | masculine and neuter nouns | feminine nouns | plural nouns | feminine and plural nouns
+* … Kätzchen | das | die | der | den
+* Which noun is masculine? | der Montag | die Montag | das Montag | den Montag
+* Nouns ending in -ment and -um are usually: | neuter | feminine | masculine | plural
+* Type the article: … Hoffnung | die ~ -ung is always feminine.
+* Type the article: … Studium | das
+* Type the indefinite article: Das ist … Lampe. | eine
+* Type the article: … Lehrer (the teacher, a man) | der
 ! Make a list of ten things in your room with their article (der, die, das) and write one sentence about three of them.
 
 # A1 | The present tense
@@ -109,6 +154,21 @@ There is one present tense: **ich lerne** = I learn, I am learning, I have been 
 ? Which sentence is correct? | Am Montag gehe ich ins Kino. | Am Montag ich gehe ins Kino. | Am Montag ins Kino ich gehe. | Ich am Montag gehe ins Kino.
 ? Er … die Zeitung. (lesen) | liest | lest | lesst | lies
 ? «Ich lerne seit drei Jahren Deutsch» means: | I have been learning German for three years. | I learnt German three years ago. | I will learn German for three years. | I learnt German for three years.
+* ich spiel… | -e | -st | -t | -en
+* du lern… | -st | -t | -e | -en
+* Er … gern Fußball. | spielt | spielst | spiele | spielen
+* Du … Deutsch sehr gut. (sprechen) | sprichst | sprechst | spricht | sprecht ~ e → i in the du and er forms.
+* Er … ein Buch. (lesen) | liest | lest | lesst | lesen
+* Du … zu schnell. (fahren) | fährst | fahrst | fährt | fahrt ~ a → ä in the du and er forms.
+* Which sentence follows the verb-second rule? | Heute spiele ich Tennis. | Heute ich spiele Tennis. | Ich heute spiele Tennis. | Spiele heute ich Tennis.
+* Morgen … wir nach Berlin. | fahren | fahrt | fährt | fahre
+* du arbeit… | -est | -st | -t | -et ~ After -t- or -d-, an extra -e-: du arbeitest.
+* «Ich wohne seit zwei Jahren hier» means: | I have lived here for two years. | I lived here two years ago. | I will live here for two years. | I lived here for two years once.
+* Type the form: Was … du? (essen) | isst
+* Type the form: Sie (she) … Musik. (hören) | hört
+* Type the form: Er … lange. (schlafen) | schläft
+* Type the form: Ihr … gut. (tanzen) | tanzt
+* Type the form: Er … mir. (helfen) | hilft
 ! Write six sentences about your week, starting some of them with a time (Am Montag …, Heute …) so that the verb comes second.
 
 # A1 | Numbers, time and prices
@@ -134,6 +194,21 @@ Prices: **Was kostet das?** / **Wie viel kostet das?** — **Das kostet 4,50 €
 ? «Viertel vor drei» is: | 2:45 | 3:15 | 3:45 | 2:15
 ? How do Germans write two and a half euros? | 2,50 € | 2.50 € | 2/50 € | €2-50
 ? «Wie spät ist es?» asks: | the time | how late you are | the date | how far it is
+* 21 in German is: | einundzwanzig | zwanzigeins | zweiundeins | einszwanzig ~ The units come first: one-and-twenty.
+* 57 is: | siebenundfünfzig | fünfundsiebzig | fünfzigsieben | siebzigfünf
+* 16 is spelt: | sechzehn | sechszehn | sechzig | sechsehn ~ sechzehn and sechzig lose the -s.
+* 70 is spelt: | siebzig | siebenzig | siebzehn | siebnzig
+* «halb acht» is: | 7:30 | 8:30 | 8:00 | 7:00 ~ halb acht = half way to eight.
+* «Viertel nach drei» is: | 3:15 | 2:45 | 3:45 | 2:15
+* «Viertel vor neun» is: | 8:45 | 9:15 | 9:45 | 8:15
+* How do you ask the price? | Was kostet das? | Wie viel ist Uhr? | Wie alt ist das? | Was macht die Uhrzeit?
+* «Es ist zehn nach zwölf» is: | 12:10 | 11:50 | 10:12 | 12:50
+* 1,50 € is said: | ein Euro fünfzig | eins Komma fünfzig Euro | ein Euro und halb | fünfzig ein Euro
+* Type the number in words: 12 | zwölf
+* Type the number in words: 30 | dreißig / dreissig
+* Type the missing word: Es ist halb … (5:30) | sechs ~ halb sechs: half way to six.
+* Type the number in words: 100 | hundert / einhundert
+* Type the missing words: Um … … Uhr? (At what time?) | wie viel / wieviel
 ! Write your daily schedule with times (Um sieben Uhr stehe ich auf, um halb neun …).
 
 # A1 | Questions and negation
@@ -157,6 +232,21 @@ To deny:
 ? Das ist … teuer. | nicht | kein | keine | nichts
 ? Bist du nicht müde? — …, ich bin sehr müde! | Doch | Ja | Nein | Nicht
 ? In a yes/no question, what comes first? | the verb | the subject | a question word | nicht
+* … wohnst du? — In Köln. | Wo | Wer | Was | Wie
+* … heißt du? — Lena. | Wie | Was | Wer | Wo
+* … fährst du? — Nach Hamburg. | Wohin | Woher | Wo | Was
+* In a yes/no question, the verb comes: | first | second | last | anywhere
+* «Ich habe … Auto.» (no car) | kein | nicht | keine | nichts ~ kein for a noun with ein or no article.
+* «Ich habe … Zeit.» (no time) | keine | kein | nicht | keinen
+* «Das ist … richtig.» | nicht | kein | keine | nein
+* «Kommst du nicht?» — «Yes, I'm coming!» | Doch! | Ja! | Nein! | Nicht!
+* «Ich spiele heute nicht.» — nicht comes: | after the verb and the time | before the verb | at the start | always last in German
+* Which question is correct? | Sprichst du Deutsch? | Du sprichst Deutsch? ist | Sprechen du Deutsch? | Deutsch du sprichst?
+* Type the question word: … kostet das? — 5 Euro. | Was / Wie viel / Wieviel
+* Type the question word: … ist das? — Mein Bruder. | Wer
+* Type the negative word: Ich habe … Hunger. | keinen
+* Type the answer word: Hast du kein Geld? — …, ich habe Geld! | Doch
+* Type the question word: … beginnt der Film? — Um acht. | Wann
 ! Write six questions to ask a new classmate (with Wo, Woher, Was, Wann, Warum, and one yes/no question) and answer them about yourself.
 
 # A2 | Plurals
@@ -183,6 +273,21 @@ In the dative plural, nouns add an **-n** if they can: mit den Kinder**n**, in d
 ? Plural of «das Mädchen»: | die Mädchen | die Mädchens | die Mädchenen | die Mädcher
 ? Plural of «der Tag»: | die Tage | die Täge | die Tagen | die Tags
 ? Which article do all plurals take (nominative)? | die | der | das | den
+* der Tisch → die … | Tische | Tischen | Tischer | Tisch
+* das Kind → die … | Kinder | Kinde | Kinden | Kinds
+* die Frau → die … | Frauen | Fraue | Frauer | Fraus
+* das Auto → die … | Autos | Auten | Autoe | Auto
+* der Apfel → die … | Äpfel | Apfeln | Apfels | Äpfeln
+* das Buch → die … | Bücher | Buche | Büchen | Buchs
+* Most feminine nouns form their plural with: | -(e)n | -e | -er | -s
+* Words borrowed from English and words ending in a vowel like -o often take: | -s | -er | -en | no ending
+* der Lehrer → die … | Lehrer | Lehrern | Lehrers | Lehreren ~ -er nouns often take no ending in the plural.
+* In the dative plural, nouns add: | -n | -s | -e | nothing
+* Type the plural: das Haus → die … | Häuser
+* Type the plural: die Stadt → die … | Städte
+* Type the plural: der Hund → die … | Hunde
+* Type the plural: die Lampe → die … | Lampen
+* Type the dative plural: mit den … (die Kinder) | Kindern
 ! Describe what you can see from your window or in your street, using at least eight plurals.
 
 # A2 | The accusative
@@ -208,6 +313,21 @@ After **es gibt** (there is/are) comes the accusative: Es gibt **einen** Park hi
 ? Ich warte auf … (du) | dich | dir | du | dein
 ? Which preposition takes the accusative? | für | mit | bei | aus
 ? Hier gibt es … Bahnhof. | einen | ein | einem | der
+* Only one article changes in the accusative. Which one? | der → den | die → der | das → dem | die → den
+* Ich sehe … Mann. | den | der | dem | des
+* Ich kaufe … Tisch. | einen | ein | einem | eine
+* Er hat … Bruder. | keinen | kein | keinem | keine
+* Ich liebe … Stadt. | die | der | den | dem
+* Which preposition always takes the accusative? | für | mit | bei | aus
+* Das Geschenk ist für … (him). | ihn | ihm | er | sein
+* Wir gehen durch … Park. | den | der | dem | des
+* Ich habe nichts gegen … (you, du). | dich | dir | du | dein
+* Which group takes the accusative? | durch, für, gegen, ohne, um | aus, bei, mit, nach, von | in, an, auf | wegen, trotz
+* Type the article: Ich trinke … Kaffee. (the) | den
+* Type the article: Hast du … Hund? (a) | einen
+* Type the pronoun: Kennst du … ? (me) | mich
+* Type the article: Er geht ohne … Frau. (his) | seine
+* Type the pronoun: Ich rufe … an. (her) | sie
 ! Write a shopping list and five sentences about what you buy and for whom (Ich kaufe einen … für meinen …).
 
 # A2 | The dative
@@ -232,6 +352,21 @@ Feelings: **Mir ist kalt** (I’m cold), **Wie geht es dir?**
 ? Ich komme gerade … Arbeit. (from) | von der | aus die | von die | zu der
 ? Which verb takes the dative? | helfen | sehen | kaufen | haben
 ? «zur» is short for: | zu der | zu den | zu dem | zu die
+* Ich gebe … Mann das Buch. | dem | den | der | des
+* Ich helfe … Frau. | der | die | den | dem
+* Sie spielt mit … Kind. | dem | das | den | der
+* Which verb takes a dative object? | helfen | sehen | kaufen | haben
+* Das Auto gehört … (me). | mir | mich | ich | mein
+* Ich komme aus … Schweiz. | der | die | dem | den
+* Er wohnt bei … Eltern. | seinen | seine | seiner | seinem ~ Dative plural: -en on the article and -n on the noun.
+* Which group of prepositions always takes the dative? | aus, bei, mit, nach, seit, von, zu | durch, für, gegen, ohne | in, an, auf, über | wegen, trotz, während
+* zu + dem = | zum | zur | zun | zem
+* zu + der = | zur | zum | zer | zud
+* Type the pronoun: Kannst du … helfen? (me) | mir
+* Type the article: Ich fahre mit … Bus. | dem
+* Type the pronoun: Wie geht es … ? (you, du) | dir
+* Type the article: Ich gehe zu … Ärztin. (the) | der
+* Type the short form: Ich gehe … Bahnhof. (zu + dem) | zum
 ! Write about your family: what you give or would give each person for their birthday (Ich schenke meinem Bruder …, meiner Mutter …).
 
 # A2 | The Perfekt
@@ -254,6 +389,21 @@ No ge- for verbs in **-ieren** (studiert) and with inseparable prefixes **be-, v
 ? Participle of «besuchen»: | besucht | gebesucht | besuchen | gebesuchen ~ No ge- after be-.
 ? Participle of «einkaufen»: | eingekauft | geeinkauft | einkaufen | eingekaufen
 ? Er … zu Hause geblieben. | ist | hat | habt | bin ~ bleiben takes sein.
+* Ich … gestern Fußball gespielt. | habe | bin | hatte | werde
+* Wir … nach Berlin gefahren. | sind | haben | werden | waren gefahren
+* Verbs of movement from A to B and change of state (fahren, aufstehen, sterben) take: | sein | haben | werden | either, always
+* The past participle of «machen» is: | gemacht | gemachen | macht | gemachte
+* The past participle of «schreiben» is: | geschrieben | geschreibt | schreibt | geschreiben
+* The past participle of «studieren» is: | studiert | gestudiert | gestudieren | studieren ~ Verbs in -ieren take no ge-.
+* The past participle of «einkaufen» is: | eingekauft | geeinkauft | einkaufte | eingekaufen ~ The ge- goes between the prefix and the stem.
+* The past participle of «verstehen» is: | verstanden | geverstanden | versteht | verstehen ~ Inseparable prefixes take no ge-.
+* Where does the participle go? | at the end of the clause | right after haben/sein | at the start | before the subject
+* Sie … zu Hause geblieben. | ist | hat | wird | sind
+* Type the participle: Ich habe ein Buch … (lesen) | gelesen
+* Type the auxiliary: Er … um 7 Uhr aufgestanden. | ist
+* Type the participle: Was hast du … ? (essen) | gegessen
+* Type the auxiliary: Wir … lange geschlafen. | haben
+* Type the participle: Er ist nach Hause … (kommen) | gekommen
 ! Write about your last holiday or weekend in the Perfekt: at least eight sentences, with both haben and sein.
 
 # A2 | Modal verbs
@@ -281,6 +431,21 @@ Modal verbs say what you can, must or want to do. The second verb goes to the **
 ? Where does the infinitive go? | at the end | right after the modal | at the start | before the modal
 ? «Er will Arzt werden» means: | He wants to become a doctor. | He will become a doctor. | He has to be a doctor. | He would be a doctor.
 ? Polite way to order: | Ich möchte ein Wasser. | Ich will ein Wasser! | Ich muss ein Wasser. | Ich darf ein Wasser.
+* Ich … gut schwimmen. | kann | könne | kannst | können
+* Du … jetzt gehen. (must) | musst | muss | müsst | müssen
+* «Kannst du mir helfen?» is: | a request | an order | a past question | a promise
+* Which sentence is right? | Ich will heute ins Kino gehen. | Ich will gehen heute ins Kino. | Ich gehen will heute ins Kino. | Ich will heute gehen ins Kino.
+* «Hier darf man nicht rauchen» means: | Smoking is not allowed here. | You don't have to smoke here. | Nobody wants to smoke here. | You can't smoke here, it's impossible.
+* «Du musst nicht kommen» means: | You don't have to come. | You mustn't come. | You can't come. | You won't come.
+* The polite way to say «I'd like a coffee»: | Ich möchte einen Kaffee. | Ich will einen Kaffee. | Ich muss einen Kaffee. | Ich darf einen Kaffee.
+* «Er soll morgen kommen» means: | He is supposed to come tomorrow. | He wants to come tomorrow. | He can come tomorrow. | He likes to come tomorrow.
+* The ich and er forms of modal verbs are: | the same, without an ending | different, with -e and -t | the same, with -t | always like the infinitive
+* Wir … am Wochenende arbeiten. | müssen | muss | müsst | musst
+* Type the form: Er … Deutsch sprechen. (können) | kann
+* Type the form: Ihr … hier nicht parken. (dürfen) | dürft
+* Type the form: … du ein Eis? (wollen) | Willst
+* Type the form: Ich … Tee, bitte. (would like) | möchte
+* Type the form: Sie (she) … mehr schlafen. (sollen) | soll
 ! Write about your rules at home or at work: what you can, must, may not and would like to do (eight sentences).
 
 # A2 | Separable verbs
@@ -306,6 +471,21 @@ Perfekt: **ge** goes in between: auf**ge**standen, ein**ge**kauft, an**ge**rufen
 ? Perfekt of «aufstehen»: | ist aufgestanden | hat aufgestehen | ist geaufstanden | hat aufgestanden
 ? With a modal verb: Ich muss heute … | einkaufen | kaufen ein | ein kaufen | einkaufe
 ? Which prefix is stressed? | auf- (AUFstehen) | ver- (verSTEHen) | be- | er-
+* Ich … um sieben Uhr … (aufstehen) | stehe … auf | aufstehe … | stehe auf … | auf … stehe
+* Wann … der Zug …? (ankommen) | kommt … an | ankommt … | an … kommt | kommt an …
+* Which prefix is separable? | ein- | be- | ver- | er-
+* Which verb is NOT separable? | verstehen | anrufen | einkaufen | mitkommen
+* In a subordinate clause: …, weil ich früh … | aufstehe | stehe auf | auf stehe | stehe … auf
+* With a modal: Ich muss morgen früh … | aufstehen | stehe auf | aufstehe | auf stehen
+* The stress in «anrufen» falls on: | an- | -ru- | -fen | it has no stress
+* «Kommst du mit?» means: | Are you coming along? | Are you coming back? | Are you coming in? | Are you arriving?
+* Ich … meine Mutter … (abholen) | hole … ab | abhole … | hole ab … | ab … hole
+* «fernsehen» means: | to watch TV | to see far away | to look out | to look for
+* Type the missing prefix: Wir kaufen im Supermarkt … | ein
+* Type the missing prefix: Mach bitte das Fenster … ! (zumachen) | zu
+* Type the verb form: Der Film … um acht … (anfangen — give the first part) | fängt
+* Type the missing prefix: Ich lade dich zum Essen … (einladen) | ein
+* Type the missing word: Er sieht jeden Abend … (fernsehen) | fern
 ! Describe your morning routine with at least six separable verbs (aufwachen, aufstehen, anziehen, frühstücken…).
 
 # B1 | The Präteritum
@@ -332,5 +512,20 @@ Separable verbs separate: Der Zug **kam** pünktlich **an**.
 ? Which tense do Germans prefer in speech for most verbs? | Perfekt | Präteritum | Plusquamperfekt | Futur
 ? Präteritum of «wohnen» (ich): | wohnte | wohn | wahn | gewohnt
 ? «Ich musste arbeiten» means: | I had to work. | I must work. | I would have to work. | I have worked.
+* The Präteritum of «sein» (ich) is: | war | wurde | bin gewesen | wäre
+* The Präteritum of «haben» (ich) is: | hatte | habte | hätte | hat
+* In speech, Germans mostly use the Präteritum for: | sein, haben and the modal verbs | every verb | no verb at all | only irregular verbs
+* ich machte, du … | machtest | machte | machten | machst
+* The Präteritum of «gehen» (er) is: | ging | gang | gehte | gegangen
+* The Präteritum of «kommen» (sie, she) is: | kam | kommte | kamm | kommt
+* Ich und er are the same in the Präteritum: er … | war | warst | waren | wart
+* The Präteritum of «können» (ich) is: | konnte | könnte | kannte | konnt
+* «Es war einmal …» begins: | a fairy tale | a recipe | a letter | an order
+* Which form is a Präteritum? | sie fuhren | sie fahren | sie sind gefahren | sie würden fahren
+* Type the Präteritum: Gestern … ich krank. (sein) | war
+* Type the Präteritum: Wir … keine Zeit. (haben) | hatten
+* Type the Präteritum: Er … ein Buch. (lesen) | las
+* Type the Präteritum: Ich … nicht kommen. (können) | konnte
+* Type the Präteritum: Sie (they) … in Rom. (wohnen) | wohnten
 ! Write a short story (8–10 sentences) about a strange day, in the Präteritum, as in a book.
 """

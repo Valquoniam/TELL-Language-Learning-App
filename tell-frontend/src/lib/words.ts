@@ -86,8 +86,8 @@ export const inDeck = (words: { word: string; art: string }[], word: string, art
 }
 
 /** The deck entry a word of a sentence stands for, if any: the word itself (any case: a noun at the start of a
- * sentence), else its plural, past participle or one of its conjugated forms ("Hunde" → der Hund, "fährt" → fahren).
- * Entries of several words (idioms) are left out. */
+ * sentence), else its plural, past participle, one of its conjugated forms ("Hunde" → der Hund, "fährt" → fahren) or
+ * an adjective with an ending ("frohe" → froh, "nuova" → nuovo). Entries of several words (idioms) are left out. */
 export function findWord(words: Word[], token: string): Word | undefined {
   const tok = token.toLowerCase()
   if (!tok) return undefined
@@ -98,6 +98,20 @@ export function findWord(words: Word[], token: string): Word | undefined {
   return (
     single.find((w) => base(w) === tok) ??
     single.find((w) => w.plural.toLowerCase() === tok || w.pp.toLowerCase() === tok) ??
-    single.find(formOf)
+    single.find(formOf) ??
+    // an adjective, or an entry saved as a plain word without an article (models call adjectives «word» too)
+    single.find((w) => (w.type === 'adj' || (w.type === 'word' && !w.art)) && adjForm(base(w), tok))
   )
+}
+
+// Endings an adjective takes: German -e/-en/-er/-es/-em, French -e/-s/-es, Spanish, Italian and Portuguese -a/-o/-os/
+// -as/-i/-e, Dutch -e, Swedish -a/-t
+const ADJ_ENDINGS = ['e', 'en', 'er', 'es', 'em', 's', 'a', 'o', 'os', 'as', 'i', 't']
+
+/** Whether a word is an adjective with an ending: froh → frohe, nuovo → nuova, petit → petites. */
+function adjForm(adj: string, tok: string): boolean {
+  if (adj.length < 3 || tok === adj) return false
+  // Romance adjectives drop their own -o/-e before the ending (nuovo → nuov-a)
+  const stems = /[oe]$/.test(adj) ? [adj, adj.slice(0, -1)] : [adj]
+  return stems.some((st) => tok.startsWith(st) && ADJ_ENDINGS.includes(tok.slice(st.length)))
 }

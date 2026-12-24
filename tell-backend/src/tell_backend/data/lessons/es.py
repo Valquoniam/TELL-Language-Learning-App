@@ -25,6 +25,21 @@ Spanish questions and exclamations open with an upside-down mark: **¿…?** **�
 ? A woman says “nice to meet you”: | Encantada | Encantado | Encantados | Encanto
 ? «usted» takes the verb form of: | he / she | you (tú) | I | they
 ? «Hasta luego» means: | See you later | Until tomorrow | Welcome | Good luck
+* How do you greet someone at 9 am? | Buenos días | Buenas tardes | Buenas noches | Buen día tardes
+* «Buenas noches» is said: | in the evening and when going to bed | only at noon | in the morning | only on the phone
+* A man says «nice to meet you»: | Encantado | Encantada | Encantados | Encanto
+* «¿Cómo te llamas?» means: | What's your name? | How are you? | Where are you from? | How old are you?
+* The polite way to ask «Where are you from?»: | ¿De dónde es usted? | ¿De dónde eres? | ¿Dónde estás? | ¿De dónde es tú?
+* «Hasta mañana» means: | See you tomorrow | See you later | Goodbye forever | Good morning
+* «Mucho gusto» means: | Pleased to meet you | Thank you very much | I like it a lot | Good luck
+* «¿Qué tal?» means: | How's it going? | What's that? | How much? | Which one?
+* In Latin America, «ustedes» is used for «you all»: | always, friends included | only for strangers | never | only in writing
+* «Lo siento» means: | I'm sorry | I feel it | I sit down | Excuse me, can I pass?
+* Type the missing word: Me … Ana. (My name is) | llamo
+* Type the answer to «Gracias»: De … | nada
+* Type the missing word: ¿Cómo … usted? | está / esta
+* Type the goodbye (one word): | Adiós / Adios / Chao / Chau
+* Type the missing word: Soy … España. (from) | de
 ! Write a short message to a new Spanish pen friend: say hello, your name, where you’re from, where you live, and goodbye.
 
 # A1 | ser and estar
@@ -53,6 +68,21 @@ Spanish usually drops the subject pronoun: the ending already shows the person. 
 ? Hoy … enfermo. (today I am ill) | estoy | soy | es | está
 ? «Estoy aburrido» means: | I am bored. | I am boring. | I am a bore. | It is boring.
 ? «¿Qué hora es?» — … las dos. | Son | Están | Es | Está
+* La sopa … fría. (right now) | está | es | son | están
+* Mis padres … de México. | son | están | es | somos
+* La fiesta … en mi casa. (an event takes place) | es | está | son | hay ~ Events use ser for where they take place.
+* ¿Dónde … el baño? | está | es | hay | son
+* Ella … médica. | es | está | son | ser
+* Nosotros … cansados. | estamos | somos | están | sois
+* «Es aburrido» means: | It/he is boring. | He is bored. | He was bored. | It's getting boring.
+* «Está muerto» uses estar because: | death is seen as a state | it's a profession | it's a time | it's an origin
+* Hoy … lunes. | es | está | son | hay
+* Vosotros … muy guapos hoy. (you look) | estáis | sois | están | estás
+* Type the form of ser: Yo … estudiante. | soy
+* Type the form of estar: ¿Cómo … tú? | estás / estas
+* Type the form of ser: Ellas … altas. | son
+* Type the form of estar: El café … caliente. | está / esta
+* Type the form of ser: Nosotros … amigos. | somos
 ! Describe yourself, your family and where everyone is right now, using both ser and estar (six sentences).
 
 # A1 | Nouns, gender and articles
@@ -79,6 +109,21 @@ Contractions: a + el → **al**, de + el → **del**: Voy **al** cine. Vengo **d
 ? Plural of «luz»: | luces | luzes | luzs | luz
 ? de + el = | del | de el | dal | dl
 ? «Hay dos parques» means: | There are two parks. | I have two parks. | They have two parks. | The two parks are here.
+* … mano | la | el | los | un ~ mano is feminine, an exception.
+* … problema | el | la | una | las ~ -ma words from Greek are masculine.
+* … ciudad | la | el | un | los
+* … agua (singular, feminine) | el | la | lo | los ~ A feminine word starting with a stressed a- takes el in the singular.
+* Plural of «el lápiz»: | los lápices | los lápizes | los lápiz | las lápices
+* Plural of «el autobús»: | los autobuses | los autobúses | los autobús | los autobusos
+* Words ending in -ción are: | feminine | masculine | neuter | either
+* a + el = | al | ael | a el | ale
+* «Hay» means: | there is / there are | he has | I have | is
+* The neuter article «lo» appears in: | lo bueno (the good thing) | lo casa | lo libro | lo hombres
+* Type the article: … foto (the) | la
+* Type the plural: el país → los … | países / paises
+* Type the article: … mapa (the) | el
+* Type the indefinite article: … universidad | una
+* Type the contraction: Voy … cine. (a + el) | al
 ! Describe your neighbourhood: what there is (hay…) and what it is like, with at least eight nouns and their articles.
 
 # A1 | The present tense: -ar, -er, -ir
@@ -107,6 +152,21 @@ Negation: **no** before the verb: **No hablo** alemán.
 ? Ellos … mucha fruta. (comer) | comen | coman | comemos | comes
 ? Where does «no» go? | before the verb | after the verb | at the end | before the subject
 ? «Hace dos años que vivo aquí» means: | I’ve been living here for two years. | I lived here two years ago. | I will live here for two years. | I lived here for two years.
+* Yo … español. (hablar) | hablo | habla | hablas | hablamos
+* Tú … mucho. (leer) | lees | lee | leemos | leen
+* Ella … una carta. (escribir) | escribe | escribes | escribo | escriben
+* Vosotros … en casa. (comer) | coméis | comen | comemos | comes
+* Ustedes … aquí. (vivir) | viven | vivís | vivimos | vive
+* Nosotros … la radio. (escuchar) | escuchamos | escuchemos | escucháis | escuchan
+* «¿Bailas?» means: | Do you dance? / Shall we dance? | He dances | Dance! | I dance
+* Yo … café por la mañana. (tomar) | tomo | toma | tomas | tomamos
+* Ellos … en un banco. (trabajar) | trabajan | trabajen | trabajáis | trabaja
+* The subject pronoun (yo, tú…) is usually: | left out, the ending tells | always needed | only in questions | never used
+* Type the form: Yo … mucho. (aprender) | aprendo
+* Type the form: Tú … en Madrid. (vivir) | vives
+* Type the form: Nosotros … el tren. (tomar) | tomamos
+* Type the form: Ella … francés. (estudiar) | estudia
+* Type the form: Vosotros … (abrir) | abrís / abris
 ! Write six sentences about a typical day (where you live, work or study, what you eat, what you don’t do).
 
 # A1 | Numbers, time and prices
@@ -132,6 +192,21 @@ Prices: **¿Cuánto cuesta?** / **¿Cuánto es?** — **Son cuatro euros con cin
 ? 45 in Spanish: | cuarenta y cinco | cuarentaicinco | cuatro y cinco | cincuenta y cuatro
 ? How do you say your age? | Tengo veinte años. | Soy veinte años. | Estoy veinte años. | Hay veinte años.
 ? «¿Cuánto cuesta?» asks: | the price | the time | the quantity of people | the distance
+* 15 in Spanish: | quince | cincoce | diez y cinco | quinze
+* 16: | dieciséis | diez y seis | sesenta | seisdiez
+* 30: | treinta | tres diez | trenta | trece
+* 100 apples: | cien manzanas | ciento manzanas | cientos manzanas | un ciento manzanas
+* 500: | quinientos | cincocientos | quinentos | cincuenta
+* 3:30 is: | las tres y media | las tres y treinta media | las cuatro menos media | las media tres
+* 8:15 is: | las ocho y cuarto | las ocho menos cuarto | las siete y cuarto | las nueve y cuarto
+* «¿A qué hora …?» asks: | at what time | what time it is now | how long | how often
+* «Son las diez de la noche» is: | 10 pm | 10 am | 10 at noon | 10 minutes
+* 1,50 € is said: | un euro con cincuenta | uno euro cincuenta y | una euro medio | euro uno cincuenta
+* Type the number in words: 20 | veinte
+* Type the number in words: 12 | doce
+* Type the number in words: 21 | veintiuno / veintiún
+* Type the number in words: 50 | cincuenta
+* Type the missing word: Es … una y diez. | la
 ! Write your daily timetable in Spanish (A las siete me levanto, a las ocho…), and the prices of five things you buy often.
 
 # A1 | Questions and negation
@@ -156,6 +231,21 @@ Negation: **no** before the verb. Other negative words often need **no** before 
 ? «No veo a nadie» means: | I don’t see anybody. | I see nobody’s things. | Nobody sees me. | I see someone.
 ? Which is correct? | No tengo nada. | Tengo no nada. | No tengo algo. | Nada no tengo.
 ? ¿… cuesta? (how much) | Cuánto | Cuál | Qué tan | Cómo
+* ¿… te llamas? | Cómo | Qué | Cuál | Dónde
+* ¿… años tienes? | Cuántos | Cuántas | Cuál | Qué tanto
+* ¿… es tu color favorito? | Cuál | Qué | Cómo | Quién
+* ¿… es ese señor? — Mi profesor. | Quién | Qué | Cuál | Cómo
+* ¿… vas? — Al mercado. | Adónde | Dónde | De dónde | Cuándo
+* Question words always carry: | an accent | a capital letter | no accent | a hyphen
+* «Nunca como carne» means: | I never eat meat. | I always eat meat. | I don't eat meat now. | I eat no fish.
+* «No viene nadie» means: | Nobody is coming. | Someone is coming. | He isn't coming at all. | Nobody went.
+* Spanish questions start with: | ¿ | ? | ¡ | «
+* «¿Verdad?» at the end of a sentence means: | right? | true! | really? I doubt it | honestly
+* Type the question word: ¿… estudias español? — Porque me gusta. | Por qué / Por que
+* Type the question word: ¿… es tu cumpleaños? — En mayo. | Cuándo / Cuando
+* Type the negative word: No tengo … (nothing) | nada
+* Type the negative word: No conozco a … (nobody) | nadie
+* Type the negative word: Ella no fuma … (never, after the verb) | nunca
 ! Write six questions you would ask a new Spanish friend (with qué, dónde, cuándo, por qué, cuántos, cómo) and answer them.
 
 # A2 | gustar and verbs like it
@@ -185,6 +275,21 @@ Similar verbs: **encantar** (to love), **interesar**, **doler** (to hurt: Me due
 ? Me gusta el café. — A mí … (me too) | también | tampoco | sí también | igual no
 ? No me gusta el frío. — A mí … (me neither) | tampoco | también | no también | ni
 ? «Me duelen las piernas» means: | My legs hurt. | I hurt my legs. | I like legs. | My legs are tired.
+* ¿Te … el chocolate? | gusta | gustas | gustan | gusto
+* Nos … viajar. | gusta | gustan | gustamos | gustáis ~ With an infinitive, gustar is singular.
+* A ellos … gusta bailar. | les | los | le | se
+* Me gusta el té. — … también. (me too) | A mí | Mí | Me | Mi ~ With gustar, «me too» is a mí también.
+* «Me encanta» means: | I love it | I'm enchanted to meet you | It bores me | I sing
+* «Me interesa la historia» means: | I'm interested in history. | History is my interest only. | I interest history. | I studied history.
+* «Me molesta el ruido» means: | The noise bothers me. | I make noise. | I like noise. | The noise is missing.
+* «Me falta dinero» means: | I'm short of money. | I need no money. | My money fell. | I have too much money.
+* «¿Te apetece un café?» means: | Do you fancy a coffee? | Is the coffee good? | Did you have a coffee? | Make me a coffee.
+* A Juan y a Ana … encantan los gatos. | les | le | los | se
+* Type the pronoun: A nosotros … gusta la playa. | nos
+* Type the verb: Me … los perros. (gustar) | gustan
+* Type the pronoun: ¿A ti … gusta el té? | te
+* Type the verb: Me … la cabeza. (doler) | duele
+* Type the missing word: No me gusta. — A mí … (me neither) | tampoco
 ! Write about the likes and dislikes of your family and friends (at least six sentences with gustar, encantar, interesar).
 
 # A2 | Irregular and stem-changing verbs
@@ -214,6 +319,21 @@ Irregular **yo** forms: tengo, hago, pongo, salgo, vengo, digo, conozco, sé, do
 ? Nosotros … ir al cine. (querer) | queremos | quieremos | quieren | queréis ~ No stem change with nosotros.
 ? ¿A qué hora … la película? (empezar) | empieza | empeza | empiezo | empiezan
 ? «Tengo que estudiar» means: | I have to study. | I have studied. | I want to study. | I like studying.
+* Yo … de casa a las ocho. (salir) | salgo | salo | sale | salgio
+* Yo … la verdad. (decir) | digo | dico | dice | deco
+* Tú … mucho. (pensar) | piensas | pensas | piensa | piensamos
+* Nosotros … mucho. (pensar) | pensamos | piensamos | pensemos | piensan ~ No stem change in nosotros and vosotros.
+* Ella … la puerta. (cerrar) | cierra | cerra | cierre | cierran
+* Ellos … al fútbol. (jugar) | juegan | jugan | juegen | jueguen
+* ¿Me … ayudar? (poder, tú) | puedes | podes | pueden | puede
+* Yo … a María. (conocer) | conozco | conoco | conozo | conosco
+* Yo … dónde está. (saber) | sé | sabo | sabe | sepa
+* Él … un café. (pedir) | pide | pede | pida | piden
+* Type the form: Yo … dos hermanos. (tener) | tengo
+* Type the form: Yo … la mesa. (poner) | pongo
+* Type the form: Ella … mucho. (dormir) | duerme
+* Type the form: Yo … a las nueve. (venir) | vengo
+* Type the form: Tú … mucho. (querer) | quieres
 ! Write about your week: what you have to do, what you want to do and what you can’t do (eight sentences with these verbs).
 
 # A2 | Reflexive verbs and the daily routine
@@ -243,6 +363,21 @@ Some verbs change meaning when reflexive: **ir** (to go) / **irse** (to leave); 
 ? Voy a … (ducharse, yo) | ducharme | me duchar | ducharse | duchame
 ? «Me voy» means: | I’m leaving. | I’m going there. | I go myself. | I see.
 ? Me lavo … pelo. | el | mi | me | lo
+* Ella … a las siete. (despertarse) | se despierta | se desperta | despierta se | te despiertas
+* Nosotros … los dientes. (lavarse) | nos lavamos | se lavamos | lavamos nos | nos lavan
+* ¿Tú … temprano? (levantarse) | te levantas | se levantas | levantas te | me levantas
+* ¿Cómo … ustedes? (llamarse) | se llaman | os llamáis | les llaman | se llamamos
+* «Ponerse» + adjective means: | to become (a change of state) | to put on a hat | to stand | to be placed
+* Me … la chaqueta. (put on) | pongo | pone | pongo me | ponga
+* «Se casaron» means: | They got married. | They went home. | They got tired. | They bought a house.
+* «Me acuerdo de ti» means: | I remember you. | I agree with you. | I go to bed with you. | I wake you.
+* Infinitive with a pronoun: Quiero … (ducharse, yo) | ducharme | me duchar | ducharse | duchar me
+* «Me duermo» means: | I fall asleep. | I sleep. | I wake up. | I'm tired.
+* Type the pronoun: Yo … ducho por la mañana. | me
+* Type the pronoun: Ellos … acuestan tarde. | se
+* Type the pronoun: Vosotros … vestís rápido. | os
+* Type the form: Nosotros nos … a las seis. (levantar) | levantamos
+* Type the infinitive with pronoun: Vas a … (sentarse, tú) | sentarte
 ! Describe your daily routine from waking up to going to bed with at least eight reflexive verbs.
 
 # A2 | The pretérito perfecto
@@ -271,6 +406,21 @@ The participle never changes and nothing comes between haber and it: **Lo he vis
 ? ¿… visto la película? (tú) | Has | Ha | He | Habéis
 ? Participle of «volver»: | vuelto | volvido | vuelvido | volvado
 ? Which time expression goes with the perfecto in Spain? | esta semana | ayer | el año pasado | en 2010
+* Nosotros … comido. | hemos | habemos | han | habéis
+* Ellos … llegado. | han | ha | hemos | habéis
+* Participle of «decir»: | dicho | decido | dichos | dicto
+* Participle of «escribir»: | escrito | escribido | escribito | escrito do
+* Participle of «abrir»: | abierto | abrido | abrierto | abierte
+* Participle of «poner»: | puesto | ponido | ponesto | pusto
+* Participle of «romper»: | roto | rompido | ropto | rompto
+* «¿Has estado en México?» asks: | Have you ever been to Mexico? | Were you in Mexico yesterday? | Are you in Mexico? | Will you go to Mexico?
+* In Spain, the perfecto goes with: | hoy, esta semana, alguna vez | ayer, el año pasado | en 1990 | hace diez años
+* «Todavía no he comido» means: | I haven't eaten yet. | I'm still eating. | I never eat. | I ate already.
+* Type the auxiliary: Yo … terminado. | he
+* Type the participle: ¿Has … la película? (ver) | visto
+* Type the participle: Hemos … mucho. (hacer) | hecho
+* Type the auxiliary: Vosotros … salido. | habéis / habeis
+* Type the participle: Ella ha … la verdad. (decir) | dicho
 ! Write what you have done this week and what you haven’t done yet (eight sentences), and two things you have never done.
 
 # A2 | The future: ir a + infinitive and the futuro simple
@@ -292,6 +442,21 @@ The futuro is used for predictions, promises and more distant plans: **Mañana h
 ? ¿Dónde … mis llaves? (guess) | estarán | están a | estuvieron | estarían
 ? «Va a llover» means: | It’s going to rain. | It rained. | It’s raining. | It would rain.
 ? Futuro of «hacer» (él): | hará | hacerá | hizo | haría
+* Nosotros … a comer fuera. | vamos | vais | van | voy
+* Futuro of «hablar» (yo): | hablaré | hablaría | hablo | hablé
+* Futuro of «poder» (tú): | podrás | poderás | podrías | puedes
+* Futuro of «salir» (ellos): | saldrán | salirán | saldrían | salen
+* Futuro of «decir» (yo): | diré | deciré | diría | digo
+* Futuro of «venir» (él): | vendrá | venirá | vendría | viene
+* «Serán las tres» can mean: | It's probably about three. | It was three. | It will never be three. | It's exactly three.
+* «Mañana lloverá» means: | It will rain tomorrow. | It rained yesterday. | It's raining today. | It would rain.
+* ¿Qué … (tú) este verano? (hacer, futuro) | harás | hacerás | harías | haces
+* Ir a + infinitive is mostly used for: | plans and things about to happen | the past | habits | polite requests
+* Type the form: Voy … estudiar. | a
+* Type the futuro: Yo … mañana. (ir) | iré / ire
+* Type the futuro: Nosotros … tiempo. (tener) | tendremos
+* Type the futuro: Ellos … contentos. (estar) | estarán / estaran
+* Type the futuro: ¿Tú lo … ? (saber) | sabrás / sabras
 ! Write your plans for next year (ir a + infinitive) and three predictions about the future of your city (futuro simple).
 
 # B1 | The pretérito indefinido
@@ -320,5 +485,20 @@ Irregular verbs share endings without accents (-e, -iste, -o, -imos, -isteis, -i
 ? Indefinido of «tener» (yo): | tuve | tení | tuvo | tenía
 ? «Habló» means: | he/she spoke | I speak | I spoke | speak!
 ? Which time expression goes with the indefinido? | ayer | esta semana | hoy | todavía no
+* Ayer yo … mucho. (trabajar) | trabajé | trabajo | trabajaba | he trabajado
+* Ella … a las ocho. (llegar) | llegó | llegué | llega | llegaba
+* Nosotros … en un restaurante. (comer) | comimos | comemos | comíamos | comieron
+* Indefinido of «ser/ir» (ellos): | fueron | iban | eran | fuieron
+* Indefinido of «hacer» (él): | hizo | hació | hice | hacía
+* Indefinido of «estar» (yo): | estuve | esté | estaba | estuvo
+* Indefinido of «poder» (ella): | pudo | podió | puedo | pudió
+* Indefinido of «decir» (ellos): | dijeron | dijieron | decieron | dicieron
+* Indefinido of «dormir» (él): | durmió | dormió | dormó | durmío
+* «En 2010 viví en Roma» describes: | a finished period in the past | a habit | the present | the future
+* Type the indefinido: Yo … a la playa. (ir) | fui
+* Type the indefinido: Tú … mucho. (hablar) | hablaste
+* Type the indefinido: Ellos … la cena. (preparar) | prepararon
+* Type the indefinido: Yo … el libro. (leer) | leí / lei
+* Type the indefinido: Él … un regalo. (traer) | trajo
 ! Write about your last holiday in the indefinido: where you went, what you did, what you saw, how it was (eight sentences).
 """

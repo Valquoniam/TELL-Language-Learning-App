@@ -25,6 +25,21 @@ After meeting: **Piacere!** (pleased to meet you). Thanks: **Grazie!** — **Pre
 ? «Lei» takes the verb form of: | she | you (tu) | I | they
 ? Someone says «Grazie!». You answer: | Prego! | Piacere! | Ciao! | Salve!
 ? «Abito a Firenze» means: | I live in Florence. | I come from Florence. | I’m going to Florence. | I like Florence.
+* In the morning you greet a shopkeeper: | Buongiorno! | Buonanotte! | Ciao, bello! | Arrivederla, notte!
+* «Buonanotte» is said: | when going to bed | when entering a shop at night | at lunch | in the morning
+* «Ciao» is used: | to say hello and goodbye, informally | only to say hello | only in writing | only to strangers
+* The polite goodbye to one person: | Arrivederla! | Ciao! | A dopo, tu! | Buonanotte a te!
+* «Come stai?» is said to: | a friend | your boss you just met | a stranger in the street | a judge
+* «Come sta?» is said to: | someone you address with Lei | a child | a close friend | a dog
+* «Piacere!» when you meet someone means: | Nice to meet you! | Please! | I like it! | Sorry!
+* «Di dove sei?» means: | Where are you from? | Where are you going? | Where do you live? | Whose is it?
+* «Scusi» is: | the polite «excuse me» | the informal «sorry» | a goodbye | a thank you
+* «A presto!» means: | See you soon! | Hurry up! | Too early! | At last!
+* Type the missing word: Mi … Marco. (My name is) | chiamo
+* Type the answer to «Grazie!»: | Prego / Di niente / Di nulla
+* Type the missing word: Come … ? (to a friend: How are you?) | stai
+* Type the missing word: Sono … Roma. (from) | di
+* Type the greeting for the evening: | Buonasera / Buona sera
 ! Write a short message to a new Italian pen friend: say hello, your name, where you’re from, where you live, and goodbye.
 
 # A1 | essere and avere
@@ -53,6 +68,21 @@ Many expressions use **avere** where English uses “to be”: **avere fame** (t
 ? How do you say “I’m cold”? | Ho freddo. | Sono freddo. | Fa freddo io. | Ho fredda.
 ? «Hai ragione» means: | You’re right. | You have a reason. | You are reasonable. | You have time.
 ? … un supermercato qui? | C’è | Ci sono | È | Ha
+* Io … italiano. | sono | ho | è | sei
+* Tu … stanco? | sei | hai | è | siete
+* Lei (she) … una sorella. | ha | è | hai | hanno
+* Voi … di Milano? | siete | avete | sono | siamo
+* Ho … anni. (I'm 30) | trenta | trentesimo | trent’anni | tre dieci
+* «Ho fame» means: | I'm hungry. | I'm famous. | I have a fever. | I'm tired.
+* «Ho sonno» means: | I'm sleepy. | I have a dream. | I'm alone. | I'm sick.
+* … molte persone in piazza. | Ci sono | C’è | Sono | Hanno
+* «Ho bisogno di aiuto» means: | I need help. | I have helped. | I give help. | I want to help you.
+* Loro … in vacanza. | sono | hanno | siamo | è
+* Type the form of essere: Noi … amici. | siamo
+* Type the form of avere: Tu … ragione. | hai
+* Type the form of essere: Lui … medico. | è / e
+* Type the form of avere: Voi … fretta? | avete
+* Type the form of avere: Io … caldo. | ho
 ! Describe yourself and your family in six sentences with essere and avere (age, character, pets, siblings, how you feel).
 
 # A1 | Nouns and articles
@@ -80,6 +110,21 @@ Words that don’t change in the plural: words ending in an accented vowel (la c
 ? Plural of «la chiave»: | le chiavi | le chiave | la chiavi | i chiavi
 ? … studente (a) | uno | un | una | un’
 ? Plural of «il caffè»: | i caffè | i caffi | gli caffè | le caffè ~ Words ending in an accented vowel don’t change.
+* … libro | il | lo | la | l’
+* … studenti | gli | i | le | lo
+* … acqua | l’ | la | lo | il
+* … sport | lo | il | la | gli ~ Before s + consonant, z, ps, gn, y: lo.
+* … ragazze | le | la | gli | i
+* Plural of «il ragazzo»: | i ragazzi | gli ragazzi | i ragazzo | le ragazze
+* Plural of «la mano»: | le mani | le mane | i mani | le mano
+* Plural of «il problema»: | i problemi | le probleme | i problema | gli problemi
+* Plural of «la città»: | le città | le citte | le cittàs | i città
+* … zaino (a) | uno | un | una | un’
+* Type the article: … zucchero (the) | lo
+* Type the article: … amica (the) | l’ / l' / l
+* Type the plural article: … zii | gli
+* Type the plural: la casa → le … | case
+* Type the indefinite article: … amica (a) | un’ / un' / un
 ! List ten things in your home with their article (il, lo, la, l’…), then write their plural with the plural article.
 
 # A1 | The present tense: -are, -ere, -ire
@@ -108,6 +153,21 @@ Negation: **non** before the verb: **Non** capisco.
 ? Loro … tardi. (dormire) | dormono | dormano | dormiono | dorme
 ? Noi … le chiavi. (cercare) | cerchiamo | cerciamo | cercamo | cerchamo
 ? Where does «non» go? | before the verb | after the verb | at the end | before the subject
+* Io … italiano. (parlare) | parlo | parla | parli | parliamo
+* Lui … molto. (leggere) | legge | leggi | leggo | leggono
+* Voi … tardi. (partire) | partite | partono | partiamo | partisci
+* Loro … la casa. (pulire) | puliscono | pulono | puliscano | pulite
+* Tu … la cena. (preparare) | prepari | prepara | preparo | preparate
+* Noi … la TV. (guardare) | guardiamo | guardamo | guardate | guardano
+* Io … al lavoro. (andare) | vado | ando | vai | va
+* Tu … sport? (fare) | fai | fa | faci | fate
+* Loro … a casa. (venire) | vengono | venono | vegnono | vengano
+* Lei … uscire. (volere) | vuole | vole | vuoi | vogliono
+* Type the form: Io … il treno. (prendere) | prendo
+* Type the form: Tu … la musica. (sentire) | senti
+* Type the form: Noi … l’italiano. (capire) | capiamo
+* Type the form: Lui … con noi. (uscire) | esce
+* Type the form: Voi … ? (bere) | bevete
 ! Write six sentences about a normal day: what you do, where you work or study, what you don’t do.
 
 # A1 | Numbers, time and prices
@@ -133,6 +193,21 @@ Prices: **Quanto costa?** / **Quanto costano?** (plural) / **Quant’è?** (how 
 ? 1:00 is: | È l’una. | Sono l’una. | È la una. | Sono le uno.
 ? How do you ask the price of several items? | Quanto costano? | Quanto costa? | Quante costano? | Quanto sono?
 ? «Alle otto» means: | at eight | it’s eight | eight hours | until eight
+* 17: | diciassette | dieci sette | settedici | diciasette
+* 21: | ventuno | ventiuno | venti uno | unoventi
+* 100: | cento | centi | un cento | mille
+* 1000: | mille | milla | cento dieci | mila
+* 2000: | duemila | duemille | due mille | duemilla
+* «Che ore sono?» asks: | the time | the date | someone's age | the price
+* 2:30 is: | le due e mezza | le due mezzo | le tre meno trenta | le mezze due
+* 9:15 is: | le nove e un quarto | le nove meno un quarto | le otto e un quarto | le dieci e quindici meno
+* «A mezzogiorno» means: | at noon | at midnight | at half past | in the afternoon
+* 2,50 € is said: | due euro e cinquanta | due euri cinquanta | due e mezza euro | due euro mezzo
+* Type the number in words: 11 | undici
+* Type the number in words: 30 | trenta
+* Type the number in words: 18 | diciotto
+* Type the missing word: Sono le cinque e … (5:30) | mezza / mezzo / trenta
+* Type the number in words: 90 | novanta
 ! Write your daily timetable (Alle sette mi sveglio, alle otto…), and the prices of five things you often buy.
 
 # A1 | Questions and negation
@@ -158,6 +233,21 @@ Negation: **non** before the verb. Other negative words keep **non** before the 
 ? Non c’è … in casa. | nessuno | niente nessuno | qualcuno | nessun
 ? Which is correct? | Non vedo niente. | Vedo non niente. | Non vedo qualcosa. | Niente non vedo.
 ? «Non abito più qui» means: | I don’t live here any more. | I never lived here. | I don’t live here yet. | I live here more.
+* … ti chiami? | Come | Che | Chi | Quale
+* … è quel signore? | Chi | Che | Quale | Come
+* … costa? | Quanto | Quale | Che | Come
+* … parti? — Domani. | Quando | Dove | Quanto | Perché
+* … è il tuo numero? | Qual | Quale è | Che cosa | Chi
+* «Che cosa fai?» means: | What are you doing? | Who are you? | Why do you do it? | Where are you?
+* «Non mangio mai la carne» means: | I never eat meat. | I don't eat meat now. | I always eat meat. | I eat no fish.
+* «Non ho niente» means: | I have nothing. | I have nobody. | I'm not hungry. | I never have it.
+* «Neanche io» answers: | Non mi piace. | Mi piace. | Grazie! | Come stai?
+* Yes/no questions in Italian are usually made by: | intonation only | inverting subject and verb | adding est-ce que | adding do
+* Type the question word: … abiti? — A Napoli. | Dove
+* Type the question word: … anni hai? | Quanti
+* Type the negative word: Non vedo … (nobody) | nessuno
+* Type the negative word: Non bevo … caffè. (never) | mai
+* Type the question word: … studi l’italiano? — Perché mi piace. | Perché / Perche
 ! Write six questions to ask a new Italian friend (chi, dove, quando, perché, quanto, come) and answer them about yourself.
 
 # A2 | Prepositions and their contractions
@@ -187,6 +277,21 @@ Main uses:
 ? Vengo … Stati Uniti. (da + gli) | dagli | dai | dalli | dal
 ? «Ceno da Marco» means: | I’m having dinner at Marco’s. | I eat Marco’s dinner. | I have dinner from Marco. | I cook for Marco.
 ? Abito … Francia. | in | a | da | di
+* di + il = | del | dil | dello | dei
+* a + lo = | allo | al | alle | agli
+* in + i = | nei | nel | negli | nelle
+* su + la = | sulla | sul | sullo | sulle
+* da + l’ = | dall’ | dal | dalla | dallo
+* Vado … Roma. (city) | a | in | da | per
+* Vado … Italia. (country) | in | a | da | per
+* Vado … medico. (to the doctor's) | dal | al | nel | del
+* Il libro è … tavolo. (on) | sul | nel | al | del
+* Torno … casa. | a | in | alla | da
+* Type the contraction: Vado … mare. (a + il) | al
+* Type the contraction: Il gatto è … letto. (su + il) | sul
+* Type the contraction: la casa … amici (di + gli) | degli
+* Type the contraction: Lavoro … ufficio. (in + l’) | nell’ / nell' / nell
+* Type the preposition: Studio italiano … due anni. (for, ongoing) | da
 ! Describe where things are in your room and where you go during a normal week (dal medico, al lavoro, in palestra…).
 
 # A2 | The passato prossimo
@@ -208,6 +313,21 @@ With **essere** the participle agrees like an adjective: Marco è andat**o**, An
 ? Noi … molto. (lavorare) | abbiamo lavorato | siamo lavorati | abbiamo lavorati | siamo lavorato
 ? Participle of «prendere»: | preso | prenduto | prendito | presso
 ? Which verb takes essere? | partire | mangiare | vedere | dormire
+* Io … mangiato la pizza. | ho | sono | ha | abbiamo
+* Loro … arrivati ieri. | sono | hanno | siamo | avete
+* Maria è … (uscire) | uscita | uscito | usciti | uscite
+* Participle of «leggere»: | letto | leggiuto | leggito | lesso
+* Participle of «scrivere»: | scritto | scrivuto | scrivito | scriso
+* Participle of «vedere»: | visto | vedito | vidi | vedendo
+* Participle of «aprire»: | aperto | aprito | apruto | apriuto
+* Participle of «venire»: | venuto | venito | vento | vienuto
+* Le ragazze sono … (partire) | partite | partiti | partita | partito
+* Which verb takes avere in the passato prossimo? | mangiare | andare | arrivare | restare
+* Type the auxiliary: Noi … andati al cinema. | siamo
+* Type the participle: Ho … un caffè. (bere) | bevuto
+* Type the participle: Hai … la cena? (fare) | fatto
+* Type the auxiliary: Voi … visto il film? | avete
+* Type the participle: Lui è … a casa. (rimanere) | rimasto
 ! Write about your last weekend in the passato prossimo: at least eight sentences, with avere and essere.
 
 # A2 | piacere
@@ -236,6 +356,21 @@ To agree: **Anche a me** (me too) / **Neanche a me** (me neither). Similar verbs
 ? Mi piace il caffè. — … (me too) | Anche a me. | Neanche a me. | Anch’io me. | A me no.
 ? Ci … la mostra. (past, la mostra) | è piaciuta | è piaciuto | ha piaciuta | sono piaciute
 ? «Mi serve una penna» means: | I need a pen. | A pen serves me. | I serve a pen. | I have a pen.
+* Ti … la pizza? | piace | piacciono | piaci | piacere
+* Gli … i film italiani. | piacciono | piace | piacere | piacevano
+* Ci … viaggiare. | piace | piacciono | piaciamo | piacete
+* A Marco … piace il calcio. | gli | le | lo | si
+* … piace la musica? (to them, the short pronoun) | Gli | Li | Ci | Loro ~ gli means «to him» and, in everyday Italian, «to them».
+* Non mi piace il tè. — … (me neither) | Neanche a me. | Anche a me. | Neanche io. | Nemmeno mi.
+* Mi sono … gli spaghetti. (past) | piaciuti | piaciute | piaciuto | piaciuta
+* «Mi manca la mia famiglia» means: | I miss my family. | My family is missing. | I'm missing from my family. | I have no family.
+* «Mi dispiace» means: | I'm sorry. | I don't like it. | I like it a lot. | It displeases him.
+* «Ti va un caffè?» means: | Do you fancy a coffee? | Is the coffee going? | Do you have a coffee? | Did you drink a coffee?
+* Type the form: Mi … i gatti. (piacere) | piacciono
+* Type the pronoun: … piace leggere? (to you, tu) | Ti
+* Type the pronoun: A Giulia … piacciono i fiori. | le
+* Type the form: Ci è … il concerto. (past) | piaciuto
+* Type the missing word: Mi piace il mare. — Anche … me. | a
 ! Write about the tastes of your family and friends: what they like, don’t like and miss (eight sentences).
 
 # A2 | Reflexive verbs and the daily routine
@@ -266,6 +401,21 @@ Some verbs change meaning: **chiamare** / **chiamarsi** (to be called), **trovar
 ? Devo … presto. (alzarsi, io) | alzarmi | mi alzare | alzarsi | alzami
 ? «Mi trovo bene qui» means: | I’m getting on well here. | I find myself here. | I found it here. | I look good here.
 ? Reflexive verbs in the passato prossimo take: | essere | avere | both | neither
+* Tu … alle sette? (alzarsi) | ti alzi | si alzi | ti alza | alzi ti
+* Noi … in centro. (incontrarsi) | ci incontriamo | si incontriamo | ci incontrano | vi incontriamo
+* Loro … tardi. (svegliarsi) | si svegliano | si sveglia | ci svegliano | li svegliano
+* Voi … stanchi? (sentirsi) | vi sentite | si sentite | vi sentono | ci sentite
+* Io … ieri. (divertirsi, past, a man) | mi sono divertito | mi ho divertito | sono divertito | mi sono divertita
+* «Si sono sposati» means: | They got married. | They are married to themselves. | They will get married. | They divorced.
+* «Mi chiamo» literally means: | I call myself | I am called by someone | I call you | My call
+* Infinitive with a pronoun: Voglio … (riposarsi, io) | riposarmi | mi riposare | riposarsi | riposare mi
+* «Ci vediamo!» means: | See you! | We see it! | Look at us! | We saw each other.
+* «Mi annoio» means: | I'm bored. | I'm annoyed by you. | I annoy people. | I'm enjoying myself.
+* Type the pronoun: Io … lavo le mani. | mi
+* Type the pronoun: Lei … pettina. | si
+* Type the pronoun: Voi … vestite. | vi
+* Type the auxiliary: Ci … alzati presto. | siamo
+* Type the infinitive with pronoun: Devi … (sbrigarsi, tu) | sbrigarti
 ! Describe your daily routine from waking up to falling asleep with at least eight reflexive verbs, then yesterday’s in the past.
 
 # A2 | The future: futuro semplice
@@ -294,5 +444,20 @@ Italians often use the **present** for the near future: **Domani vado** al mare.
 ? Futuro of «mangiare» (tu): | mangerai | mangierai | mangiarai | mangerei
 ? «Saranno le tre» can mean: | It must be about three. | It was three. | It is three exactly. | At three.
 ? Futuro of «essere» (loro): | saranno | esseranno | sarebbero | sono
+* Futuro of «parlare» (io): | parlerò | parlarò | parlerei | parlo
+* Futuro of «avere» (tu): | avrai | averai | avresti | hai
+* Futuro of «potere» (lui): | potrà | poterà | potrebbe | può
+* Futuro of «venire» (noi): | verremo | veniremo | verremmo | venremo
+* Futuro of «vedere» (voi): | vedrete | vederete | vedreste | vedete
+* Futuro of «bere» (loro): | berranno | beveranno | berrebbero | bevono
+* «Quando arriverai, ti chiamerò» — Italian uses the future after quando: | for a future time | never | only in writing | for habits
+* «Sarà vero» can mean: | It's probably true. | It was true. | It will never be true. | It is certainly true.
+* Futuro of «cercare» (io): | cercherò | cercarò | cercerò | cercheró
+* «Domani pioverà» means: | It will rain tomorrow. | It rained yesterday. | It's raining today. | It would rain.
+* Type the futuro: Io … in Italia. (andare) | andrò / andro
+* Type the futuro: Noi … a casa. (stare) | staremo
+* Type the futuro: Tu … tutto. (sapere) | saprai
+* Type the futuro: Lui … contento. (essere) | sarà / sara
+* Type the futuro: Loro … la cena. (fare) | faranno
 ! Write about your plans for next year and three predictions about your city in ten years (futuro semplice).
 """

@@ -29,6 +29,21 @@ TEXT = """
 ? Polite «thank you»: | Dank u wel. | Dank je wel. | Doei. | Hoi.
 ? «oe» in «boek» sounds like: | oo (food) | o-e | ö | u
 ? Casual goodbye: | Doei! | Goedemorgen! | Alstublieft! | Graag gedaan!
+* In the morning you say: | Goedemorgen! | Goedenavond! | Welterusten! | Goedemiddag, nacht!
+* «Welterusten» is said: | when going to bed | when arriving | at lunch | in a shop
+* The most common casual «hi»: | Hoi! / Hallo! | Goedendag, mevrouw! | Tot ziens! | Dag allemaal, tot morgen!
+* «Tot ziens» means: | Goodbye (see you) | Hello | Thank you | Excuse me
+* «Hoe gaat het?» means: | How are you? | Where are you going? | How old are you? | What's your name?
+* «Graag gedaan» answers: | Dank je wel! | Hallo! | Hoe heet je? | Sorry!
+* «g» in «goed» sounds: | rough, at the back of the throat | like English g in go | like j in jam | silent
+* «ui» in «huis» is: | a vowel English doesn't have, between «ow» and «oy» | like «we» | like «oo» | like «ee»
+* «Pardon» or «Sorry» is used to: | get past someone or apologise | say goodbye | thank someone | greet in the evening
+* «Leuk je te ontmoeten» means: | Nice to meet you. | Nice to see you again. | I like you. | Let's meet.
+* Type the missing word: Hoe … je? (What's your name?) | heet
+* Type the missing word: Ik … Anna. (My name is) | heet / ben
+* Type the casual «thank you» (two words): Dank … | je / je wel
+* Type the missing word: Tot … ! (See you tomorrow) | morgen
+* Type the greeting for the evening: | Goedenavond / Goede avond
 ! Write a short dialogue (6 lines) at a market in Amsterdam: greet, order, pay, thank and say goodbye.
 
 # A1 | Pronouns, zijn and hebben
@@ -59,6 +74,21 @@ Negation: **niet** after the verb (or at the end): Ik werk **niet**. **Geen** = 
 ? «hebben» with «hij»: | heeft | hebt | heb | hebben
 ? I don’t have a bike: | Ik heb geen fiets. | Ik heb niet fiets. | Ik heb niet een fiets. | Ik geen heb fiets.
 ? Present of «maken» with «ik»: | maak | mak | maken | maakt
+* Ik … moe. | ben | heb | is | bent
+* Jij … een broer. | hebt | heeft | heb | hebben
+* Wij … Nederlands. | zijn | hebben | is | bent
+* Zij (she) … een kat. | heeft | hebt | heb | hebben
+* U … welkom. | bent | is | zijn | ben
+* In a question, the jij form loses its -t: | Heb jij…? / Ben jij…? | Hebt jij…? | Bent jij…? | Heeft jij…?
+* Hij … (lopen) | loopt | loop | lopen | loopte
+* Wij … (spreken) | spreken | spreek | spreekt | sprekken
+* The pronoun «jullie» means: | you (plural) | they | we | you (polite)
+* «Ik heb honger» means: | I'm hungry. | I have a hunger strike. | I'm angry. | I'm thirsty.
+* Type the form of zijn: Jullie … te laat. | zijn
+* Type the form of hebben: Ik … geen tijd. | heb
+* Type the form of zijn: Hij … leraar. | is
+* Type the form: Jij … (wonen) | woont
+* Type the form: Ik … (drinken) | drink
 ! Introduce yourself (8 sentences), then ask a new colleague five questions using the jij-inversion.
 
 # A1 | De and het
@@ -85,6 +115,21 @@ Everything else: learn the article with the noun. Common het-words: het water, h
 ? Plural «the houses»: | de huizen | het huizen | het huis | de huis
 ? «this house»: | dit huis | deze huis | die huis | dat huizen
 ? Diminutives are always: | het-words | de-words | both | plural only
+* … man | de | het | den | der
+* … kind | het | de | een de | dat
+* … boek | het | de | den | dit de
+* … stad | de | het | des | dit
+* … water | het | de | dat de | deze
+* Plural nouns always take: | de | het | both | none
+* «dat huis» means: | that house | this house | the house | a house
+* «deze tafel» means: | this table | that table | the table | these tables
+* Words ending in -ing are: | de-words | het-words | either | plural
+* Words starting with ge- and be- are often: | het-words (het gesprek, het begin) | de-words | plural | neither
+* Type the article: … auto | de
+* Type the article: … meisje | het
+* Type the word for «this» with a het-word: … huis | dit
+* Type the word for «that» with a de-word: … man | die
+* Type the article: … huizen (plural) | de
 ! Describe a room in your home (8 sentences) with de and het, deze/dit and die/dat.
 
 # A1 | Plurals and diminutives
@@ -113,6 +158,21 @@ Some words are almost only used as diminutives: **een biertje, een kopje koffie,
 ? Plural of «kind»: | kinderen | kinden | kinds | kinderens
 ? Diminutive of «boom»: | boompje | boomje | boomtje | boometje
 ? «een biertje» is: | a (friendly) beer | a tiny glass only | a beer garden | a beer bottle
+* Plural of «boek»: | boeken | boeks | boeken s | boekens
+* Plural of «auto»: | auto’s | autoos | auto | autos’
+* Plural of «stad»: | steden | stadden | stads | stadten
+* Plural of «man»: | mannen | manen | mans | mannen s
+* Plural of «dag»: | dagen | daggen | dags | dage
+* Plural of «ei»: | eieren | eien | eis | eieren s
+* Diminutive of «huis»: | huisje | huistje | huisetje | huiske
+* Diminutive of «bloem»: | bloemetje | bloemje | bloempje | bloemkje
+* Diminutive of «man»: | mannetje | mantje | manje | manpje
+* «een momentje» means: | just a moment | a big moment | a monument | a moment ago
+* Type the plural: de kat → de … | katten
+* Type the plural: het huis → de … | huizen
+* Type the plural: de tafel → de … | tafels
+* Type the diminutive: de tafel → het … | tafeltje
+* Type the plural: de bril → de … (glasses, regular) | brillen
 ! Write a shopping list (10 items with plurals) and describe a café using at least six diminutives.
 
 # A1 | Numbers, time and dates
@@ -137,6 +197,21 @@ Dates: **op 5 mei**; months lower case: januari, februari, maart, april, mei, ju
 ? «tien over half vier» means: | 3:40 | 4:10 | 3:10 | 4:40
 ? «'s maandags» means: | on Mondays | last Monday | this Monday | every month
 ? 80: | tachtig | achttig | achtig | achtzig
+* 21: | eenentwintig | twintigeen | een en twintig | twintigéén
+* 13: | dertien | drietien | derteen | tiendrie
+* 70: | zeventig | zeventich | zeven tig | zeuventig
+* 100: | honderd | hondert | een honder | honderdste
+* «kwart over vijf» is: | 5:15 | 4:45 | 5:45 | 4:15
+* «kwart voor zes» is: | 5:45 | 6:15 | 6:45 | 5:15
+* «vijf voor half acht» is: | 7:25 | 8:25 | 7:35 | 6:25
+* «Hoe laat is het?» asks: | the time | if you're late | the date | how far it is
+* Days of the week in Dutch are written: | with a small letter | with a capital | in capitals | only as numbers
+* «de eerste januari» means: | the first of January | the first January ever | January 1st, a Monday | one January
+* Type the number in words: 12 | twaalf
+* Type the number in words: 40 | veertig
+* Type the number in words: 8 | acht
+* Type the day after maandag: | dinsdag
+* Type the missing word: Het is … drie. (2:30) | half
 ! Write your weekly schedule: what you do each day and at what time (8 sentences, with half, kwart over, kwart voor).
 
 # A1 | Word order and questions
@@ -165,6 +240,21 @@ Order of the rest: **time – manner – place** (TMP): Ik ga **morgen met de tr
 ? «welk» is used with: | het-words | de-words | plurals | all words
 ? Yes/no question: | Woon je in Delft? | Je woont in Delft? | Woont je in Delft? | In Delft je woont?
 ? TMP order: | Ik ga morgen met de bus naar school. | Ik ga naar school met de bus morgen. | Ik ga met de bus naar school morgen. | Ik ga naar school morgen met de bus.
+* Vandaag … naar de markt. | ga ik | ik ga | gaan ik | ik gaan
+* In a main clause, the conjugated verb is always: | in second place | first | last | before the subject
+* … woon je? — In Leiden. | Waar | Wanneer | Wie | Wat
+* … kom je? — Morgen. | Wanneer | Waar | Hoe | Welke
+* … is dat? — Mijn zus. | Wie | Wat | Welke | Waar
+* … kost het? | Hoeveel | Hoe veel is | Wat voor | Welk
+* … boek lees je? (het boek) | Welk | Welke | Wat | Wie
+* «Waarom?» means: | Why? | Where? | When? | Who?
+* In a question, «jij werkt» becomes: | Werk jij? | Werkt jij? | Jij werkt? | Werken jij?
+* «niet» usually goes: | near the end, or before what it negates | always first | right after the subject | never with verbs
+* Type the question word: … heet je? | Hoe
+* Type the question word: … doe je? (What) | Wat
+* Type the negation: Ik heb … auto. (no car) | geen
+* Type the negation: Ik kom … (not) | niet
+* Type the question word: … laat is het? | Hoe
 ! Write 8 sentences about your weekend, starting each one with a time or place word. Then write five questions to a new neighbour.
 
 # A1 | Possessives
@@ -194,6 +284,21 @@ Ownership: **van**: de fiets **van** Peter (Peter’s bike); with names also **-
 ? «Peter’s bike»: | de fiets van Peter | Peter’s fiets | de fiets Peter | de Peter fiets
 ? Polite «your»: | uw | jouw | je | jullie
 ? «It’s mine»: | Het is van mij. | Het is mijn. | Het is mij. | Het is mijns.
+* … boek (my) | mijn | mij | me boek | mijne
+* … zus (your, jij) | jouw / je | jij | jullie | uw zus
+* … moeder (his) | zijn | haar | hun | ze
+* … vader (her) | haar | zijn | hun | ze
+* … kinderen (their) | hun | haar | zij | ze
+* … huis (your, jullie) | jullie | jouw | uw | hun
+* … kind (our, het-word) | ons | onze | onzen | wij
+* «Dat is van hem» means: | That's his. | That's from him. | That is him. | That's for him.
+* Short, unstressed forms of mijn, jouw, zijn, haar: | m’n, je, z’n, d’r / ’r | mijne, jouwe | mij, jou | min, jow
+* «Is dit van jou?» means: | Is this yours? | Is this from you? | Is this you? | Are you this?
+* Type the possessive: … broer (my) | mijn
+* Type the possessive: … dochter (our, de-word) | onze
+* Type the possessive: … tas (her) | haar
+* Type the possessive: … ouders (their) | hun
+* Type the possessive: … naam (your, polite) | uw
 ! Describe your family and home in 8 sentences using mijn, zijn, haar, ons/onze, hun and van.
 
 # A2 | Adjectives
@@ -220,6 +325,21 @@ No **-e**: adjectives ending in **-en** (**open, gesloten, gouden, houten**) nev
 ? een … fiets (nieuw, de-word) | nieuwe | nieuw | nieuws | nieuwen
 ? De film is … (goed) | goed | goede | goeds | goeden
 ? «niets nieuws» means: | nothing new | no news only | not new | nothing for nobody
+* de … man (oud) | oude | oud | ouden | oudste
+* een … man (oud) | oude | oud | ouds | ouden
+* een … kind (klein, het-word) | klein | kleine | kleinen | kleins ~ een + het-word: no -e.
+* het … kind (klein) | kleine | klein | kleinen | kleins
+* … boeken (mooi, plural) | mooie | mooi | moois | mooien
+* Het huis is … (groot) | groot | grote | groten | groots
+* een … idee (goed, het-word) | goed | goede | goeds | goeden
+* Spelling: groot + e = | grote | groote | grotte | grootte
+* Spelling: dik + e = | dikke | dike | dikkee | dikken
+* «iets lekkers» means: | something tasty | a little tasty | tasty things | very tasty
+* Type the form: een … stad (groot, de-word) | grote
+* Type the form: het … weer (mooi) | mooie
+* Type the form: een … boek (goed) | goed
+* Type the form: de … fiets (rood) | rode
+* Type the form: iets … (nieuw) | nieuws
 ! Describe your town or street in 8 sentences, using at least 12 adjectives in the right form.
 
 # A2 | The perfect tense
@@ -243,6 +363,21 @@ Movement verbs: **Ik heb gefietst** (activity) / **Ik ben naar huis gefietst** (
 ? Ik … naar Gent gegaan. | ben | heb | word | had
 ? Participle of «betalen»: | betaald | gebetaald | betaalt | gebetaalt
 ? Participle of «kopen»: | gekocht | gekoopt | gekopen | gekoopd
+* Ik … gewerkt. | heb | ben | is | hebt
+* Wij … naar huis gegaan. | zijn | hebben | is | heeft
+* Participle of «maken»: | gemaakt | gemaakd | maakt | gemaken
+* Participle of «reizen»: | gereisd | gereist | reizt | gereizen
+* Participle of «zien»: | gezien | gezient | gezag | gezeen
+* Participle of «schrijven»: | geschreven | geschrijft | geschrijven | schreef
+* Participle of «drinken»: | gedronken | gedrinkt | gedrankt | gedronk
+* Participle of «vergeten»: | vergeten | gevergeten | vergeet | vergetd
+* The ’t kofschip rule decides: | -t or -d at the end of regular participles | de or het | the plural | the stress
+* Where does the participle go? | at the end of the clause | right after hebben | first | before the subject
+* Type the auxiliary: Zij … thuis gebleven. | is
+* Type the participle: Ik heb … (eten) | gegeten
+* Type the participle: Hij heeft lang … (slapen) | geslapen
+* Type the auxiliary: Wij … de film gezien. | hebben
+* Type the participle: Ik heb een fiets … (kopen) | gekocht
 ! Write about your last weekend or holiday (8–10 sentences) in the perfect tense, with at least four irregular participles.
 
 # A2 | The simple past
@@ -277,6 +412,21 @@ Speech prefers the perfect for single events, and the simple past for descriptio
 ? Simple past of «gaan» (hij): | ging | gaande | gaat | gong
 ? Simple past of «zijn» (wij): | waren | was | zijn | wassen
 ? «Vroeger» + simple past expresses: | a past habit | a future plan | a wish | an order
+* Simple past of «maken» (ik): | maakte | maakde | maak | maakten
+* Simple past of «spelen» (wij): | speelden | speelten | speelde | gespeeld
+* Simple past of «zijn» (ik): | was | waren | ben geweest | wees
+* Simple past of «hebben» (hij): | had | hadden | heeft | hebte
+* Simple past of «komen» (zij, she): | kwam | kwamen | komde | kam
+* Simple past of «zien» (ik): | zag | zie | zagen | ziede
+* Simple past of «lezen» (wij): | lazen | lasen | leesden | las
+* Simple past of «drinken» (hij): | dronk | drinkte | dronken | drank
+* Simple past of «kopen» (ik): | kocht | koopte | kochten | kook
+* «Toen ik klein was, woonde ik in Gouda» describes: | a past situation | a future plan | a habit now | an order
+* Type the simple past: Ik … (werken) | werkte
+* Type the simple past: Wij … (zijn) | waren
+* Type the simple past: Hij … (gaan) | ging
+* Type the simple past: Zij (they) … (lachen) | lachten
+* Type the simple past: Ik … het niet. (weten) | wist
 ! Write a story about your childhood (8–10 sentences) in the simple past: where you lived, what you did, what things were like.
 
 # A2 | Separable verbs
@@ -306,6 +456,21 @@ Unstressed prefixes **be-, ver-, ont-, her-** never separate: **betalen, vertell
 ? …omdat ik om zes uur … | opsta | sta op | op sta ik | sta ik op
 ? «vertellen» in the present (ik): | Ik vertel. | Ik tel ver. | Ik vertel ver. | Ik tel.
 ? Participle of «opstaan»: | opgestaan | geopstaan | opstaan | opgestaand
+* Ik … om zeven uur … (opstaan) | sta … op | opsta … | sta op … | op … sta
+* Hij … zijn moeder … (opbellen) | belt … op | opbelt … | belt op … | op … belt
+* Which prefix is separable? | mee- | be- | ver- | ont-
+* Which verb is NOT separable? | begrijpen | meenemen | uitgaan | aankomen
+* Participle of «uitgaan»: | uitgegaan | geuitgaan | uitgaand | uitgeging
+* Participle of «begrijpen»: | begrepen | gebegrepen | begrijpt | begegrepen
+* …dat ik morgen … (meekomen) | meekom | kom mee | mee kom | meekomt
+* With a modal: Ik wil morgen … (uitgaan) | uitgaan | ga uit | uit gaan | uitgegaan
+* The stress in «opbellen» falls on: | op- | -bel- | -len | nowhere
+* Participle of «aankomen»: | aangekomen | geaankomen | aankomt | aangekomt
+* Type the prefix: De trein komt om acht uur … (aankomen) | aan
+* Type the prefix: Ik neem een paraplu … (meenemen) | mee
+* Type the participle: Ik heb hem … (opbellen) | opgebeld
+* Type the prefix: Doe het licht … ! (aandoen) | aan
+* Type the prefix: Wanneer ga je … ? (weggaan) | weg
 ! Describe your daily routine (10 sentences) with at least eight separable verbs (opstaan, aankleden, ontbijten…).
 
 # A2 | Modal verbs and the future
@@ -333,6 +498,21 @@ The infinitive goes to the **end**: Ik **kan** morgen niet **komen**.
 ? «mogen» means: | to be allowed | to want | to be able | to have to
 ? Shall we eat? | Zullen we eten? | Gaan we te eten? | Willen we eten zullen? | Zal we eten?
 ? Plan for tomorrow (spoken): | Morgen ga ik zwemmen. | Morgen zwom ik. | Morgen heb ik gezwommen. | Morgen zwemde ik.
+* Ik … goed zwemmen. | kan | kun | kunnen | kant
+* Jij … hier niet roken. | mag | mogt | mogen | moogt
+* Wij … morgen werken. | moeten | moet | moest | mogen
+* Hij … een ijsje. (wants) | wil | wilt | willen | wou wil
+* Where does the infinitive go? | at the end | after the modal | first | before the subject
+* «Ik zal je helpen» is: | a promise / future | an order | the past | a question
+* «Je moet niet komen» means: | You mustn't come. | You don't have to come. | You can't come. | You won't come.
+* «Gaan + infinitive» (Ik ga koken) is: | the everyday future | the past | a modal | a passive
+* «Kunt u me helpen?» is: | a polite request | an order | a past question | a refusal
+* Simple past of «willen» (ik): | wilde / wou | willde | wilden | wild
+* Type the form: … jij me helpen? (kunnen) | Kun / Kan
+* Type the form: Ik … naar de dokter. (moeten) | moet
+* Type the form: Wij … het proberen. (zullen) | zullen
+* Type the form: Hij … niet komen. (mogen) | mag
+* Type the missing word: Je … niet te betalen. (don't have to) | hoeft
 ! Write the rules of your home or workplace (what you can, must, may and don’t have to do) and three plans for next week.
 
 # B1 | Subordinate clauses
@@ -359,5 +539,20 @@ Subordinating conjunctions: **dat** (that), **omdat** (because), **als** (if, wh
 ? Past single event: | toen | als | wanneer | of
 ? …want ik … moe. | ben | ben ik | zijn | moe ben
 ? Do you know whether…: | Weet je of… | Weet je als… | Weet je dat of… | Weet je wanneer of…
+* Ik weet dat hij ziek … | is | is hij | zijn | was is
+* Ik blijf thuis omdat het … | regent | regent het | het regent | regenen
+* …dat ik morgen … moet. | werken | werk | gewerkt | te werken
+* …omdat ik vroeg … (opstaan) | opsta | sta op | op sta | opstaat
+* Which conjunction keeps normal word order? | want | omdat | dat | als
+* «Toen» is used for: | a single event in the past | whenever | if | because
+* «Als» can mean: | if or when (present/future) | only because | only although | then
+* …terwijl hij televisie … | keek | keek hij | hij keek | kijkt hij
+* «Hoewel het regent, ga ik wandelen» means: | Although it's raining, I'm going for a walk. | Because it rains, I walk. | If it rains, I'll walk. | It rains while I walk.
+* Wanneer de bel gaat, … | gaan we naar binnen | we gaan naar binnen | naar binnen we gaan | gaan naar binnen we
+* Type the conjunction: Ik weet niet … hij komt. (whether) | of
+* Type the conjunction: Ik ben moe … ik slecht geslapen heb. (because) | omdat
+* Type the conjunction: … ik jong was, woonde ik in Zwolle. | Toen
+* Type the conjunction: Ik denk … het goed is. (that) | dat
+* Type the verb at its place: Ik vraag me af wat hij … (willen) | wil
 ! Write 8 sentences about your opinions and memories using omdat, dat, als, toen, hoewel and terwijl.
 """

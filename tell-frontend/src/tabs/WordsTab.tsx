@@ -7,7 +7,7 @@ import { useAction, useApp } from '../lib/context'
 import { gloss, myLanguages, t, uiLang, uiLangName } from '../lib/i18n'
 import { LANGS, LEVELS, tagMeaning, TYPE_LABEL, TYPE_TAG } from '../lib/lang'
 import type { EntryType, OptLevel, Word, WordInput } from '../lib/types'
-import { findSame } from '../lib/words'
+import { findSame, findWord } from '../lib/words'
 
 type Form = Required<Omit<WordInput, 'lang' | 'conj'>>
 const EMPTY: Form = {
@@ -56,6 +56,16 @@ export default function WordsTab({ goTo }: TabProps) {
   const editing = words.find((w) => w.id === editId)
   const [limit, setLimit] = useState(PAGE)
   const same = findSame(words, f.word, f.type === 'word' ? f.art : '', editId)
+  // A form of a word already in the deck ("frohe" when froh is there): said, but it can still be added
+  const typed = f.word.trim()
+  const formOf =
+    !same && typed && !typed.includes(' ')
+      ? findWord(
+          words.filter((w) => w.id !== editId),
+          typed,
+        )
+      : undefined
+  const baseOf = formOf && formOf.word.toLowerCase() !== typed.toLowerCase() ? formOf : undefined
   const [q, setQ] = useState('')
   const [qt, setQt] = useState<EntryType | ''>('')
   const [filling, runFill] = useAction()
@@ -257,6 +267,21 @@ export default function WordsTab({ goTo }: TabProps) {
                 </b>
               </span>
               <button className="small" onClick={() => goTo('deck', same.id)}>
+                {t('Open it')}
+              </button>
+            </div>
+          )}
+          {baseOf && (
+            <div className="dup" role="status">
+              <span>
+                {t('“{form}” is a form of', { form: typed })}{' '}
+                <b>
+                  <Headword lang={lang} art={baseOf.art} word={baseOf.word} />
+                </b>
+                {', '}
+                {t('already in your deck.')}
+              </span>
+              <button className="small" onClick={() => goTo('deck', baseOf.id)}>
                 {t('Open it')}
               </button>
             </div>

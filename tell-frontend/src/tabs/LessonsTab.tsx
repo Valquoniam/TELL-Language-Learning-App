@@ -4,11 +4,12 @@ import type { TabProps } from '../App'
 import { Correction, Speaker, Spoken } from '../components/common'
 import { GrammarSheets, SectionSwitch, type Section } from '../components/Grammar'
 import { Body, Rich } from '../components/LessonBody'
+import { LessonTest } from '../components/LessonTest'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { t, UI_LANGS } from '../lib/i18n'
 import { LANGS } from '../lib/lang'
-import { judge, lessonScores, saveScore, shuffled } from '../lib/lessons'
+import { fmtGrade, judge, lessonScores, PASS, saveGrade, saveScore, shuffled, testGrades } from '../lib/lessons'
 import type {
   CheckResult,
   Lang,
@@ -32,13 +33,16 @@ const LEVEL_NAME: Record<LessonLevel, string> = {
 
 type View = { kind: 'list' } | { kind: 'lesson'; id: number } | { kind: 'theme'; quiz: ThemeQuiz; lvl: LessonLevel }
 
-/** Lessons from A1 to C2: an explanation, examples, sentences to translate, a writing task and a quiz; or a quiz
- * the AI makes on any theme. */
+/** Lessons from A1 to C2: an explanation, examples, sentences to translate, a writing task, a quiz and a final test
+ * graded out of 20; or a quiz the AI makes on any theme. */
 export default function LessonsTab(_props: TabProps) {
-  const { lang } = useApp()
+  const { lang, uiLang } = useApp()
   const [items, setItems] = useState<LessonSummary[] | null>(null)
   const [view, setView] = useState<View>({ kind: 'list' })
   const [scores, setScores] = useState(() => lessonScores(lang))
+  const [grades, setGrades] = useState(() => testGrades(lang))
+  // A lesson is finished when its final test is passed
+  const finished = (id: number) => grades[id] >= PASS
   const [section, setSection] = useState<Section>('lessons')
 
   useEffect(() => {
@@ -57,9 +61,12 @@ export default function LessonsTab(_props: TabProps) {
       <LessonView
         key={view.id}
         id={view.id}
+        n={i + 1}
+        best={grades[view.id]}
         onBack={() => open({ kind: 'list' })}
         onNext={next ? () => open({ kind: 'lesson', id: next.id }) : undefined}
         onScore={(pc) => setScores(saveScore(lang, view.id, pc))}
+        onGrade={(g) => setGrades(saveGrade(lang, view.id, g))}
       />
     )
   }
@@ -87,7 +94,7 @@ export default function LessonsTab(_props: TabProps) {
 
   if (section === 'grammar') return <GrammarSheets onSection={setSection} />
 
-  const done = items?.filter((x) => scores[x.id] >= 80).length ?? 0
+  const done = items?.filter((x) => finished(x.id)).length ?? 0
   return (
     <div className="lessons">
       <div className="page-head">
@@ -118,15 +125,18 @@ export default function LessonsTab(_props: TabProps) {
               {list.map((x) => (
                 <li key={x.id}>
                   <button className="lesson-row" onClick={() => open({ kind: 'lesson', id: x.id })}>
-                    <span className="num">{x.id}</span>
+                    <span className="num">{items!.indexOf(x) + 1}</span>
                     <span className="txt">
                       <b>{x.title}</b>
                       <span className="mu">{x.summary}</span>
                     </span>
-                    {scores[x.id] !== undefined && (
-                      <span className={'lscore' + (scores[x.id] >= 80 ? ' done' : '')}>
-                        {scores[x.id] >= 80 ? <Check size={14} aria-label={t('Finished')} /> : `${scores[x.id]}%`}
+                    {grades[x.id] !== undefined ? (
+                      <span className={'lscore' + (grades[x.id] >= PASS ? ' done' : '')}>
+                        {grades[x.id] >= PASS && <Check size={14} aria-label={t('Finished')} />}
+                        {fmtGrade(grades[x.id], uiLang)}/20
                       </span>
+                    ) : (
+                      scores[x.id] !== undefined && <span className="lscore">{`${scores[x.id]}%`}</span>
                     )}
                   </button>
                 </li>
@@ -184,14 +194,20 @@ function ThemeForm({ onReady }: { onReady: (q: ThemeQuiz, lvl: LessonLevel) => v
 
 function LessonView({
   id,
+  n,
+  best,
   onBack,
   onNext,
   onScore,
+  onGrade,
 }: {
   id: number
+  n: number
+  best?: number
   onBack: () => void
   onNext?: () => void
   onScore: (pc: number) => void
+  onGrade: (g: number) => void
 }) {
   const { lang, uiLang, toast } = useApp()
   const [original, setOriginal] = useState<Lesson | null>(null)
@@ -235,7 +251,7 @@ function LessonView({
       </div>
       <div className="lesson-head">
         <span className="lvl">{x.lvl}</span>
-        <span className="mu small">{t('Lesson {n}', { n: x.id })}</span>
+        <span className="mu small">{t('Lesson {n}', { n: n || x.id })}</span>
         <h2>{x.title}</h2>
         <p className="lede">{x.summary}</p>
       </div>
@@ -264,8 +280,13 @@ function LessonView({
         ))}
       </Section>
       <Section n={5} title={t('Quiz')}>
-        <Quiz items={x.quiz} onDone={onScore} />
+        <Quiz items={x.quiz} onDone={onScore} good={x.test.length ? t('Well done! Now the final test.') : undefined} />
       </Section>
+      {x.test.length > 0 && (
+        <Section n={6} title={t('Final test')}>
+          <LessonTest items={x.test} best={best} onGrade={onGrade} onNext={onNext} />
+        </Section>
+      )}
       {onNext && (
         <button className="next-lesson" onClick={onNext}>
           {t('Next lesson')} <ArrowRight size={16} aria-hidden />
@@ -421,7 +442,7 @@ function WriteTask({ task, lvl }: { task: string; lvl: LessonLevel }) {
 }
 
 /** Multiple choice: each answer shows at once whether it is right, and why; the score at the end. */
-function Quiz({ items, onDone }: { items: QuizItem[]; onDone?: (pc: number) => void }) {
+function Quiz({ items, onDone, good }: { items: QuizItem[]; onDone?: (pc: number) => void; good?: string }) {
   const [picked, setPicked] = useState<Record<number, number>>({})
   const order = useMemo(() => items.map((q, i) => shuffled(q.options, q.q + i)), [items])
   const answered = Object.keys(picked).length
@@ -477,7 +498,7 @@ function Quiz({ items, onDone }: { items: QuizItem[]; onDone?: (pc: number) => v
             {right} / {items.length}
           </b>{' '}
           {right / items.length >= 0.8
-            ? t('Well done: lesson finished!')
+            ? (good ?? t('Well done: lesson finished!'))
             : t('Read the lesson again and try once more.')}
           <button className="g small" onClick={() => setPicked({})}>
             {t('Try again')}

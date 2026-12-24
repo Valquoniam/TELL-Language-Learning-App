@@ -2148,6 +2148,124 @@ button.quiz-opt.dim {
   border-color: var(--ac);
   background: var(--ac-soft);
 }
+/* Final test of a lesson (components/LessonTest.tsx) */
+.test-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.test-intro > div {
+  flex: 1;
+  min-width: 200px;
+}
+.test-intro p {
+  margin: 4px 0 0;
+}
+.test-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.test-progress .bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bd-2);
+  overflow: hidden;
+}
+.test-progress .bar span {
+  display: block;
+  height: 100%;
+  background: var(--ac);
+  transition: width 0.25s;
+}
+.test-q legend {
+  font-size: 1.05rem;
+}
+.test-typed .row input {
+  flex: 1;
+}
+.test-feedback {
+  margin-top: 10px;
+}
+.test-feedback button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.test-grade {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--bd-2);
+  margin-bottom: 14px;
+}
+.test-grade.good {
+  border-color: var(--ac);
+  background: var(--ac-soft);
+}
+.test-grade .g-num {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.test-grade .g-num small {
+  font-size: 1rem;
+  color: var(--mu);
+  margin-left: 2px;
+}
+.test-grade.good .g-num {
+  color: var(--ac);
+}
+.test-grade > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.test-missed h4 {
+  margin: 0 0 8px;
+}
+.test-missed ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.test-missed li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.test-missed .mine,
+.test-missed .right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.test-missed .mine {
+  color: var(--die);
+}
+.test-missed .right {
+  color: var(--ac);
+  font-weight: 600;
+}
+.test-end .row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lscore {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
 .next-lesson {
   display: flex;
   align-items: center;

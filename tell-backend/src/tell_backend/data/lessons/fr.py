@@ -31,6 +31,21 @@ French writes many letters it does not pronounce. Final consonants are usually s
 ? «les amis» is pronounced with: | a liaison z | a silent s and a pause | an s | a t
 ? Entering a shop in France you say: | Bonjour ! | Salut ! | Au revoir ! | Bonne nuit !
 ? Polite «please»: | s’il vous plaît | s’il te plaît | merci | de rien
+* In the evening, after about 6 pm, you greet someone with: | Bonsoir ! | Bonne nuit ! | Bonjour ! | Salut la nuit !
+* «Bonne nuit» is said: | when going to bed | when arriving at a party | at lunchtime | to a shop assistant
+* The most relaxed «hi» and «bye»: | Salut ! | Bonjour ! | Au revoir ! | Enchanté !
+* «Enchanté(e)» means: | Nice to meet you. | I'm enchanted by magic. | Good evening. | See you soon.
+* You bump into someone. You say: | Pardon ! | Merci ! | De rien ! | Salut !
+* «De rien» answers: | Merci ! | Pardon ? | Comment ça va ? | Au revoir !
+* Is the final «s» of «Paris» pronounced? | No | Yes | Only in the plural | Only before a vowel
+* «ou» in «vous» sounds like the vowel in: | food | out | go | cat
+* The «h» in «hôtel» is: | silent | pronounced like English h | pronounced like k | pronounced like r
+* «À bientôt !» means: | See you soon! | Good luck! | Welcome! | Too late!
+* Type the missing word: Comment … va ? | ça / ca
+* Type the answer to «Merci !»: De … | rien
+* Type the polite «please» (formal, four words): | s’il vous plaît / s'il vous plaît / sil vous plait
+* Type the goodbye: Au … ! | revoir
+* Type the word for «thank you»: | merci
 ! Write a short dialogue (6 lines) in a bakery in Paris: greet, order, pay, thank and say goodbye.
 
 # A1 | Tu or vous, être and avoir
@@ -60,6 +75,21 @@ Professions without an article: **Je suis professeur.** But: **C’est un** bon 
 ? «on» in everyday speech usually means: | we | they only | you (polite) | nobody
 ? To an older stranger: | Vous parlez anglais ? | Tu parles anglais ? | On parles anglais ? | Il parle anglais toi ?
 ? «avoir» with «ils»: | ont | sont | avont | a
+* Je … français. | suis | ai | es | est
+* Tu … un chat ? | as | a | es | ai
+* Nous … en retard. | sommes | avons | êtes | sont
+* Ils … froid. (they are cold) | ont | sont | avons | est ~ French says «to have cold»: avoir froid.
+* Vous … très gentil. | êtes | avez | sont | es
+* «avoir faim» means: | to be hungry | to have a famine | to be thirsty | to be tired
+* «J'ai peur» means: | I'm afraid. | I'm proud. | I have a pear. | I'm poor.
+* You speak to your boss, whom you have just met. You use: | vous | tu | on | il
+* «Vous» can be: | polite singular or plural | only plural | only polite | only for children
+* Elle … dix-huit ans. | a | est | as | ont
+* Type the form of «être»: Elles … contentes. | sont
+* Type the form of «avoir»: Nous … deux enfants. | avons
+* Type the form of «être»: Tu … où ? | es
+* Type the form of «avoir»: Vous … soif ? | avez
+* Type the form of «être»: On … prêts ! | est
 ! Introduce yourself twice: once to a new classmate (tu) and once to your new boss (vous), 6 sentences each.
 
 # A1 | Gender and articles
@@ -87,6 +117,21 @@ Feminine of people and adjectives: usually **+ e**: un ami / une amie, grand / g
 ? I like coffee (in general): | J’aime le café. | J’aime café. | J’aime un café. | J’aime de café.
 ? Plural of «le journal»: | les journaux | les journals | les journales | le journaux
 ? «-tion» words are usually: | feminine | masculine | plural | neuter
+* … voiture | la | le | un | les
+* … arbre | l’ | le | la | les
+* … problème | le | la | une | l’ ~ -ème words from Greek are masculine: le problème, le système.
+* … idée | une | un | le | des
+* … enfants | les | le | la | un
+* Words ending in «-age» are usually: | masculine (le fromage, le voyage) | feminine | both | plural
+* Words ending in «-ette» are usually: | feminine | masculine | neuter | plural
+* Plural of «le cheval»: | les chevaux | les chevals | les chevales | les chevaus
+* Plural of «l'œil»: | les yeux | les œils | les œuils | les yeus
+* «Il a des amis» — des means: | some (plural of un) | of the | the | to the
+* Type the article: … maison (the) | la
+* Type the article: … école (the) | l’ / l' / l
+* Type the indefinite article: … livre | un
+* Type the plural: le bateau → les … | bateaux
+* Type the article: … nation (the) | la
 ! Describe your room and your family (8 sentences) with le, la, l’, les, un, une and des.
 
 # A1 | The present tense
@@ -115,6 +160,21 @@ The French present covers “I speak”, “I am speaking” and often “I have
 ? Vous … (faire) | faites | faisez | fait | faisons
 ? Je … (pouvoir) | peux | peut | pouve | pouvez
 ? «J’habite ici depuis deux ans» means: | I have lived here for two years. | I lived here two years ago. | I will live here for two years. | I lived here for two years once.
+* Je … français. (parler) | parle | parles | parlons | parlent
+* Tu … quoi ? (manger) | manges | mange | mangez | mangent
+* Nous … (manger) | mangeons | mangons | mangeont | mangez ~ An -e- keeps the g soft before -o: nous mangeons.
+* Ils … beaucoup. (travailler) | travaillent | travaillons | travailles | travaillez
+* Je … au cinéma. (aller) | vais | vas | va | allons
+* Elle … ses devoirs. (faire) | fait | fais | font | faisons
+* Vous … venir ? (vouloir) | voulez | voulons | veulent | veux
+* Ils … partir. (devoir) | doivent | devent | doient | devons
+* Tu … l'heure ? (savoir) | sais | sait | savez | sache
+* Nous … le bus. (prendre) | prenons | prendons | prennons | prenez
+* Type the form: Tu … à Lyon ? (habiter) | habites
+* Type the form: Vous … (dire) | dites
+* Type the form: Ils … (faire) | font
+* Type the form: Elle … (venir) | vient
+* Type the form: Tu … (pouvoir) | peux
 ! Describe a normal weekday (8–10 sentences): when you get up, eat, work, and what you do in the evening.
 
 # A1 | Numbers, time and dates
@@ -139,6 +199,21 @@ Days and months are lower case: **lundi, mardi, mercredi, jeudi, vendredi, samed
 ? «Trois heures moins le quart» is: | 2:45 | 3:15 | 3:45 | 2:15
 ? 91 in France: | quatre-vingt-onze | nonante et un | quatre-vingt-dix-un | neuf-dix-un
 ? Dates: «the first of June» | le premier juin | le un juin | le une juin | le premier Juin
+* 70 in France: | soixante-dix | septante | soixante-et-dix | sept-dix
+* 99 in France: | quatre-vingt-dix-neuf | quatre-vingt-neuf | nonante-neuf | quatre-vingts-dix-neuf
+* 21: | vingt et un | vingt-un | vingt-et-une | un-vingt
+* In Belgium and Switzerland, 70 is often: | septante | soixante-dix | sept-dix | soixante-onze
+* «Il est midi» means: | It's noon. | It's midnight. | It's half past. | It's late.
+* «Il est huit heures et demie» is: | 8:30 | 7:30 | 8:15 | 9:30
+* «Il est dix heures et quart» is: | 10:15 | 9:45 | 10:45 | 9:15
+* 15:00 in official time is said: | quinze heures | trois heures de l’après-midi | quinze et zéro | trois heures quinze
+* Days and months in French are written: | without a capital letter | with a capital letter | in capitals | only as numbers
+* «Quelle est la date aujourd'hui ?» — «C'est …» | le 3 mars | la troisième mars | le trois de mars | trois mars le
+* Type the number in words: 17 | dix-sept / dix sept
+* Type the number in words: 60 | soixante
+* Type the number in words: 100 | cent
+* Type the day after lundi: | mardi
+* Type the number in words: 80 (France) | quatre-vingts / quatre vingts
 ! Write your weekly schedule (8 sentences) and the prices of five things you bought recently (with numbers over 70).
 
 # A1 | Asking questions
@@ -164,6 +239,21 @@ Answer “yes” to a negative question with **si**: Tu ne viens pas ? — **Si*
 ? … est-ce que tu fais ? | Qu’ | Quoi | Quel | Qui
 ? … heure est-il ? | Quelle | Quel | Qu’ | Quoi
 ? Everyday spoken question: | Tu viens ce soir ? | Viens-tu ce soir, toi ? | Est-ce que viens-tu ? | Que tu viens ?
+* … tu habites ? — À Paris. | Où | Quand | Qui | Quoi
+* … tu pars ? — Demain. | Quand | Où | Comment | Combien
+* … ça coûte ? — Dix euros. | Combien | Comment | Quel | Pourquoi
+* … tu ris ? — Parce que c'est drôle. | Pourquoi | Comment | Quand | Qui
+* … est-ce ? — C'est mon frère. | Qui | Que | Quoi | Quel
+* «Est-ce que tu viens ?» is: | a neutral yes/no question | a very formal question | wrong French | a question word
+* Inversion of «vous parlez»: | Parlez-vous ? | Vous-parlez ? | Parlez vous-même ? | Est-vous parlez ?
+* Inversion of «il a»: | A-t-il ? | A-il ? | Il-a ? | At-il ?
+* … livre veux-tu ? (le livre) | Quel | Quelle | Quels | Qu’est-ce
+* «Tu fais quoi ?» is: | casual spoken French | very formal | wrong | written only
+* Type the question word: … vas-tu ? — Bien, merci. | Comment
+* Type the question word: … est ta couleur préférée ? | Quelle
+* Type the missing words: … … … tu aimes le café ? (yes/no question) | Est-ce que
+* Type the question word: Tu t’appelles … ? (casual: what's your name?) | comment
+* Type the answer word: Tu n’aimes pas le chocolat ? — … , j’adore ! | Si
 ! Write ten questions for a new French-speaking friend, in all three registers, and answer five of them.
 
 # A1 | Negation
@@ -193,6 +283,21 @@ After a negation, **un / une / des / du / de la** become **de**: J’ai **un** c
 ? Passé composé negative: | Je n’ai pas mangé. | Je n’ai mangé pas. | Je ne pas ai mangé. | Je pas ai mangé.
 ? «Je ne connais personne» means: | I don’t know anybody. | I know a person. | I know nobody’s name. | Nobody knows me.
 ? In casual speech, French often drops: | ne | pas | the verb | the subject
+* Je … parle … anglais. | ne … pas | pas … ne | ne … plus | ne … que
+* «Je ne fume plus» means: | I don't smoke any more. | I never smoke. | I smoke more. | I don't smoke much.
+* «Il ne mange jamais de viande» means: | He never eats meat. | He doesn't eat meat any more. | He only eats meat. | He eats little meat.
+* «Je n'ai rien vu» means: | I saw nothing. | I saw no one. | I never saw it. | I only saw it.
+* Personne … venu. (Nobody came) | n’est | est pas | ne pas est | n’est pas
+* Je n'ai pas … voiture. | de | une | la | du ~ After a negation, un/une/des become de.
+* «Je ne veux pas de café» means: | I don't want any coffee. | I want a little coffee. | I don't want this coffee only. | I want no tea, only coffee.
+* Negative infinitive: «Try not to be late.» | Essaie de ne pas être en retard. | Essaie de ne être pas en retard. | Essaie pas de ne être en retard. | N'essaie de pas être en retard.
+* «Moi non plus» answers: | Je n'aime pas ça. (Me neither) | J'aime ça. | Tu viens ? | Merci !
+* In spoken French, «Je sais pas» is: | common, casual | a big mistake | very formal | a question
+* Type the missing word: Je ne parle … allemand. (not) | pas
+* Type the missing word: Je ne vois … (nobody) | personne
+* Type the missing word: Je n’ai … faim. (no longer) | plus
+* Type the missing word: Elle ne mange … de sucre. (never) | jamais
+* Type the missing word: Je n’ai … dit. (nothing) | rien
 ! Describe the things you never, no longer or don’t yet do, and what you only do (8 sentences with different negations).
 
 # A2 | The passé composé
@@ -217,6 +322,21 @@ With **avoir**, it agrees only with a direct object placed before it: Les photos
 ? Nous … mangé une pizza. | avons | sommes | sont | ont
 ? Elles sont … (arriver) | arrivées | arrivé | arrivés | arrivée
 ? Participle of «voir»: | vu | voi | voyé | vi
+* J’… fini mon travail. | ai | suis | as | a
+* Ils … venus hier. | sont | ont | sommes | avons
+* Verbs like aller, venir, partir, naître, mourir take: | être | avoir | faire | either
+* Participle of «faire»: | fait | faisé | fais | fit
+* Participle of «avoir»: | eu | avu | eut | ai
+* Participle of «être»: | été | êté | étu | sois
+* Participle of «mettre»: | mis | metté | mettu | mit
+* Elle est … (venir) | venue | venu | venus | venues
+* Negative: Je … ai … vu. | n’ … pas | ne … pas | pas … ne | n’ … rien pas
+* Nous sommes … (aller, two men) | allés | allé | allées | aller
+* Type the auxiliary: Nous … allés au cinéma. | sommes
+* Type the participle: J’ai … une lettre. (écrire) | écrit
+* Type the participle: Tu as … ce film ? (voir) | vu
+* Type the participle: Il a … le train. (prendre) | pris
+* Type the participle: Elles sont … (partir) | parties
 ! Write about your last weekend or holiday (8–10 sentences) in the passé composé, using both avoir and être verbs.
 
 # A2 | Imparfait or passé composé?
@@ -245,6 +365,21 @@ Signal words: imparfait with **d’habitude, souvent, toujours, autrefois, quand
 ? Imparfait of «être» (nous): | étions | sommes | étaient | êtions
 ? Which word suggests the imparfait? | d’habitude | soudain | hier soir | un jour
 ? «Il faisait froid» describes: | the background | a sudden event | an order | a future plan
+* Imparfait ending for «je»: | -ais | -ait | -ions | -é
+* Imparfait of «avoir» (il): | avait | avais | a eu | aurait
+* Imparfait of «faire» (nous): | faisions | fasions | faisons | ferions
+* «Hier, il a plu toute la journée» — the passé composé because: | the event is seen as complete | it describes a background | it's a habit | it's polite
+* Il … beau, alors nous sommes sortis. | faisait | a fait | fait | fera
+* Pendant que je …, le téléphone a sonné. | dormais | ai dormi | dors | dormi
+* «Tous les étés, on allait à la mer» is: | a habit in the past | one event | the future | a wish
+* Soudain, quelqu'un … à la porte. | a frappé | frappait | frappe | frapperait
+* Quand j’étais jeune, j’… les cheveux longs. | avais | ai eu | aurai | ai
+* «Elle était fatiguée» describes: | a state | a sudden event | a plan | an order
+* Type the imparfait: Nous … (être) | étions
+* Type the imparfait: Il … (pleuvoir) | pleuvait
+* Type the imparfait: Je … souvent. (lire) | lisais
+* Type the passé composé auxiliary: Hier, je … tombé. | suis
+* Type the imparfait: Vous … beaucoup. (travailler) | travailliez
 ! Tell a childhood memory (8–10 sentences): describe how things were (imparfait) and what happened one particular day (passé composé).
 
 # A2 | Partitive articles
@@ -271,6 +406,21 @@ Exception: after **être**, the article stays: Ce n’est pas **du** café, c’
 ? beaucoup … amis | d’ | des | de les | du
 ? Je veux … eau. | de l’ | du | de la | d’
 ? J’aime … chocolat. (in general) | le | du | de | des
+* Je mange … salade. | de la | du | des | de
+* Tu veux … café ? | du | de la | de l’ | des
+* Il y a … fruits sur la table. | des | du | de la | les
+* Je n’ai pas … argent. | d’ | de l’ | du | des
+* Un kilo … pommes | de | des | du | les
+* Elle boit … eau minérale. | de l’ | de la | du | des
+* «J’adore le fromage» uses «le» because: | it's about cheese in general | it's a portion | it's negative | it's a quantity
+* Un peu … sucre | de | du | des | le
+* Il ne boit jamais … alcool. | d’ | de l’ | du | l’
+* «Je mange du pain» means: | I eat (some) bread. | I eat the bread. | I don't eat bread. | I eat a whole loaf.
+* Type the partitive article: Je voudrais … pain. | du
+* Type the partitive article: Il faut … patience. | de la
+* Type the article after a negation: Je n’ai pas … temps. | de
+* Type the article after a quantity: beaucoup … travail | de
+* Type the partitive article: Tu as … idées ? (some ideas) | des
 ! Describe what you usually eat and drink in a day, and what you never eat (10 sentences with du, de la, des, de and quantities).
 
 # A2 | The future
@@ -299,6 +449,21 @@ After **quand / dès que / lorsque** about the future, French uses the future (E
 ? Futur proche: | Je vais partir. | Je partirai vais. | Je vais partirai. | Je pars aller.
 ? Futur simple of «faire» (nous): | ferons | faisons | fairons | ferions
 ? Futur simple of «pouvoir» (tu): | pourras | pouvras | pourrais | peux-ras
+* Futur proche of «manger» (je): | Je vais manger. | Je mangerai. | J’irai manger. | Je vais mange.
+* Futur simple of «parler» (nous): | parlerons | parlons | parlerions | parlerez
+* Futur simple of «être» (tu): | seras | sera | serais | es
+* Futur simple of «aller» (je): | irai | allerai | vais | irais
+* Futur simple of «venir» (ils): | viendront | venront | viendrons | viennent
+* Futur simple of «voir» (vous): | verrez | voirez | voyerez | verriez
+* Quand tu … à Paris, appelle-moi. | arriveras | arrives | arriverais | arrivé ~ After quand, French uses the future for a future time.
+* «Il fera beau demain» means: | It will be nice tomorrow. | He will make it nice. | It was nice yesterday. | It would be nice.
+* «Je vais partir» is: | the near future | the past | the conditional | the imperative
+* Futur simple of «devoir» (il): | devra | devera | doit | devrait
+* Type the futur simple: J’… le temps demain. (avoir) | aurai
+* Type the futur simple: Nous … ensemble. (faire) | ferons
+* Type the futur simple: Tu … (savoir) | sauras
+* Type the missing word (near future): Il … pleuvoir. | va
+* Type the futur simple: Ils … contents. (être) | seront
 ! Write about your plans for next week (futur proche) and your life in ten years (futur simple, with at least one quand + future).
 
 # A2 | Pronominal verbs
@@ -329,6 +494,21 @@ Imperative: **Lève-toi !** **Dépêchez-vous !** Negative: **Ne te lève pas !*
 ? Imperative (tu) of «se dépêcher»: | Dépêche-toi ! | Dépêche-te ! | Te dépêche ! | Dépêches-toi !
 ? Je vais … coucher. | me | se | te | moi
 ? «se tromper» means: | to be wrong | to deceive | to trumpet | to fall
+* Je … appelle Marie. | m’ | me | se | t’
+* Tu … couches tard ? | te | se | me | t’
+* Ils … disputent souvent. | se | s’ | leur | les
+* Vous … reposez ce week-end ? | vous | se | nous | les
+* Nous nous sommes … (se promener) | promenés | promené | promener | promenez
+* «Ils s’aiment» means: | They love each other. | They love themselves only. | They loved. | They will love.
+* Imperative (vous) of «s’asseoir»: | Asseyez-vous ! | Vous asseyez ! | Assoyez-nous ! | Asseyez-se !
+* Negative imperative: «Don’t worry!» (tu) | Ne t’inquiète pas ! | Ne inquiète-toi pas ! | Inquiète-toi pas ne ! | Pas t’inquiète !
+* Pronominal verbs in the passé composé take: | être | avoir | both | neither
+* «se souvenir de» means: | to remember | to wake up | to forget | to come back
+* Type the pronoun: Je … lave les mains. | me
+* Type the pronoun: Elle … maquille. | se
+* Type the auxiliary: Nous nous … levés tôt. | sommes
+* Type the imperative (tu): …-toi ! (se lever) | Lève
+* Type the verb: Comment vous …-vous ? (s’appeler) | appelez
 ! Describe your morning and evening routine (10 sentences) with pronominal verbs, then tell what you did last Sunday in the passé composé.
 
 # B1 | Object pronouns
@@ -358,5 +538,20 @@ Agreement: with avoir, the participle agrees with a preceding direct object: La 
 ? Je donne le livre à Paul. → | Je le lui donne. | Je lui le donne. | Je le donne lui. | Je lui donne le.
 ? Imperative: «Give it to me!» | Donne-le-moi ! | Donne-moi-le ! | Me le donne ! | Donne-le-me !
 ? La pizza ? Je l’ai … (manger) | mangée | mangé | mangés | manger
+* Tu connais Paul ? — Oui, je … connais. | le
+* Tu aimes ces chansons ? — Oui, je … adore. | les
+* Tu téléphones à ta mère ? — Oui, je … téléphone. | lui
+* Il … a donné un cadeau. (to me) | m’ | me | moi | lui
+* Je … dis la vérité. (to you, tu) | te | toi | lui | vous
+* Order: «I give it to him» | Je le lui donne. | Je lui le donne. | Je donne le lui. | Je lui donne le.
+* Order: «He shows them to us» | Il nous les montre. | Il les nous montre. | Il montre les nous. | Il nous montre les.
+* Negative imperative: «Don’t tell him!» | Ne lui dis pas ! | Dis-lui pas ne ! | Ne dis-lui pas ! | Lui ne dis pas !
+* Je vais … acheter. (it, le livre) | l’ | le lui | y | lui
+* Les fleurs ? Je les ai … (acheter) | achetées | acheté | achetés | achetée ~ The participle agrees with a direct object placed before it.
+* Type the pronoun: Tu vois tes amis ? — Oui, je … vois. | les
+* Type the pronoun: Tu parles à Pierre ? — Oui, je … parle. | lui
+* Type the pronoun: Je parle à mes parents. → Je … parle. | leur
+* Type the pronoun: Tu peux … aider ? (me) | m’ / m' / me
+* Type the imperative: «Call me!» (tu) → Appelle-… ! | moi
 ! Rewrite this text replacing the repeated nouns with pronouns: «J’ai acheté un cadeau pour Marie. J’ai donné le cadeau à Marie hier. Marie a ouvert le cadeau. Marie a remercié ses parents et a montré le cadeau à ses parents.»
 """

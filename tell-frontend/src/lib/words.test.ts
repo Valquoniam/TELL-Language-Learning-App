@@ -67,4 +67,13 @@ describe('findWord', () => {
     expect(findWord(deck, 'Gras')).toBeUndefined()
     expect(findWord(deck, '')).toBeUndefined()
   })
+  it('finds an adjective from a form with an ending', () => {
+    const adj = [w('froh', { type: 'adj' }), w('nuovo', { type: 'adj' }), w('petit', { type: 'word' }), ...deck]
+    expect(findWord(adj, 'frohe')?.id).toBe('froh')
+    expect(findWord(adj, 'frohen')?.id).toBe('froh')
+    expect(findWord(adj, 'nuova')?.id).toBe('nuovo')
+    expect(findWord(adj, 'petites')?.id).toBe('petit')
+    expect(findWord(adj, 'Hunden')?.id).toBeUndefined() // a noun with an article: only its plural counts
+    expect(findWord(adj, 'frohlich')).toBeUndefined()
+  })
 })

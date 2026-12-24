@@ -11,7 +11,8 @@ def _t(text: str) -> PromptTemplate:
     return PromptTemplate.from_template(" ".join(text.split()), template_format="jinja2")
 
 
-_ENTRY_JSON = """{"type":"word, verb, adj, idiom or pattern",
+_ENTRY_JSON = """{"type":"word, verb, adj, idiom or pattern (idiom also for any set phrase of several words: a greeting, a
+wish, a saying, like Frohe Weihnachten)",
 "word":"{{ N }} base form: singular noun without article, infinitive for a verb, base form of an adjective,
 an idiom in its base form, or a construction with … for the gaps{% if is_sw %} (Swahili: a verb with ku-, as kusoma;
 an adjective that agrees as its stem with a hyphen, as -zuri, one that never changes as it is, as safi){% endif %}",

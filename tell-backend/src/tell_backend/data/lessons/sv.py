@@ -27,6 +27,21 @@ Swedish has three extra vowels at the end of the alphabet: **å** (as in “more
 ? The usual answer to «Tack!»: | Varsågod. / Ingen orsak. | Hej då. | Förlåt. | God natt.
 ? «sju» starts with: | the rough sj sound | s + j | y | k
 ? «Hej då!» means: | Bye! | Hi! | Thanks! | Sorry!
+* The most common greeting, any time of day: | Hej! | God natt! | Adjö för alltid! | Tack så mycket!
+* «God morgon» is said: | in the morning | at night | at lunch | when leaving
+* «Tack så mycket» means: | Thank you very much | So much! | Goodbye | You're welcome
+* «Ursäkta» means: | Excuse me | Thank you | Goodbye | Of course
+* «Hur mår du?» means: | How are you? | What's your name? | Where are you from? | How old are you?
+* «Vad heter du?» means: | What's your name? | How are you? | Where do you live? | What do you do?
+* «å» in «gå» sounds close to: | the o in «more» | the a in «cat» | the ee in «see» | the u in «but»
+* «tj» in «tjugo» sounds like: | a soft «sh» | t + j | ch in «church» | y
+* Swedish has two tones (accents), which can tell apart: | words like anden (the duck) and anden (the spirit) | questions and answers | men and women | verbs and adjectives
+* «Välkommen!» means: | Welcome! | Well done! | Goodbye! | Come here!
+* Type the missing word: Jag … Erik. (My name is) | heter
+* Type the answer to «Hur mår du?»: Bra, … ! (thanks) | tack
+* Type the missing word: … då! (Bye!) | Hej
+* Type the greeting for the night (two words): | God natt
+* Type the missing word: Vad … du? (What's your name?) | heter
 ! Write a short dialogue (6 lines) in a café in Stockholm: greet, order, thank and say goodbye.
 
 # A1 | Pronouns and the present tense
@@ -57,6 +72,21 @@ Negation: **inte** after the verb: Jag talar **inte** franska.
 ? Where does «inte» go in «Jag talar inte svenska»? | after the verb | before the verb | at the very end | before jag
 ? Plural «you»: | ni | du | dem | de
 ? «hen» is: | a gender-neutral pronoun | she | him | a hen
+* Jag … (tala) | talar | tala | talas | talade
+* Du … (bo) | bor | bo | boar | borr
+* Hon … (läsa) | läser | läsar | läsa | läste
+* Verbs in the present have: | the same form for every person | a different form for each person | two forms, singular and plural | no present tense
+* Vi … i Stockholm. (bo) | bor | bo | bon | boar
+* «Jag har» means: | I have | I had | I am | I go
+* «Vad gör du?» means: | What are you doing? | What did you do? | Where are you going? | What is it?
+* «ni» is: | you (plural) | we | they | he
+* «De är glada» means: | They are happy. | The are glad. | You are happy. | We are happy.
+* Polite «you» to one person in modern Swedish is usually: | du | ni | Ni, always | hen
+* Type the form: Jag … svenska. (förstå) | förstår / forstar
+* Type the form: Han … kaffe. (dricka) | dricker
+* Type the form of vara: Vi … trötta. | är / ar
+* Type the pronoun: … (we) talar svenska. | Vi
+* Type the form: Hon … i Malmö. (arbeta) | arbetar / jobbar
 ! Introduce yourself in 8 sentences: name, city, job, languages, family, pets.
 
 # A1 | En and ett: nouns and the definite ending
@@ -83,6 +113,21 @@ Common ett-words: ett hus, ett barn, ett bord, ett år, ett land, ett jobb, ett 
 ? «He is a teacher.»: | Han är lärare. | Han är en lärare. | Han är läraren. | Han lärare är.
 ? «barn» (child) is: | an ett-word | an en-word | both | neither
 ? «äpplet» means: | the apple | an apple | apples | the apples
+* … bil | en | ett | den | det
+* … hus | ett | en | den | det
+* «the car» (en bil): | bilen | bilet | den bil | bilan
+* «the apple» (ett äpple): | äpplet | äpplen | äppleet | det äpple
+* «the girl» (en flicka) — a word ending in a vowel adds: | -n | -en | -et | -t
+* Most Swedish nouns are: | en-words | ett-words | both equally | neither
+* «Jag är student» — no article because: | professions take none | it's plural | it's a question | it's formal
+* «the table» (ett bord): | bordet | borden | bordt | det bord
+* «the street» (en gata): | gatan | gataen | gatet | gatat
+* «the year» (ett år): | året | åren | årt | det år
+* Type the definite form: en stol → … | stolen
+* Type the definite form: ett barn → … | barnet
+* Type the article: … katt (cat) | en
+* Type the definite form: en flicka → … | flickan
+* Type the article: … äpple | ett
 ! Describe your room (8 sentences): what there is (en/ett), and then where each thing is (the definite form).
 
 # A1 | Plurals
@@ -109,6 +154,21 @@ Tip: an ett-word ending in a consonant takes no plural ending: **ett år, två �
 ? Plural of «en bok»: | böcker | boker | bokar | bökar
 ? «the cars»: | bilarna | bilarnas | bilen | bilarne
 ? Plural of «ett äpple»: | äpplen | äpplar | äpples | äppler
+* Plural of «en bil»: | bilar | biler | bilor | bilen
+* Plural of «en dag»: | dagar | dager | dagor | dagen
+* Plural of «en stad»: | städer | stadar | stader | städar
+* Plural of «ett barn»: | barn | barnen | barner | barnar ~ ett-words ending in a consonant often take no plural ending.
+* Plural of «en man»: | män | manar | mannar | mäner
+* Plural of «en lärare»: | lärare | lärarer | lärarar | lärarna
+* «the books» (en bok): | böckerna | böckena | bokerna | böckarna
+* «the houses» (ett hus): | husen | husena | husarna | huset
+* «the girls» (en flicka): | flickorna | flickarna | flickoran | flickan
+* Plural of «en kvinna»: | kvinnor | kvinnar | kvinner | kvinnan
+* Type the plural: en hund → två … | hundar
+* Type the plural: ett äpple → två … | äpplen
+* Type the plural: en vän → två … | vänner
+* Type the definite plural: bilar → … | bilarna
+* Type the plural: en mus → två … | möss
 ! Write a shopping list with plurals (10 items with numbers), then describe your family using plurals (barn, systrar, bröder…).
 
 # A1 | Numbers, time and dates
@@ -133,6 +193,21 @@ Dates: **den femte maj** (the fifth of May); months lower case: januari, februar
 ? «kvart i fem» means: | 4:45 | 5:15 | 4:15 | 5:45
 ? «on Mondays» (every week): | på måndagar | på måndag | i måndags | måndagen
 ? «Jag fyller år» means: | It’s my birthday. | I fill the year. | I’m old. | I’m busy.
+* 7: | sju | sjö | sjunde | sexton
+* 20: | tjugo | tvåtio | tju | tjugotal
+* 13: | tretton | tre-tio | trettio | tolv
+* 30: | trettio | tretton | tretti | tre tio
+* 100: | hundra | hundraett | tusen | hundrade
+* «kvart över tio» is: | 10:15 | 9:45 | 10:45 | 9:15
+* «fem i halv tre» is: | 2:25 | 3:25 | 2:35 | 1:55
+* «Vad är klockan?» asks: | the time | the price | the date | the age
+* Days and months in Swedish are written: | with a small letter | with a capital | in capitals | only as numbers
+* «den första maj» means: | the first of May | May is first | the first month | one May
+* Type the number in words: 12 | tolv
+* Type the number in words: 3 | tre
+* Type the number in words: 40 | fyrtio
+* Type the day after måndag: | tisdag
+* Type the missing word: Klockan är … tre. (2:30) | halv
 ! Write your weekly schedule: what you do each day and at what time (8 sentences, with halv, kvart över, kvart i).
 
 # A1 | Word order: the verb comes second
@@ -160,6 +235,21 @@ Swedes love to start with time or place: **I går** träffade jag Anna. **Här**
 ? «När … bussen?» | kommer | kommer den | den kommer | komma
 ? «Hur mycket» means: | how much | how many people | when | where to
 ? In V2 word order, the verb is: | the second element | always first | always last | after the object
+* I morgon … till Göteborg. | åker jag | jag åker | åker | jag åka
+* Nu … vi. | äter | vi äter | ätit | äta
+* … bor du? — I Uppsala. | Var | Vart | När | Vem
+* … ska du? — Till stan. | Vart | Var | Vem | Hur
+* … är det? — Min syster. | Vem | Vad | Vilken | Var
+* … heter du? | Vad | Vem | Hur | Var
+* «inte» in a main clause comes: | after the verb | before the verb | at the start | last always
+* Questions without a question word start with: | the verb | the subject | inte | a comma
+* «Varför?» means: | Why? | Where? | When? | Who?
+* «Ofta läser jag» means: | I often read. | I read the often. | Read often! | Do I read often?
+* Type the question word: … kommer du? — I morgon. | När / Nar
+* Type the verb: I dag … jag trött. (vara) | är / ar
+* Type the question word: … mår du? | Hur
+* Type the negation: Jag dricker … kaffe. | inte
+* Type the question word: … kommer du ifrån? | Var / Varifrån
 ! Write 8 sentences about your weekend, starting each one with a time or place word (I lördags, På kvällen, Hemma…). Then write five questions.
 
 # A1 | Possessives
@@ -187,6 +277,21 @@ The possessive can follow the noun in some expressions: **Mamma min!**
 ? «Anna’s brother»: | Annas bror | Anna’s bror | Annas brodern | bror Anna
 ? «their»: | deras | dem | sina | er
 ? «our car» (en bil): | vår bil | vårt bil | våra bil | vår bilen
+* «my car» (en bil): | min bil | mitt bil | mina bil | mig bil
+* «my books»: | mina böcker | min böcker | mitt böcker | mig böcker
+* «your house» (ett hus, du): | ditt hus | din hus | dina hus | dig hus
+* «his cat»: | hans katt | sin katt (always) | hennes katt | dess katt
+* «her car»: | hennes bil | hans bil | hon bil | hennes bilen
+* «our children»: | våra barn | vår barn | vårt barn | oss barn
+* «your (plural) car»: | er bil | ert bil | era bil | ni bil
+* After a possessive, the noun is: | in the indefinite form (min bil) | in the definite form (min bilen) | plural | none
+* «Lisas bok» means: | Lisa's book | the book Lisa | a book for Lisa | Lisa's books
+* «Vems är det?» means: | Whose is it? | Who is it? | Where is it? | What is it?
+* Type the possessive: … mamma (my) | min
+* Type the possessive: … barn (our, ett barn, one child) | vårt
+* Type the possessive: … nycklar (your, du) | dina
+* Type the possessive: … hund (their) | deras
+* Type the possessive: … namn (my, ett namn) | mitt
 ! Describe your family and home in 8 sentences using min/mitt/mina, hans/hennes and the -s genitive.
 
 # A2 | Adjectives
@@ -214,6 +319,21 @@ Adjectives after **vara** agree too: Bilen är **stor**. Huset är **stort**. Bi
 ? The children are small: | Barnen är små. | Barnen är liten. | Barnen är lilla. | Barnen är litet.
 ? «det röda huset» means: | the red house | a red house | red houses | the red houses
 ? «min … bil» (ny) | nya | ny | nytt | nyare
+* en … bil (ny) | ny | nytt | nya | nyt
+* ett … hus (gammal) | gammalt | gammal | gamla | gammla
+* … bilar (röd, plural) | röda | röd | rött | röde
+* den … bilen (stor) | stora | stor | stort | storen
+* det … huset (vit) | vita | vit | vitt | vitet
+* Huset är … (stor) | stort | stor | stora | storta
+* Bilen är … (ny) | ny | nytt | nya | nyare
+* Irregular: liten → ett … hus | litet | lite | litt | små
+* Irregular: liten → … barn (plural) | små | lilla | litena | lita
+* «den lilla flickan» means: | the little girl | a little girl | the girl is little | the little girls
+* Type the form: ett … äpple (grön) | grönt
+* Type the form: de … husen (stor) | stora
+* Type the form: en … film (bra) | bra
+* Type the form: Barnen är … (glad) | glada
+* Type the form: ett … rum (varm) | varmt
 ! Describe your town or neighbourhood in 8 sentences with at least 12 adjectives in the right forms.
 
 # A2 | The past and the perfect
@@ -241,6 +361,21 @@ Strong verbs change their vowel and must be learnt: **vara – var – varit**, 
 ? I går … jag till jobbet. (gå) | gick | gådde | har gått | gått
 ? «Har du någonsin varit i Norge?» uses the perfect because: | no specific time is given | it is yesterday | it is a future plan | it is polite
 ? Preteritum of «göra»: | gjorde | gjöde | gjort | görde
+* Preteritum of «tala»: | talade | talte | talt | talat
+* Preteritum of «läsa»: | läste | läsade | läsde | läst
+* Preteritum of «bo»: | bodde | bode | bott | boade
+* Preteritum of «skriva»: | skrev | skrivde | skrivit | skrevde
+* Preteritum of «dricka»: | drack | drickte | druckit | drok
+* Supine of «tala»: | talat | talade | talt | talit
+* Supine of «vara»: | varit | vart | var | varat
+* Supine of «gå»: | gått | gåt | gick | gåat
+* «Jag har bott här i fem år» means: | I have lived here for five years. | I lived here five years ago. | I will live here five years. | I lived here for five years once.
+* «I fjol åkte vi till Spanien» uses the preteritum because: | the time is specific and finished | it's a habit | it's the future | it's a wish
+* Type the preteritum: I går … jag en film. (se) | såg
+* Type the supine: Jag har … (äta) | ätit
+* Type the preteritum: Hon … hem. (komma) | kom
+* Type the supine: Har du … boken? (läsa) | läst
+* Type the preteritum: Vi … mycket. (arbeta) | arbetade / jobbade
 ! Write about your last holiday (8–10 sentences, preteritum) and three things you have never done (perfekt).
 
 # A2 | The future
@@ -266,6 +401,21 @@ Careful: **om** + time = in (future): **om två dagar**; **för** + time + **sed
 ? «två år sedan» needs: | för … sedan | om … sedan | i … sedan | på … sedan
 ? A personal plan: | Jag ska börja en kurs. | Jag kommer börja en kurs igår. | Jag börjar en kurs förra året. | Jag har börjat en kurs i morgon.
 ? «i kväll» means: | tonight | yesterday evening | every evening | in the evening generally
+* «Jag ska resa till Paris» is: | a plan, an intention | a prediction | the past | a wish
+* «Det kommer att regna» is: | a prediction | a plan by someone | an order | the past
+* Present for the future: «I morgon … jag ledig.» | är | var | ska vara att | kommer vara
+* «Jag tänker sluta röka» means: | I'm going to (intend to) stop smoking. | I'm thinking of smoke. | I stopped smoking. | I think smoking stops.
+* «om två dagar» means: | in two days | two days ago | for two days | about two days
+* «för två dagar sedan» means: | two days ago | for two days | in two days | before two days, maybe
+* «nästa vecka» means: | next week | last week | this week | every week
+* «Ska vi gå?» means: | Shall we go? | We will go. | Did we go? | Do we have to go?
+* «Han kommer att bli glad» means: | He will be happy. | He is coming happy. | He was happy. | He wants to be happy.
+* «i morgon» means: | tomorrow | this morning | yesterday | every morning
+* Type the word: Jag … åka till Norge i sommar. (plan) | ska
+* Type the missing words: Det kommer … snöa. | att
+* Type the word for «next» (week): … vecka | nästa / nasta
+* Type the word for «tomorrow» (two words): i … | morgon
+* Type the word: Vi ses … en vecka. (in a week) | om
 ! Write about your plans for next week (ska), three predictions about the future (kommer att) and one resolution (tänker).
 
 # A2 | Modal verbs
@@ -294,6 +444,21 @@ Careful: **måste inte** = don’t have to (not “must not”). “Must not” 
 ? «Du måste inte komma» means: | You don’t have to come. | You must not come. | You can’t come. | You will come.
 ? Preteritum of «vilja»: | ville | vilde | villade | vill
 ? Polite «I would like»: | Jag skulle vilja | Jag vill ska | Jag kan vilja | Jag måste vilja
+* Jag … simma. (can) | kan | kunna | kunde | kanns
+* Du … gå nu. (must) | måste | måstar | mås | måste att
+* Vi … äta. (want) | vill | ville att | vilja | vills
+* Ni … inte röka här. (may not) | får | fick | får att | fåt
+* After a modal, the infinitive comes: | without att | with att | with -r | as a supine
+* «Jag behöver inte gå» means: | I don't need to go. | I must not go. | I can't go. | I won't go.
+* «Får jag fråga en sak?» means: | May I ask something? | Do I have to ask? | Can you ask me? | I got a question.
+* «Du borde vila» is: | advice | an order | the past | a question
+* Preteritum of «kunna»: | kunde | kunnade | kan | kunnat
+* Preteritum of «måste»: | måste | måstade | mås | måsta
+* Type the form: Jag … inte komma i morgon. (kunna) | kan
+* Type the form: Hon … bli läkare. (vilja) | vill
+* Type the form: Vi … gå nu. (have to) | måste / maste
+* Type the form: … jag låna din penna? (may) | Får / Far
+* Type the form: Du … sova mer. (should) | borde / bör
 ! Write the rules of a place you know (a library, your workplace, your home): what you can, must, may not and should do (10 sentences).
 
 # A2 | Reflexives and sin / hans
@@ -324,6 +489,21 @@ Common reflexive verbs: **lära sig** (learn), **gifta sig** (marry), **känna s
 ? … fru heter Eva. (Peter’s, subject) | Hans | Sin | Sina | Hennes
 ? «lära sig» means: | to learn | to teach | to read | to remember
 ? De besöker … barn. (their own) | sina | deras | sitt | sin
+* Jag … (tvätta sig) | tvättar mig | tvättar sig | tvättar jag | tvättar min
+* Du … (klä på sig) | klär på dig | klär på sig | klär på du | klär dig på
+* Ni … (sätta sig) | sätter er | sätter sig | sätter ni | sätter era
+* Han … (raka sig) | rakar sig | rakar honom | rakar han | rakar hans
+* Eva läser … bok. (her own) | sin | hennes | sitt | sina
+* Eva läser … bok. (another woman's) | hennes | sin | hennes egen sin | hon
+* … bok ligger på bordet. (Eva's, the subject) | Hennes | Sin | Sitt | Hon
+* Han säljer … hus. (his own, ett hus) | sitt | sin | sina | hans eget sin
+* «Jag känner mig trött» means: | I feel tired. | I know I'm tired. | I make myself tired. | I knew I was tired.
+* «Vi skyndar oss» means: | We hurry. | We wait. | We hide. | We rest.
+* Type the pronoun: Jag sätter … (myself) | mig
+* Type the pronoun: De lägger … tidigt. | sig
+* Type the possessive: Han älskar … fru. (his own) | sin
+* Type the possessive: Barnen leker med … leksaker. (their own) | sina
+* Type the pronoun: Vi gifter … i juni. | oss
 ! Describe your morning routine (8 sentences with reflexive verbs), then write four sentences where sin/sitt/sina and hans/hennes contrast.
 
 # B1 | Subordinate clauses and BIFF
@@ -349,5 +529,20 @@ Common conjunctions: **att** (that), **som** (who, which), **när** (when), **om
 ? «BIFF» means that in a subordinate clause: | inte comes before the verb | the verb comes first | inte comes last | there is no verb
 ? …eftersom hon … kaffe. | aldrig dricker | dricker aldrig | aldrig hon dricker | dricker hon aldrig
 ? «om» introducing a question clause means: | whether | about | around | in (time)
+* Jag tror att hon … i dag. | inte kommer | kommer inte | inte komma | kommer att inte
+* Hon säger att hon … trött. | alltid är | är alltid | alltid vara | är att alltid
+* …eftersom han … pengar. | inte har | har inte | inte hade har | har han inte
+* Om det regnar, … hemma. | stannar vi | vi stannar | stannar | vi stannar inte att
+* «eftersom» means: | because, since | after | although | if
+* «fast» / «fastän» means: | although | fast | quickly | because
+* «När» in a subordinate clause means: | when | where | why | whether
+* Jag undrar … han kommer. (whether) | om | att | när att | vad
+* «medan» means: | while | after | until | because
+* «innan» means: | before | inside | after | while
+* Type the conjunction: Jag vet … du har rätt. (that) | att
+* Type the BIFF order: …att han … kommer. (never) | aldrig
+* Type the conjunction: Jag stannar hemma … jag är sjuk. (because) | eftersom / för att / därför att
+* Type the conjunction: Jag vet inte … hon bor. (where) | var
+* Type the conjunction: … jag var liten, bodde vi i Lund. | När
 ! Write 8 sentences about your opinions and habits using att, eftersom, när, om, fast — with inte or aldrig in at least four of the subordinate clauses.
 """

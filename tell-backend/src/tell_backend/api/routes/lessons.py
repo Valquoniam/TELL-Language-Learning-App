@@ -30,7 +30,11 @@ def list_lessons(lang: LangCode = "de"):
 def get_lesson(lang: LangCode, n: int):
     if not (x := data.lesson(lang, n)):
         raise HTTPException(404, "No such lesson")
-    return data.summary(x) | x
+    return _full(x)
+
+
+def _full(x: dict) -> dict:
+    return data.summary(x) | x | {"test": data.test_of(x)}
 
 
 @ai.post("/quiz", response_model=ThemeQuiz)
@@ -72,7 +76,7 @@ def _texts(x: dict) -> list[str]:
             else [c for r in b["rows"] for c in r]
         )
     out += [e["en"] for e in x["examples"]] + [t["src"] for t in x["translate"]]
-    for q in x["quiz"]:
+    for q in x["quiz"] + x["test"]:
         out += [q["q"], *q["options"], q["why"]]
     return out + x["write"]
 
@@ -92,7 +96,7 @@ def _put_back(x: dict, texts: list[str]) -> dict:
         e["en"] = next(it)
     for t in y["translate"]:
         t["src"] = next(it)
-    for q in y["quiz"]:
+    for q in y["quiz"] + y["test"]:
         q["q"], q["options"], q["why"] = next(it), [next(it) for _ in q["options"]], next(it)
     y["write"] = [next(it) for _ in y["write"]]
     return y
@@ -106,7 +110,7 @@ def in_my_language(data_: MyLanguageIn, user: CurrentUser):
         raise HTTPException(404, "No such lesson")
     key = (data_.lang, data_.id, data_.ui)
     if data_.ui == "en" or data_.ui == data_.lang:
-        return data.summary(x) | x
+        return _full(x)
     if key not in _translated:
         texts = _texts(x)
         out = run_task(
@@ -116,5 +120,5 @@ def in_my_language(data_: MyLanguageIn, user: CurrentUser):
             **_ui(data_.lang, data_.ui),
             **lang_vars(data_.lang),
         )
-        _translated[key] = data.summary(x) | _put_back(x, out)
+        _translated[key] = _full(_put_back(x, out))
     return _translated[key]

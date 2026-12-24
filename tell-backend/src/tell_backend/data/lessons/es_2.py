@@ -28,6 +28,21 @@ Signal words: imperfecto with **siempre, a menudo, de niño, todos los días, mi
 ? Imperfecto of «ser» (yo): | era | fui | sería | soy
 ? Which word suggests the imperfecto? | siempre | de repente | ayer | un día
 ? «Hacía buen tiempo» describes: | the background | a sudden event | a promise | the future
+* Imperfecto of «hablar» (yo): | hablaba | hablé | hablaría | hablo
+* Imperfecto of «comer» (nosotros): | comíamos | comimos | comeríamos | comamos
+* Imperfecto of «ir» (ellos): | iban | fueron | iriban | van
+* Imperfecto of «ver» (yo): | veía | vi | veo | viera
+* Cuando … niño, vivía en el campo. (ser) | era | fui | soy | sería
+* Ayer … (yo) a las siete y … un café. | me levanté … tomé | me levantaba … tomaba | me levanto … tomo | me levantaba … tomé
+* Mientras yo …, ella llegó. | cocinaba | cociné | cocino | cocinaré
+* «Llovía mucho» describes: | the weather as a background | one sudden event | the future | a wish
+* De repente, … un ruido. (oír) | oímos | oíamos | oemos | oyéramos
+* «Antes» (in the old days) suggests: | the imperfecto | the indefinido | the future | the subjunctive
+* Type the imperfecto: Nosotros … al parque. (ir) | íbamos / ibamos
+* Type the imperfecto: Ella … muy guapa. (ser) | era
+* Type the indefinido: Un día … un perro. (encontrar, yo) | encontré / encontre
+* Type the imperfecto: Siempre … a casa a las seis. (volver, yo) | volvía / volvia
+* Type the imperfecto: … sol. (hacer) | Hacía / Hacia
 ! Tell a childhood memory (8–10 sentences): describe how things were (imperfecto) and what happened one day (indefinido).
 
 # B1 | Object pronouns: lo, la, le, se lo
@@ -56,6 +71,21 @@ In Spain **le** is often used for a man as direct object (leísmo): **Le** vi ay
 ? ¿Me lo explicas? — Sí, … explico. | te lo | lo te | me lo | se lo
 ? Voy a comprar… (los zapatos) | los | las | les | lo
 ? Which is correct? | Quiero verla. | Quiero la ver. | La quiero ver la. | Ver la quiero.
+* ¿Ves a María? — Sí, … veo. | la | le | lo | se
+* ¿Tienes los billetes? — Sí, … tengo. | los | las | les | lo
+* Le doy el libro a Juan. → … doy. | Se lo | Le lo | Lo le | Se le ~ le + lo becomes se lo.
+* ¿Me das la sal? — Sí, … doy. | te la | la te | se la | te lo
+* Escribo a mis padres. → … escribo. | Les | Los | Se | Las
+* Imperative: «Give it to me!» (tú, el libro) | Dámelo. | Me lo da. | Dalo me. | Dame lo.
+* ¿Puedes ayudar…? (me) | me | mí | yo | te
+* Estoy leyéndo… (the book) | lo | le | la | se
+* «Te quiero» means: | I love you. | I want you to go. | You love me. | I love it.
+* With an infinitive, the pronoun can go: | at the end or before the conjugated verb | only before the infinitive | only at the start of the sentence | nowhere
+* Type the pronoun: ¿Compras la leche? — Sí, … compro. | la
+* Type the pronoun: Hablo a Pedro. → … hablo. | Le
+* Type the pronoun pair: Doy las llaves a mi hermana. → … … doy. | se las
+* Type the imperative: «Tell me!» (tú) → … | Dime
+* Type the pronoun: ¿Conoces a mis hermanos? — Sí, … conozco. | los
 ! Rewrite this text replacing the repeated nouns with pronouns: «Tengo un regalo para Ana. Voy a dar el regalo a Ana mañana. Compré el regalo en Madrid. Ana va a abrir el regalo en su fiesta.»
 
 # B1 | por or para?
@@ -82,6 +112,21 @@ Fixed expressions: **por favor, por fin, por ejemplo, por supuesto, por eso, por
 ? Lo compré … veinte euros. | por | para | en | con ~ Exchange or price: por.
 ? Tengo que terminar el trabajo … mañana. (deadline) | para | por | hasta por | a
 ? Hablamos … teléfono. | por | para | en el | con
+* Salgo … Madrid mañana. (destination) | para | por | a por | en
+* Paseamos … el parque. | por | para | a | en
+* Estudio … aprender. (in order to) | para | por | a | de
+* Lo hice … ti. (because of you, for your sake) | por | para | de | a
+* Trabajo … una empresa alemana. | para | por | en por | a
+* … mí, es una buena idea. (in my opinion) | Para | Por | A | De
+* Dos veces … semana. | por | para | a la por | en
+* El tren pasa … Zaragoza. | por | para | a | en por
+* «Por fin» means: | at last | for the end | in order to finish | by the end
+* El regalo es … mi madre. | para | por | de por | a para
+* Type the preposition: Gracias … todo. | por
+* Type the preposition: Necesito el informe … el lunes. | para
+* Type the preposition: Te llamo … la tarde. | por
+* Type the preposition: Viajamos … avión. | en / por ~ en avión is the most usual; por avión also says «by air».
+* Type the preposition: Este regalo es … ti. | para
 ! Write eight sentences about your week using por and para in different meanings.
 
 # B1 | Comparing: más, menos, tan, el más
@@ -109,6 +154,21 @@ With numbers, **de** replaces que: Hay **más de** cien personas.
 ? Es el museo más famoso … Madrid. | de | en | que | por
 ? Hay más … cincuenta personas. | de | que | como | por
 ? «carísimo» means: | very, very expensive | quite expensive | more expensive | cheap
+* Ana es … alta que Luis. | más | tan | muy | mucho
+* Este libro es … interesante … ese. (less … than) | menos … que | menos … como | más … de | tan … que
+* Comparative of «malo»: | peor | más malo que mal | malor | pésimo de
+* Mi hermano es … (older, mayor) | mayor | más grande de | más viejo como | mayorísimo
+* Tengo … libros como tú. (as many) | tantos | tan | tanto | tantas
+* Es la ciudad … bonita de España. | más | muy | mejor | tan
+* «buenísimo» means: | really good | not so good | the best | good enough
+* «Es el peor día de mi vida» means: | It's the worst day of my life. | It's a bad day. | It's my best day. | It's a long day.
+* Trabaja … que yo. (more, with a verb) | más | más de | tanto | muy
+* «Es más listo que el hambre» means: | He's very sharp. | He's always hungry. | He's not clever. | He eats a lot.
+* Type the comparative: «better» → … | mejor
+* Type the missing word: Soy tan alto … tú. | como
+* Type the missing word: Es más grande … mi casa. | que
+* Type the superlative ending: guapo → guap… (very handsome) | guapísimo / guapisimo
+* Type the missing word: Tengo menos … diez euros. (with a number) | de
 ! Compare two cities, two jobs or two people you know in eight sentences (más que, menos que, tan como, el mejor…).
 
 # B2 | The present subjunctive
@@ -141,6 +201,21 @@ Triggers (with two different subjects joined by **que**):
 ? Cuando … a casa, te llamo. (llegar, yo, future) | llegue | llego | llegaré | llegara
 ? Creo que … razón. (tener, él) | tiene | tenga | tuviera | tengas ~ creo que states a belief as fact: indicative.
 ? «Ojalá» is followed by: | the subjunctive | the indicative | the infinitive | the gerund
+* Espero que … bien. (estar, tú) | estés | estás | estarás | estuvieras
+* Es importante que … (estudiar, nosotros) | estudiemos | estudiamos | estudiaremos | estudiáramos
+* Quiero que me … (llamar, tú) | llames | llamas | llamarás | llama
+* No pienso que … verdad. (ser) | sea | es | será | fuera
+* Subjunctive of «ir» (yo): | vaya | voy | iré | vaye
+* Subjunctive of «saber» (ella): | sepa | sabe | saba | supiera
+* Subjunctive of «haber»: | haya | hay | habe | haiga
+* Para que … (tú, entender) | entiendas | entiendes | entenderás | entendieras
+* Me alegro de que … aquí. (estar, vosotros) | estéis | estáis | estaréis | estuvisteis
+* «Es posible que llueva» means: | It might rain. | It's raining. | It will surely rain. | It rained.
+* Type the subjunctive: Quiero que tú … (venir) | vengas
+* Type the subjunctive: Ojalá … sol mañana. (hacer) | haga
+* Type the subjunctive: Es necesario que ellos … (salir) | salgan
+* Type the subjunctive: Dudo que él … (poder) | pueda
+* Type the subjunctive: Cuando … tiempo, te llamo. (tener, yo) | tenga
 ! Write a letter of wishes for a friend’s new year: what you want for them, what you hope, what you’re glad about (eight subjunctive sentences).
 
 # B2 | The imperative
@@ -166,6 +241,21 @@ Softer: **¿Puedes…?**, **¿Te importa…?**, or the infinitive in instruction
 ? «Siéntate» in the negative: | No te sientes. | No siéntate. | No te sientas. | No sentarte.
 ? Polite instruction to a stranger: | Gire a la izquierda. | Gira a la izquierda. | Girad a la izquierda. | Girar tú a la izquierda.
 ? Imperative (tú) of «salir»: | sal | sale | salga | sali
+* Imperative (tú) of «hablar»: | habla | hablas | hable | hablad
+* Imperative (tú) of «decir»: | di | dice | dí | dic
+* Imperative (tú) of «ir»: | ve | va | ir | vaya
+* Imperative (tú) of «tener»: | ten | tiene | tenga | tene
+* Imperative (usted) of «venir»: | venga | viene | ven | vena
+* Imperative (vosotros) of «comer»: | comed | comáis | come | coman
+* Negative (vosotros) of «comer»: | no comáis | no comed | no comer | no coman
+* «Dímelo» in the negative: | No me lo digas. | No dímelo. | No me lo dices. | Dímelo no.
+* Imperative (tú) of «ponerse» (put on): | Ponte | Pónete | Pone te | Pongate
+* Imperative (ustedes) of «sentarse»: | Siéntense | Siéntanse | Sientanse se | Sentaos
+* Type the imperative (tú): … aquí. (venir) | Ven
+* Type the imperative (tú): … los deberes. (hacer) | Haz
+* Type the negative (tú): No … (salir) | salgas
+* Type the imperative (usted): … la puerta, por favor. (cerrar) | Cierre
+* Type the imperative (tú): … bueno. (ser) | Sé / Se
 ! Write instructions to get from your home to a café nearby, then a list of five “dos and don’ts” for a guest staying with you.
 
 # B2 | The conditional and if-clauses
@@ -190,6 +280,21 @@ Never use the present subjunctive or the conditional right after **si**.
 ? Conditional of «poder» (yo): | podría | podería | pudiera | puedría
 ? «Yo que tú…» introduces: | advice | a question | a fact | a condition in the past
 ? Which is wrong? | Si tendría dinero, viajaría. | Si tuviera dinero, viajaría. | Si tengo dinero, viajo. | Me gustaría viajar.
+* Conditional of «hablar» (yo): | hablaría | hablaré | hablaba | hablara
+* Conditional of «tener» (ellos): | tendrían | tenerían | tendrán | tuvieran
+* Conditional of «hacer» (tú): | harías | hacerías | harás | hicieras
+* Conditional of «decir» (él): | diría | deciría | dirá | dijera
+* Si tengo tiempo, te … (llamar) | llamaré | llamaría | llamara | hubiera llamado
+* Si fuera rico, … una casa. (comprar) | compraría | compraré | compro | comprara
+* «¿Podría ayudarme?» is: | a polite request | a past question | an order | a guess about the future
+* «Me gustaría ir» means: | I'd like to go. | I like going. | I liked going. | I will like to go.
+* Si … (yo) hambre, comería. | tuviera | tendría | tengo | tenga
+* «Deberías descansar» is: | advice | an order | the past | a promise
+* Type the conditional: Yo … más. (viajar) | viajaría / viajaria
+* Type the conditional: ¿Qué … tú? (hacer) | harías / harias
+* Type the imperfect subjunctive: Si yo … tú, no lo haría. (ser) | fuera / fuese
+* Type the conditional: Nosotros … (poder) | podríamos / podriamos
+* Type the conditional: ¿Te … venir? (gustar) | gustaría / gustaria
 ! Write what you would do if you won the lottery, and three real plans with si + present (eight sentences).
 
 # B2 | Relative pronouns: que, quien, lo que, donde, cuyo
@@ -214,6 +319,21 @@ Spanish never drops **que** (unlike English “the book I read”): El libro **q
 ? El chico … padre es médico. | cuyo | cuya | que su | quien
 ? El libro … compré es caro. | que | lo que | cuyo | quien
 ? «Lo que más me gusta» means: | What I like most | The one I like | Who I like | Whose I like
+* La casa … compramos es grande. | que | quien | cuya | donde
+* El pueblo … nací es pequeño. | donde | que | cuyo | quien
+* Mi amigo, … vive en Lima, viene mañana. | que | cual | cuyo | lo que
+* La chica a … quiero se llama Lucía. | quien | que | cuya | lo que
+* La empresa para … trabajo es grande. | la que | que | quien | cuyo
+* La mujer … hijos son médicos. | cuyos | cuya | que sus | quienes
+* … me preocupa es el dinero. | Lo que | Que | El cual | Cuyo
+* «Haz lo que quieras» means: | Do whatever you want. | Do what I want. | You did what you wanted. | What do you want to do?
+* Los amigos con … salgo son simpáticos. | quienes | cuyos | que | lo que
+* La razón por la … lo hice … | cual | que lo | cuyo | quien
+* Type the relative: El libro … leo es bueno. | que
+* Type the relative: La ciudad … vivo es bonita. | donde / en la que / en que
+* Type the relative: No sé … quieres. (what) | lo que
+* Type the relative: Es el hombre … coche es rojo. | cuyo
+* Type the relative: La persona a … llamé (a person, after a preposition) | quien / la que
 ! Describe five people, places or things that matter to you, each with a different relative pronoun.
 
 # C1 | The imperfect subjunctive and past conditions
@@ -237,6 +357,21 @@ Also: **como si** + imperfect subjunctive (as if): Habla **como si** lo supiera 
 ? Habla como si … rico. | fuera | es | sea | sería
 ? «Ojalá hubiera venido» expresses: | a regret about the past | a hope for tomorrow | an order | a fact
 ? Imperfect subjunctive of «tener» (yo): | tuviera | teniera | tendría | tenga
+* Imperfect subjunctive of «ser» (yo): | fuera | sería | era | fui
+* Imperfect subjunctive of «hablar» (tú): | hablaras | hablarías | hablabas | hables
+* Imperfect subjunctive of «hacer» (él): | hiciera | haciera | hacía | hará
+* Imperfect subjunctive of «decir» (ellos): | dijeran | dijieran | decieran | dirían
+* Quería que tú … (venir) | vinieras | vengas | venías | vendrías
+* Si lo … sabido, te lo habría dicho. | hubiera | habría | había | haya
+* «Si hubiera estudiado, habría aprobado» is about: | the past, unreal | the future | the present, real | a habit
+* Me pidió que le … (ayudar) | ayudara | ayude | ayudaba | ayudaría
+* «Ojalá estuvieras aquí» means: | I wish you were here. | I hope you'll be here. | You were here. | You should be here.
+* The -se form (hablase) is: | an alternative to the -ra form | a different tense | a mistake | only Latin American
+* Type the imperfect subjunctive: Si yo … dinero, viajaría. (tener) | tuviera / tuviese
+* Type the imperfect subjunctive: Me dijo que … (esperar, yo) | esperara / esperase
+* Type the auxiliary: Si … llegado antes, lo habrías visto. (tú) | hubieras / hubieses
+* Type the conditional perfect: Yo lo … hecho. | habría / hubiera
+* Type the imperfect subjunctive: Como si … nada. (pasar) | pasara / pasase
 ! Write about three decisions in your life and how things would have been if you had chosen differently.
 
 # C1 | The many faces of se: passive and impersonal
@@ -260,6 +395,21 @@ The true passive (**ser** + participle) exists but sounds formal: La casa **fue 
 ? En España … tarde. (people eat late) | se cena | se cenan | cenan se | se cene
 ? A ella … rompieron las gafas. | se le | le se | se la | la se
 ? Formal passive of «Los romanos construyeron el puente»: | El puente fue construido por los romanos. | El puente se fue construido. | El puente construyó los romanos. | El puente era construyendo.
+* … habla español. (Spanish spoken) | Se | Le | Lo | Es
+* … necesitan camareros. | Se | Le | Les | Son
+* «¿Cómo se dice … en español?» means: | How do you say … in Spanish? | How did he say …? | How is it said by him? | What is he saying?
+* «Se prohíbe fumar» means: | Smoking is forbidden. | He forbids himself to smoke. | They prohibit him smoking. | Smoking prohibited only for him.
+* «Se me cayó el vaso» means: | I dropped the glass (by accident). | I threw the glass. | The glass is mine. | He dropped my glass.
+* «Se nos acabó la leche» means: | We ran out of milk. | We finished the milk on purpose. | The milk is ours. | We bought milk.
+* «Se vive bien aquí» means: | Life is good here. | He lives well here. | They live here. | It lives here.
+* «Se lo dije» — here se replaces: | le (to him/her) | a reflexive | a passive | a subject
+* La casa … construida en 1900. (fue) | fue | se | estuvo | era sido
+* «Se alquila» on a sign means: | For rent | Sold | Closed | Rent paid
+* Type the word: … venden casas. | Se
+* Type the pronoun: A mí … me olvidó. | se
+* Type the verb: Se … pisos. (alquilar) | alquilan
+* Type the passive auxiliary: El libro … escrito en 1605. | fue
+* Type the pronoun: Se … perdieron las llaves. (to him) | le
 ! Describe customs in your country with impersonal and passive se (eight sentences: se come…, se dice…, no se puede…), and tell one small accident with “se me…”.
 
 # C1 | Connectors and register
@@ -287,6 +437,21 @@ Formal register: **usted**, full sentences, nouns (la realización, el increment
 ? Te lo presto con tal de que me lo … pronto. | devuelvas | devuelves | devolverás | devolviste
 ? Which word belongs to informal Spanish from Spain? | guay | no obstante | asimismo | le ruego
 ? «Puesto que» means: | since, given that | although | so that | as soon as
+* «sin embargo» means: | however | without embarrassment | therefore | moreover
+* «además» means: | besides, moreover | however | because | instead
+* «así que» means: | so | although | as if | as soon as
+* «a pesar de» means: | in spite of | because of | thanks to | instead of
+* … que llueve, me quedo en casa. (since, given that) | Ya | Aunque | Sin | Pues que
+* «Aunque llueve, salgo» means: | Although it's raining, I'm going out. | Even if it rains, I'll go. | Because it rains, I go. | If it rains, I go.
+* Formal email opening: | Estimado señor: | ¡Hola, tío! | ¿Qué pasa? | Buenas, majo
+* Which is informal Spanish from Spain? | Vale, tío. | Atentamente. | Le saluda. | Por consiguiente.
+* «En cambio» means: | on the other hand | in exchange for money | changing | instead of
+* «Por consiguiente» means: | consequently | following | by chance | by the way
+* Type the connector: Estoy cansado; …, seguiré trabajando. (however) | sin embargo / no obstante
+* Type the connector: Llueve, … que me quedo en casa. (so) | así / asi
+* Type the formal closing: … (Yours faithfully, one word) | Atentamente
+* Type the connector: Llegó tarde … el tráfico. (because of) | por / debido a
+* Type the connector: Lo haré, … no quiera. (even if) | aunque
 ! Write a formal email (8–10 sentences) to complain about a service, using at least five connectors, then a short informal message telling a friend about it.
 
 # C2 | Idioms and expressions
@@ -313,6 +478,21 @@ Proverbs: **Más vale tarde que nunca**, **A quien madruga, Dios le ayuda** (the
 ? «Ponerse las pilas» means: | to get one’s act together | to charge a phone | to be tired | to get angry
 ? «A quien madruga, Dios le ayuda» corresponds to: | The early bird catches the worm. | Silence is golden. | Better late than never. | Time is money.
 ? «Dar en el clavo» means: | to be exactly right | to hurt oneself | to work hard | to fail
+* «Tomar el pelo» means: | to pull someone's leg | to cut hair | to steal | to be bald
+* «Costar un ojo de la cara» means: | to cost an arm and a leg | to hurt the eye | to be cheap | to be ugly
+* «Estar en las nubes» means: | to be daydreaming | to be very happy | to fly | to be sad
+* «No tener pelos en la lengua» means: | to speak your mind | to be silent | to be bald | to lie
+* «Ser pan comido» means: | to be a piece of cake | to be hungry | to be broke | to be boring
+* «Echar de menos» means: | to miss (someone) | to throw away | to pay less | to forget
+* «Tirar la toalla» means: | to throw in the towel | to dry yourself | to clean up | to get angry
+* «Estar hecho polvo» means: | to be exhausted | to be dirty | to be dead | to be dusty
+* «Más vale tarde que nunca» means: | Better late than never. | Time is money. | Never too late. | Later is worth more.
+* «Ser uña y carne» means: | to be inseparable | to fight | to hurt | to be greedy
+* Type the missing word: Meter la … (to put your foot in it) | pata
+* Type the missing word: Estar como una … (to be crazy) | cabra
+* Type the missing word: Ponerse las … (to get your act together) | pilas
+* Type the missing word: Dar en el … (to hit the nail on the head) | clavo
+* Type the missing word: Echar de … (to miss someone) | menos
 ! Write a short dialogue between two friends (8–10 lines) that uses at least five of these idioms naturally.
 
 # C2 | Nuance: ser/estar adjectives, diminutives and false friends
@@ -340,5 +520,20 @@ Proverbs: **Más vale tarde que nunca**, **A quien madruga, Dios le ayuda** (the
 ? A «librería» is: | a bookshop | a library | a bookcase | a printer
 ? «Estoy constipado» means: | I have a cold. | I am constipated. | I am embarrassed. | I am confused.
 ? «un cochazo» is: | a great big car | a small car | a broken car | a car park
+* «Es malo» means: | He is bad (character). | He is ill. | He looks bad. | He was ill.
+* «Está listo» means: | He is ready. | He is clever. | He is a list. | He was ready.
+* «Es rico» (a person) means: | He is rich. | He is tasty. | He is ready. | He is happy.
+* «Está rico» (food) means: | It's tasty. | It's rich. | It's expensive. | It's ready.
+* «Estar embarazada» means: | to be pregnant | to be embarrassed | to be ashamed | to be married
+* «Actualmente» means: | currently | actually | in fact | eventually
+* «Molestar» means: | to bother | to molest | to model | to mix
+* «un poquito» is the diminutive of: | poco | poquito | puerta | pozo
+* «un momentito» means: | just a moment | a big moment | a moment ago | a monument
+* «Éxito» means: | success | exit | excitement | excuse
+* Type the diminutive: casa → … | casita
+* Type the Spanish for «exit»: … | salida
+* Type the adjective: «ill» (with estar): está … | enfermo / mala / malo
+* Type the Spanish for «library»: … | biblioteca
+* Type the diminutive: perro → … | perrito
 ! Write ten sentences that each use one ser/estar contrast, a diminutive or a false friend correctly.
 """

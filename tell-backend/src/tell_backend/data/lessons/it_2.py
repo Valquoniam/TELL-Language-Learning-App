@@ -28,6 +28,21 @@ Signal words: imperfetto with **sempre, spesso, di solito, da bambino, mentre**;
 ? Imperfetto of «essere» (io): | ero | sono stato | sarei | fui
 ? Which word suggests the imperfetto? | di solito | improvvisamente | ieri | una volta
 ? «Faceva caldo» describes: | the background | a sudden event | a promise | an order
+* Imperfetto of «parlare» (io): | parlavo | parlai | parlerei | parlo
+* Imperfetto of «fare» (noi): | facevamo | favamo | faciamo | facemmo
+* Imperfetto of «bere» (lui): | beveva | berva | bevé | beva
+* Imperfetto of «dire» (loro): | dicevano | divano | dissero | dicano
+* Ieri … (io) a casa tutto il giorno. (restare, as a finished fact) | sono restato | restavo | resto | restai
+* Mentre io …, è arrivato Luca. (cucinare) | cucinavo | ho cucinato | cucino | cucinerò
+* «Ogni estate andavamo in montagna» is: | a past habit | one event | the future | a wish
+* All’improvviso … un rumore. (sentire, noi) | abbiamo sentito | sentivamo | sentiamo | sentimmo
+* «Era una bella giornata» describes: | the background | a sudden event | a plan | a habit only
+* Quando ero piccolo, … paura del buio. (avere) | avevo | ho avuto | ebbi | avrei
+* Type the imperfetto: Io … molto. (dormire) | dormivo
+* Type the imperfetto: Noi … giovani. (essere) | eravamo
+* Type the imperfetto: Tu … sempre. (ridere) | ridevi
+* Type the auxiliary: Ieri … caduto. (io) | sono
+* Type the imperfetto: Voi … tardi. (arrivare) | arrivavate
 ! Tell a childhood memory (8–10 sentences): describe how things were (imperfetto) and what happened one day (passato prossimo).
 
 # B1 | Object pronouns: lo, gli, glielo
@@ -57,6 +72,21 @@ In the passato prossimo, the participle agrees with **lo, la, li, le**: Le chiav
 ? Hai visto le ragazze? — Sì, … | le ho viste | le ho visto | li ho visti | gli ho viste
 ? Mi dai la penna? — Sì, … do. | te la | ti la | me la | te lo
 ? «Gli» as an indirect pronoun means: | to him / to them | him | her | to her only
+* Conosci Paolo? — Sì, … conosco. | lo | gli | la | li
+* Vedi le tue amiche? — Sì, … vedo. | le | li | gli | la
+* Telefoni a Maria? — Sì, … telefono. | le | la | gli | lo
+* Parli ai tuoi genitori? — Sì, … parlo. | gli | li | le | loro gli
+* Mi dai il libro? — Sì, … do. | te lo | ti lo | lo ti | te li
+* Hai comprato il pane? — Sì, … comprato. | l’ho | lo ho | ho lo | gli ho
+* Hai visto i film? — Sì, … | li ho visti | li ho visto | gli ho visti | ho visti li
+* With an infinitive: Voglio … (vederla) | vederla | la vedere | vedere la | vederle la
+* «Dimmelo!» means: | Tell me it! | Say it to him! | Tell me! (no object) | Don't tell me!
+* Mando la lettera a Luca. → … mando. | Gliela | Gliela lo | Gli la | Le la
+* Type the pronoun: Prendi il treno? — Sì, … prendo. | lo
+* Type the pronoun: Scrivi a tua madre? — Sì, … scrivo. | le
+* Type the pronoun: Chiami i tuoi amici? — Sì, … chiamo. | li
+* Type the pronoun pair: Do i soldi a Marco. → … do. | Glieli
+* Type the pronoun: Puoi aiutar… ? (me) | mi
 ! Rewrite this text replacing the repeated nouns with pronouns: «Ho un regalo per Sara. Do il regalo a Sara domani. Ho comprato il regalo a Roma. Sara aprirà il regalo alla festa.»
 
 # B1 | ci and ne
@@ -84,6 +114,21 @@ In the passato prossimo, the participle agrees with what **ne** stands for: Di m
 ? Per fare la torta … due ore. | ci vogliono | ci vuole | ne vogliono | ci vole
 ? «Me ne vado» means: | I’m leaving. | I go there. | I want some. | I’m coming.
 ? Hai comprato le mele? — Sì, ne ho … cinque. | comprate | comprato | comprati | comprata
+* Vai al cinema? — Sì, … vado stasera. | ci | ne | lo | vi
+* Quanti anni hai? — … ho trenta. | Ne | Ci | Li | Gli
+* Pensi al lavoro? — Sì, … penso spesso. | ci | ne | lo | gli
+* Parli del problema? — Sì, … parlo. | ne | ci | lo | gli
+* «Ci sono tre libri» means: | There are three books. | We have three books. | Here are three books for us. | Three books are ours.
+* «Ce l’ho» means: | I've got it. | I have here. | We have it. | It's here.
+* «Non ce la faccio più» means: | I can't take it any more. | I don't do it here. | I won't make it here. | We are not doing it.
+* Hai del pane? — Sì, … ho. | ne | ce | lo | ci
+* «Quanto tempo ci vuole?» means: | How long does it take? | How much time do you want? | When do we leave? | What time is it?
+* «Vattene!» means: | Go away! | Come here! | Go there! | Take it!
+* Type the pronoun: Sei mai stato a Parigi? — Sì, … sono stato. | ci
+* Type the pronoun: Vuoi del vino? — Sì, … voglio un bicchiere. | ne
+* Type the pronoun: Credi ai fantasmi? — No, non … credo. | ci
+* Type the pronoun: Che … pensi? (of it) | ne
+* Type the missing word: Ci … due ore per arrivare. (volere, plural) | vogliono
 ! Answer these questions in full sentences using ci or ne: Quante lingue parli? Vai spesso al cinema? Pensi mai al futuro? Quanto tempo ci vuole per andare al lavoro? Cosa ne pensi dell’italiano?
 
 # B1 | Comparisons
@@ -112,6 +157,21 @@ Adverbs: **bene → meglio**, **male → peggio**: Parli italiano **meglio di** 
 ? Lui canta … di me. (better) | meglio | migliore | più buono | più bene
 ? È il film più famoso … anno. | dell’ | di | che | nell’
 ? «ottimo» means: | excellent | better | eighth | worse
+* Luca è più alto … Marco. | di | che | come | da
+* Mi piace più il tè … il caffè. | che | di | come | del
+* Roma è … bella … Parigi. (as … as) | così … come | tanto … di | più … come | come … così
+* Comparative of «buono»: | migliore | più buono che | buonore | meglio
+* Comparative of «bene»: | meglio | migliore | più bene | buonissimo
+* Superlative of «grande» (the biggest): | il più grande | il grandissimo più | il più maggiore | grandoso
+* «bellissimo» means: | very beautiful | most beautiful in the world | prettier | quite pretty
+* «pessimo» means: | very bad | the best | quite good | slightly bad
+* Ho … amici di te. (more friends) | più | più che | di più | tanto
+* È meno caro … pensavo. | di quanto | che di | come | di che
+* Type the comparative: Questo vino è … di quello. (better, adjective) | migliore
+* Type the missing word: Studiare è più utile … giocare. (than, between two verbs) | che
+* Type the missing word: Lei è la più brava … classe. | della
+* Type the superlative ending: buono → … (very good, -issimo) | buonissimo
+* Type the missing word: Sono alto come … (as tall as you) | te
 ! Compare two cities, two jobs or two people you know (eight sentences with più di, meno che, come, il migliore…).
 
 # B1 | The conditional
@@ -141,6 +201,21 @@ Careful: **noi** (-emmo, conditional) versus future (-emo): parler**emmo** / par
 ? Conditional of «potere» (tu): | potresti | poteresti | potrai | puoi esti
 ? «Dovresti studiare di più» is: | advice | an order | a fact | a question
 ? Ha detto che … il giorno dopo. (venire, future in the past) | sarebbe venuto | verrebbe stato | verrà | veniva
+* Conditional of «parlare» (io): | parlerei | parlerò | parlavo | parli
+* Conditional of «essere» (tu): | saresti | saresti stato | sarai | eri
+* Conditional of «avere» (noi): | avremmo | avremo | avevamo | abbiamo
+* Conditional of «andare» (loro): | andrebbero | andranno | andavano | anderebbero
+* Conditional of «fare» (lei): | farebbe | farà | faceva | fa
+* «Potresti aiutarmi?» is: | a polite request | an order | a past question | a promise
+* «Mi piacerebbe viaggiare» means: | I'd like to travel. | I like travelling. | I liked travelling. | I will travel.
+* Ci … uscire stasera. (volere, noi) | vorremmo | vorremo | vogliamo | volevamo
+* «Secondo il giornale, ci sarebbero dieci feriti» means: | ten people are said to be injured | there will be ten injured | there were ten injured, it's sure | ten injured must come
+* «Avrei dovuto studiare» expresses: | regret | a plan | an order | a fact
+* Type the conditional: Io … un caffè. (prendere) | prenderei
+* Type the conditional: Tu … venire? (potere) | potresti
+* Type the conditional: Voi … ragione. (avere) | avreste
+* Type the conditional: Lei … felice. (essere) | sarebbe
+* Type the conditional: Noi … al mare. (andare) | andremmo
 ! Write a polite email to a hotel (requests with vorrei, potrebbe) and give three pieces of advice to a friend who is moving to Italy.
 
 # B2 | The present subjunctive
@@ -170,6 +245,21 @@ With the **same subject**, use **di** + infinitive instead: Penso **di avere** r
 ? Penso … ragione. (same subject: I think I’m right) | di avere | che io abbia | che ho | avere
 ? So che lui … italiano. (fact) | è | sia | fosse | sarebbe
 ? Benché … tardi, continuo a lavorare. | sia | è | sarà | era
+* Penso che tu … ragione. (avere) | abbia | hai | avrai | avessi
+* Voglio che lui … (venire) | venga | viene | verrà | venisse
+* Spero che … bel tempo. (fare) | faccia | fa | farà | facesse
+* È importante che voi … (studiare) | studiate | studiate voi | studiaste | studierete
+* Subjunctive of «essere» (loro): | siano | sono | saranno | fossero
+* Subjunctive of «andare» (io): | vada | vado | andrò | andassi
+* Subjunctive of «dare» (lui): | dia | da | dà | desse
+* Sebbene … stanco, esco. (essere, io) | sia | sono | ero | sarò
+* «Penso di partire» — the infinitive because: | the subject is the same | it's the past | it's a question | it's formal
+* Which needs the subjunctive? | Credo che | So che | È vero che | Ho visto che
+* Type the subjunctive: Credo che lui … a casa. (stare) | stia
+* Type the subjunctive: Voglio che tu lo … (sapere) | sappia
+* Type the subjunctive: È meglio che noi … (partire) | partiamo
+* Type the subjunctive: Spero che loro … venire. (potere) | possano
+* Type the subjunctive: Prima che tu … (uscire) | esca
 ! Give your opinion about life in your city (eight sentences with penso che, credo che, è importante che, spero che, benché…).
 
 # B2 | If-clauses: the periodo ipotetico
@@ -195,6 +285,21 @@ Never use the conditional after **se**: ✗ se avrei → ✓ se avessi. In casua
 ? Se avessi studiato, … l’esame. | avrei superato | superassi | avrò superato | superavo
 ? Which is wrong? | Se avrei tempo, verrei. | Se avessi tempo, verrei. | Se ho tempo, vengo. | Se avrò tempo, verrò.
 ? «come se fosse» means: | as if he/she were | because he/she is | if he/she will be | when he/she was
+* Se piove, … a casa. | resto | resterei | restassi | sarei restato
+* Se … tempo, ti chiamerò. (avere, io) | avrò | avrei | avessi | ho avuto
+* Se fossi in te, … | non lo farei | non lo faccio | non lo farò | non l’avessi fatto
+* Se avessi saputo, … venuto. | sarei | sono | ero | fossi
+* Type 1 (real): Se + presente → | presente or futuro | condizionale | congiuntivo imperfetto | trapassato
+* Type 2 (possible): Se + congiuntivo imperfetto → | condizionale presente | futuro | presente | condizionale passato only
+* Type 3 (impossible): Se + congiuntivo trapassato → | condizionale passato | futuro | presente | imperfetto
+* «Se solo potessi!» expresses: | a wish | a fact | an order | a plan
+* Se … meno, avrei più soldi. (spendere, io) | spendessi | spenderei | spendo | spenda
+* «Magari!» means: | If only! | Maybe not. | Never! | Of course.
+* Type the congiuntivo imperfetto: Se io … ricco, viaggerei. (essere) | fossi
+* Type the conditional: Se avessi fame, … (mangiare, io) | mangerei
+* Type the congiuntivo trapassato auxiliary: Se … studiato, avrei passato l’esame. (io) | avessi
+* Type the form: Se … bel tempo, andiamo al mare. (fare, present) | fa
+* Type the conditional: Se potessi, … (venire, io) | verrei
 ! Write what you would do if you could live a year in Italy, and three things you would have done differently in the past.
 
 # B2 | The imperative with pronouns
@@ -220,6 +325,21 @@ Pronouns are attached to tu, noi, voi commands, and placed before the Lei form: 
 ? Polite instruction to a stranger: | Giri a sinistra. | Gira a sinistra. | Girate a sinistra. | Girare tu a sinistra.
 ? «Fallo» in the negative: | Non farlo. | Non fallo. | Non lo fallo. | Non fa’ lo.
 ? Imperative (tu) of «essere»: | sii | sei | sia | essi
+* Imperative (tu) of «mangiare»: | mangia | mangi | mangiate | mangiare
+* Imperative (voi) of «venire»: | venite | venga | vieni | vengano
+* Imperative (tu) of «andare»: | va’ / vai | vada | andate | andare
+* Imperative (tu) of «fare» + mi: | Fammi | Fami | Mi fa | Fai mi
+* Imperative (tu) of «dire» + lo: | Dillo | Dilo | Di lo | Lo di
+* Negative (tu) of «andare»: | Non andare | Non vai | Non va’ | Non vada
+* «Mi scusi» is: | the polite «excuse me» (Lei) | the informal «excuse me» | a goodbye | a question
+* Imperative (Lei) of «prendere»: | prenda | prendi | prende | prendete
+* «Non preoccuparti!» means: | Don't worry! | Don't hurry! | Don't take it! | Don't move!
+* Imperative (noi) of «andare»: | Andiamo! | Andate! | Vado! | Andremo!
+* Type the imperative (tu): … qui! (venire) | Vieni
+* Type the imperative (tu): … attento! (stare) | Sta’ / Sta' / Stai / Sta
+* Type the negative (tu): Non … ! (parlare) | parlare
+* Type the imperative (Lei): … pure! (entrare) | Entri
+* Type the imperative (tu) + me: … ! (Give me, dare) | Dammi
 ! Write instructions to get from your home to a café nearby (Lei), then five dos and don’ts for a friend staying at your place (tu).
 
 # B2 | The passive and the si passivante
@@ -246,6 +366,21 @@ The passive is **essere** + participle (agreeing with the subject); the agent wi
 ? «Il biglietto va timbrato» means: | The ticket must be stamped. | The ticket goes away. | The ticket was stamped. | The ticket is going to be stamped.
 ? Quando … stanchi, non si lavora bene. | si è | si sono | si è stato | ci siamo
 ? Agent in the passive: | da | di | per | con
+* Il libro … letto da tutti. | è stato | è | ha stato | stato è
+* La casa … costruita nel 1900. | fu / è stata | era stato | ha stata | è stato
+* The passive can use: | essere or venire + participle | avere + participle | fare + infinitive | stare + gerund
+* «La lettera viene spedita domani» means: | The letter is being sent tomorrow. | The letter came from tomorrow. | The letter came by itself. | The letter will come tomorrow.
+* «Qui si parla italiano» means: | Italian is spoken here. | Someone speaks Italian here once. | He speaks Italian here. | You must speak Italian.
+* «Si affittano camere» means: | Rooms for rent. | Rooms rented themselves. | He rents rooms. | Rooms sold.
+* «Questo lavoro va fatto subito» means: | This job must be done at once. | This job goes well. | This work is done. | This job left at once.
+* Il quadro è stato dipinto … Raffaello. | da | di | per | con
+* «Si mangia bene qui» means: | You eat well here. | He eats well here. | It's eaten here. | We ate well here.
+* In the passato prossimo passive, the auxiliary is: | essere (è stato) | avere | venire | stare
+* Type the preposition: Il film è stato diretto … Fellini. | da
+* Type the word: In Italia … mangia la pasta. | si
+* Type the participle: Le case sono state … (vendere) | vendute
+* Type the verb: Si … molte lingue qui. (parlare) | parlano
+* Type the auxiliary: Il ponte … stato costruito nel 1990. | è / e
 ! Describe how something is made or done in your country (a dish, a festival) in eight sentences using the passive and the si passivante.
 
 # C1 | Past subjunctive and the sequence of tenses
@@ -271,6 +406,21 @@ A future action after a past main verb takes the **condizionale passato**: Ero s
 ? Credo che ieri Maria … tardi. (arrivare) | sia arrivata | arrivasse | fosse arrivata | arriva
 ? Non sapevo che voi … già … (mangiare) | aveste … mangiato | abbiate … mangiato | avevate … mangiato | avreste … mangiato
 ? Ero sicuro che lui … (venire, later) | sarebbe venuto | venisse | sia venuto | verrebbe
+* Credevo che tu … (dormire) | dormissi | dorma | dormivi | dormiresti
+* Volevo che lui mi … (aiutare) | aiutasse | aiuti | aiutava | aiuterebbe
+* Speravo che voi … (venire) | veniste | venite | veniate | verreste
+* Penso che lui … già … (partire) | sia … partito | fosse … partito | è … partito | sarebbe … partito
+* Pensavo che lei … già … (mangiare) | avesse … mangiato | abbia … mangiato | aveva … mangiato | avrebbe … mangiato
+* Congiuntivo imperfetto of «essere» (noi): | fossimo | fossero | siamo stati | saremmo
+* Congiuntivo imperfetto of «dare» (tu): | dessi | daessi | dassi | dia
+* Congiuntivo imperfetto of «fare» (lui): | facesse | fasse | faccia | farebbe
+* Non sapevo che … (piovere, at that time) | piovesse | piova | pioverebbe | è piovuto
+* «Benché fosse stanco, lavorava» means: | Although he was tired, he worked. | Because he was tired, he worked. | If he was tired, he worked. | He was tired, so he didn't work.
+* Type the congiuntivo imperfetto: Volevo che tu … (sapere) | sapessi
+* Type the congiuntivo imperfetto: Pensavo che loro … ricchi. (essere) | fossero
+* Type the congiuntivo passato auxiliary: Credo che lei … arrivata ieri. | sia
+* Type the congiuntivo imperfetto: Speravo che … bel tempo. (fare) | facesse
+* Type the congiuntivo trapassato auxiliary: Pensavo che tu … già finito. | avessi
 ! Write about expectations and surprises: what you thought, believed or hoped as a child, and what turned out to be true (eight sentences).
 
 # C1 | Reported speech
@@ -298,6 +448,21 @@ If the main verb is present (dice che), tenses don’t change.
 ? «Ho perso le chiavi.» → Ha detto che … le chiavi. | aveva perso | ha perso | perdeva | perderà
 ? «oggi» in reported speech becomes: | quel giorno | il giorno dopo | ieri | domani
 ? «Dove abiti?» → Mi ha chiesto … | dove abitassi | dove abiti tu | dove abitato | che dove abito
+* «Sono stanco.» → Dice che … stanco. | è | era | fosse | sarà
+* «Sono stanco.» → Ha detto che … stanco. | era | è | sarà | sarebbe stato
+* «Ho mangiato.» → Ha detto che … | aveva mangiato | ha mangiato | mangiava | avrebbe mangiato
+* «Hai fame?» → Mi ha chiesto … avevo fame. | se | che | cosa | di
+* «Vieni!» → Mi ha detto … | di venire | che vengo | venire | se venivo
+* «domani» in reported speech: | il giorno dopo | ieri | quel giorno | il giorno prima
+* «ieri» in reported speech: | il giorno prima | il giorno dopo | quel giorno | domani
+* «qui» in reported speech: | lì | qui | là su | qua
+* «questo» in reported speech: | quello | questo stesso | codesto | lo stesso questo
+* «Cosa fai?» → Mi ha chiesto cosa … (fare) | facessi | faccio | farò | fa
+* Type the form: «Abito a Roma.» → Ha detto che … a Roma. (abitare) | abitava
+* Type the word: «Vieni?» → Mi ha chiesto … venivo. | se
+* Type the form: «Partirò.» → Ha detto che … partito. (essere, conditional) | sarebbe
+* Type the word: «Chiudi!» → Mi ha detto … chiudere. | di
+* Type the words: «oggi» → quel … | giorno
 ! Report a conversation you had recently (eight sentences): what the other person said, asked and told you to do.
 
 # C1 | The passato remoto
@@ -325,6 +490,21 @@ You mostly need to **recognise** the third persons: **fu, ebbe, fece, disse, nac
 ? Leonardo … la Gioconda. (dipingere) | dipinse | dipingé | ha dipinto pure | dipingeva
 ? Where is the passato remoto most common? | in novels and history | in text messages | in shop signs | in recipes
 ? Passato remoto of «avere» (loro): | ebbero | avettero | ebbi | avrebbero
+* Passato remoto of «parlare» (lui): | parlò | parlà | parlì | parlava
+* Passato remoto of «avere» (io): | ebbi | avei | avetti | aveva
+* Passato remoto of «fare» (lui): | fece | faceva | fé | fò
+* Passato remoto of «venire» (lui): | venne | venì | venette | veniva
+* Passato remoto of «dire» (lei): | disse | dicette | dice | diceva
+* Passato remoto of «vedere» (loro): | videro | vedettero | vederono | vedevano
+* Passato remoto of «andare» (noi): | andammo | andemmo | anddammo | andavamo
+* «Garibaldi sbarcò in Sicilia nel 1860» — sbarcò is: | passato remoto | imperfetto | futuro | condizionale
+* In speech, the passato remoto is still used mostly: | in the south of Italy | in Milan | never | in the Alps
+* «Fu un grande poeta» comes from: | essere | fare | fuggire | fumare
+* Type the passato remoto: Dante … nel 1265. (nascere) | nacque
+* Type the passato remoto: Lui … una lettera. (scrivere) | scrisse
+* Type the passato remoto: Loro … (essere) | furono
+* Type the passato remoto: Io … (essere) | fui
+* Type the passato remoto: Lei … il treno. (prendere) | prese
 ! Rewrite a short fairy tale or a historical event you know (8–10 sentences) using the passato remoto.
 
 # C2 | Idioms and expressions
@@ -351,6 +531,21 @@ Proverbs: **Chi dorme non piglia pesci** (who sleeps catches no fish), **Tra il 
 ? «Prendere un granchio» means: | to make a blunder | to go fishing | to get angry | to eat seafood
 ? «Acqua in bocca!» means: | Keep it secret! | Drink water! | Be quiet, I’m eating! | It’s raining!
 ? «Chi dorme non piglia pesci» corresponds to: | The early bird catches the worm. | Silence is golden. | Better late than never. | Easier said than done.
+* «Avere le mani bucate» means: | to spend money easily | to be clumsy | to be hurt | to be poor
+* «Costare un occhio della testa» means: | to cost an arm and a leg | to hurt the eye | to be cheap | to be ugly
+* «Essere in gamba» means: | to be smart, capable | to be on foot | to be tall | to be tired
+* «Non vedere l'ora» means: | to look forward to | not to know the time | to be late | to be blind
+* «Fare una figuraccia» means: | to make a fool of yourself | to draw a figure | to look good | to work hard
+* «Avere un diavolo per capello» means: | to be furious | to have bad hair | to be scary | to be crazy
+* «Ogni morte di papa» means: | once in a blue moon | very often | when someone dies | every Sunday
+* «Tra il dire e il fare c'è di mezzo il mare» means: | Easier said than done. | The sea is far. | Talk is cheap, the sea is wide. | Say it and do it.
+* «Essere come il prezzemolo» means: | to turn up everywhere | to be green | to be useful | to be fresh
+* «Rompere le scatole» means: | to be a pain, to annoy | to break boxes | to move house | to open presents
+* Type the missing word: In bocca al … ! | lupo
+* Type the answer to «In bocca al lupo!»: | Crepi / Crepi!
+* Type the missing word: Essere al … (to be broke) | verde
+* Type the missing word: Acqua in … ! (keep it secret) | bocca
+* Type the missing word: Chi dorme non piglia … | pesci
 ! Write a short dialogue between two friends before an exam or a trip (8–10 lines) using at least five of these expressions.
 
 # C2 | Suffixes and false friends
@@ -376,5 +571,20 @@ Some altered words have become words of their own: **il portone** (main door), *
 ? «la camera» is: | a room | a camera | a chamber orchestra | a car
 ? «eventualmente» means: | possibly, if need be | eventually, in the end | always | never
 ? «un librone» is: | a big book | a bookshop | a book lover | a bad book
+* «una casetta» is: | a little house | a big house | an ugly house | a cassette
+* «un ragazzaccio» is: | a bad boy | a nice boy | a little boy | a big boy
+* «un tavolino» is: | a small table | a big table | a table cloth | a tavern
+* «un gattone» is: | a big cat | a little cat | an ugly cat | a kitten
+* «la fattoria» is: | a farm | a factory | a fact | an invoice
+* «la libreria» is: | a bookshop | a library | a liberty | a book
+* «morbido» means: | soft | morbid | sad | dead
+* «annoiato» means: | bored | annoyed | angry | worried
+* «il magazzino» is: | a warehouse | a magazine | a shop window | a newspaper
+* «la confettura» is: | jam | confetti | sugared almonds | confection
+* Type the diminutive of «libro» (-etto): | libretto
+* Type the Italian for «a factory»: una … | fabbrica
+* Type the Italian for «a library»: una … | biblioteca
+* Type the big form of «naso» (-one): | nasone
+* Type the Italian for «actually» (in fact): in … | realtà / realta / effetti
 ! Write ten sentences, each using an altered noun (-ino, -one, -accio…) or one of the false friends correctly.
 """
