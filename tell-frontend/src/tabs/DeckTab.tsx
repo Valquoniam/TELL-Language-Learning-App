@@ -315,7 +315,9 @@ function DeckCard({ w, open, onToggle, onOpen, now }: CardProps) {
           {editing ? (
             <FormsEditor w={w} onDone={() => setEditing(false)} />
           ) : (
-            hasForms && (w.conj?.length ? <Forms conj={w.conj} /> : <p className="mu">{t('No forms yet.')}</p>)
+            // A possessive or demonstrative (mein, dieser…) shows its forms too: they come from the starter list
+            (hasForms || !!w.conj?.length) &&
+            (w.conj?.length ? <Forms conj={w.conj} /> : <p className="mu">{t('No forms yet.')}</p>)
           )}
           {sents.length > 0 && (
             <div className="sents">

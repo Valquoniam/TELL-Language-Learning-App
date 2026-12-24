@@ -1,7 +1,9 @@
 import { ArrowLeft, ArrowRight, Check, Languages, Sparkles, X } from 'lucide-react'
-import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { TabProps } from '../App'
 import { Correction, Speaker, Spoken } from '../components/common'
+import { GrammarSheets, SectionSwitch, type Section } from '../components/Grammar'
+import { Body, Rich } from '../components/LessonBody'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { t, UI_LANGS } from '../lib/i18n'
@@ -11,7 +13,6 @@ import type {
   CheckResult,
   Lang,
   Lesson,
-  LessonBlock,
   LessonLevel,
   LessonSummary,
   QuizItem,
@@ -38,6 +39,7 @@ export default function LessonsTab(_props: TabProps) {
   const [items, setItems] = useState<LessonSummary[] | null>(null)
   const [view, setView] = useState<View>({ kind: 'list' })
   const [scores, setScores] = useState(() => lessonScores(lang))
+  const [section, setSection] = useState<Section>('lessons')
 
   useEffect(() => {
     api.lessons.list(lang).then(setItems, () => setItems([]))
@@ -83,6 +85,8 @@ export default function LessonsTab(_props: TabProps) {
       </div>
     )
 
+  if (section === 'grammar') return <GrammarSheets onSection={setSection} />
+
   const done = items?.filter((x) => scores[x.id] >= 80).length ?? 0
   return (
     <div className="lessons">
@@ -99,6 +103,7 @@ export default function LessonsTab(_props: TabProps) {
               ? t('No lessons for this language yet.')
               : t('Loading…')}
         </p>
+        <SectionSwitch value="lessons" onChange={setSection} />
       </div>
       <ThemeForm onReady={(quiz, lvl) => open({ kind: 'theme', quiz, lvl })} />
       {LEVELS.map((lvl) => {
@@ -278,59 +283,6 @@ function Section({ n, title, children }: { n: number; title: string; children: R
         {title}
       </h3>
       {children}
-    </div>
-  )
-}
-
-/** Text with **bold** words. */
-function Rich({ text }: { text: string }) {
-  const parts = text.split(/\*\*(.+?)\*\*/g)
-  return <>{parts.map((p, i) => (i % 2 ? <b key={i}>{p}</b> : <Fragment key={i}>{p}</Fragment>))}</>
-}
-
-function Body({ blocks }: { blocks: LessonBlock[] }) {
-  return (
-    <div className="lesson-body">
-      {blocks.map((b, i) =>
-        b.type === 'p' ? (
-          <p key={i}>
-            <Rich text={b.text} />
-          </p>
-        ) : b.type === 'list' ? (
-          <ul key={i}>
-            {b.items.map((it, j) => (
-              <li key={j}>
-                <Rich text={it} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div key={i} className="ltable-wrap">
-            <table className="ltable">
-              <thead>
-                <tr>
-                  {b.rows[0].map((c, j) => (
-                    <th key={j}>
-                      <Rich text={c} />
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {b.rows.slice(1).map((r, j) => (
-                  <tr key={j}>
-                    {r.map((c, k) => (
-                      <td key={k}>
-                        <Rich text={c} />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ),
-      )}
     </div>
   )
 }

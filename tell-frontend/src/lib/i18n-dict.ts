@@ -269,6 +269,19 @@ export const DICT: Record<string, [string, string, string]> = {
   // ── Correction (Write, cards, practice)
   Correction: ['Correction', 'Korrektur', 'Correzione'],
   'Correct!': ['Correct !', 'Richtig!', 'Corretto!'],
+  'Grammar tables': ['Tableaux de grammaire', 'Grammatiktabellen', 'Tabelle di grammatica'],
+  'All grammar tables': ['Tous les tableaux', 'Alle Grammatiktabellen', 'Tutte le tabelle'],
+  'Next table': ['Tableau suivant', 'Nächste Tabelle', 'Tabella successiva'],
+  'No grammar tables for this language yet.': [
+    'Pas encore de tableaux de grammaire pour cette langue.',
+    'Noch keine Grammatiktabellen für diese Sprache.',
+    'Ancora nessuna tabella di grammatica per questa lingua.',
+  ],
+  'Articles, possessives, pronouns, prepositions…: the {language} forms at a glance.': [
+    'Articles, possessifs, pronoms, prépositions… : les formes en {language} en un coup d’œil.',
+    'Artikel, Possessivartikel, Pronomen, Präpositionen…: die Formen auf {language} auf einen Blick.',
+    'Articoli, possessivi, pronomi, preposizioni…: le forme in {language} a colpo d’occhio.',
+  ],
   'Just the details: capital letters and punctuation': [
     'Juste les détails : majuscules et ponctuation',
     'Nur Kleinigkeiten: Großschreibung und Satzzeichen',

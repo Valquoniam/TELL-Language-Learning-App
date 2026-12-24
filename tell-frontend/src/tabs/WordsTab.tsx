@@ -426,9 +426,9 @@ export default function WordsTab({ goTo }: TabProps) {
                     <Why why={w.why} />
                   </div>
                 )}
-                {(w.type === 'verb' || w.type === 'adj') && !!w.conj?.length && (
+                {!!w.conj?.length && (
                   <details className="mu">
-                    <summary>{w.type === 'adj' ? t('Forms') : t('Conjugation')}</summary>
+                    <summary>{w.type === 'verb' ? t('Conjugation') : t('Forms')}</summary>
                     <Forms conj={w.conj} />
                   </details>
                 )}

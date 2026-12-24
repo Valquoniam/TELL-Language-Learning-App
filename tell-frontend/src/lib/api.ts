@@ -2,6 +2,7 @@ import type {
   AdminStats,
   AdminUser,
   FeedbackItem,
+  GrammarSheet,
   AISettings,
   AITest,
   ProviderId,
@@ -213,6 +214,12 @@ export const api = {
     themeQuiz: (b: { lang: Lang; lvl: LessonLevel; theme: string; ui: string }) => post<ThemeQuiz>('/lessons/quiz', b),
     checkWriting: (b: { lang: Lang; lvl: LessonLevel; task: string; text: string; ui: string }) =>
       post<CheckResult>('/lessons/check-writing', b).then((r) => ({ ...r, text: b.text })),
+  },
+  grammar: {
+    list: (lang: Lang) => once(`grammar:${lang}`, () => req<GrammarSheet[]>(`/grammar?lang=${lang}`)),
+    /** A sheet with its explanations and table headings in the learner's language (the AI translates it once). */
+    inMyLanguage: (lang: Lang, id: number, ui: string) =>
+      once(`grammar:${lang}:${id}:${ui}`, () => post<GrammarSheet>('/grammar/in-my-language', { lang, id, ui })),
   },
   feedback: {
     send: (b: { text: string; page: string; lang: Lang }) => post<{ ok: boolean }>('/feedback', b),

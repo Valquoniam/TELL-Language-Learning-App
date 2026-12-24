@@ -355,7 +355,7 @@ def test_every_language_has_its_starter_list(client, lang):
     assert {e["lvl"] for e in items} == {"A1", "A2", "B1", "B2", "C1"}
     for e in items:
         assert e["en"] and (e["fr"] or lang == "fr"), e
-        if e["type"] == "word":
+        if e["type"] == "word" and not e.get("conj"):  # (determiners, with their forms, have no article)
             assert e["art"] in LANGS[lang]["arts"], e  # every noun has its article (Italian l’ included)
         else:
             assert not e["art"], e

@@ -78,3 +78,14 @@ class MyLanguageIn(SQLModel):
     lang: LangCode
     id: int
     ui: UiLang
+
+
+class GrammarSheet(SQLModel):
+    """A grammar reference sheet (data/grammar): tables and short explanations, no exercises."""
+
+    id: int
+    lvl: LessonLevel
+    title: str
+    summary: str
+    body: list[Block]
+    examples: list[Example]

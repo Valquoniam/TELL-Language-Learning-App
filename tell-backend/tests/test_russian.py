@@ -31,7 +31,7 @@ def test_every_russian_starter_has_an_example_and_its_translations():
     for e in items:
         assert e["sents"], e
         assert all(e[k] for k in ("en", "fr", "de", "it")), e
-        if e["type"] == "word":
+        if e["type"] == "word" and not e.get("conj"):  # (determiners have their forms, no gender)
             assert e["art"] in ("m", "f", "n", "pl"), e
 
 

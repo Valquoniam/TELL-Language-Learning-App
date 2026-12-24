@@ -240,3 +240,48 @@ def test_a_forgotten_capital_is_not_a_mistake(task):
     assert r["ok"] is True and r["corrected"] == "Ich habe einen Hund." and r["en"]
     r = TASKS[task].validate(said, {"text": "Ich habe ein Hund"})
     assert r["ok"] is False
+
+
+# ---------------------------------------------------------------- determiners
+
+
+@pytest.mark.parametrize(
+    ("lang", "form", "word"),
+    [
+        ("de", "meinen", "mein"),
+        ("de", "eurem", "euer"),
+        ("de", "diesem", "dieser"),
+        ("de", "seinen", "sein (Possessiv)"),
+        ("it", "mie", "mio"),
+        ("it", "quegli", "quello"),
+        ("fr", "cette", "ce"),
+        ("es", "nuestras", "nuestro"),
+        ("pt", "minha", "meu"),
+        ("sv", "mitt", "min"),
+        ("nl", "onze", "ons"),
+        ("ru", "нашей", "наш"),
+        ("ru", "моего", "мой"),
+        ("sw", "vyangu", "-angu"),
+        ("sw", "hiki", "huyu"),
+    ],
+)
+def test_a_declined_determiner_leads_to_its_entry(lang, form, word):
+    from tell_backend.data import determiners
+
+    e = determiners.find(lang, form)
+    assert e and e["word"] == word and e["conj"]
+    assert any(e["word"] == word and e.get("conj") for e in starters(lang))  # a starter, with its forms
+
+
+@pytest.mark.parametrize(
+    ("word", "line", "det"),
+    [
+        ("meinen", "Ich treffe heute meinen Freund.", True),
+        ("meinen", "Ich treffe meinen alten Freund.", True),
+        ("meinen", "Was meinen Sie dazu?", False),
+        ("meinen", "Wir meinen es ernst.", False),
+    ],
+)
+def test_meinen_is_mein_only_before_a_noun(client, word, line, det):
+    r = client.post("/api/ai/lookup", json={"lang": "de", "word": word, "line": line}).json()
+    assert (r["word"] == "mein") is det

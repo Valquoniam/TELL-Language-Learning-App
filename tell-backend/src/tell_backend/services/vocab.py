@@ -6,6 +6,7 @@ from typing import Any
 from sqlmodel import Session, or_, select
 
 from .. import crud
+from ..data import determiners
 from ..data.languages import LANGS, VERB_TENSES, clean_article, lang_name
 from ..data.seed import starters
 from ..llm.pipeline import LLMTaskError, run_task
@@ -156,12 +157,22 @@ def _same_word(session: Session, w: Word) -> None:
         raise DuplicateWordError(same)
 
 
+def determiner_forms(w: Word) -> list | None:
+    """The forms of a possessive or demonstrative that has none (mein, dieser, mio…), from the starter list."""
+    if w.type != "word" or w.art or w.conj:
+        return None
+    e = determiners.by_word(w.lang, w.word)
+    return e["conj"] if e else None
+
+
 def create_word(session: Session, user_id: str, data: WordCreate) -> Word:
     values = _clean(data.model_dump(), data.lang, data.type)
     w = crud.words.build(user_id, values)
     _same_word(session, w)  # before the (slow) forms
     w.why = w.why or rule_why(w)
     _forms_if_needed(w, changed=True, manual=_manual(values))
+    if forms := determiner_forms(w):
+        w.conj = forms
     return crud.words.save(session, w)
 
 
@@ -220,6 +231,8 @@ def complete_missing(session: Session, user_id: str, lang: str) -> int:
         before = (w.conj, w.why)
         if needs_forms(w) and (known := rule_forms(w)):
             w.conj, w.pp, w.aux = known["conj"], known["pp"] or w.pp, known["aux"] or w.aux
+        if forms := determiner_forms(w):
+            w.conj = forms
         w.why = w.why or rule_why(w)
         if (w.conj, w.why) != before:
             session.add(w)
