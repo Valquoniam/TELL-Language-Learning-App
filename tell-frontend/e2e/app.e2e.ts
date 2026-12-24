@@ -74,13 +74,33 @@ test('translator: French is translated, German is corrected and scored', async (
   await go.click()
   await expect(t.getByText(/\d+\/100/)).toBeVisible()
 
-  // A mistake: the corrected word is marked, listed with why, and a more natural version is suggested
+  // Only a capital forgotten: no mistake, the word is underlined, and a more natural version is suggested
   await input.fill('ich habe meine bewerbung gesendet')
   await go.click()
-  await expect(t.locator('.corrected mark')).toHaveText('Bewerbung')
-  await expect(t.getByText('What was wrong')).toBeVisible()
-  await expect(t.locator('.mistakes li')).toContainText('bewerbung → Bewerbung')
+  await expect(t.getByText('No mistakes')).toBeVisible()
+  await expect(t.locator('.corrected u.detail')).toHaveText('Bewerbung')
+  await expect(t.getByText('What was wrong')).toHaveCount(0)
+  await expect(t.locator('.mistakes.details li')).toContainText('bewerbung → Bewerbung')
   await expect(t.getByText('More natural')).toBeVisible()
+})
+
+test('practice: Enter checks, a missing full stop is only underlined, Enter again gives a new sentence', async ({
+  page,
+}) => {
+  await goTo(page, /Practice/)
+  const t = tab(page)
+  await t.getByRole('button', { name: 'New sentence' }).click()
+  const box = t.getByPlaceholder(/translation…/)
+  await expect(box).toBeFocused()
+  await box.fill('Gestern hat Marie ihre Schlüssel vergessen')
+  await box.press('Enter')
+  await expect(t.getByText('Correct!')).toBeVisible()
+  await expect(t.locator('.details u.detail')).toHaveText('vergessen.')
+  await expect(t.getByText('This session: 1 right out of 1')).toBeVisible()
+  await expect(t.getByRole('button', { name: /Next sentence/ })).toBeVisible()
+  await box.press('Enter')
+  await expect(box).toHaveValue('')
+  await expect(t.getByText('Correct!')).toHaveCount(0)
 })
 
 test('songs: pasted lyrics are translated under each line, and the translation hides again', async ({ page }, info) => {

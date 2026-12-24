@@ -1,6 +1,7 @@
 import { Check, PenLine, Square, Volume2, X } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useState, type ReactNode, type RefObject } from 'react'
 import { api } from '../lib/api'
+import { markDiff, onlyDetails } from '../lib/diff'
 import { useApp } from '../lib/context'
 import { gloss, pick, t } from '../lib/i18n'
 import { genderClass, LANGS, tagMeaning, TYPE_TAG } from '../lib/lang'
@@ -134,6 +135,9 @@ export function Correction({ r, children }: { r: CheckResult; children?: ReactNo
   const text = r.text
   // A correction identical to what they wrote (e.g. "use the word") isn't worth repeating
   const fixed = !r.ok && r.corrected && r.corrected.trim() !== text?.trim() ? r.corrected : ''
+  // Right, with only a capital letter or a full stop to fix: underlined, not called a mistake
+  const details =
+    r.ok && text && r.corrected.trim() !== text.trim() && onlyDetails(text, r.corrected) ? r.corrected : ''
   // In the user's language (the AI answers in English and French, and in theirs when it is another one)
   const meaning = pick(r.meaningEn ?? '', r.meaningFr ?? '', r.meaningMine)
   const why = pick(r.en, r.fr, r.mine)
@@ -149,11 +153,19 @@ export function Correction({ r, children }: { r: CheckResult; children?: ReactNo
           <p>{meaning}</p>
         </div>
       )}
+      {details && (
+        <div className="fixed details">
+          <div className="mu small">{t('Just the details: capital letters and punctuation')}</div>
+          <p className="big">
+            <Marked original={text ?? ''} corrected={details} /> <Speaker text={details} />
+          </p>
+        </div>
+      )}
       {fixed && (
         <div className="fixed">
           <div className="mu small">{t('The correct way to say it')}</div>
           <p className="big">
-            {fixed} <Speaker text={fixed} />
+            {text ? <Marked original={text} corrected={fixed} /> : fixed} <Speaker text={fixed} />
           </p>
         </div>
       )}
@@ -168,6 +180,69 @@ export function Correction({ r, children }: { r: CheckResult; children?: ReactNo
       <div className="mu small">{r.ok ? t('Feedback') : t('Why')}</div>
       <p>{why}</p>
       {children}
+    </div>
+  )
+}
+
+/** A corrected sentence with what changed marked: real fixes highlighted, capitals and punctuation underlined. */
+export function Marked({ original, corrected }: { original: string; corrected: string }) {
+  return (
+    <span className="corrected">
+      {markDiff(original, corrected).map((p, i) =>
+        p.kind === 'fix' ? (
+          <mark key={i}>{p.text}</mark>
+        ) : p.kind === 'detail' ? (
+          <u key={i} className="detail" title={t('Capital letters and punctuation')}>
+            {p.text}
+          </u>
+        ) : (
+          <span key={i}>{p.text}</span>
+        ),
+      )}
+    </span>
+  )
+}
+
+/** Letters a usual keyboard lacks, for each language (none where the phone or the alphabet already has them). */
+const LETTERS: Partial<Record<Lang, string[]>> = {
+  de: ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'],
+  fr: ['é', 'è', 'ê', 'à', 'â', 'ç', 'ù', 'û', 'ô', 'î', 'ï', 'ë', 'œ', '«', '»'],
+  it: ['à', 'è', 'é', 'ì', 'ò', 'ù'],
+  es: ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'],
+  pt: ['ã', 'õ', 'á', 'â', 'à', 'é', 'ê', 'í', 'ó', 'ô', 'ú', 'ç'],
+  sv: ['å', 'ä', 'ö', 'Å', 'Ä', 'Ö'],
+  nl: ['é', 'è', 'ë', 'ï', 'ö'],
+}
+
+/** Buttons that type the language's special letters where the cursor is. */
+export function Letters({
+  target,
+  value,
+  onChange,
+}: {
+  target: RefObject<HTMLTextAreaElement | HTMLInputElement | null>
+  value: string
+  onChange: (v: string) => void
+}) {
+  const { lang } = useApp()
+  const letters = LETTERS[lang]
+  if (!letters) return null
+  const put = (c: string) => {
+    const el = target.current
+    const [a, b] = [el?.selectionStart ?? value.length, el?.selectionEnd ?? value.length]
+    onChange(value.slice(0, a) + c + value.slice(b))
+    requestAnimationFrame(() => {
+      el?.focus()
+      el?.setSelectionRange(a + c.length, a + c.length)
+    })
+  }
+  return (
+    <div className="letters" role="group" aria-label={t('Special letters')}>
+      {letters.map((c) => (
+        <button key={c} type="button" className="g" onMouseDown={(e) => e.preventDefault()} onClick={() => put(c)}>
+          {c}
+        </button>
+      ))}
     </div>
   )
 }

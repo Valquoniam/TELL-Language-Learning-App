@@ -1,10 +1,12 @@
-import { useRef, useState } from 'react'
+import { ArrowRight } from 'lucide-react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import type { TabProps } from '../App'
-import { Correction, Speaker, Spoken } from '../components/common'
+import { Correction, Letters, Speaker, Spoken } from '../components/common'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { t, uiLang } from '../lib/i18n'
 import { LANGS, LEVELS } from '../lib/lang'
+import { useIsDesktop } from '../lib/media'
 import type { CheckResult, OptLevel } from '../lib/types'
 
 type Source = 'en' | 'fr' | 'de' | 'it'
@@ -51,6 +53,12 @@ export default function PracticeTab(_props: TabProps) {
   const [res, setRes] = useState<CheckResult | null>(null)
   const [shown, setShown] = useState(false)
   const history = useRef<string[]>([])
+  const box = useRef<HTMLTextAreaElement>(null)
+  // What was checked last (Enter again then goes on), and the session's score: first tries only
+  const [checked, setChecked] = useState('')
+  const [score, setScore] = useState({ right: 0, tried: 0 })
+  const counted = useRef(false)
+  const desktop = useIsDesktop()
   const [generating, runGen] = useAction()
   const [checking, runCheck] = useAction()
 
@@ -62,24 +70,40 @@ export default function PracticeTab(_props: TabProps) {
       setText('')
       setRes(null)
       setShown(false)
+      setChecked('')
+      counted.current = false
+      requestAnimationFrame(() => box.current?.focus())
     })
 
   const check = () => {
     if (!cur || !text.trim()) return toast(t('Write your translation first'))
     runCheck(async () => {
-      setRes(
-        await api.ai.checkExercise({
-          lang,
-          source: cur.source,
-          lvl: cur.lvl,
-          src: cur.src,
-          reference: cur.translation,
-          text,
-        }),
-      )
-      setShown(false)
+      const r = await api.ai.checkExercise({
+        lang,
+        source: cur.source,
+        lvl: cur.lvl,
+        src: cur.src,
+        reference: cur.translation,
+        text,
+      })
+      setRes(r)
+      setChecked(text)
+      if (!counted.current) {
+        counted.current = true
+        setScore((s) => ({ right: s.right + (r.ok ? 1 : 0), tried: s.tried + 1 }))
+      }
     })
   }
+
+  // Enter checks; Enter again, once checked, goes on to a new sentence. Shift+Enter makes a new line.
+  const onKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return
+    e.preventDefault()
+    if (checking || generating) return
+    if ((res && text === checked) || (shown && !text.trim())) generate()
+    else check()
+  }
+  const done = !!res || shown
 
   return (
     <div className="split wide-b">
@@ -115,6 +139,11 @@ export default function PracticeTab(_props: TabProps) {
           <button className="wide" style={{ marginTop: 4 }} onClick={generate} disabled={generating}>
             {t(generating ? 'Generating…' : 'New sentence')}
           </button>
+          {score.tried > 0 && (
+            <div className="session-score mu">
+              {t('This session: {right} right out of {tried}', { right: score.right, tried: score.tried })}
+            </div>
+          )}
         </div>
       </div>
 
@@ -127,23 +156,38 @@ export default function PracticeTab(_props: TabProps) {
             <div style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: 6 }}>{cur.src}</div>
             <Spoken text={text}>
               <textarea
+                ref={box}
                 rows={3}
                 value={text}
                 placeholder={t('Your {lang} translation…', { lang: t(LANGS[lang].name) })}
                 onChange={(e) => setText(e.target.value)}
+                onKeyDown={onKey}
               />
             </Spoken>
+            <Letters target={box} value={text} onChange={setText} />
             <div className="row">
-              <button onClick={check} disabled={checking}>
-                {t(checking ? 'Checking…' : 'Check')}
+              <button className={done ? 'g' : ''} onClick={check} disabled={checking}>
+                {t(checking ? 'Checking…' : res ? 'Check again' : 'Check')}
               </button>
-              <button className="g" onClick={() => (setShown(true), setRes(null))}>
-                {t('Show answer')}
-              </button>
+              {!shown && (
+                <button className="g" onClick={() => setShown(true)}>
+                  {t('Show answer')}
+                </button>
+              )}
+              {done && (
+                <button onClick={generate} disabled={generating}>
+                  {t(generating ? 'Generating…' : 'Next sentence')} <ArrowRight className="i" aria-hidden />
+                </button>
+              )}
+              {desktop && !done && <span className="kbd-hint mu small">{t('Enter to check')}</span>}
             </div>
             {res && (
               <Correction r={res}>
-                <p className="mu">{t('Model answer: {x}', { x: cur.translation })}</p>
+                {!shown && (
+                  <p className="mu">
+                    {t('Model answer: {x}', { x: cur.translation })} <Speaker text={cur.translation} />
+                  </p>
+                )}
               </Correction>
             )}
             {shown && (

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { TabProps } from '../App'
-import { Correction, Headword, Spoken, TypeTag } from '../components/common'
+import { Correction, Headword, Letters, Spoken, TypeTag } from '../components/common'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { gloss, t } from '../lib/i18n'
@@ -25,6 +25,7 @@ export default function WriteTab(_props: TabProps) {
   const [pick, setPick] = useState<string | null>(null) // the word chosen with "New word"
   const [seed] = useState(Math.random)
   const [text, setText] = useState('')
+  const box = useRef<HTMLTextAreaElement>(null)
   const [res, setRes] = useState<CheckResult | null>(null)
   const [checking, runCheck] = useAction()
 
@@ -82,12 +83,21 @@ export default function WriteTab(_props: TabProps) {
           </div>
           <Spoken text={text}>
             <textarea
+              ref={box}
               rows={3}
               value={text}
               placeholder={t('Your sentence…')}
               onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => {
+                // Enter checks the sentence, Shift+Enter makes a new line
+                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault()
+                  if (!checking && p) check()
+                }
+              }}
             />
           </Spoken>
+          <Letters target={box} value={text} onChange={setText} />
           <div className="row">
             <button onClick={check} disabled={checking || !p}>
               {checking ? t('Checking…') : t('Check')}

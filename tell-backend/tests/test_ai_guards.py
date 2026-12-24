@@ -5,7 +5,7 @@ import pytest
 
 from tell_backend.data.seed import starters
 from tell_backend.llm.prompts import AUTOFILL  # noqa: F401  (the module must import)
-from tell_backend.llm.tasks import TASKS, entry, plausible_de_participle
+from tell_backend.llm.tasks import TASKS, entry, only_details, plausible_de_participle
 from tell_backend.services.conjugate_de import conjugate_from_parts, conjugate_known
 from tell_backend.services.grammar_de import check, uses_word, wrong_aux
 from tell_backend.services.known_de import base_form, facts, known
@@ -206,3 +206,37 @@ def test_song_lines_stay_on_their_number():
         task.validate({"lines": ["a"]}, {"count": 2})  # a list one short would shift
     with pytest.raises(ValueError, match="most lines"):
         task.validate({"lines": {"1": "a"}}, {"count": 4})
+
+
+# ---------------------------------------------------------------- gentle corrections
+
+
+@pytest.mark.parametrize(
+    ("text", "corrected", "details"),
+    [
+        ("ich habe einen hund", "Ich habe einen Hund.", True),  # capitals and the full stop: details
+        ("Wie geht's", "Wie geht's?", True),
+        ("Ich  bin müde .", "Ich bin müde.", True),
+        ("меня зовут анна", "Меня зовут Анна.", True),
+        ("Ich habe ein hund", "Ich habe einen Hund.", False),  # a real mistake as well
+        ("Ich bin mude", "Ich bin müde.", False),  # a missing umlaut changes the word
+        ("", "Hallo.", False),
+    ],
+)
+def test_only_details(text, corrected, details):
+    assert only_details(text, corrected) is details
+
+
+@pytest.mark.parametrize("task", ["check_sentence", "exercise_check", "check_writing"])
+def test_a_forgotten_capital_is_not_a_mistake(task):
+    """A noun without its capital or a missing full stop is underlined by the app, not called a mistake."""
+    said = {
+        "ok": False,
+        "corrected": "Ich habe einen Hund.",
+        "en": "Hund takes a capital.",
+        "fr": "Hund prend une majuscule.",
+    }
+    r = TASKS[task].validate(said, {"text": "ich habe einen hund"})
+    assert r["ok"] is True and r["corrected"] == "Ich habe einen Hund." and r["en"]
+    r = TASKS[task].validate(said, {"text": "Ich habe ein Hund"})
+    assert r["ok"] is False
