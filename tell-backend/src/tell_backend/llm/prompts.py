@@ -33,6 +33,10 @@ would write with the word asked for, or empty if theirs already is","en":"short 
 English, or praise",
 "fr":"the same explanation, written directly in natural, correct French (not translated word for word)"}"""
 
+# Capital letters and punctuation alone are not mistakes (the app underlines them instead; tasks._check enforces it)
+_DETAILS = """Capital letters and punctuation are details, not mistakes: a slip in them alone never makes ok false.
+Still fix them in corrected, and mention them in one short tip at the end of the explanation."""
+
 # ---------------------------------------------------------------- vocabulary
 
 AUTOFILL = _t(
@@ -63,6 +67,9 @@ CHECK_SENTENCE = _t(
     sentence (missing its verb, object or end) is a mistake: ok is false. If they used another word instead of
     "{{ label }}" itself (a compound containing it, a synonym), say so in the explanation, but still correct their
     sentence as written. If the sentence is correct and natural, ok is true and you praise it: never invent a mistake.
+    """
+    + _DETAILS
+    + """
     In the explanations, quote only words from their sentence, your correction or your better sentence, never another
     word "instead". Only state grammar facts you are sure of: never say a word has a gender or needs an article
     that it does not.{% if is_de %} The article follows the gender: der (masculine), die (feminine), das (neuter) in the
@@ -131,10 +138,14 @@ EXERCISE_CHECK = _t(
     sentence into {{ N }}: \"\"\"{{ src }}\"\"\". Their translation: \"\"\"{{ text }}\"\"\".
     Reference translation: \"\"\"{{ reference }}\"\"\".
     Accept any correct, natural translation even if it differs from the reference.
-    Check meaning, spelling, grammar, gender, case and word order.{% if facts %}
+    Check meaning, spelling, grammar, gender, case and word order. If it is correct, ok is true and you praise it:
+    never invent a mistake. """
+    + _DETAILS
+    + """{% if facts %}
     Dictionary facts about their words (reliable: use them): {{ facts }}.{% endif %}
     Reply ONLY with JSON: {"meaningEn":"what their translation, exactly as written, means in English",
-    "meaningFr":"the same in French","ok":true|false,"corrected":"their translation corrected with minimal changes",
+    "meaningFr":"the same meaning in natural, correct French","ok":true|false,
+    "corrected":"their translation corrected with minimal changes (keep their words and structure)",
     "en":"short explanation of each mistake in English, or praise","fr":"the same in French"}"""
 )
 
@@ -275,7 +286,9 @@ CHECK_WRITING = _t(
     """You are a friendly {{ N }} teacher. A learner at CEFR level {{ lvl }} did this writing task: "{{ task }}".
     Their text: \"\"\"{{ text }}\"\"\".
     Check spelling, grammar, gender, case, word order and word choice, and whether it does the task. ok is true only
-    when there is no real mistake (ignore style choices).
+    when there is no real mistake (ignore style choices). """
+    + _DETAILS
+    + """
     Reply ONLY with JSON: {"meaningEn":"what their text, exactly as written (mistakes included), means in English",
     "meaningFr":"the same in French","ok":true|false,"corrected":"their whole text corrected with as few changes as
     possible (unchanged if ok)","en":"short explanation of each mistake in English, then one tip, or praise",

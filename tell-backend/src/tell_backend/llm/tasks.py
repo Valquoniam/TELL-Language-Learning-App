@@ -166,12 +166,27 @@ def _entries(r: Any, lang: str, limit: int | None = None) -> list[dict]:
     return out[:limit] if limit else out
 
 
-def _check(r: Any, _: dict) -> dict:
+_NOT_WORD = re.compile(r"[^\w\s]+")
+
+
+def only_details(text: str, corrected: str) -> bool:
+    """True when two sentences differ only in capital letters, punctuation or spacing (the same words)."""
+
+    def bare(x: str) -> str:
+        return " ".join(_NOT_WORD.sub(" ", x).lower().split())
+
+    return bool(text.strip()) and bare(text) == bare(corrected)
+
+
+def _check(r: Any, i: dict) -> dict:
     r = _obj(r)
     _need("ok" in r, "missing ok")
     ok = r["ok"] is True or str(r["ok"]).lower() == "true"  # not bool("false")
-    out = {"ok": ok, "corrected": s(r.get("corrected")), "en": s(r.get("en")), "fr": s(r.get("fr"))}
-    _need(ok or bool(out["corrected"]), 'a mistake without "corrected": give the correct way to say it')
+    corrected = s(r.get("corrected"))
+    _need(ok or bool(corrected), 'a mistake without "corrected": give the correct way to say it')
+    if not ok and only_details(s(i.get("text")), corrected):
+        ok = True  # a forgotten capital or full stop: right, with the details underlined by the app
+    out = {"ok": ok, "corrected": corrected, "en": s(r.get("en")), "fr": s(r.get("fr"))}
     better = s(r.get("better"))
     better = "" if better in (out["corrected"], "") else better
     return out | {"meaningEn": s(r.get("meaningEn")), "meaningFr": s(r.get("meaningFr")), "better": better}

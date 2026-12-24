@@ -269,6 +269,25 @@ export const DICT: Record<string, [string, string, string]> = {
   // ── Correction (Write, cards, practice)
   Correction: ['Correction', 'Korrektur', 'Correzione'],
   'Correct!': ['Correct !', 'Richtig!', 'Corretto!'],
+  'Just the details: capital letters and punctuation': [
+    'Juste les détails : majuscules et ponctuation',
+    'Nur Kleinigkeiten: Großschreibung und Satzzeichen',
+    'Solo dettagli: maiuscole e punteggiatura',
+  ],
+  'Capital letters and punctuation': [
+    'Majuscules et ponctuation',
+    'Großschreibung und Satzzeichen',
+    'Maiuscole e punteggiatura',
+  ],
+  'Special letters': ['Lettres spéciales', 'Sonderzeichen', 'Lettere speciali'],
+  'Check again': ['Vérifier à nouveau', 'Erneut prüfen', 'Verifica di nuovo'],
+  'Next sentence': ['Phrase suivante', 'Nächster Satz', 'Frase successiva'],
+  'Enter to check': ['Entrée pour vérifier', 'Enter zum Prüfen', 'Invio per verificare'],
+  'This session: {right} right out of {tried}': [
+    'Cette séance : {right} juste(s) sur {tried}',
+    'Diese Runde: {right} von {tried} richtig',
+    'Questa sessione: {right} giuste su {tried}',
+  ],
   'Not quite': ['Pas tout à fait', 'Nicht ganz', 'Non proprio'],
   Feedback: ['Commentaire', 'Rückmeldung', 'Commento'],
   Naturalness: ['Naturel', 'Natürlichkeit', 'Naturalezza'],

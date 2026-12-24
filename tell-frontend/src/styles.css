@@ -2266,6 +2266,40 @@ button.quiz-opt.dim {
   font-size: 1.3rem;
 }
 
+/* A forgotten capital or full stop: underlined, not highlighted like a real mistake */
+u.detail {
+  text-decoration: underline wavy var(--gold);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.correction .details {
+  border-left-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 7%, transparent);
+}
+
+/* Special letters under a text box (ä ö ü ß…) */
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 2px 0 8px;
+}
+.letters button {
+  min-width: 34px;
+  padding: 4px 8px;
+  font-size: 0.95rem;
+}
+
+/* Practice: the score of the session, and the keyboard hint */
+.session-score {
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.kbd-hint {
+  margin-left: auto;
+  align-self: center;
+}
+
 /* The more natural version, under the correction: a quieter accent than the correction itself */
 .correction .better {
   border-left-color: var(--gold);

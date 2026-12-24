@@ -1,12 +1,12 @@
 import { Check, Lightbulb, PenLine, Sparkles, TriangleAlert } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { TabProps } from '../App'
-import { Speaker, Spoken } from '../components/common'
+import { Letters, Marked, Speaker, Spoken } from '../components/common'
 import { Lookup, TappableText } from '../components/Lookup'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { myLanguages, pick, t, uiLang } from '../lib/i18n'
-import { wordDiff } from '../lib/diff'
+import { onlyDetails } from '../lib/diff'
 import { LANGS } from '../lib/lang'
 import { useIsDesktop } from '../lib/media'
 import type { StyledText, TranslateResult } from '../lib/types'
@@ -49,7 +49,13 @@ export default function TranslatorTab(_props: TabProps) {
     })
   }
 
-  const same = r && r.corrected.trim() === asked
+  const box = useRef<HTMLTextAreaElement>(null)
+  const exact = !!r && r.corrected.trim() === asked
+  // Only capitals or punctuation changed: no mistake, the details are underlined
+  const same = exact || (!!r && onlyDetails(asked, r.corrected))
+  const mistakes = r?.mistakes ?? []
+  const real = mistakes.filter((m) => !onlyDetails(m.wrong, m.right))
+  const details = mistakes.filter((m) => onlyDetails(m.wrong, m.right))
 
   return (
     <div className="split">
@@ -64,6 +70,7 @@ export default function TranslatorTab(_props: TabProps) {
           </div>
           <Spoken text={text}>
             <textarea
+              ref={box}
               rows={4}
               value={text}
               placeholder={myLanguages(', ') + ', ' + t(LANGS[lang].name) + '…'}
@@ -73,6 +80,7 @@ export default function TranslatorTab(_props: TabProps) {
               }}
             />
           </Spoken>
+          <Letters target={box} value={text} onChange={setText} />
           <button className="wide" onClick={go} disabled={busy}>
             {busy ? t('Working…') : t('Translate / Correct')}
           </button>
@@ -109,27 +117,41 @@ export default function TranslatorTab(_props: TabProps) {
                     {same ? t('No mistakes') : t('Correction')}
                   </b>
                 </p>
-                {!same && (
-                  <p className="big corrected">
-                    {wordDiff(asked, r.corrected).map((p, i) =>
-                      p.changed ? <mark key={i}>{p.text}</mark> : <span key={i}>{p.text}</span>,
-                    )}{' '}
-                    <Speaker text={r.corrected} />
-                  </p>
+                {!exact && (
+                  <>
+                    {same && <div className="mu small">{t('Just the details: capital letters and punctuation')}</div>}
+                    <p className="big">
+                      <Marked original={asked} corrected={r.corrected} /> <Speaker text={r.corrected} />
+                    </p>
+                  </>
                 )}
-                {!!r.mistakes?.length && (
+                {!!real.length && (
                   <div className="mistakes">
                     <b>
                       <TriangleAlert className="i" aria-hidden />
                       {t('What was wrong')}
                     </b>
                     <ul>
-                      {r.mistakes.map((m, i) => (
+                      {real.map((m, i) => (
                         <li key={i}>
                           <span className="fix-pair">
                             <del>{m.wrong}</del> → <ins>{m.right}</ins>
                           </span>
                           {m.why && <span className="why-line">{m.why}</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {!!details.length && (
+                  <div className="mistakes details">
+                    <b>{t('Capital letters and punctuation')}</b>
+                    <ul>
+                      {details.map((m, i) => (
+                        <li key={i}>
+                          <span className="fix-pair">
+                            {m.wrong} → <u className="detail">{m.right}</u>
+                          </span>
                         </li>
                       ))}
                     </ul>

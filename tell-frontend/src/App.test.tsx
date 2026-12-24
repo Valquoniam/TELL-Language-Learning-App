@@ -189,6 +189,9 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
   if (url === '/api/ai/check-sentence') {
     const text = JSON.parse(String(init?.body)).text as string
     const done = text.trim().endsWith('.')
+    if (text === 'jetzt sind wir sogar fertig')
+      // Right but for the capital and the full stop (the server says ok then)
+      return json({ ok: true, corrected: 'Jetzt sind wir sogar fertig.', en: 'Well done!', fr: 'Bravo !' })
     return json({
       ok: done,
       corrected: done ? text : 'Jetzt sind wir sogar fertig.',
@@ -411,7 +414,9 @@ describe('Wortschatz app', () => {
     expect(screen.getByText('What “Jetzt sind wir sogar” means')).toBeTruthy()
     expect(screen.getByText(/Now we are even$/)).toBeTruthy()
     expect(screen.getByText('The correct way to say it')).toBeTruthy()
-    expect(screen.getByText('Jetzt sind wir sogar fertig.')).toBeTruthy()
+    // Their sentence corrected, the added word highlighted
+    expect(document.querySelector('.fixed .corrected')?.textContent).toBe('Jetzt sind wir sogar fertig.')
+    expect(document.querySelector('.fixed .corrected mark')?.textContent).toBe('fertig.')
     expect(screen.getByText(/The sentence is unfinished/)).toBeTruthy()
     expect(screen.getByText('More natural')).toBeTruthy() // their sentence fixed, then a better one
     expect(screen.getByText('Jetzt sind wir endlich fertig.')).toBeTruthy()
@@ -423,6 +428,23 @@ describe('Wortschatz app', () => {
     expect(screen.queryByText('The correct way to say it')).toBeNull() // nothing to correct
     expect(screen.queryByText('More natural')).toBeNull()
     expect(screen.getByText(/Now we are even done/)).toBeTruthy() // the meaning is shown when right too
+  })
+
+  it('only underlines a forgotten capital or full stop, and Enter checks', async () => {
+    const { user, nav } = setup()
+    await nav(/Write/)
+    const box = await screen.findByPlaceholderText('Your sentence…')
+    await user.type(box, 'jetzt sind wir sogar fertig{Enter}')
+    expect(await screen.findByText('Correct!')).toBeTruthy()
+    expect(screen.queryByText('The correct way to say it')).toBeNull()
+    expect(screen.getByText('Just the details: capital letters and punctuation')).toBeTruthy()
+    const details = [...document.querySelectorAll('.details u.detail')].map((u) => u.textContent)
+    expect(details).toEqual(['Jetzt', 'fertig.'])
+    expect(document.querySelector('.details mark')).toBeNull()
+    // German letters a keyboard may lack are typed where the cursor is
+    await user.clear(box)
+    await user.click(screen.getByRole('button', { name: 'ß' }))
+    expect((box as HTMLTextAreaElement).value).toBe('ß')
   })
 
   it('translates and scores a sentence', async () => {
