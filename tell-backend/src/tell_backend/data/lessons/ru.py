@@ -35,6 +35,20 @@ Read slowly, letter by letter: **ресторан** = r-e-s-t-o-r-a-n. Many inte
 ? Read the word «сок». | sok (juice) | cok | sock | zok ~ С is s, so сок = sok.
 ? Which word means “mouth”? | рот | кот | нос | вот
 ? How does the Russian letter Х sound? | like ch in “loch” | like x in “box” | like h in “hat”, silent | like z ~ Хор is pronounced with a throaty kh.
+* How does the Russian letter С sound? | s | k | ts | z
+* How does the Russian letter У sound? | oo (as in food) | y (as in yes) | u (as in but) | ee
+* How does the Russian letter Е sound? | ye (as in yes) | ee | e (silent) | a
+* How does the Russian letter Р sound at the end of «мир»? | a rolled r | silent | like p | like English r in car
+* How does the Russian letter Т sound? | t | m | g | sh
+* How does the Russian letter М sound? | m | t | n | v
+* Read the word «кот». | kot (cat) | not | kom | rot
+* Read the word «мама». | mama | nana | tata | vava
+* Read the word «нос». | nos (nose) | hoc | noc | mos
+* Which letter looks like English P but sounds like r? | Р | П | Г | Б
+* Type the word in Cyrillic: «tam» (there) | там
+* Type the word in Cyrillic: «dom» (house) | дом
+* Type the word in Cyrillic: «kto» (who) | кто
+* Type the word in Cyrillic: «mama» | мама
 ! Copy these words in Cyrillic and write how they sound in Latin letters: мама, кот, нос, сок, утро, ресторан, такси.
 
 # A1 | Cyrillic 2: the new letters
@@ -75,6 +89,20 @@ These letters have no Latin look-alike. Most of them stand for sounds you know.
 ? Which word means “tea”? | чай | дом | год | юг
 ? Ш and Щ: what is the difference? | Ш is a hard sh, Щ a long soft sh | Ш is s, Щ is z | they sound the same | Щ is silent
 ? How do you read «журнал»? | zhurnal | gurnal | jurnal with a j as in jam | shurnal ~ Ж is the s of pleasure.
+* How does Ж sound? | zh (as s in pleasure) | sh | ts | ch
+* How does Б sound? | b | v | p | d
+* How does Г sound? | g (as in go) | r | j | h
+* How does Д sound? | d | g | b | t
+* How does Ю sound at the start of a word? | yu | ya | yo | u
+* How does Ё sound? | yo | ye | e | ya
+* How does Ы sound? | a deep i, between i and u | y as in yes | oo | silent
+* How does Л sound? | l | p | n | d
+* Which word means «fish»? | рыба | рука | река | роза
+* Which word means «yes»? | да | дом | нет | до
+* Type the word in Cyrillic: «chay» (tea) | чай
+* Type the word in Cyrillic: «da» (yes) | да
+* Type the word in Cyrillic: «net» (no) | нет
+* Type the word in Cyrillic: «ya» (I) | я
 ! Write five Russian words you know (or find in this lesson), then write each one in Latin letters.
 
 # A1 | Cyrillic 3: stress, soft sign and reading aloud
@@ -101,6 +129,21 @@ The hard sign **ъ** is rare: it separates a consonant from a following е, ё, 
 ? How does «хлеб» sound at the end? | khlep | khleb | khlev | khlem ~ A final б loses its voice and becomes п.
 ? Where is the stress in «Москва»? | on the last syllable | on the first syllable | there is none | on both
 ? Which word has a hard sign? | подъезд | день | мать | соль
+* An unstressed о sounds like: | a | o | u | silent
+* How is «хорошо» pronounced? | kharasho | khorosho | khoroshu | kharashe
+* How is «вода» pronounced? | vada | voda | vadu | woda
+* How does «город» sound at the end? | t | d | silent | a
+* What does the soft sign ь sound like on its own? | nothing: it only softens the consonant | i | y | a short pause
+* In «семья», the soft sign: | separates: sem-ya | is silent and does nothing | sounds like i | makes e long
+* «Мать» ends with: | a soft t | a hard t | a d | a silent t
+* Where is the stress in «молоко»? | on the last syllable | on the first | on the middle | there is none
+* How does «в» sound in «всё»? | f | v | silent | u
+* «Что» is pronounced: | shto | chto | tso | sto
+* Type the word in Cyrillic: «khleb» (bread) | хлеб
+* Type the word in Cyrillic: «voda» (water) | вода
+* Type the word in Cyrillic: «mat'» (mother) | мать
+* Type the word in Cyrillic: «Moskva» | москва
+* Type the word in Cyrillic: «kharasho» (good, written with o) | хорошо
 ! Write a short shopping list of five foods in Cyrillic (хлеб, молоко…), then mark the stress on each word if you know it.
 
 # A1 | Hello! Meeting people
@@ -127,6 +170,21 @@ After meeting someone, say **Очень приятно!** (nice to meet you). To
 ? «Меня зовут Маша» means: | My name is Masha. | I call Masha. | Masha is calling me. | Masha is here.
 ? Which form is polite or plural? | вы | ты | я | он
 ? Someone says «Спасибо!». You answer: | Пожалуйста! | Привет! | Здравствуйте! | Очень приятно!
+* A friendly «hi»: | Привет! | Здравствуйте, господин! | До свидания! | Спасибо!
+* «До свидания» means: | Goodbye | Hello | Thank you | Excuse me
+* «Пока!» means: | Bye! (casual) | Please! | Hello, sir! | Sorry!
+* «Как дела?» means: | How are you? | What's your name? | Where are you from? | How old are you?
+* «Хорошо, спасибо» means: | Fine, thank you. | Good morning. | Very bad. | Please, come in.
+* «Извините» means: | Excuse me / Sorry (polite) | Thank you | Goodbye | You're welcome
+* «Очень приятно!» when you meet someone means: | Nice to meet you! | Very good food! | Very pleasant weather! | Very tired!
+* Polite «What's your name?»: | Как вас зовут? | Как тебя зовут? | Кто ты? | Как дела?
+* «Доброе утро!» means: | Good morning! | Good night! | Good evening! | Good luck!
+* «Откуда вы?» means: | Where are you from? | Where are you? | Who are you? | How are you?
+* Type the missing word: Меня … Анна. | зовут
+* Type the word for «thank you»: | спасибо
+* Type the word for «hi» (casual): | привет
+* Type the missing word: Как … ? (How are you?) | дела
+* Type the word for «please / you're welcome»: | пожалуйста
 ! Write a short dialogue (4–6 lines) where two people meet at a party: they greet each other, give their names and say goodbye.
 
 # A1 | I, you, he: pronouns and “to be”
@@ -155,6 +213,21 @@ Use **он** and **она** for things too, according to their gender: Где т
 ? Which pronoun means “they”? | они | оно | она | мы
 ? In «Это мой дом?», how do you show it is a question? | with the intonation | with a question word at the end | by changing the word order | with the verb быть
 ? «Мы дома» means: | We are at home. | Our house. | We have a house. | We go home.
+* Which pronoun means «we»? | мы | вы | они | я
+* Which pronoun means «she»? | она | он | оно | они
+* «Ты студент?» means: | Are you a student? | You are a student! | Is he a student? | I'm a student.
+* «Это мой брат» means: | This is my brother. | It is a brother? | My brother is it. | Where is my brother?
+* In the present, «to be» (есть) is usually: | left out | always said | said twice | put at the end
+* «Он врач» means: | He is a doctor. | He was a doctor. | He will be a doctor. | His doctor.
+* Где Иван? — … дома. | Он | Она | Оно | Они
+* Где окно? — … там. (окно, neuter) | Оно | Он | Она | Они
+* «Кто это?» means: | Who is it? | What is it? | Where is it? | How is it?
+* «Что это?» means: | What is it? | Who is it? | Where is it? | Whose is it?
+* Type the pronoun: … (I) студент. | я
+* Type the pronoun: … (you, polite) врач? | вы
+* Type the pronoun: … (they) дома. | они
+* Type the word: … (this is) мама. | это
+* Type the pronoun: … (you, a friend) где? | ты
 ! Introduce yourself and two people you know in 4–5 sentences: who they are and what they do (Я …, Это мой друг …, Он …).
 
 # A1 | Masculine, feminine, neuter
@@ -181,6 +254,21 @@ Gender matters because adjectives and possessives agree with it: **мой** до
 ? Which word is masculine? | день | ночь | дверь | неделя ~ день is a masculine noun in -ь.
 ? Choose the right form: … окно | моё | мой | моя | мои
 ? Why is «мой папа» correct? | папа is a man, so it is masculine | papa ends in -а | it is an exception that is wrong | all words in -а are masculine
+* What gender is «стол»? | masculine | feminine | neuter | plural
+* What gender is «мама»? | feminine | masculine | neuter | plural
+* What gender is «письмо»? | neuter | masculine | feminine | plural
+* What gender is «ночь»? | feminine | masculine | neuter | none
+* What gender is «время»? | neuter | feminine | masculine | plural ~ Nouns in -мя are neuter.
+* Nouns ending in a consonant are usually: | masculine | feminine | neuter | plural
+* Nouns ending in -а or -я are usually: | feminine | masculine | neuter | plural
+* Choose the right form: … книга | моя | мой | моё | мои
+* Choose the right form: … дом | мой | моя | моё | мои
+* «дедушка» is masculine because: | it means a man (grandfather) | it ends in -а | it's a diminutive | all -ка words are
+* Type the right form: … (my) машина | моя
+* Type the right form: … (my) брат | мой
+* Type the right form: … (my) море | моё / мое
+* Type the pronoun for «книга»: Где книга? — … здесь. | она
+* Type the pronoun for «стол»: Где стол? — … там. | он
 ! Write ten nouns you know, sorted into three columns: masculine, feminine, neuter.
 
 # A1 | Present tense 1: я читаю, ты читаешь
@@ -208,6 +296,21 @@ There is only one present tense: **я читаю** = I read / I am reading / I h
 ? Они … в офисе. (работать) | работают | работаем | работает | работаешь
 ? How many present tenses does Russian have? | one | two | three | none
 ? «Я гуляю» can mean: | I walk / I am walking | I walked | I will walk | walk!
+* Я … (знать) | знаю | знаешь | знает | знают
+* Он … (читать) | читает | читаю | читаешь | читают
+* Вы … (понимать) | понимаете | понимаем | понимают | понимаешь
+* Она … (работать) | работает | работаю | работаешь | работают
+* Ты … (делать) | делаешь | делаю | делает | делаете
+* Мы … в парке. (гулять) | гуляем | гуляют | гуляешь | гуляю
+* Что ты … ? (делать) | делаешь | делаю | делает | делают
+* Они … музыку. (слушать) | слушают | слушаем | слушает | слушаешь
+* «Я не понимаю» means: | I don't understand. | I don't know. | I don't read. | I'm not working.
+* The ending for «они» in this group: | -ют / -ут | -ит | -ем | -ешь
+* Type the form: Я … по-русски. (читать) | читаю
+* Type the form: Ты … ? (понимать) | понимаешь
+* Type the form: Мы … (знать) | знаем
+* Type the form: Они … дома. (отдыхать) | отдыхают
+* Type the form: Вы … ? (работать) | работаете
 ! Write five sentences about your day with first-conjugation verbs (читать, работать, слушать, гулять, делать…).
 
 # A1 | Present tense 2: я говорю, ты говоришь
@@ -237,6 +340,21 @@ To deny, put **не** before the verb: Я не говорю по-английс�
 ? Я … кофе. (любить) | люблю | любю | любит | любишь ~ The я form of любить adds an л: люблю.
 ? Where does не go? | before the verb | after the verb | at the end | before the subject
 ? Which word means “why”? | почему | где | когда | кто
+* Я … по-русски. (говорить) | говорю | говорит | говоришь | говорят
+* Ты … телевизор? (смотреть) | смотришь | смотрит | смотрю | смотрят
+* Они … (говорить) | говорят | говорют | говорит | говорим
+* Мы … (любить) | любим | любем | люблим | любят
+* Вы … (звонить) | звоните | звонит | звоним | звонят
+* Он … в Москве. (жить) | живёт | жит | живит | живу
+* «Я не говорю по-английски» means: | I don't speak English. | I don't like English. | I'm not English. | I don't read English.
+* Which verb has a -л- in the я form? | любить (люблю) | говорить | смотреть | звонить
+* The ending for «они» in this group: | -ят / -ат | -ют | -ут | -ем
+* «Ты меня любишь?» means: | Do you love me? | I love you. | Do you hear me? | Do you call me?
+* Type the form: Я … (смотреть) | смотрю
+* Type the form: Она … (говорить) | говорит
+* Type the form: Мы … (говорить) | говорим
+* Type the form: Они … (смотреть) | смотрят
+* Type the form: Я … в Москве. (жить) | живу
 ! Write six questions you would ask a new Russian friend (Где ты живёшь? …), then answer them about yourself.
 
 # A1 | Numbers, age and prices
@@ -262,6 +380,21 @@ Prices: **Сколько стоит?** — **Сто рублей.**
 ? Ему двадцать пять … | лет | года | год | годы ~ After 5–20: лет.
 ? How do you ask a friend’s age? | Сколько тебе лет? | Сколько стоит? | Как тебя зовут? | Какой год?
 ? «сорок» means: | 40 | 14 | 4 | 400
+* 3: | три | два | четыре | тринадцать
+* 10: | десять | девять | двадцать | сто
+* 12: | двенадцать | двадцать | двести | два-десять
+* 100: | сто | тысяча | десять | сорок
+* 1000: | тысяча | сто | миллион | десять тысяч
+* Мне … год. (21) | двадцать один | двадцать одна | двадцать один года | двадцать один лет
+* Ей три … | года | лет | год | годы
+* «Сколько стоит?» asks: | the price | the time | the age | the number of people
+* «пятьдесят рублей» is: | 50 roubles | 15 roubles | 5 roubles | 500 roubles
+* After 5 to 20, «год» becomes: | лет | года | год | годов
+* Type the number in words: 2 | два
+* Type the number in words: 7 | семь
+* Type the number in words: 20 | двадцать
+* Type the missing word: Мне пять … (years) | лет
+* Type the number in words: 11 | одиннадцать
 ! Write about your family: how old each person is (Моей маме … лет, Моему брату … года…).
 
 # A2 | One, many: the plural
@@ -288,6 +421,21 @@ Adjectives and possessives in the plural: **мои** друзья, **новые*
 ? Plural of «окно»: | окна | окны | окни | окно
 ? Plural of «друг»: | друзья | други | друга | друзи
 ? Plural of «город»: | города | городы | городи | городов
+* Plural of «стол»: | столы | столи | столя | столаы
+* Plural of «мама»: | мамы | мами | мамаи | мамя
+* Plural of «неделя»: | недели | неделы | неделья | неделии
+* Plural of «письмо»: | письма | письмы | письми | письмои
+* Plural of «ребёнок»: | дети | ребёнки | ребята only | детя
+* Plural of «дом»: | дома | домы | доми | домов
+* Plural of «учитель»: | учителя | учители | учительы | учительи
+* After к, г, х, ж, ш, щ, ч, write: | и, never ы | ы | я | а
+* Plural of «машина» (car): | машины | машини | машина | машинов
+* Plural of «брат»: | братья | браты | брати | братя
+* Type the plural: машина → … | машины
+* Type the plural: окно → … | окна
+* Type the plural: мальчик → … | мальчики
+* Type the plural: стул → … | стулья
+* Type the plural: глаз → … | глаза
 ! Describe your room or your street in the plural: what there are several of (В комнате два окна, книги…).
 
 # A2 | My, your, our: possessives
@@ -314,6 +462,21 @@ To say “I have”, Russian uses **у меня есть**: У меня есть
 ? «его мама» means: | his mum | her mum | their mum | my mum
 ? How do you say “Do you have a car?” (ты) | У тебя есть машина? | Ты имеешь машину? | Твоя машина есть? | Ты машина есть?
 ? Which possessive never changes its form? | их | наш | мой | ваш
+* … дом (my) | мой | моя | моё | мои
+* … книги (my) | мои | моя | мой | моё
+* … сестра (your, ты) | твоя | твой | твоё | ваша
+* … машина (our) | наша | наш | наше | наши
+* … друзья (your, вы) | ваши | ваша | ваш | ваше
+* «её брат» means: | her brother | his brother | their brother | your brother
+* «их дом» means: | their house | his house | her house | our house
+* «Чей это телефон?» means: | Whose phone is it? | What phone is it? | Where is the phone? | Who is calling?
+* «У меня есть брат» means: | I have a brother. | My brother is here. | I am a brother. | Is my brother here?
+* «У неё есть собака?» means: | Does she have a dog? | Is it her dog? | Does he have a dog? | Where is her dog?
+* Type the possessive: … отец (my) | мой
+* Type the possessive: … мама (your, ты) | твоя
+* Type the possessive: … город (our) | наш
+* Type the word: У … есть машина. (I have) | меня
+* Type the possessive: … дети (your, вы) | ваши
 ! Write about three things you have and three things people in your family have (У меня есть …, У моей сестры есть …).
 
 # A2 | Where? The prepositional case
@@ -343,6 +506,21 @@ Some masculine nouns take a stressed **-у**: в лесу, в саду, на п�
 ? Мы отдыхали в … (Россия) | России | Россие | Россию | Россия ~ Nouns in -ия take -ии.
 ? Which preposition goes with «концерт»? | на | в | у | о
 ? Грибы растут в … (лес) | лесу | лесе | лес | леса ~ лес is one of the nouns with a stressed -у.
+* Я живу в … (город) | городе | город | города | городу
+* Книга на … (стол) | столе | стол | стола | столу
+* Мы в … (школа) | школе | школа | школу | школы
+* Она работает в … (больница) | больнице | больница | больницу | больницы
+* Он на … (почта) | почте | почта | почту | почты
+* Мы говорим о … (музыка) | музыке | музыка | музыку | музыкой
+* Я думаю о … (ты) | тебе | ты | тебя | тобой
+* Which word takes на, not в? | вокзал | школа | город | парк
+* «в аэропорту» — the ending -у is: | a special locative for some masculine nouns | a mistake | the dative | the accusative
+* «Где ты?» — «Я в …» (library: библиотека) | библиотеке | библиотека | библиотеку | библиотеки
+* Type the form: Я живу в … (Россия) | России
+* Type the form: Мы на … (улица) | улице
+* Type the form: Она в … (Лондон) | Лондоне
+* Type the form: Он думает о … (работа) | работе
+* Type the form: Книги в … (шкаф, special -у) | шкафу
 ! Describe where the people you know are right now and where they live (Мой брат в Лондоне, мама на работе…).
 
 # A2 | Objects and directions: the accusative
@@ -372,5 +550,20 @@ With **в / на**, the accusative means **where to** (direction), the prepositi
 ? Мы идём в … (школа) | школу | школе | школа | школы ~ Direction (where to?) takes the accusative.
 ? Он покупает … (хлеб) | хлеб | хлеба | хлебу | хлебе
 ? Which sentence answers “Where to?” | Я иду на работу. | Я на работе. | Я работаю. | У меня работа.
+* Я люблю … (Москва) | Москву | Москва | Москве | Москвы
+* Я вижу … (мама) | маму | мама | маме | мамы
+* Я знаю … (Иван) | Ивана | Иван | Ивану | Иване ~ Animate masculine nouns take -а in the accusative.
+* Мы смотрим … (фильм) | фильм | фильма | фильму | фильме
+* Я иду в … (парк) | парк | парке | парка | парку
+* Она едет на … (вокзал) | вокзал | вокзале | вокзала | вокзалу
+* Он читает … (письмо) | письмо | письма | письме | письму
+* «Куда ты идёшь?» asks: | where to | where | when | why
+* Я люблю … (ты) | тебя | ты | тебе | тобой
+* Они знают … (он) | его | он | ему | им
+* Type the form: Я читаю … (книга) | книгу
+* Type the form: Я жду … (сестра) | сестру
+* Type the form: Мы идём на … (работа) | работу
+* Type the form: Я вижу … (она) | её / ее
+* Type the form: Он любит … (собака) | собаку
 ! Write what you do on a normal Saturday: where you go and what you buy, read or watch (Я иду в магазин и покупаю…).
 """
