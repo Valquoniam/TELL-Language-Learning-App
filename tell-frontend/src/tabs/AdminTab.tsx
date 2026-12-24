@@ -8,6 +8,7 @@ import { useApp } from '../lib/context'
 import { t, uiLang, uiLangName, type UiLang } from '../lib/i18n'
 import { LANGS } from '../lib/lang'
 import type { AdminStats, AdminUser, FeedbackItem, Lang } from '../lib/types'
+import { scale } from '../lib/chart'
 
 const learnName = (l: string) => (l in LANGS ? t(LANGS[l as Lang].name) : l || '–')
 const appName = (l: string) => (['en', 'fr', 'de', 'it'].includes(l) ? uiLangName(l as UiLang) : l || '–')
@@ -45,7 +46,7 @@ export default function AdminTab({ active }: TabProps) {
 
   if (error) return <p className="mu">{error}</p>
   if (!stats) return <p className="mu">{t('Loading…')}</p>
-  const top = Math.max(1, ...stats.days.map((d) => d.users))
+  const { top, ticks } = scale(Math.max(0, ...stats.days.map((d) => d.users)))
 
   return (
     <div className="admin">
@@ -73,18 +74,30 @@ export default function AdminTab({ active }: TabProps) {
           </div>
           <div className="box">
             <h3>{t('Users per day')}</h3>
-            <div className="prog-bars">
-              {stats.days.map((d) => (
-                <button
-                  key={d.day}
-                  title={`${shortDay(d.day)}: ${d.users}`}
-                  aria-label={`${shortDay(d.day)}: ${d.users}`}
-                >
-                  <i style={{ height: `${(100 * d.users) / top}%` }} />
-                </button>
-              ))}
+            <div className="y-chart">
+              <div className="y-axis mu small" aria-hidden>
+                {ticks.map((n) => (
+                  <span key={n} style={{ bottom: `${(100 * n) / top}%` }}>
+                    {n}
+                  </span>
+                ))}
+              </div>
+              <div className="prog-bars">
+                {ticks.map((n) => (
+                  <hr key={n} className="y-grid" style={{ bottom: `${(100 * n) / top}%` }} />
+                ))}
+                {stats.days.map((d) => (
+                  <button
+                    key={d.day}
+                    title={`${shortDay(d.day)}: ${d.users}`}
+                    aria-label={`${shortDay(d.day)}: ${d.users}`}
+                  >
+                    <i style={{ height: `${(100 * d.users) / top}%` }} />
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="prog-axis mu small">
+            <div className="prog-axis y-pad mu small">
               <span>{shortDay(stats.days[0].day)}</span>
               <span>{t('best: {n}/day', { n: Math.max(0, ...stats.days.map((d) => d.users)) })}</span>
               <span>{t('today')}</span>

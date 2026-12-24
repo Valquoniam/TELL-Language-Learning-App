@@ -1713,6 +1713,43 @@ header .streak.lit,
   border-radius: 3px 3px 0 0;
   background: var(--ac);
 }
+/* Admin: users per day, with a vertical scale and its grid lines */
+.y-chart {
+  display: flex;
+  gap: 6px;
+}
+.y-chart .prog-bars {
+  flex: 1;
+  position: relative;
+}
+.y-axis {
+  position: relative;
+  width: 2.2em;
+  height: 120px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.y-axis span {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+  line-height: 1;
+}
+.y-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px dashed var(--bd);
+  pointer-events: none;
+}
+.y-chart .prog-bars button {
+  position: relative; /* above the grid lines */
+}
+.prog-axis.y-pad {
+  padding-left: calc(2.2em + 6px);
+}
 .prog-axis {
   display: flex;
   justify-content: space-between;
