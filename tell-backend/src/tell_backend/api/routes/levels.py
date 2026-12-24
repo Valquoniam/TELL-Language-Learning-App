@@ -37,9 +37,12 @@ def _as_entries(items: list[dict], lvl: str, lang: str) -> list[dict]:
             "why": e.get("why") or (explain(e["word"], e["type"], e["art"], e["en"]) if lang == "de" else ""),
             "sents": e.get("sents") or "\n".join(e.get("sentences", [])),
         }
-        # German verbs the conjugator knows, and German adjectives, come with their forms right away (no model call)
+        # German verbs the conjugator knows, and German adjectives, come with their forms right away (no model call),
+        # and so do the determiners (mein, dieser, mio…: their forms are in the starter list)
         known = conjugate_known(e["word"]) if lang == "de" and e["type"] == "verb" else None
-        if known:
+        if e.get("conj"):
+            entry["conj"] = e["conj"]
+        elif known:
             entry |= {"conj": known["tenses"], "pp": known["pp"], "aux": known["aux"]}
         elif lang == "de" and e["type"] == "adj" and (groups := adjective_forms(e["word"])):
             entry["conj"] = groups

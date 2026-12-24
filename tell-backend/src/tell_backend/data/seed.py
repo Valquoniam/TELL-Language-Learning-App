@@ -18,7 +18,7 @@ The same lines give DE_VERBS, so every starter verb is conjugated by rule, witho
 from functools import cache
 
 from ..services.conjugate_de import VerbParts
-from . import seed_everyday, seed_idioms, seed_more, seed_world, translations
+from . import determiners, seed_everyday, seed_idioms, seed_more, seed_world, translations
 
 _NOUNS = """A1|der|Hund|Hunde|dog|chien|Der Hund spielt im Garten.
 A1|die|Katze|Katzen|cat|chat|Die Katze schläft auf dem Sofa.
@@ -600,7 +600,19 @@ def _parse() -> tuple[list[dict], dict[str, VerbParts]]:
 
 
 _STARTERS, DE_VERBS = _parse()
-SEED: dict[str, list[dict]] = {"de": _STARTERS} | {lang: seed_world.entries(lang) for lang in seed_world.LISTS}
+
+
+def _with_determiners(lang: str, rest: list[dict]) -> list[dict]:
+    """The determiners (with all their forms) first: they replace a plain entry of the same word (welcher)."""
+    first = determiners.entries(lang)
+    taken = {(e["word"].lower(), e["art"]) for e in first}
+    return first + [e for e in rest if (e["word"].lower(), e["art"]) not in taken]
+
+
+SEED: dict[str, list[dict]] = {
+    lang: _with_determiners(lang, entries)
+    for lang, entries in ({"de": _STARTERS} | {x: seed_world.entries(x) for x in seed_world.LISTS}).items()
+}
 
 
 def starters(lang: str) -> list[dict]:

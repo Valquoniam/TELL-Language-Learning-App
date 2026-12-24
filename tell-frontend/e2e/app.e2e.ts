@@ -194,3 +194,47 @@ test('feedback left from the header reaches the admin page', async ({ page }, in
   await item.getByRole('button', { name: 'Delete' }).click()
   await expect(item).toHaveCount(0)
 })
+
+test('lessons: the grammar tables open, and a declined possessive leads to its card with every form', async ({
+  page,
+}, info) => {
+  await goTo(page, /Lessons/)
+  const t = tab(page)
+  await t.getByRole('button', { name: 'Grammar tables' }).click()
+  await t.getByRole('button', { name: /Articles: der, ein, kein/ }).click()
+  await expect(t.locator('.ltable').first()).toContainText('dem')
+  await t.getByRole('button', { name: /All grammar tables/ }).click()
+  await t.getByRole('button', { name: 'Lessons', exact: true }).click()
+  await expect(t.getByText(/lessons in German/)).toBeVisible()
+
+  // meinen (or deinen) in an example sentence: the possessive, added with all its forms
+  const [form, base] = info.project.name === 'mobile' ? ['deinen', 'dein'] : ['meinen', 'mein']
+  const word = `Bruderherz${info.project.name}`
+  await goTo(page, /Words/)
+  await t.getByPlaceholder(/Word \(e\.g\. Hund\)/).fill(word)
+  await t.getByPlaceholder('English', { exact: true }).fill('dear brother')
+  await t.getByPlaceholder(/Example sentences/).fill(`Ich treffe ${form} ${word}.`)
+  await t.getByRole('button', { name: 'Save' }).click()
+  await goTo(page, /Deck/)
+  await t.locator('.deck-card', { hasText: word }).locator('.deck-head').click()
+  await t.locator('.sw', { hasText: form }).click()
+  const modal = page.locator('.modal')
+  await expect(modal.getByText(base, { exact: true })).toBeVisible()
+  await modal.getByRole('button', { name: /Add to deck/ }).click()
+  // Added: the popup turns into its card, with every form
+  await expect(modal.locator('.deck-word')).toContainText('In your deck')
+  await expect(modal.locator('.deck-word .cj')).toContainText(`m. ${form}`)
+  await modal.getByRole('button', { name: 'Close' }).last().click()
+  await t.locator('.sw', { hasText: form }).click()
+  await expect(modal.locator('.deck-word .cj')).toContainText('Dativ')
+  await modal.getByRole('button', { name: 'Close' }).last().click()
+
+  // Clean up: the review tests expect only their own card to be due
+  await goTo(page, /Words/)
+  for (const w of [word, base]) {
+    const row = t.locator('.it').filter({ has: page.getByText(w, { exact: true }) })
+    await row.getByRole('button', { name: 'Delete' }).click()
+    await row.getByRole('button', { name: 'Delete?' }).click()
+    await expect(row).toHaveCount(0)
+  }
+})

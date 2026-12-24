@@ -62,6 +62,7 @@ export function cardHint(w: Pick<Word, 'type' | 'art' | 'plural' | 'conj' | 'pp'
   if (w.art && w.lang && LANGS[w.lang].tags) return w.plural ? t('Gender? Plural?') + ' ' : t('Gender?') + ' '
   if (w.art) return w.plural ? t('Article? Plural?') + ' ' : t('Article?') + ' '
   if (w.type === 'verb') return t('Conjugation?') + ' '
+  if (w.type === 'word' && w.conj?.length) return t('Forms?') + ' ' // a possessive or demonstrative: mein, dieser…
   if (w.type !== 'adj') return ''
   if (!w.conj?.length) return t('Forms?') + ' '
   const has = (name: string) => w.conj!.some((g) => g.name.toLowerCase() === name && g.forms.length)

@@ -130,7 +130,7 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
             )}
             <div style={{ margin: '8px 0' }}>{gloss(card)}</div>
             <Why why={card.why} />
-            {(card.type === 'verb' || card.type === 'adj') && <Forms conj={card.conj} />}
+            {(card.type === 'verb' || card.type === 'adj' || !!card.conj?.length) && <Forms conj={card.conj} />}
             {card.note && (
               <div className="mu" style={{ marginBottom: 6 }}>
                 <Lightbulb className="i" />

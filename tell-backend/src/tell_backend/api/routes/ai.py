@@ -8,6 +8,7 @@ import random
 from fastapi import APIRouter, Depends, HTTPException
 
 from ... import crud
+from ...data import determiners
 from ...data.languages import split_article
 from ...data.seed import starters
 from ...llm.pipeline import run_task
@@ -263,9 +264,28 @@ def chat(data: ChatIn, session: SessionDep, user: CurrentUser, tz: TimeZone):
 def lookup(data: LookupIn):
     """Explain one word the learner tapped in a song or a conversation, in base form. German forms of starter words
     are found without the AI (ging → gehen, Freunden → der Freund)."""
+    if d := _determiner(data.lang, data.word, data.line):
+        return determiners.as_entry(d)
     if data.lang == "de" and (e := known_de.base_form(data.word)):
         return e
-    return run_task("lookup", word=data.word, line=data.line, **lang_vars(data.lang))
+    r = run_task("lookup", word=data.word, line=data.line, **lang_vars(data.lang))
+    # The AI found a possessive or demonstrative: the starter entry, which has all its forms (zijn → zijn (bezittelijk))
+    if r["type"] == "word" and not r["art"] and (d := determiners.find(data.lang, r["word"])):
+        return determiners.as_entry(d, (r.get("sentences") or [""])[0])
+    return r
+
+
+def _determiner(lang: str, word: str, line: str) -> dict | None:
+    """A tapped form of a determiner, when it surely is one: meinen → mein before a noun (not in "Was meinen Sie?"),
+    mie → mio. A word spelled like another starter (Dutch zijn, to be) is left to the AI, which sees the context."""
+    d = determiners.find(lang, word)
+    if not d:
+        return None
+    if lang == "de":
+        return d if determiners.before_noun(word, line) else None
+    if " (" in d["word"] or any(e["word"].lower() == word.lower() and e["word"] != d["word"] for e in starters(lang)):
+        return None
+    return d
 
 
 @router.post("/sentence-translations", response_model=SentenceTranslationsOut)

@@ -424,7 +424,7 @@ function DeckEntry({ w, goTo, note }: { w: Word; goTo: (t: TabId, open?: string)
       )}
       <div style={{ margin: '6px 0' }}>{gloss(w)}</div>
       <Why why={w.why} />
-      {(w.type === 'verb' || w.type === 'adj') && <Forms conj={w.conj} />}
+      {(w.type === 'verb' || w.type === 'adj' || !!w.conj?.length) && <Forms conj={w.conj} />}
       {sents.map((s) => (
         <WordExample key={s} text={s} className="mu" />
       ))}

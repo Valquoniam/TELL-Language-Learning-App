@@ -311,6 +311,16 @@ export interface Lesson extends LessonSummary {
   write: string[]
 }
 
+/** A grammar reference sheet: tables and short explanations (data/grammar on the server). */
+export interface GrammarSheet {
+  id: number
+  lvl: LessonLevel
+  title: string
+  summary: string
+  body: LessonBlock[]
+  examples: { text: string; en: string }[]
+}
+
 export interface ThemeQuiz {
   title: string
   intro: string
