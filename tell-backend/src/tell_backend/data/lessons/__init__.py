@@ -96,8 +96,8 @@ def parse(text: str) -> list[dict]:
             head, _, why = rest.partition(" ~ ")
             q, *options = _cells(head)
             if len(options) == 1:  # typed: the accepted answers
-                answers = [a.strip() for a in options[0].split(" / ")]
-                cur["test"].append({"q": q, "options": [], "answers": answers, "answer": 0, "why": why.strip()})
+                accepted = [a.strip() for a in options[0].split(" / ")]
+                cur["test"].append({"q": q, "options": [], "answers": accepted, "answer": 0, "why": why.strip()})
             else:
                 cur["test"].append({"q": q, "options": options, "answers": [], "answer": 0, "why": why.strip()})
         elif mark == "!":

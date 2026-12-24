@@ -47,11 +47,20 @@ def test_the_final_test_has_choices_and_typed_answers():
 """
     [x] = lessons.parse(text)
     choice, typed = x["test"]
-    assert choice == {"q": "Pick the greeting.", "options": ["Hallo", "Tisch", "Stuhl"], "answers": [], "answer": 0,
-                      "why": "Hallo means hello."}
+    assert choice == {
+        "q": "Pick the greeting.",
+        "options": ["Hallo", "Tisch", "Stuhl"],
+        "answers": [],
+        "answer": 0,
+        "why": "Hallo means hello.",
+    }
     assert typed == {"q": "Type the greeting: … !", "options": [], "answers": ["Hallo", "Hi"], "answer": 0, "why": ""}
     # the test is its own questions, then the quiz's
-    assert [q["q"] for q in lessons.test_of(x)] == ["Pick the greeting.", "Type the greeting: … !", "Which is a greeting?"]
+    assert [q["q"] for q in lessons.test_of(x)] == [
+        "Pick the greeting.",
+        "Type the greeting: … !",
+        "Which is a greeting?",
+    ]
 
 
 @pytest.mark.parametrize("lang", DONE)

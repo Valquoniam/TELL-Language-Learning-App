@@ -89,6 +89,16 @@ const LESSON = {
     { q: 'Good night is…', options: ['Gute Nacht', 'Guten Tag'], answer: 0, why: '' },
   ],
   write: ['Greet a friend.'],
+  test: [
+    {
+      q: 'In the morning you say…',
+      options: ['Guten Morgen', 'Gute Nacht', 'Tschüss'],
+      answers: [],
+      answer: 0,
+      why: '',
+    },
+    { q: 'Type the greeting: … !', options: [], answers: ['Hallo'], answer: 0, why: '' },
+  ],
 }
 let authRequired = false
 let googleUser: { id: string; email: string; name: string; picture: string } | null = null // signed in with Google
@@ -319,6 +329,17 @@ describe('Wortschatz app', () => {
     await user.click(within(tab).getByRole('button', { name: 'Guten Tag' }))
     expect(within(tab).getByText(/1 \/ 2/)).toBeTruthy()
     expect(JSON.parse(localStorage.getItem('tell-lessons:de')!)).toEqual({ 1: 50 })
+
+    // The final test: one question at a time, then a grade out of 20
+    await user.click(within(tab).getByRole('button', { name: 'Start the test' }))
+    for (let i = 0; i < 2; i++) {
+      const box = within(tab).queryByRole('textbox', { name: 'Your answer' })
+      if (box) await user.type(box, 'hallo{Enter}')
+      else await user.click(within(tab).getByRole('button', { name: 'Guten Morgen' }))
+      await user.click(within(tab).getByRole('button', { name: 'Next' }))
+    }
+    expect(within(tab).getByText('Lesson validated!')).toBeTruthy()
+    expect(JSON.parse(localStorage.getItem('tell-tests:de')!)).toEqual({ 1: 20 })
 
     // A quiz on any theme, written by the AI
     await user.click(within(tab).getByRole('button', { name: /All lessons/ }))

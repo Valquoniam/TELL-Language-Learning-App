@@ -59,7 +59,12 @@ export default function WordsTab({ goTo }: TabProps) {
   // A form of a word already in the deck ("frohe" when froh is there): said, but it can still be added
   const typed = f.word.trim()
   const formOf =
-    !same && typed && !typed.includes(' ') ? findWord(words.filter((w) => w.id !== editId), typed) : undefined
+    !same && typed && !typed.includes(' ')
+      ? findWord(
+          words.filter((w) => w.id !== editId),
+          typed,
+        )
+      : undefined
   const baseOf = formOf && formOf.word.toLowerCase() !== typed.toLowerCase() ? formOf : undefined
   const [q, setQ] = useState('')
   const [qt, setQt] = useState<EntryType | ''>('')
