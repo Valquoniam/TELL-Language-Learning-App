@@ -1,7 +1,8 @@
 import { Lightbulb, RotateCw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { TabProps } from '../App'
-import { Correction, Example, Forms, Headword, Reading, Spoken, TypeTag, Why } from '../components/common'
+import { Correction, Forms, Headword, Reading, Spoken, TypeTag, Why } from '../components/common'
+import { WordExample } from '../components/Lookup'
 import { prefetch, sentencesOf } from '../lib/sentences'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
@@ -137,7 +138,7 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
               </div>
             )}
             {sentencesOf(card.sents).map((s, i) => (
-              <Example key={i} text={s} className="mu" />
+              <WordExample key={i} text={s} className="mu" />
             ))}
             {enriching && <div className="mu">{t('Loading the forms…')}</div>}
           </>

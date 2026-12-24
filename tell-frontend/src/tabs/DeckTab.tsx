@@ -1,7 +1,8 @@
 import { ChevronDown, Lightbulb, Pencil, RotateCw, Sparkles, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
-import { DeleteButton, Example, Forms, Headword, TypeTag, Why } from '../components/common'
+import { DeleteButton, Forms, Headword, TypeTag, Why } from '../components/common'
+import { WordExample } from '../components/Lookup'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { gloss, t, uiLang } from '../lib/i18n'
@@ -319,7 +320,7 @@ function DeckCard({ w, open, onToggle, onOpen, now }: CardProps) {
           {sents.length > 0 && (
             <div className="sents">
               {sents.map((s, i) => (
-                <Example key={i} text={s} />
+                <WordExample key={i} text={s} />
               ))}
             </div>
           )}

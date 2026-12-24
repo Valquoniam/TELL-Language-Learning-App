@@ -83,3 +83,20 @@ export const inDeck = (words: { word: string; art: string }[], word: string, art
   const key = sameKey(word, art)
   return words.some((w) => sameKey(w.word, w.art) === key)
 }
+
+/** The deck entry a word of a sentence stands for, if any: the word itself (any case: a noun at the start of a
+ * sentence), else its plural, past participle or one of its conjugated forms ("Hunde" → der Hund, "fährt" → fahren).
+ * Entries of several words (idioms) are left out. */
+export function findWord(words: Word[], token: string): Word | undefined {
+  const tok = token.toLowerCase()
+  if (!tok) return undefined
+  const base = (w: Word) => w.word.replace(/^sich /, '').toLowerCase()
+  const single = words.filter((w) => !base(w).includes(' '))
+  const formOf = (w: Word) =>
+    (w.conj ?? []).some((g) => g.forms.some((f) => f.toLowerCase().replace(/[!.,]/g, '').split(/\s+/).pop() === tok))
+  return (
+    single.find((w) => base(w) === tok) ??
+    single.find((w) => w.plural.toLowerCase() === tok || w.pp.toLowerCase() === tok) ??
+    single.find(formOf)
+  )
+}

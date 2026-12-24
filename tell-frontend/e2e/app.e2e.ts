@@ -16,7 +16,7 @@ test('add, edit, review and delete a word', async ({ page }, info) => {
   // Add
   await t.getByPlaceholder(/Word \(e\.g\. Hund\)/).fill(word)
   await t.getByPlaceholder('English', { exact: true }).fill('test word')
-  await t.getByPlaceholder(/Example sentences/).fill('Das ist ein Testsatz.')
+  await t.getByPlaceholder(/Example sentences/).fill(`Das ist ein ${word}.`)
   await t.getByRole('button', { name: 'Save' }).click()
   const row = t.locator('.it', { hasText: word })
   await expect(row).toContainText('test word')
@@ -34,7 +34,19 @@ test('add, edit, review and delete a word', async ({ page }, info) => {
   await card.click()
   await expect(card).toContainText('edited word')
   // The example sentence, translated into the app's language under it
-  await expect(card.locator('.ex-tr')).toHaveText('[fake] Das ist ein Testsatz.')
+  await expect(card.locator('.ex-tr')).toHaveText(`[fake] Das ist ein ${word}.`)
+  // A word of the example not in the deck is looked up, to be added; one in the deck opens its card
+  await card.locator('.sw', { hasText: 'ist' }).click()
+  const modal = page.locator('.modal')
+  await expect(modal.getByRole('button', { name: /Add to deck|Already in your deck/ })).toBeVisible()
+  await modal.getByRole('button', { name: 'Close' }).last().click()
+  await expect(modal).toHaveCount(0)
+  await expect(card).toContainText('edited word')
+  await card.locator('.sw', { hasText: word }).click()
+  await expect(modal.locator('.deck-word')).toContainText('In your deck')
+  await expect(modal.locator('.deck-word')).toContainText('edited word')
+  await modal.getByRole('button', { name: 'Close' }).last().click()
+  await expect(card).toContainText('edited word')
   await tab(page).getByRole('button', { name: 'I knew it' }).click()
   await expect(tab(page).getByText(/All done for now/)).toBeVisible()
 
