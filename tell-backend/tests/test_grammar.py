@@ -2,6 +2,7 @@
 
 import pytest
 
+from tell_backend.data import grammar
 from tell_backend.data.grammar import put_back, sheets, texts
 from tell_backend.data.languages import LANGS
 
@@ -46,3 +47,26 @@ def test_a_determiner_added_to_the_deck_gets_its_forms(client):
     assert r.status_code == 201, r.text
     forms = [f for g in r.json()["conj"] for f in g["forms"]]
     assert "f. la mia" in forms and "m. i miei" in forms
+
+
+@pytest.mark.parametrize("lang", sorted(LANGS))
+def test_every_sheet_title_is_translated_by_hand_and_keeps_the_language_learned(lang):
+    xs = {x["id"]: x for x in grammar.sheets(lang)}
+    tr = grammar.titles(lang)
+    assert set(tr) == set(xs)
+    for n, by_ui in tr.items():
+        assert set(by_ui) == {"fr", "de", "it"} - {lang}, (lang, n)
+        en = (xs[n]["title"] + " " + xs[n]["summary"]).translate(str.maketrans("‘’“”«»—–…→", "''        "))
+        kept = {w.strip(".,:;!?()") for w in en.split() if not w.isascii()}
+        for ui, (title, summary) in by_ui.items():
+            assert title and summary, (lang, n, ui)
+            for w in kept:
+                assert w in title + " " + summary, (lang, n, ui, w)
+
+
+def test_the_sheets_come_in_the_learners_language(client):
+    fr = client.get("/api/grammar?lang=de&ui=fr").json()
+    assert fr[1]["title"] == "Les articles : der, ein, kein"
+    en = client.get("/api/grammar?lang=de").json()
+    assert en[1]["title"] == "Articles: der, ein, kein"  # English by default
+    assert fr[1]["body"] == en[1]["body"]  # the rest stays as it is

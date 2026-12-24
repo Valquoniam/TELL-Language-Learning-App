@@ -8,14 +8,14 @@ module per language learned. Written like the lessons (data/lessons), with only 
     | a | b | c                      a table row (the first row of a table is its header)
     = target sentence | English      an example and what it means
 
-Explanations are in English; the app has them put in the learner's language by the AI on request (the tables' header
+Titles and summaries are translated by hand in `ru_titles.py` and the like. Explanations are in English; the app has them put in the learner's language by the AI on request (the tables' header
 row and first column with them: the forms stay as they are).
 """
 
 from functools import cache
 from importlib import import_module
 
-from ..lessons import parse
+from ..lessons import in_ui, parse, read_titles
 
 
 @cache
@@ -26,6 +26,17 @@ def sheets(lang: str) -> list[dict]:
     except ModuleNotFoundError:
         return []
     return [{k: x[k] for k in ("id", "lvl", "title", "summary", "body", "examples")} for x in parse(text)]
+
+
+@cache
+def titles(lang: str) -> dict[int, dict[str, tuple[str, str]]]:
+    """The sheets' titles and summaries in the other languages of the app, from `{lang}_titles.py`."""
+    return read_titles(f"{__name__}.{lang}_titles")
+
+
+def sheets_in(lang: str, ui: str) -> list[dict]:
+    """The sheets of a language with their titles and summaries in the learner's language."""
+    return [x | in_ui(lang, x, ui, titles(lang)) for x in sheets(lang)]
 
 
 def sheet(lang: str, n: int) -> dict | None:
