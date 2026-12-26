@@ -692,6 +692,17 @@ nav button:focus-visible {
 .modal-inner {
   width: 100%;
   max-width: 420px;
+  /* A long card (a verb and all its tenses) scrolls inside the popup; the page under it stays put */
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+}
+/* Close stays in reach at the bottom while the card scrolls */
+.modal-inner > .modal-close {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
 }
 .modal-inner .box {
   margin: 0;
@@ -874,6 +885,11 @@ nav button:focus-visible {
   border: 1px solid var(--bd);
   border-radius: 10px;
   background: color-mix(in srgb, var(--bg) 45%, transparent);
+}
+.cj > div > div {
+  /* A form that wraps ("ich habe / gearbeitet") goes on indented, so each form still reads as one */
+  padding-left: 0.9em;
+  text-indent: -0.9em;
 }
 .cj b {
   display: block;
@@ -1544,7 +1560,7 @@ button.provider.on {
     font-size: 3.2rem;
   }
   .modal-inner {
-    max-width: 480px;
+    max-width: 600px; /* three tense tables side by side without breaking every form */
   }
   .level-grid {
     display: grid;
