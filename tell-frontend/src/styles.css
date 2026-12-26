@@ -1885,6 +1885,7 @@ body {
 }
 /* Next to a big headword (flashcard, word popup): centred on the word, not sitting on its baseline */
 .w .lvl {
+  font-family: var(--sans);
   vertical-align: middle;
   margin-left: 4px;
 }

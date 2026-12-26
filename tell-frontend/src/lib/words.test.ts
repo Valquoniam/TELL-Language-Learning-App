@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cardHint, findWord, inDeck, missingMeanings, needsForms } from './words'
+import { cardHint, cardOrder, findWord, inDeck, missingMeanings, needsForms } from './words'
 import type { Word } from './types'
 
 const g = (name: string, ...forms: string[]) => ({ name, forms })
@@ -75,5 +75,31 @@ describe('findWord', () => {
     expect(findWord(adj, 'petites')?.id).toBe('petit')
     expect(findWord(adj, 'Hunden')?.id).toBeUndefined() // a noun with an article: only its plural counts
     expect(findWord(adj, 'frohlich')).toBeUndefined()
+  })
+})
+
+describe('the order cards come in', () => {
+  const card = (id: string, lvl: string, box = 0, due = 0, created_at = 0) =>
+    ({ id, lvl, box, due, created_at }) as Word
+  // A deck filled level by level: every A1 word added before the A2s, all due at once
+  const deck = [
+    ...Array.from({ length: 30 }, (_, i) => card('a1-' + i, 'A1', 0, 0, i)),
+    ...Array.from({ length: 30 }, (_, i) => card('b2-' + i, 'B2', 0, 0, 100 + i)),
+  ]
+
+  it('lowest box first, then the most overdue', () => {
+    const order = cardOrder([card('x', 'B2', 1, 0), card('y', 'A1', 0, 50), card('z', 'C1', 0, 10)], 1)
+    expect(order.map((w) => w.id)).toEqual(['z', 'y', 'x'])
+  })
+
+  it('shuffles cards due together instead of starting with the oldest, the same way for one seed', () => {
+    const firsts = new Set(Array.from({ length: 20 }, (_, s) => cardOrder(deck, s)[0].lvl))
+    expect(firsts).toEqual(new Set(['A1', 'B2']))
+    const tenB2 = (s: number) =>
+      cardOrder(deck, s)
+        .slice(0, 10)
+        .filter((w) => w.lvl === 'B2').length
+    expect(tenB2(7)).toBeGreaterThan(0)
+    expect(cardOrder(deck, 7).map((w) => w.id)).toEqual(cardOrder(deck, 7).map((w) => w.id))
   })
 })
