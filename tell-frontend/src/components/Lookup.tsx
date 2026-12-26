@@ -76,26 +76,42 @@ function LookupResult({ word, line, retry }: { word: string; line: string; retry
   )
 }
 
+/** A tapped word's card: the deck's own when it has the word (even as another form), or else looked up, to be added.
+ * Clicks in the popup stay in it (a flashcard under it does not flip). */
+function WordPopup({ word, line, onClose }: { word: string; line: string; onClose: () => void }) {
+  const { words } = useApp()
+  const known = findWord(words, word)
+  return (
+    <div onClick={(e) => e.stopPropagation()}>
+      {known ? (
+        <Modal open onClose={onClose}>
+          <DeckWord w={known} />
+        </Modal>
+      ) : (
+        <Lookup word={word} line={line} inline={false} onClose={onClose} />
+      )}
+    </div>
+  )
+}
+
 /** An example sentence whose words open their card when the deck has them, or else are looked up, to be added. */
 export function WordExample({ text, className }: { text: string; className?: string }) {
-  const { words } = useApp()
   const [tapped, setTapped] = useState<{ word: string; line: string } | null>(null)
-  const known = tapped ? findWord(words, tapped.word) : undefined
   return (
     <>
       <Example text={text} className={className} onPick={(word, line) => setTapped({ word, line })} />
-      {tapped && (
-        // Clicks in the popup stay in it (a flashcard under it does not flip)
-        <div onClick={(e) => e.stopPropagation()}>
-          {known ? (
-            <Modal open onClose={() => setTapped(null)}>
-              <DeckWord w={known} />
-            </Modal>
-          ) : (
-            <Lookup word={tapped.word} line={tapped.line} inline={false} onClose={() => setTapped(null)} />
-          )}
-        </div>
-      )}
+      {tapped && <WordPopup word={tapped.word} line={tapped.line} onClose={() => setTapped(null)} />}
+    </>
+  )
+}
+
+/** A word's forms, its opposite tappable: "leer" opens the card of leer, or looks it up to be added. */
+export function WordForms({ conj }: { conj: Word['conj'] }) {
+  const [tapped, setTapped] = useState<string | null>(null)
+  return (
+    <>
+      <Forms conj={conj} onPick={setTapped} />
+      {tapped && <WordPopup word={tapped} line={tapped} onClose={() => setTapped(null)} />}
     </>
   )
 }
@@ -129,7 +145,7 @@ export function DeckWord({ w }: { w: Word }) {
       <p className="meanings">{gloss(w) || '—'}</p>
       <Why why={w.why} />
       {w.note && <p className="mu">{w.note}</p>}
-      {!!w.conj?.length && <Forms conj={w.conj} />}
+      {!!w.conj?.length && <WordForms conj={w.conj} />}
       {sentencesOf(w.sents).map((s, i) => (
         <WordExample key={i} text={s} className="mu" />
       ))}

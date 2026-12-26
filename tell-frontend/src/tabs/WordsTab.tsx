@@ -1,7 +1,8 @@
 import { Pencil, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import type { TabProps } from '../App'
-import { DeleteButton, Forms, Headword, Spoken, TypeTag, Why } from '../components/common'
+import { DeleteButton, Headword, Spoken, TypeTag, Why } from '../components/common'
+import { WordForms } from '../components/Lookup'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { gloss, myLanguages, t, uiLang, uiLangName } from '../lib/i18n'
@@ -454,7 +455,7 @@ export default function WordsTab({ goTo }: TabProps) {
                 {!!w.conj?.length && (
                   <details className="mu">
                     <summary>{w.type === 'verb' ? t('Conjugation') : t('Forms')}</summary>
-                    <Forms conj={w.conj} />
+                    <WordForms conj={w.conj} />
                   </details>
                 )}
               </div>

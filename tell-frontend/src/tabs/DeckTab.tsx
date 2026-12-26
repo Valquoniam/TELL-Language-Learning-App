@@ -1,8 +1,8 @@
 import { ChevronDown, Lightbulb, Pencil, RotateCw, Sparkles, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
-import { DeleteButton, Forms, Headword, LevelBadge, TypeTag, Why } from '../components/common'
-import { WordExample } from '../components/Lookup'
+import { DeleteButton, Headword, LevelBadge, TypeTag, Why } from '../components/common'
+import { WordExample, WordForms } from '../components/Lookup'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { gloss, t, uiLang } from '../lib/i18n'
@@ -317,7 +317,7 @@ function DeckCard({ w, open, onToggle, onOpen, now }: CardProps) {
           ) : (
             // A possessive or demonstrative (mein, dieser…) shows its forms too: they come from the starter list
             (hasForms || !!w.conj?.length) &&
-            (w.conj?.length ? <Forms conj={w.conj} /> : <p className="mu">{t('No forms yet.')}</p>)
+            (w.conj?.length ? <WordForms conj={w.conj} /> : <p className="mu">{t('No forms yet.')}</p>)
           )}
           {sents.length > 0 && (
             <div className="sents">
