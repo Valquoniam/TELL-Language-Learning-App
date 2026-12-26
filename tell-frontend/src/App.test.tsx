@@ -444,8 +444,10 @@ describe('Wortschatz app', () => {
     await nav(/Cards/)
     const front = await screen.findByText(/Tap to flip/)
     const card = front.closest('.fc') as HTMLElement
+    expect(card.querySelector('.lvl')?.textContent).toBe('A1') // the level beside the word, both sides
     await user.click(card)
     await waitFor(() => expect(card.textContent).toContain('dog'))
+    expect(card.querySelector('.lvl')?.textContent).toBe('A1')
     await user.click(screen.getByRole('button', { name: 'I knew it' }))
     expect(await screen.findByText(/All done for now/)).toBeTruthy()
     expect(db[0].box).toBe(1)

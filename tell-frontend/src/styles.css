@@ -1883,6 +1883,11 @@ body {
   border: 1px solid var(--bd-2);
   color: var(--mu);
 }
+/* Next to a big headword (flashcard, word popup): centred on the word, not sitting on its baseline */
+.w .lvl {
+  vertical-align: middle;
+  margin-left: 4px;
+}
 .theme-form-head {
   display: flex;
   align-items: center;
