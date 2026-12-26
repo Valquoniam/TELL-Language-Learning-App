@@ -64,7 +64,11 @@ export function Speaker({ text, className = '' }: { text: string; className?: st
     if (r === 'ok') setOn(true)
     else if (r === 'noaudio') toast(t('No audio on this device'))
     else
-      toast(t('No {lang} voice on this device: add one in your system’s speech or language settings.', { lang: name }))
+      toast(
+        t('No {lang} voice on this device: add one in your system’s speech settings, then restart the browser.', {
+          lang: name,
+        }),
+      )
   }
   return (
     <button
