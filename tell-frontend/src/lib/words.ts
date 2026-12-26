@@ -115,3 +115,16 @@ function adjForm(adj: string, tok: string): boolean {
   const stems = /[oe]$/.test(adj) ? [adj, adj.slice(0, -1)] : [adj]
   return stems.some((st) => tok.startsWith(st) && ADJ_ENDINGS.includes(tok.slice(st.length)))
 }
+
+/** A number from a card id and a seed: sorting by it shuffles the cards, the same way for as long as the seed lasts. */
+function mix(id: string, seed: number): number {
+  let h = seed | 0
+  for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 0x9e3779b1)
+  return (h ^ (h >>> 15)) >>> 0
+}
+
+/** The order cards come in: lowest box first, then the most overdue; cards added together (a whole level list at
+ * once, so all due at the same time) come shuffled, not oldest first, or a deck would always start with its A1 words. */
+export function cardOrder(pool: Word[], seed: number): Word[] {
+  return [...pool].sort((a, b) => a.box - b.box || a.due - b.due || mix(a.id, seed) - mix(b.id, seed))
+}

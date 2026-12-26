@@ -19,7 +19,7 @@ import { useAction, useApp } from '../lib/context'
 import { gloss, t, uiLang } from '../lib/i18n'
 import { LEVELS, store, TYPE_LABEL } from '../lib/lang'
 import type { CheckResult, EntryType, OptLevel, Word } from '../lib/types'
-import { cardHint, needsForms } from '../lib/words'
+import { cardHint, cardOrder, needsForms } from '../lib/words'
 
 interface Filters {
   lvl: OptLevel
@@ -199,11 +199,12 @@ export default function CardsTab({ active }: TabProps) {
   const [firstMin, setFirstMin] = useState(() => store.get('wzi') || '10')
   const [curId, setCurId] = useState<string | null>(null)
   const [now, setNow] = useState(() => Date.now())
+  const [seed] = useState(() => Math.floor(Math.random() * 2 ** 31)) // a new shuffle each visit
 
   // The chosen card, or else (first visit, filters changed, card deleted) the most urgent one.
   const pool = words.filter((w) => inPool(w, f, now))
   const chosen = pool.find((w) => w.id === curId)
-  const order = [...pool].sort((a, b) => a.box - b.box || a.due - b.due || a.created_at - b.created_at)
+  const order = cardOrder(pool, seed)
   const cur = chosen ?? order[0] ?? null
   // The next cards' sentences are translated ahead (one request), so the back of each card shows its translation
   const upcoming = order
