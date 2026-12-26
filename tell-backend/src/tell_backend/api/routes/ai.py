@@ -146,8 +146,8 @@ def suggest_sentence(data: SuggestSentenceIn):
 
 @router.post("/check-sentence", response_model=CheckResult)
 def check_sentence(data: CheckSentenceIn, session: SessionDep, user: CurrentUser, tz: TimeZone):
-    """Correct a sentence the learner wrote with a given entry: what it means as written, whether it's right, and the
-    correct way to say it. German: rule-sure mistakes (word missing, haben/sein) are added to the AI's verdict."""
+    """Check a sentence the learner wrote with a given entry: right, or the sentence as it would be written (the app
+    shows what that means). German: rule-sure mistakes (word missing, haben/sein) are added to the AI's verdict."""
     r = run_task(
         "check_sentence",
         kind=KIND_LABEL.get(data.type, "word"),

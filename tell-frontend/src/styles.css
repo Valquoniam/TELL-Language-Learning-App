@@ -755,6 +755,9 @@ nav button:focus-visible {
   cursor: pointer;
   border-radius: 4px;
   transition: background-color 0.12s;
+  /* A light dotted line tells the words can be tapped (on a phone there is no hover) */
+  text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 3px;
 }
 .sw:hover,
 .sw:active {

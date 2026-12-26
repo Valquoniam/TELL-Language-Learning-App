@@ -59,8 +59,8 @@ export function prefetch(lang: Lang, ui: UiLang, texts: string[]): Promise<void>
   return Promise.all(asked).then(() => undefined)
 }
 
-/** The translation of one sentence ('' while it comes, or when there is none). */
-export function useSentenceTranslation(lang: Lang, ui: UiLang, text: string): string {
+/** The translation of one sentence: undefined while it comes, '' when there is none. */
+export function useSentenceTranslation(lang: Lang, ui: UiLang, text: string): string | undefined {
   const k = keyOf(lang, ui, text)
   const [, setTick] = useState(0)
   useEffect(() => {
@@ -70,7 +70,7 @@ export function useSentenceTranslation(lang: Lang, ui: UiLang, text: string): st
       live = false
     }
   }, [k, lang, ui, text])
-  return done.get(k) ?? ''
+  return text.trim() ? done.get(k) : ''
 }
 
 /** The sentences of an entry (one per line). */

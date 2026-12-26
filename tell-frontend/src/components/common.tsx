@@ -1,15 +1,13 @@
 import { Check, PenLine, Square, Volume2, X } from 'lucide-react'
-import { useState, type ReactNode, type RefObject } from 'react'
-import { api } from '../lib/api'
+import { useState, type MouseEvent, type ReactNode, type RefObject } from 'react'
 import { markDiff, onlyDetails } from '../lib/diff'
 import { useApp } from '../lib/context'
-import { gloss, pick, t } from '../lib/i18n'
+import { pick, t } from '../lib/i18n'
 import { cleanWord, genderClass, LANGS, tagMeaning, TYPE_TAG } from '../lib/lang'
-import { sentencesOf, useSentenceTranslation } from '../lib/sentences'
+import { useSentenceTranslation } from '../lib/sentences'
 import { speak, stopSpeaking } from '../lib/speech'
 import { hasCyrillic, translit } from '../lib/translit'
-import { inDeck } from '../lib/words'
-import type { CheckResult, Entry, EntryType, Lang, Tense, Word } from '../lib/types'
+import type { CheckResult, EntryType, Lang, Tense } from '../lib/types'
 
 /** How a Russian word reads in Latin letters, under it (nothing for other languages). */
 export function Reading({ lang, word }: { lang: Lang; word: string }) {
@@ -18,8 +16,8 @@ export function Reading({ lang, word }: { lang: Lang; word: string }) {
 }
 
 /** The article coloured by gender, followed by the word. Russian: the word, then its gender as a small tag;
- * Swahili: its noun class. */
-export function Headword({ lang, art, word }: { lang: Lang; art: string; word: string }) {
+ * Swahili: its noun class. With say, a speaker after it reads it aloud (with its article). */
+export function Headword({ lang, art, word, say }: { lang: Lang; art: string; word: string; say?: boolean }) {
   if (LANGS[lang].tags)
     return (
       <>
@@ -29,6 +27,12 @@ export function Headword({ lang, art, word }: { lang: Lang; art: string; word: s
             {art}
           </sup>
         )}
+        {say && (
+          <>
+            {' '}
+            <Speaker text={word} />
+          </>
+        )}
       </>
     )
   // Entries saved with the article in the word too ("der Horizont") show it once
@@ -37,6 +41,12 @@ export function Headword({ lang, art, word }: { lang: Lang; art: string; word: s
     <>
       {art && <span className={genderClass(lang, art)}>{art} </span>}
       {bare}
+      {say && (
+        <>
+          {' '}
+          <Speaker text={(art ? art + ' ' : '') + bare} />
+        </>
+      )}
     </>
   )
 }
@@ -47,7 +57,8 @@ export function Speaker({ text, className = '' }: { text: string; className?: st
   const { lang, toast } = useApp()
   const [on, setOn] = useState(false)
   const name = t(LANGS[lang].name)
-  const click = async () => {
+  const click = async (e: MouseEvent) => {
+    e.stopPropagation() // a flashcard under it does not flip, a deck row does not open
     if (on) return stopSpeaking()
     const r = await speak(text, LANGS[lang].tts, () => setOn(false))
     if (r === 'ok') setOn(true)
@@ -60,6 +71,7 @@ export function Speaker({ text, className = '' }: { text: string; className?: st
       type="button"
       className={'g icon small speaker ' + className}
       onClick={click}
+      onKeyDown={(e) => e.stopPropagation()}
       disabled={!text.trim()}
       aria-label={t(on ? 'Stop' : 'Listen')}
       title={on ? t('Stop') : t('Listen in {lang}', { lang: name })}
@@ -184,6 +196,52 @@ export function Correction({ r, children }: { r: CheckResult; children?: ReactNo
   )
 }
 
+/** The verdict on a sentence written with a word: “All good!”, or how it would be written and what that means in
+ * the app's language (the meaning of the correction, never of the mistakes). */
+export function SentenceCheck({ r, word }: { r: CheckResult; word: string }) {
+  const { lang, uiLang } = useApp()
+  const text = r.text ?? ''
+  const fixed = !r.ok && r.corrected.trim() !== text.trim() ? r.corrected.trim() : ''
+  // Right, with only a capital letter or a full stop to fix: underlined, not called a mistake
+  const details =
+    r.ok && text && r.corrected.trim() !== text.trim() && onlyDetails(text, r.corrected) ? r.corrected : ''
+  const meaning = useSentenceTranslation(lang, uiLang, fixed)
+  if (r.ok)
+    return (
+      <div className="box correction">
+        <b>
+          <Check className="i ok-ic" />
+          {t('All good!')}
+        </b>
+        {details && (
+          <div className="fixed details">
+            <div className="mu small">{t('Just the details: capital letters and punctuation')}</div>
+            <p className="big">
+              <Marked original={text} corrected={details} /> <Speaker text={details} />
+            </p>
+          </div>
+        )}
+      </div>
+    )
+  return (
+    <div className="box correction">
+      {fixed ? (
+        <>
+          <div className="mu small">{`1. ${t('I would have written it like this:')}`}</div>
+          <p className="big fixed">
+            <Marked original={text} corrected={fixed} /> <Speaker text={fixed} />
+          </p>
+          <div className="mu small">{`2. ${t('What it means:')}`}</div>
+          {meaning === undefined ? <p className="mu">{t('Translating…')}</p> : meaning && <p>{meaning}</p>}
+        </>
+      ) : (
+        // Nothing to fix but the word itself: it isn't in the sentence
+        <p>{t('Your sentence doesn’t use “{word}”: write one with it.', { word })}</p>
+      )}
+    </div>
+  )
+}
+
 /** A corrected sentence with what changed marked: real fixes highlighted, capitals and punctuation underlined. */
 export function Marked({ original, corrected }: { original: string; corrected: string }) {
   return (
@@ -286,8 +344,8 @@ export function TappableText({ text, onPick }: { text: string; onPick: (word: st
   )
 }
 
-/** An example sentence, with its translation in the app's language under it (once it comes). With onPick, its
- * words can be tapped. */
+/** An example sentence with a speaker to hear it, and its translation in the app's language under it (once it
+ * comes). With onPick, its words can be tapped. */
 export function Example({
   text,
   className = '',
@@ -301,109 +359,8 @@ export function Example({
   const tr = useSentenceTranslation(lang, uiLang, text)
   return (
     <div className={('example ' + className).trim()}>
-      <i>{onPick ? <TappableText text={text} onPick={onPick} /> : text}</i>
+      <i>{onPick ? <TappableText text={text} onPick={onPick} /> : text}</i> <Speaker text={text} />
       {tr && <div className="ex-tr">{tr}</div>}
-    </div>
-  )
-}
-
-/** A word of the deck, as its card shows it: what it means, its forms, its examples, and how well it is known. */
-export function DeckWord({ w }: { w: Word }) {
-  const { lang } = useApp()
-  return (
-    <div className="box deck-word">
-      <div className="mu small">{t('In your deck')}</div>
-      <div className="w">
-        <Headword lang={lang} art={w.art} word={w.word} /> <Speaker text={(w.art ? w.art + ' ' : '') + w.word} />
-      </div>
-      <Reading lang={lang} word={w.word} />
-      <TypeTag type={w.type} />
-      {w.lvl && <span className="tag">{w.lvl}</span>}
-      {w.plural && (
-        <div>
-          {t('Plural')}:{' '}
-          <b>
-            {lang === 'de' ? 'die ' : ''}
-            {w.plural}
-          </b>
-        </div>
-      )}
-      {w.type === 'verb' && w.pp && (
-        <div>
-          {lang === 'de' ? 'Partizip II' : t('Past participle')}: <b>{w.pp}</b>
-          {w.aux && <span className="mu"> ({w.aux})</span>}
-        </div>
-      )}
-      <p className="meanings">{gloss(w) || '—'}</p>
-      <Why why={w.why} />
-      {w.note && <p className="mu">{w.note}</p>}
-      {!!w.conj?.length && <Forms conj={w.conj} />}
-      {sentencesOf(w.sents).map((s, i) => (
-        <Example key={i} text={s} className="mu" />
-      ))}
-      <div className="mu small">{t('Box {n}/5', { n: w.box || 0 })}</div>
-    </div>
-  )
-}
-
-/** An AI-proposed entry with an "Add to deck" button. */
-export function EntryCard({ e, sentence }: { e: Entry; sentence?: string }) {
-  const { lang, words, upsert } = useApp()
-  const [state, setState] = useState<'idle' | 'busy' | 'added'>('idle')
-  const art = e.art in LANGS[lang].arts ? e.art : ''
-  const ex = sentence ?? e.sentences?.[0] ?? ''
-  // Known from the start: the deck is already loaded (and an entry added here then counts as in it)
-  const has = state !== 'added' && inDeck(words, e.word, art)
-
-  const add = async () => {
-    if (has) return
-    setState('busy')
-    try {
-      const w = await api.words.create({
-        lang,
-        type: e.type,
-        lvl: e.lvl,
-        art,
-        word: e.word,
-        plural: e.plural,
-        en: e.en,
-        fr: e.fr,
-        de: e.de ?? '',
-        it: e.it ?? '',
-        note: e.note ?? '',
-        sents: ex,
-      })
-      upsert(w)
-      setState('added')
-    } catch {
-      setState('idle')
-    }
-  }
-
-  return (
-    <div className="box">
-      <b>
-        <Headword lang={lang} art={art} word={e.word} />
-      </b>
-      {e.plural && (
-        <span className="mu">
-          {' '}
-          · {t('pl.')} {e.plural}
-        </span>
-      )}
-      <div className="mu">
-        {gloss(e)}
-        {e.lvl && ' · ' + e.lvl}
-      </div>
-      {ex && <Example text={ex} className="mu" />}
-      <button
-        className="g"
-        style={{ marginTop: 6 }}
-        disabled={state === 'busy' || state === 'added' || has}
-        onClick={add}
-      >
-        {state === 'added' ? t('Added') : has ? t('Already in your deck') : t('+ Add to deck')}
-      </button>
     </div>
   )
 }

@@ -216,10 +216,10 @@ test('lessons: the grammar tables open, and a declined possessive leads to its c
   await t.getByPlaceholder(/Example sentences/).fill(`Ich treffe ${form} ${word}.`)
   await t.getByRole('button', { name: 'Save' }).click()
   await goTo(page, /Deck/)
-  await t.locator('.deck-card', { hasText: word }).locator('.deck-head').click()
+  await t.locator('.deck-card', { hasText: word }).locator('.deck-head').getByText('dear brother').click() // not the speaker
   await t.locator('.sw', { hasText: form }).click()
   const modal = page.locator('.modal')
-  await expect(modal.getByText(base, { exact: true })).toBeVisible()
+  await expect(modal.getByText(base, { exact: true }).first()).toBeVisible() // the headword, then the tappable example
   await modal.getByRole('button', { name: /Add to deck/ }).click()
   // Added: the popup turns into its card, with every form
   await expect(modal.locator('.deck-word')).toContainText('In your deck')

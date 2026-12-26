@@ -259,7 +259,7 @@ function DeckCard({ w, open, onToggle, onOpen, now }: CardProps) {
       >
         <div className="deck-title">
           <b>
-            <Headword lang={lang} art={w.art} word={w.word} />
+            <Headword lang={lang} art={w.art} word={w.word} say />
           </b>
           <TypeTag type={w.type} />
           {w.lvl && <span className="lvl">{w.lvl}</span>}
