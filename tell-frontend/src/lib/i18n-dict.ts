@@ -94,10 +94,10 @@ export const DICT: Record<string, [string, string, string]> = {
   Listen: ['Écouter', 'Anhören', 'Ascolta'],
   Stop: ['Arrêter', 'Stopp', 'Ferma'],
   'Listen in {lang}': ['Écouter en {lang}', 'Auf {lang} anhören', 'Ascolta in {lang}'],
-  'No {lang} voice on this device: add one in your system’s speech or language settings.': [
-    'Pas de voix en {lang} sur cet appareil : ajoutez-en une dans les réglages de synthèse vocale ou de langue du système.',
-    'Keine Stimme auf {lang} auf diesem Gerät: Füge eine in den Sprachausgabe- oder Spracheinstellungen des Systems hinzu.',
-    'Nessuna voce in {lang} su questo dispositivo: aggiungine una nelle impostazioni di sintesi vocale o lingua del sistema.',
+  'No {lang} voice on this device: add one in your system’s speech settings, then restart the browser.': [
+    'Pas de voix en {lang} sur cet appareil : ajoutez-en une dans les réglages de synthèse vocale du système, puis redémarrez le navigateur.',
+    'Keine Stimme auf {lang} auf diesem Gerät: Füge eine in den Sprachausgabe-Einstellungen des Systems hinzu und starte dann den Browser neu.',
+    'Nessuna voce in {lang} su questo dispositivo: aggiungine una nelle impostazioni di sintesi vocale del sistema, poi riavvia il browser.',
   ],
   'Working…': ['En cours…', 'Arbeitet…', 'In corso…'],
   'Generating…': ['Génération…', 'Wird erstellt…', 'Generazione…'],

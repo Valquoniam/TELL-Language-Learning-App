@@ -27,17 +27,41 @@ export function bestVoice<V extends VoiceLike>(voices: V[], tts: string): V | un
   return best
 }
 
-/** The device's voices. Browsers load them late: wait a moment for them the first time. */
-function voices(synth: SpeechSynthesis): Promise<SpeechSynthesisVoice[]> {
-  const now = synth.getVoices()
-  if (now.length) return Promise.resolve(now)
+/** What is used of the browser's speech synthesis, to test it with a fake device. */
+type Synth<V> = {
+  getVoices(): V[]
+  addEventListener?(type: 'voiceschanged', f: () => void): void
+  removeEventListener?(type: 'voiceschanged', f: () => void): void
+}
+
+/** The device's voices and the best one for a language. Browsers load voices late and in steps: Chrome lists the
+ * installed voices first and its online ones ("Google Deutsch") a moment later, and a voice just added in the system
+ * settings may show up after the page loaded. So while no voice of the language is listed, wait a little for the
+ * list to change before saying there is none. */
+export function voiceFor<V extends VoiceLike>(
+  synth: Synth<V>,
+  tts: string,
+  wait = 2000,
+): Promise<{ all: V[]; voice: V | undefined }> {
+  const look = () => {
+    const all = synth.getVoices()
+    return { all, voice: bestVoice(all, tts) }
+  }
+  const now = look()
+  if (now.voice) return Promise.resolve(now)
   return new Promise((done) => {
-    const finish = () => {
-      synth.removeEventListener?.('voiceschanged', finish)
-      done(synth.getVoices())
+    let timer: ReturnType<typeof setTimeout>
+    const finish = (r: { all: V[]; voice: V | undefined }) => {
+      clearTimeout(timer)
+      synth.removeEventListener?.('voiceschanged', changed)
+      done(r)
     }
-    synth.addEventListener?.('voiceschanged', finish)
-    setTimeout(finish, 1500)
+    const changed = () => {
+      const r = look()
+      if (r.voice) finish(r)
+    }
+    synth.addEventListener?.('voiceschanged', changed)
+    timer = setTimeout(() => finish(look()), wait)
   })
 }
 
@@ -48,8 +72,7 @@ export async function speak(text: string, tts: string, onEnd?: () => void): Prom
   const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined
   if (!synth || !text.trim()) return 'noaudio'
   synth.cancel()
-  const all = await voices(synth)
-  const voice = bestVoice(all, tts)
+  const { all, voice } = await voiceFor(synth, tts)
   // An empty list means the browser won't tell (some do that): let it choose from the language alone
   if (all.length && !voice) return 'novoice'
   const u = new SpeechSynthesisUtterance(text)
