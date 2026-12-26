@@ -408,7 +408,7 @@ function DeckEntry({ w, goTo, note }: { w: Word; goTo: (t: TabId, open?: string)
         {w.box ? ` · ${t('Box {n}/5', { n: w.box })}` : ''}
       </div>
       <b>
-        <Headword lang={lang} art={w.art} word={w.word} />
+        <Headword lang={lang} art={w.art} word={w.word} say />
       </b>{' '}
       <TypeTag type={w.type} />
       {w.lvl && <span className="mu small"> {w.lvl}</span>}
@@ -518,7 +518,7 @@ function NewEntry({
     <div className="box word-card">
       <div className="mu small">{t('New card')}</div>
       <b>
-        <Headword lang={lang} art={art} word={entry.word} />
+        <Headword lang={lang} art={art} word={entry.word} say />
       </b>{' '}
       <TypeTag type={entry.type} />
       {entry.lvl && <span className="mu small"> {entry.lvl}</span>}

@@ -301,6 +301,18 @@ export const DICT: Record<string, [string, string, string]> = {
     'Diese Runde: {right} von {tried} richtig',
     'Questa sessione: {right} giuste su {tried}',
   ],
+  'All good!': ['Tout est bon !', 'Alles richtig!', 'Tutto giusto!'],
+  'I would have written it like this:': [
+    'Je l’aurais écrit comme ça :',
+    'Ich hätte es so geschrieben:',
+    'Io l’avrei scritto così:',
+  ],
+  'What it means:': ['Ce que ça veut dire :', 'Was das bedeutet:', 'Che cosa vuol dire:'],
+  'Your sentence doesn’t use “{word}”: write one with it.': [
+    'Votre phrase n’utilise pas « {word} » : écrivez-en une avec ce mot.',
+    'Dein Satz enthält „{word}“ nicht: schreib einen damit.',
+    'La tua frase non usa «{word}»: scrivine una con questa parola.',
+  ],
   'Not quite': ['Pas tout à fait', 'Nicht ganz', 'Non proprio'],
   Feedback: ['Commentaire', 'Rückmeldung', 'Commento'],
   Naturalness: ['Naturel', 'Natürlichkeit', 'Naturalezza'],

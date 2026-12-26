@@ -433,7 +433,7 @@ export default function WordsTab({ goTo }: TabProps) {
             <div className="it" key={w.id}>
               <div>
                 <b>
-                  <Headword lang={lang} art={w.art} word={w.word} />
+                  <Headword lang={lang} art={w.art} word={w.word} say />
                 </b>
                 <TypeTag type={w.type} />
                 {w.plural && (

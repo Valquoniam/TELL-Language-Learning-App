@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { TabProps } from '../App'
-import { Correction, Headword, Letters, Spoken, TypeTag } from '../components/common'
+import { Headword, Letters, SentenceCheck, Spoken, TypeTag } from '../components/common'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { gloss, t } from '../lib/i18n'
@@ -71,7 +71,7 @@ export default function WriteTab(_props: TabProps) {
           <div style={{ fontSize: '1.4rem', fontWeight: 700, margin: '6px 0' }}>
             {p ? (
               <>
-                <Headword lang={lang} art={p.art} word={p.word} />
+                <Headword lang={lang} art={p.art} word={p.word} say />
                 <TypeTag type={p.type} />
               </>
             ) : (
@@ -109,7 +109,11 @@ export default function WriteTab(_props: TabProps) {
         </div>
       </div>
       <div className="split-b">
-        {res ? <Correction r={res} /> : <div className="box placeholder desk">{t('The correction appears here.')}</div>}
+        {res && p ? (
+          <SentenceCheck r={res} word={p.word} />
+        ) : (
+          <div className="box placeholder desk">{t('The correction appears here.')}</div>
+        )}
       </div>
     </div>
   )

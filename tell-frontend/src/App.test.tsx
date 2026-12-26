@@ -215,6 +215,14 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
       meaningFr: done ? 'Maintenant on a même fini.' : 'Maintenant nous sommes même',
     })
   }
+  if (url === '/api/ai/sentence-translations') {
+    const b = JSON.parse(String(init?.body)) as { ui: string; sentences: string[] }
+    const known: Record<string, string> = { 'Jetzt sind wir sogar fertig.': 'Now we are even done.' }
+    return json({
+      target: b.ui,
+      translations: Object.fromEntries(b.sentences.filter((x) => known[x]).map((x) => [x, known[x]])),
+    })
+  }
   if (url === '/api/ai/translate')
     return json({
       target: true,
@@ -443,30 +451,26 @@ describe('Wortschatz app', () => {
     expect(db[0].box).toBe(1)
   })
 
-  it('checks my sentence: what it means as written, the correct way to say it, and why', async () => {
+  it('checks my sentence: all good, or how I would have written it and what that means', async () => {
     const { user, nav } = setup()
     await nav(/Write/)
     const box = await screen.findByPlaceholderText('Your sentence…')
     await user.type(box, 'Jetzt sind wir sogar')
     await user.click(screen.getByRole('button', { name: 'Check' }))
-    expect(await screen.findByText('Not quite')).toBeTruthy()
-    expect(screen.getByText('What “Jetzt sind wir sogar” means')).toBeTruthy()
-    expect(screen.getByText(/Now we are even$/)).toBeTruthy()
-    expect(screen.getByText('The correct way to say it')).toBeTruthy()
+    expect(await screen.findByText('1. I would have written it like this:')).toBeTruthy()
     // Their sentence corrected, the added word highlighted
     expect(document.querySelector('.fixed .corrected')?.textContent).toBe('Jetzt sind wir sogar fertig.')
     expect(document.querySelector('.fixed .corrected mark')?.textContent).toBe('fertig.')
-    expect(screen.getByText(/The sentence is unfinished/)).toBeTruthy()
-    expect(screen.getByText('More natural')).toBeTruthy() // their sentence fixed, then a better one
-    expect(screen.getByText('Jetzt sind wir endlich fertig.')).toBeTruthy()
+    expect(screen.getByText('2. What it means:')).toBeTruthy()
+    // The meaning is the translation of the correction, not of the mistake
+    expect(await screen.findByText('Now we are even done.')).toBeTruthy()
+    expect(screen.queryByText(/Now we are even$/)).toBeNull()
 
     await user.clear(box)
     await user.type(box, 'Jetzt sind wir sogar fertig.')
     await user.click(screen.getByRole('button', { name: 'Check' }))
-    expect(await screen.findByText('Correct!')).toBeTruthy()
-    expect(screen.queryByText('The correct way to say it')).toBeNull() // nothing to correct
-    expect(screen.queryByText('More natural')).toBeNull()
-    expect(screen.getByText(/Now we are even done/)).toBeTruthy() // the meaning is shown when right too
+    expect(await screen.findByText('All good!')).toBeTruthy()
+    expect(screen.queryByText('1. I would have written it like this:')).toBeNull()
   })
 
   it('only underlines a forgotten capital or full stop, and Enter checks', async () => {
@@ -474,8 +478,8 @@ describe('Wortschatz app', () => {
     await nav(/Write/)
     const box = await screen.findByPlaceholderText('Your sentence…')
     await user.type(box, 'jetzt sind wir sogar fertig{Enter}')
-    expect(await screen.findByText('Correct!')).toBeTruthy()
-    expect(screen.queryByText('The correct way to say it')).toBeNull()
+    expect(await screen.findByText('All good!')).toBeTruthy()
+    expect(screen.queryByText('1. I would have written it like this:')).toBeNull()
     expect(screen.getByText('Just the details: capital letters and punctuation')).toBeTruthy()
     const details = [...document.querySelectorAll('.details u.detail')].map((u) => u.textContent)
     expect(details).toEqual(['Jetzt', 'fertig.'])

@@ -61,23 +61,20 @@ SUGGEST_SENTENCE = _t(
     Reply ONLY with JSON: {"sentence":""}"""
 )
 
+# The app shows only "All good!" or the corrected sentence and what it means (translated apart, from the correction):
+# the model judges and rewrites, it neither explains nor translates (a small model translates mistakes badly)
 CHECK_SENTENCE = _t(
     """You are a friendly {{ N }} teacher. The learner{% if lvl %} (CEFR {{ lvl }}){% endif %} must write one {{ N }} sentence
     using the {{ kind }} "{{ label }}"{% if meaning %} (meaning: {{ meaning }}){% endif %}. Their sentence: \"\"\"{{ text }}\"\"\".
-    Check spelling, grammar, gender, case, word order and whether it is used correctly and naturally. An unfinished
-    sentence (missing its verb, object or end) is a mistake: ok is false. If they used another word instead of
-    "{{ label }}" itself (a compound containing it, a synonym), say so in the explanation, but still correct their
-    sentence as written. If the sentence is correct and natural, ok is true and you praise it: never invent a mistake.
-    """
-    + _DETAILS
-    + """
-    In the explanations, quote only words from their sentence, your correction or your better sentence, never another
-    word "instead". Only state grammar facts you are sure of: never say a word has a gender or needs an article
-    that it does not.{% if is_de %} The article follows the gender: der (masculine), die (feminine), das (neuter) in the
-    nominative.{% endif %}{% if facts %}
+    Check spelling, grammar, gender, case, word order, and whether "{{ label }}" is used correctly and naturally.
+    If the sentence is correct and natural: ok is true and corrected is their sentence. Never invent a mistake.
+    Otherwise ok is false, and corrected is the sentence as you would write it: keep their idea and as many of their
+    words as you can, fix every mistake, and use "{{ label }}" in it. An unfinished sentence (missing its verb, object
+    or end) is a mistake: complete it. Capital letters and punctuation are details, not mistakes: a slip in them
+    alone never makes ok false, but still fix them in corrected.{% if is_de %} The article follows the gender: der
+    (masculine), die (feminine), das (neuter) in the nominative.{% endif %}{% if facts %}
     Dictionary facts about their words (reliable: they override what you think): {{ facts }}.{% endif %}
-    Reply ONLY with JSON: """
-    + _CHECK_JSON
+    Reply ONLY with JSON: {"ok":true|false,"corrected":"the sentence as you would write it (theirs if ok)"}"""
 )
 
 CONJUGATE_VERB = _t(
