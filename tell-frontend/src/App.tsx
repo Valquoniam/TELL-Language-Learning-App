@@ -235,7 +235,7 @@ function Shell() {
             </span>
             <span>
               TELL
-              <small>{t(LANGS[lang].name)}</small>
+              <small>The Educative Language Learner</small>
             </span>
           </div>
           {TABS.map(({ id, label, Icon }) => (
