@@ -100,6 +100,11 @@ export function TypeTag({ type }: { type: EntryType }) {
   return tag ? <span className="tag">{t(tag)}</span> : null
 }
 
+/** A word's CEFR level (A1…C2) as a small badge, in capitals as levels are written. */
+export function LevelBadge({ lvl }: { lvl?: string | null }) {
+  return lvl ? <span className="lvl">{lvl.toUpperCase()}</span> : null
+}
+
 /**
  * Why a word means what it means. The parts are set in bold and the result after the arrow stands out:
  * **ab** (off, away) + **holen** (to fetch) → *to pick up*.

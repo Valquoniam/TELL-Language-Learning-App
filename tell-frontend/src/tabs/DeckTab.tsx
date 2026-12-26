@@ -1,7 +1,7 @@
 import { ChevronDown, Lightbulb, Pencil, RotateCw, Sparkles, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
-import { DeleteButton, Forms, Headword, TypeTag, Why } from '../components/common'
+import { DeleteButton, Forms, Headword, LevelBadge, TypeTag, Why } from '../components/common'
 import { WordExample } from '../components/Lookup'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
@@ -262,7 +262,7 @@ function DeckCard({ w, open, onToggle, onOpen, now }: CardProps) {
             <Headword lang={lang} art={w.art} word={w.word} say />
           </b>
           <TypeTag type={w.type} />
-          {w.lvl && <span className="lvl">{w.lvl}</span>}
+          <LevelBadge lvl={w.lvl} />
           <div className="mu deck-meaning">{gloss(w) || <i>{t('no translation yet')}</i>}</div>
         </div>
         <div className="deck-side">

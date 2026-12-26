@@ -1,7 +1,17 @@
 import { Lightbulb, RotateCw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { TabProps } from '../App'
-import { Forms, Headword, Reading, SentenceCheck, Speaker, Spoken, TypeTag, Why } from '../components/common'
+import {
+  Forms,
+  Headword,
+  LevelBadge,
+  Reading,
+  SentenceCheck,
+  Speaker,
+  Spoken,
+  TypeTag,
+  Why,
+} from '../components/common'
 import { WordExample } from '../components/Lookup'
 import { prefetch, sentencesOf } from '../lib/sentences'
 import { api, errMsg } from '../lib/api'
@@ -108,7 +118,7 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
         {flip ? (
           <>
             <div className="w">
-              <Headword lang={lang} art={card.art} word={card.word} say />
+              <Headword lang={lang} art={card.art} word={card.word} say /> <LevelBadge lvl={card.lvl} />
             </div>
             <Reading lang={lang} word={card.word} />
             {card.type === 'verb' && card.pp && (
@@ -145,7 +155,7 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
         ) : (
           <>
             <div className="w">
-              {card.word} <Speaker text={card.word} />
+              {card.word} <Speaker text={card.word} /> <LevelBadge lvl={card.lvl} />
             </div>
             <TypeTag type={card.type} />
             <p className="mu">

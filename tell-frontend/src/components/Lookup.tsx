@@ -10,7 +10,7 @@ import { LANGS } from '../lib/lang'
 import { sentencesOf } from '../lib/sentences'
 import { findSame, findWord, inDeck } from '../lib/words'
 import type { Entry, Word } from '../lib/types'
-import { Example, Forms, Headword, Modal, Reading, TypeTag, Why } from './common'
+import { Example, Forms, Headword, LevelBadge, Modal, Reading, TypeTag, Why } from './common'
 
 /** The meaning of a tapped word: in a modal on phones, in the side panel on desktop. */
 export function Lookup({
@@ -107,11 +107,10 @@ export function DeckWord({ w }: { w: Word }) {
     <div className="box deck-word">
       <div className="mu small">{t('In your deck')}</div>
       <div className="w">
-        <Headword lang={lang} art={w.art} word={w.word} say />
+        <Headword lang={lang} art={w.art} word={w.word} say /> <LevelBadge lvl={w.lvl} />
       </div>
       <Reading lang={lang} word={w.word} />
       <TypeTag type={w.type} />
-      {w.lvl && <span className="tag">{w.lvl}</span>}
       {w.plural && (
         <div>
           {t('Plural')}:{' '}
