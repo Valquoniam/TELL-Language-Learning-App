@@ -543,6 +543,32 @@ describe('TELL app', () => {
     expect(vi.mocked(fetch).mock.calls.some((c) => c[0] === '/api/auth/logout')).toBe(true)
   })
 
+  it('opens the card of an adjective’s opposite when it is tapped', async () => {
+    db.push(
+      word({
+        word: 'voll',
+        type: 'adj',
+        en: 'full',
+        conj: [
+          { name: 'Steigerung', forms: ['voll', 'voller', 'am vollsten'] },
+          { name: 'Gegenteil', forms: ['leer'] },
+        ],
+      }),
+      word({ word: 'leer', type: 'adj', en: 'empty' }),
+    )
+    const { user, nav } = setup()
+    await screen.findByText('3 entries')
+    await nav(/Deck/)
+    const deck = document.querySelector('section.on') as HTMLElement
+    await user.click(within(deck).getByText('voll'))
+    // Only the opposite is tappable, not the comparison
+    expect(within(deck).queryByText('voller')?.classList.contains('sw')).toBe(false)
+    await user.click(within(deck).getByText('leer', { selector: '.sw' }))
+    const modal = document.querySelector('.modal') as HTMLElement
+    expect(within(modal).getByText('In your deck')).toBeTruthy()
+    expect(within(modal).getByText('empty')).toBeTruthy()
+  })
+
   it('browses the deck by type and level, with the full conjugation', async () => {
     db.push(
       word({

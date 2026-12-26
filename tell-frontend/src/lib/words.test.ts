@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cardHint, cardOrder, findWord, inDeck, missingMeanings, needsForms } from './words'
+import { cardHint, cardOrder, findWord, isOpposite, oppositeWords, inDeck, missingMeanings, needsForms } from './words'
 import type { Word } from './types'
 
 const g = (name: string, ...forms: string[]) => ({ name, forms })
@@ -101,5 +101,30 @@ describe('the order cards come in', () => {
         .filter((w) => w.lvl === 'B2').length
     expect(tenB2(7)).toBeGreaterThan(0)
     expect(cardOrder(deck, 7).map((w) => w.id)).toEqual(cardOrder(deck, 7).map((w) => w.id))
+  })
+})
+
+describe('an adjective’s opposite', () => {
+  it('is found under its name in every language taught', () => {
+    for (const n of [
+      'Gegenteil',
+      'Kinyume',
+      'Contrario',
+      'Opuesto',
+      'Opposto',
+      'Oposto',
+      'Motsats',
+      'Tegendeel',
+      'Contraire',
+      'Противоположность',
+    ])
+      expect(isOpposite(n)).toBe(true)
+    for (const n of ['Steigerung', 'Mit Nomen', 'Comparativo', 'Upatanisho']) expect(isOpposite(n)).toBe(false)
+  })
+
+  it('splits a list of opposites into words, a phrase staying whole', () => {
+    expect(oppositeWords('leer, hohl')).toEqual(['leer', 'hohl'])
+    expect(oppositeWords('hässlich / unschön')).toEqual(['hässlich', 'unschön'])
+    expect(oppositeWords('nicht gut')).toEqual(['nicht gut'])
   })
 })

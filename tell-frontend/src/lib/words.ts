@@ -128,3 +128,19 @@ function mix(id: string, seed: number): number {
 export function cardOrder(pool: Word[], seed: number): Word[] {
   return [...pool].sort((a, b) => a.box - b.box || a.due - b.due || mix(a.id, seed) - mix(b.id, seed))
 }
+
+/** The name the opposite group of an adjective has in each language taught ("Gegenteil", "Kinyume", "Contrario"…). */
+const OPPOSITE =
+  /^(gegenteil|kinyume|opposite|antonyms?|contrario|contrário|opuesto|antónimo|antonimo|opposto|oposto|motsats|motsatt|tegendeel|tegenovergestelde|contraire|antonyme|противоположн|антоним)/i
+
+export function isOpposite(groupName: string): boolean {
+  return OPPOSITE.test(groupName.trim())
+}
+
+/** The words in a form of the opposite group: "leer, hohl" → leer and hohl; "nicht gut" stays one. */
+export function oppositeWords(form: string): string[] {
+  return form
+    .split(/[,;/]|\s[–-]\s/)
+    .map((x) => x.trim())
+    .filter(Boolean)
+}

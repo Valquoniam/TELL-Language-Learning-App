@@ -1,18 +1,8 @@
 import { Lightbulb, RotateCw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { TabProps } from '../App'
-import {
-  Forms,
-  Headword,
-  LevelBadge,
-  Reading,
-  SentenceCheck,
-  Speaker,
-  Spoken,
-  TypeTag,
-  Why,
-} from '../components/common'
-import { WordExample } from '../components/Lookup'
+import { Headword, LevelBadge, Reading, SentenceCheck, Speaker, Spoken, TypeTag, Why } from '../components/common'
+import { WordExample, WordForms } from '../components/Lookup'
 import { prefetch, sentencesOf } from '../lib/sentences'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
@@ -140,7 +130,7 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
             )}
             <div style={{ margin: '8px 0' }}>{gloss(card)}</div>
             <Why why={card.why} />
-            {(card.type === 'verb' || card.type === 'adj' || !!card.conj?.length) && <Forms conj={card.conj} />}
+            {(card.type === 'verb' || card.type === 'adj' || !!card.conj?.length) && <WordForms conj={card.conj} />}
             {card.note && (
               <div className="mu" style={{ marginBottom: 6 }}>
                 <Lightbulb className="i" />
