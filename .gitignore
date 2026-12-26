@@ -231,3 +231,7 @@ node_modules/
 .firebase/
 .claude/
 firebase-debug.log
+
+# Local config, kept off the repo
+.vscode/
+firebase.json
