@@ -241,8 +241,7 @@ main > section.on {
   height: 38px;
   border-radius: 12px;
   color: var(--on-ac);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 85%, var(--gold)), var(--ac-2));
-  box-shadow: 0 6px 14px -8px var(--ac);
+  background: var(--ac); /* flat: the tree is the logo, not the tile */
 }
 header .logo {
   width: 34px;
@@ -1461,13 +1460,17 @@ button.provider.on {
     line-height: 1;
   }
   .brand small {
+    /* What TELL stands for, quietly under the name */
     display: block;
-    margin-top: 4px;
-    font-size: 0.95rem;
-    font-style: italic;
+    margin-top: 6px;
+    font-family: var(--sans);
+    font-size: 0.6rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--gold);
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    max-width: 15em; /* two even lines in the sidebar: "The Educative / Language Learner" */
+    color: var(--mu);
   }
   nav button {
     flex: 0 0 auto;
