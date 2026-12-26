@@ -315,7 +315,11 @@ export function Modal({ open, onClose, children }: { open: boolean; onClose: () 
     <div className="modal" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="modal-inner">
         {children}
-        <button className="g" style={{ width: '100%', marginTop: 8, background: 'var(--card)' }} onClick={onClose}>
+        <button
+          className="g modal-close"
+          style={{ width: '100%', marginTop: 8, background: 'var(--card)' }}
+          onClick={onClose}
+        >
           {t('Close')}
         </button>
       </div>

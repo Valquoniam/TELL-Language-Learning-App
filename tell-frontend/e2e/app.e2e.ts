@@ -227,6 +227,12 @@ test('lessons: the grammar tables open, and a declined possessive leads to its c
   await modal.getByRole('button', { name: 'Close' }).last().click()
   await t.locator('.sw', { hasText: form }).click()
   await expect(modal.locator('.deck-word .cj')).toContainText('Dativ')
+  // A card taller than the screen scrolls inside the popup, Close always in sight
+  const inner = modal.locator('.modal-inner')
+  const box = await inner.boundingBox()
+  expect(box!.y + box!.height).toBeLessThanOrEqual(page.viewportSize()!.height)
+  expect(await inner.evaluate((e) => getComputedStyle(e).overflowY)).toBe('auto')
+  await expect(modal.getByRole('button', { name: 'Close' }).last()).toBeInViewport()
   await modal.getByRole('button', { name: 'Close' }).last().click()
 
   // Clean up: the review tests expect only their own card to be due
