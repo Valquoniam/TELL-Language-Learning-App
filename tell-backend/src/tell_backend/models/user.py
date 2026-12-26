@@ -15,8 +15,18 @@ class User(SQLModel, table=True):
     name: str = Field(default="", max_length=200)
     picture: str = Field(default="", max_length=1000)
     created_at: int = Field(default_factory=now_ms, sa_type=BigInteger)
+    # The user's own language (en, fr, de, it): the app's menus and the translation shown on cards. "" = not chosen
+    # yet (the app takes the browser's language, or Google's, then saves it).
+    ui_lang: str = Field(default="", max_length=5)
     # AI chosen in Settings: provider id from llm/providers.py and model name. "" = the server defaults.
     ai_provider: str = Field(default="", max_length=20)
     ai_model: str = Field(default="", max_length=100)
+    # The model last chosen for each provider (and address), as JSON {"openai@api.openai.com": "gpt-5-mini", …}:
+    # switching back to a provider brings its model back.
+    ai_models: str = Field(default="", sa_type=Text)
     # API keys / URLs the user pasted in Settings, as encrypted JSON (core/crypto.py). Never sent back whole.
     ai_secrets: str = Field(default="", sa_type=Text)
+    # Sees the admin page (usage, users, feedback) and can make others admin. Emails in TELL_ADMIN_EMAILS always are.
+    is_admin: bool = False
+    # Last request, in ms (updated at most every few minutes): "who was here, and when"
+    last_seen_at: int = Field(default=0, sa_type=BigInteger)

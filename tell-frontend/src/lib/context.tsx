@@ -2,8 +2,10 @@ import { googleLogout } from '@react-oauth/google'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, ApiError, errMsg, setUnauthorizedHandler, type User } from './api'
 import { deckCache, merge } from './deckCache'
+import { setUiLang as applyUiLang, uiLang as currentUiLang, t, type UiLang } from './i18n'
 import { LANGS, store } from './lang'
 import type { Lang, Word } from './types'
+import { missingMeanings } from './words'
 
 export type Auth =
   | { status: 'loading'; message?: string }
@@ -17,6 +19,9 @@ interface AppState {
   signOut: () => Promise<void>
   lang: Lang
   setLang: (l: Lang) => void
+  /** The user's own language: the app's menus and the translation shown on cards. */
+  uiLang: UiLang
+  setUiLang: (l: UiLang) => void
   /** The deck for the current language. */
   words: Word[]
   ready: boolean
@@ -41,6 +46,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [auth, setAuth] = useState<Auth>({ status: 'loading' })
   const clientId = useRef('')
   const [lang, setLangState] = useState<Lang>(initialLang)
+  const [uiLang, setUiLangState] = useState<UiLang>(currentUiLang)
   const [words, setWords] = useState<Word[]>([])
   const [ready, setReady] = useState(false)
   const [toastMsg, setToastMsg] = useState('')
@@ -116,6 +122,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  const setUiLang = useCallback((l: UiLang) => {
+    setUiLangState(applyUiLang(l))
+    api.auth.setLanguage(l).catch(() => {}) // kept on this device anyway; the account follows next time
+  }, [])
+
+  // Signed in: the account's language wins (chosen on another device, or Google's); a new account gets the one
+  // detected from the browser.
+  const accountLang = auth.status === 'signedIn' ? auth.user.ui_lang : undefined
+  useEffect(() => {
+    if (accountLang === undefined) return
+    if (accountLang) setUiLangState(applyUiLang(accountLang))
+    else api.auth.setLanguage(currentUiLang()).catch(() => {})
+  }, [accountLang])
+
   const setLang = useCallback((l: Lang) => {
     store.set('wzl', l)
     setLangState(l)
@@ -154,7 +174,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setWords(all.words)
         deckCache.set(key, { words: all.words, syncedAt: all.now })
       } catch (e) {
-        toast('Couldn’t load your words: ' + errMsg(e))
+        toast(t('Couldn’t load your words:') + ' ' + errMsg(e))
       }
       setReady(true)
     },
@@ -177,6 +197,30 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(t)
   }, [words, cacheKey])
 
+  // Every entry gets its meaning in the four app languages: the starters have theirs (the server fills them in on
+  // load); the others (your own, older AI ones) are translated by the AI here, in the background, a few seconds
+  // after the deck changes. Silent: without an AI it simply tries again on the next change.
+  const untranslated = words.filter((w) => (w.en || w.fr) && missingMeanings(w).length).length
+  const tried = useRef('')
+  useEffect(() => {
+    const key = `${cacheKey}:${untranslated}`
+    if (!ready || !untranslated || tried.current === key) return
+    const timer = setTimeout(async () => {
+      tried.current = key
+      try {
+        for (let round = 0, left = untranslated; left > 0 && round < 20; round++) {
+          const r = await api.words.translateMissing(lang)
+          if (r.words.length) setWords((ws) => merge(ws, r.words))
+          if (!r.words.length || r.left >= left) break
+          left = r.left
+        }
+      } catch {
+        // no AI set up, or it failed: the meanings stay as they are
+      }
+    }, 3000)
+    return () => clearTimeout(timer)
+  }, [ready, untranslated, cacheKey, lang])
+
   const upsertMany = useCallback((changed: Word[]) => {
     if (changed.length) setWords((ws) => merge(ws, changed))
   }, [])
@@ -195,6 +239,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         signOut,
         lang,
         setLang,
+        uiLang,
+        setUiLang,
         words,
         ready,
         refresh,

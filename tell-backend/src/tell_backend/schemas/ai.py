@@ -1,8 +1,10 @@
 """Bodies and answers of the AI endpoints."""
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from sqlmodel import Field, SQLModel
+
+from tell_backend.data.languages import UiLang
 
 from .common import EntryType, LangCode, Level, OptLevel
 
@@ -40,17 +42,19 @@ class CheckSentenceIn(LangIn):
     art: str = ""
     lvl: OptLevel = ""
     text: str = Field(min_length=1, max_length=2000)
+    en: str = Field("", max_length=300)  # the word's meaning, so the AI translates the sentence with it
+    fr: str = Field("", max_length=300)
 
 
 class ExerciseIn(LangIn):
-    source: Literal["fr", "en"] = "fr"
+    source: UiLang = "fr"
     lvl: OptLevel = ""
     theme: str = Field(default="", max_length=100)
     history: list[str] = []
 
 
 class ExerciseCheckIn(LangIn):
-    source: Literal["fr", "en"] = "fr"
+    source: UiLang = "fr"
     lvl: OptLevel = ""
     src: str = Field(min_length=1, max_length=2000)
     reference: str = ""
@@ -59,6 +63,7 @@ class ExerciseCheckIn(LangIn):
 
 class TranslateIn(LangIn):
     text: str = Field(min_length=1, max_length=4000)
+    ui: UiLang = "fr"  # the language the explanations are written in
 
 
 class ChatMessage(SQLModel):
@@ -90,6 +95,8 @@ class Entry(SQLModel):
     lvl: OptLevel
     en: str
     fr: str
+    de: str = ""
+    it: str = ""
     note: str
     why: str = ""
     sentences: list[str]
@@ -101,11 +108,14 @@ class SentenceOut(SQLModel):
 
 class CheckResult(SQLModel):
     ok: bool
-    corrected: str  # the correct way to say it (= their text when ok)
+    corrected: str  # their text with its mistakes fixed (= their text when ok)
+    better: str = ""  # a more natural sentence with the asked word, when theirs could be better
     en: str  # explanation of the mistakes, or praise
     fr: str
     meaningEn: str = ""  # what their text, exactly as written, means
     meaningFr: str = ""
+    mine: str = ""  # the explanation and the meaning in the learner's language, when it is German or Italian
+    meaningMine: str = ""
 
 
 class ExerciseOut(SQLModel):
@@ -126,9 +136,18 @@ class ChatOut(SQLModel):
     tip: str = ""
 
 
+class Mistake(SQLModel):
+    wrong: str  # the wrong part, as the learner wrote it
+    right: str  # the same part, corrected
+    why: str  # why, in the learner's language
+
+
 class TranslateOut(SQLModel):
     target: bool
     corrected: str
+    suggestion: str = ""
+    """A more natural way to say it, when the corrected sentence is right but not what a native would say."""
+    mistakes: list[Mistake] = []
     naturalness: int
     level: str
     fr: str
@@ -136,3 +155,13 @@ class TranslateOut(SQLModel):
     meaningEn: str
     written: StyledText | None
     spoken: StyledText | None
+
+
+class SentenceTranslationsIn(LangIn):
+    ui: UiLang = "en"  # the app's language; sentences in that very language are translated into English
+    sentences: list[Annotated[str, Field(max_length=1000)]] = Field(default_factory=list, max_length=200)
+
+
+class SentenceTranslationsOut(SQLModel):
+    target: UiLang
+    translations: dict[str, str]  # sentence (as sent) → its translation; missing when it couldn't be made

@@ -5,9 +5,9 @@ import pytest
 
 from tell_backend.data.seed import starters
 from tell_backend.llm.prompts import AUTOFILL  # noqa: F401  (the module must import)
-from tell_backend.llm.tasks import TASKS, entry, plausible_de_participle
+from tell_backend.llm.tasks import TASKS, entry, only_details, plausible_de_participle
 from tell_backend.services.conjugate_de import conjugate_from_parts, conjugate_known
-from tell_backend.services.grammar_de import check, uses_word, wrong_aux
+from tell_backend.services.grammar_de import check, uses_word, wrong_article, wrong_aux
 from tell_backend.services.known_de import base_form, facts, known
 
 VERBS = [e for e in starters("de") if e["type"] == "verb"]
@@ -150,6 +150,8 @@ def test_grammar_facts_for_the_prompts():
     assert facts("Ich habe ein Hund.") == "Hund: der Hund (masculine)"
     assert "Perfekt with sein" in facts("Ich habe gestern nach Berlin gefahren.")
     assert facts("Hallo!") == ""
+    # Not in the list: a compound takes its last part's gender (the model said "das Taxifahrt" was right)
+    assert facts("Das Taxifahrt ist lang und teuer !") == "Taxifahrt: die Taxifahrt (feminine)"
 
 
 def test_the_check_route_overrules_a_wrong_correct(client):
@@ -192,3 +194,143 @@ def test_an_impossible_participle_is_dropped_not_kept():
     assert r["pp"] == ""
     built = conjugate_from_parts("googeln", r["tenses"], r["pp"], r["aux"])
     assert built and built["pp"] == "gegoogelt"
+
+
+def test_song_lines_stay_on_their_number():
+    task = TASKS["song_translation"]
+    # Line 2 left out: line 3 stays line 3 instead of moving up
+    r = task.validate({"lines": {"1": "one", "3": "three", "4": "four"}}, {"count": 4})
+    assert r == ["one", "", "three", "four"]
+    assert task.validate({"lines": ["a", "b"]}, {"count": 2}) == ["a", "b"]
+    with pytest.raises(ValueError, match="expected 2 lines"):
+        task.validate({"lines": ["a"]}, {"count": 2})  # a list one short would shift
+    with pytest.raises(ValueError, match="most lines"):
+        task.validate({"lines": {"1": "a"}}, {"count": 4})
+
+
+# ---------------------------------------------------------------- gentle corrections
+
+
+@pytest.mark.parametrize(
+    ("text", "corrected", "details"),
+    [
+        ("ich habe einen hund", "Ich habe einen Hund.", True),  # capitals and the full stop: details
+        ("Wie geht's", "Wie geht's?", True),
+        ("Ich  bin müde .", "Ich bin müde.", True),
+        ("меня зовут анна", "Меня зовут Анна.", True),
+        ("Ich habe ein hund", "Ich habe einen Hund.", False),  # a real mistake as well
+        ("Ich bin mude", "Ich bin müde.", False),  # a missing umlaut changes the word
+        ("", "Hallo.", False),
+    ],
+)
+def test_only_details(text, corrected, details):
+    assert only_details(text, corrected) is details
+
+
+@pytest.mark.parametrize("task", ["check_sentence", "exercise_check", "check_writing"])
+def test_a_forgotten_capital_is_not_a_mistake(task):
+    """A noun without its capital or a missing full stop is underlined by the app, not called a mistake."""
+    said = {
+        "ok": False,
+        "corrected": "Ich habe einen Hund.",
+        "en": "Hund takes a capital.",
+        "fr": "Hund prend une majuscule.",
+    }
+    r = TASKS[task].validate(said, {"text": "ich habe einen hund"})
+    assert r["ok"] is True and r["corrected"] == "Ich habe einen Hund." and r["en"]
+    r = TASKS[task].validate(said, {"text": "Ich habe ein Hund"})
+    assert r["ok"] is False
+
+
+# ---------------------------------------------------------------- determiners
+
+
+@pytest.mark.parametrize(
+    ("lang", "form", "word"),
+    [
+        ("de", "meinen", "mein"),
+        ("de", "eurem", "euer"),
+        ("de", "diesem", "dieser"),
+        ("de", "seinen", "sein (Possessiv)"),
+        ("it", "mie", "mio"),
+        ("it", "quegli", "quello"),
+        ("fr", "cette", "ce"),
+        ("es", "nuestras", "nuestro"),
+        ("pt", "minha", "meu"),
+        ("sv", "mitt", "min"),
+        ("nl", "onze", "ons"),
+        ("ru", "нашей", "наш"),
+        ("ru", "моего", "мой"),
+        ("sw", "vyangu", "-angu"),
+        ("sw", "hiki", "huyu"),
+    ],
+)
+def test_a_declined_determiner_leads_to_its_entry(lang, form, word):
+    from tell_backend.data import determiners
+
+    e = determiners.find(lang, form)
+    assert e and e["word"] == word and e["conj"]
+    assert any(e["word"] == word and e.get("conj") for e in starters(lang))  # a starter, with its forms
+
+
+@pytest.mark.parametrize(
+    ("word", "line", "det"),
+    [
+        ("meinen", "Ich treffe heute meinen Freund.", True),
+        ("meinen", "Ich treffe meinen alten Freund.", True),
+        ("meinen", "Was meinen Sie dazu?", False),
+        ("meinen", "Wir meinen es ernst.", False),
+    ],
+)
+def test_meinen_is_mein_only_before_a_noun(client, word, line, det):
+    r = client.post("/api/ai/lookup", json={"lang": "de", "word": word, "line": line}).json()
+    assert (r["word"] == "mein") is det
+
+
+@pytest.mark.parametrize(
+    ("lang", "word", "art", "want"),
+    [
+        ("de", "Frohe Weihnachten", "", "idiom"),  # a wish of two words, called a "word" by the model
+        ("fr", "à bientôt", "", "idiom"),
+        ("es", "fin de semana", "el", "word"),  # a noun of several words keeps its article and type
+        ("de", "Weihnachten", "", "word"),
+        ("de", "sich freuen", "", "verb"),
+        ("sw", "chumba cha kulala", "", "word"),  # no articles in Swahili: nouns of several words have none
+    ],
+)
+def test_a_set_phrase_of_several_words_is_an_idiom(lang, word, art, want):
+    r = entry({"type": "word", "word": word, "art": art, "en": "x"}, lang)
+    assert r["type"] == want
+
+
+@pytest.mark.parametrize(
+    ("text", "fixed"),
+    [
+        ("Ich habe ein Hund.", "Ich habe einen Hund."),
+        ("Hast du kein Bruder?", "Hast du keinen Bruder?"),
+        ("Wir hatten ein Tisch im Garten", "Wir hatten einen Tisch im Garten"),
+        ("Gestern habe ich ein Apfel gegessen.", "Gestern habe ich einen Apfel gegessen."),
+    ],
+)
+def test_ein_after_haben_with_a_masculine_noun_is_fixed(text, fixed):
+    assert wrong_article(text) == (fixed, wrong_article(text)[1])  # type: ignore[index]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Ich habe einen Hund.",
+        "Ich habe eine Katze.",  # feminine
+        "Ich habe ein Buch.",  # neuter
+        "Hat ein Hund hier gebellt?",  # the dog is the subject
+        "Ich habe ein Junge gesehen.",  # der Junge, einen Jungen: left to the model
+        "Ich habe ein großer Hund.",  # an adjective in between: left to the model
+    ],
+)
+def test_ein_is_left_alone_when_not_sure(text):
+    assert wrong_article(text) is None
+
+
+def test_the_check_finds_ein_after_haben():
+    found = check("Ich habe ein Hund.", "Hund")
+    assert [f["corrected"] for f in found] == ["Ich habe einen Hund."] and "einen" in found[0]["en"]

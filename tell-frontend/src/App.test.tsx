@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { AppProvider } from './lib/context'
+import { setUiLang } from './lib/i18n'
 import type { Word } from './lib/types'
 
 // A tiny in-memory stand-in for the backend.
@@ -49,6 +50,7 @@ const provider = (id: string, label: string, available: boolean, defaultModel: s
   key: savedKeys[id] ? { masked: savedKeys[id].slice(0, 6) + '…' + savedKeys[id].slice(-4), own: true } : null,
   url: '',
   urlIsOwn: false,
+  savedModel: '',
 })
 const aiSettings = () => ({
   provider: aiChoice.provider,
@@ -63,6 +65,42 @@ const aiSettings = () => ({
     provider('fake', 'Demo', true, 'canned'),
   ],
 })
+const LESSON = {
+  id: 1,
+  lvl: 'A1',
+  title: 'Hallo!',
+  summary: 'Greet people',
+  exercises: 3,
+  body: [
+    { type: 'p', text: 'Say **Hallo** to friends.', items: [], rows: [] },
+    {
+      type: 'table',
+      text: '',
+      items: [],
+      rows: [
+        ['German', 'English'],
+        ['Hallo', 'hello'],
+      ],
+    },
+  ],
+  examples: [{ text: 'Hallo, Anna!', en: 'Hi, Anna!' }],
+  translate: [{ src: 'Good morning!', answers: ['Guten Morgen!'] }],
+  quiz: [
+    { q: 'Which is a greeting?', options: ['Hallo', 'Tisch'], answer: 0, why: 'Hallo means hello.' },
+    { q: 'Good night is…', options: ['Gute Nacht', 'Guten Tag'], answer: 0, why: '' },
+  ],
+  write: ['Greet a friend.'],
+  test: [
+    {
+      q: 'In the morning you say…',
+      options: ['Guten Morgen', 'Gute Nacht', 'Tschüss'],
+      answers: [],
+      answer: 0,
+      why: '',
+    },
+    { q: 'Type the greeting: … !', options: [], answers: ['Hallo'], answer: 0, why: '' },
+  ],
+}
 let authRequired = false
 let googleUser: { id: string; email: string; name: string; picture: string } | null = null // signed in with Google
 const json = (b: unknown, status = 200) =>
@@ -117,6 +155,18 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
         sents: '',
       },
     ])
+  if (url === '/api/lessons?lang=de&ui=en')
+    return json([{ id: 1, lvl: 'A1', title: 'Hallo!', summary: 'Greet people', exercises: 3 }])
+  if (url === '/api/lessons?lang=de&ui=fr')
+    return json([{ id: 1, lvl: 'A1', title: 'Hallo ! Saluer', summary: 'Dire bonjour', exercises: 3 }])
+  if (url === '/api/lessons/de/1') return json(LESSON)
+  if (url === '/api/lessons/quiz')
+    return json({
+      title: `Quiz: ${body.theme}`,
+      intro: 'Words for the kitchen.',
+      quiz: [{ q: 'A pot is…', options: ['ein Topf', 'ein Hund'], answer: 0, why: '' }],
+      translate: [],
+    })
   if (url === '/api/songs?lang=de') return json([])
   if (url === '/api/ai/autofill')
     return json({
@@ -152,13 +202,25 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
   if (url === '/api/ai/check-sentence') {
     const text = JSON.parse(String(init?.body)).text as string
     const done = text.trim().endsWith('.')
+    if (text === 'jetzt sind wir sogar fertig')
+      // Right but for the capital and the full stop (the server says ok then)
+      return json({ ok: true, corrected: 'Jetzt sind wir sogar fertig.', en: 'Well done!', fr: 'Bravo !' })
     return json({
       ok: done,
       corrected: done ? text : 'Jetzt sind wir sogar fertig.',
+      better: done ? '' : 'Jetzt sind wir endlich fertig.',
       en: done ? 'Well done!' : 'The sentence is unfinished.',
       fr: done ? 'Bravo !' : 'La phrase est inachevée.',
       meaningEn: done ? 'Now we are even done.' : 'Now we are even',
       meaningFr: done ? 'Maintenant on a même fini.' : 'Maintenant nous sommes même',
+    })
+  }
+  if (url === '/api/ai/sentence-translations') {
+    const b = JSON.parse(String(init?.body)) as { ui: string; sentences: string[] }
+    const known: Record<string, string> = { 'Jetzt sind wir sogar fertig.': 'Now we are even done.' }
+    return json({
+      target: b.ui,
+      translations: Object.fromEntries(b.sentences.filter((x) => known[x]).map((x) => [x, known[x]])),
     })
   }
   if (url === '/api/ai/translate')
@@ -235,6 +297,7 @@ beforeEach(() => {
   savedKeys = {}
   db = [word({ word: 'Hund', art: 'der', plural: 'Hunde', en: 'dog', fr: 'chien' })]
   localStorage.clear()
+  sessionStorage.clear() // the open tab (App keeps it there)
   vi.stubGlobal(
     'fetch',
     vi.fn(async (i: RequestInfo | URL, o?: RequestInit) => fakeFetch(i, o)),
@@ -258,7 +321,60 @@ const setup = () => {
   return { user, nav }
 }
 
-describe('Wortschatz app', () => {
+describe('TELL app', () => {
+  it('opens a lesson, checks a translation and scores the quiz', async () => {
+    const { user, nav } = setup()
+    await screen.findByText('1 entries')
+    await nav(/Lessons/)
+    const tab = document.querySelector('section.on') as HTMLElement
+    await user.click(await within(tab).findByRole('button', { name: /Hallo!.*Greet people/ }))
+    expect(await within(tab).findByText('Hallo', { selector: 'b' })).toBeTruthy()
+    expect(within(tab).getByRole('table')).toBeTruthy()
+
+    await user.type(within(tab).getByPlaceholderText('Your translation'), 'guten morgen')
+    await user.click(within(tab).getByRole('button', { name: 'Check' }))
+    expect(within(tab).getByText('Correct!')).toBeTruthy()
+
+    await user.click(within(tab).getByRole('button', { name: 'Hallo' }))
+    expect(within(tab).getByText('Hallo means hello.')).toBeTruthy()
+    await user.click(within(tab).getByRole('button', { name: 'Guten Tag' }))
+    expect(within(tab).getByText(/1 \/ 2/)).toBeTruthy()
+    expect(JSON.parse(localStorage.getItem('tell-lessons:de')!)).toEqual({ 1: 50 })
+
+    // The final test: one question at a time, then a grade out of 20
+    await user.click(within(tab).getByRole('button', { name: 'Start the test' }))
+    for (let i = 0; i < 2; i++) {
+      const box = within(tab).queryByRole('textbox', { name: 'Your answer' })
+      if (box) await user.type(box, 'hallo{Enter}')
+      else await user.click(within(tab).getByRole('button', { name: 'Guten Morgen' }))
+      await user.click(within(tab).getByRole('button', { name: 'Next' }))
+    }
+    expect(within(tab).getByText('Lesson validated!')).toBeTruthy()
+    expect(JSON.parse(localStorage.getItem('tell-tests:de')!)).toEqual({ 1: 20 })
+
+    // A quiz on any theme, written by the AI
+    await user.click(within(tab).getByRole('button', { name: /All lessons/ }))
+    await user.type(within(tab).getByRole('textbox', { name: 'Theme' }), 'Küche')
+    await user.click(within(tab).getByRole('button', { name: 'Make a quiz' }))
+    expect(await within(tab).findByText('Quiz: Küche')).toBeTruthy()
+    expect(within(tab).getByRole('button', { name: 'ein Topf' })).toBeTruthy()
+  })
+
+  it("shows the lessons with their titles in the learner's language", async () => {
+    setUiLang('fr')
+    try {
+      const { user, nav } = setup()
+      await nav(/Leçons/)
+      const tab = document.querySelector('section.on') as HTMLElement
+      expect(await within(tab).findByText('Hallo ! Saluer')).toBeTruthy()
+      expect(within(tab).getByText('Dire bonjour')).toBeTruthy()
+      await user.click(within(tab).getByRole('button', { name: /Hallo ! Saluer/ }))
+      expect(await within(tab).findByRole('heading', { name: 'Hallo ! Saluer' })).toBeTruthy()
+    } finally {
+      setUiLang('en')
+    }
+  })
+
   it('lists the deck and adds a word with auto-fill', async () => {
     const { user } = setup()
     expect(await screen.findByText('1 entries')).toBeTruthy()
@@ -328,38 +444,58 @@ describe('Wortschatz app', () => {
     await nav(/Cards/)
     const front = await screen.findByText(/Tap to flip/)
     const card = front.closest('.fc') as HTMLElement
+    expect(card.querySelector('.lvl')?.textContent).toBe('A1') // the level beside the word, both sides
     await user.click(card)
     await waitFor(() => expect(card.textContent).toContain('dog'))
+    expect(card.querySelector('.lvl')?.textContent).toBe('A1')
     await user.click(screen.getByRole('button', { name: 'I knew it' }))
     expect(await screen.findByText(/All done for now/)).toBeTruthy()
     expect(db[0].box).toBe(1)
   })
 
-  it('checks my sentence: what it means as written, the correct way to say it, and why', async () => {
+  it('checks my sentence: all good, or how I would have written it and what that means', async () => {
     const { user, nav } = setup()
     await nav(/Write/)
     const box = await screen.findByPlaceholderText('Your sentence…')
     await user.type(box, 'Jetzt sind wir sogar')
     await user.click(screen.getByRole('button', { name: 'Check' }))
-    expect(await screen.findByText('Not quite')).toBeTruthy()
-    expect(screen.getByText('What “Jetzt sind wir sogar” means')).toBeTruthy()
-    expect(screen.getByText(/Now we are even$/)).toBeTruthy()
-    expect(screen.getByText('The correct way to say it')).toBeTruthy()
-    expect(screen.getByText('Jetzt sind wir sogar fertig.')).toBeTruthy()
-    expect(screen.getByText(/The sentence is unfinished/)).toBeTruthy()
+    expect(await screen.findByText('1. I would have written it like this:')).toBeTruthy()
+    // Their sentence corrected, the added word highlighted
+    expect(document.querySelector('.fixed .corrected')?.textContent).toBe('Jetzt sind wir sogar fertig.')
+    expect(document.querySelector('.fixed .corrected mark')?.textContent).toBe('fertig.')
+    expect(screen.getByText('2. What it means:')).toBeTruthy()
+    // The meaning is the translation of the correction, not of the mistake
+    expect(await screen.findByText('Now we are even done.')).toBeTruthy()
+    expect(screen.queryByText(/Now we are even$/)).toBeNull()
 
     await user.clear(box)
     await user.type(box, 'Jetzt sind wir sogar fertig.')
     await user.click(screen.getByRole('button', { name: 'Check' }))
-    expect(await screen.findByText('Correct!')).toBeTruthy()
-    expect(screen.queryByText('The correct way to say it')).toBeNull() // nothing to correct
-    expect(screen.getByText(/Now we are even done/)).toBeTruthy() // the meaning is shown when right too
+    expect(await screen.findByText('All good!')).toBeTruthy()
+    expect(screen.queryByText('1. I would have written it like this:')).toBeNull()
+  })
+
+  it('only underlines a forgotten capital or full stop, and Enter checks', async () => {
+    const { user, nav } = setup()
+    await nav(/Write/)
+    const box = await screen.findByPlaceholderText('Your sentence…')
+    await user.type(box, 'jetzt sind wir sogar fertig{Enter}')
+    expect(await screen.findByText('All good!')).toBeTruthy()
+    expect(screen.queryByText('1. I would have written it like this:')).toBeNull()
+    expect(screen.getByText('Just the details: capital letters and punctuation')).toBeTruthy()
+    const details = [...document.querySelectorAll('.details u.detail')].map((u) => u.textContent)
+    expect(details).toEqual(['Jetzt', 'fertig.'])
+    expect(document.querySelector('.details mark')).toBeNull()
+    // German letters a keyboard may lack are typed where the cursor is
+    await user.clear(box)
+    await user.click(screen.getByRole('button', { name: 'ß' }))
+    expect((box as HTMLTextAreaElement).value).toBe('ß')
   })
 
   it('translates and scores a sentence', async () => {
     const { user, nav } = setup()
     await nav(/Trad/)
-    await user.type(await screen.findByPlaceholderText(/Français, English/), 'Ich bin müde')
+    await user.type(await screen.findByPlaceholderText(/English, German/), 'Ich bin müde')
     await user.click(screen.getByRole('button', { name: /Translate \/ Correct/ }))
     expect(await screen.findByText('80/100')).toBeTruthy()
     expect(screen.getByText('Written')).toBeTruthy()
@@ -453,6 +589,26 @@ describe('Wortschatz app', () => {
     for (const t of [/Deck/, /Write/, /Practice/, /Levels/, /Songs/]) await nav(t)
     expect(await screen.findByText(/No songs yet/)).toBeTruthy()
     expect(screen.getAllByText(/der Hund|Hund/).length).toBeGreaterThan(0)
+  })
+
+  it('walks through setting up Gemini from the guide in Settings', async () => {
+    const { user } = setup()
+    await user.click(await screen.findByRole('button', { name: 'Settings' }))
+    await user.click(await screen.findByText(/Set up Gemini for free/))
+    expect(screen.getByRole('link', { name: /aistudio.google.com\/apikey/ }).getAttribute('href')).toBe(
+      'https://aistudio.google.com/apikey',
+    )
+
+    // "Use Gemini" picks OpenAI and fills in Google's OpenAI-compatible address
+    await user.click(screen.getByRole('button', { name: 'Use Gemini' }))
+    expect(screen.getByRole('radio', { name: /OpenAI/ }).getAttribute('aria-checked')).toBe('true')
+    expect((screen.getByRole('textbox', { name: /API address/ }) as HTMLInputElement).value).toBe(
+      'https://generativelanguage.googleapis.com/v1beta/openai/',
+    )
+    await user.type(screen.getByPlaceholderText('Paste your Gemini key'), 'AIzaSyTest123456')
+    await user.click(screen.getByRole('button', { name: 'Save key' }))
+    expect(await screen.findByText('AIzaSy…3456')).toBeTruthy()
+    expect(savedKeys.openai).toBe('AIzaSyTest123456')
   })
 
   it('opens Settings from the header and switches the AI to Claude', async () => {

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { TabProps } from '../App'
 import { api } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
+import { t } from '../lib/i18n'
 import { LEVELS } from '../lib/lang'
 import type { EntryType, Level, Starter, Word } from '../lib/types'
 
@@ -16,9 +17,9 @@ const KIND: Record<EntryType, [string, string]> = {
 /** "65 nouns · 40 verbs · 25 adjectives" */
 function breakdown(items: Starter[]): string {
   return (Object.keys(KIND) as EntryType[])
-    .map((t) => [t, items.filter((s) => s.type === t).length] as const)
+    .map((k) => [k, items.filter((s) => s.type === k).length] as const)
     .filter(([, n]) => n)
-    .map(([t, n]) => `${n} ${KIND[t][n === 1 ? 0 : 1]}`)
+    .map(([k, n]) => `${n} ${t(KIND[k][n === 1 ? 0 : 1])}`)
     .join(' · ')
 }
 
@@ -35,43 +36,47 @@ function LevelBox({ L, starters, have }: { L: Level; starters: Starter[]; have: 
     run(async () => {
       const added = await fn()
       upsertMany(added) // the server returns what it added: no need to download the deck again
-      toast(added.length ? `Added ${added.length} ${noun}` : none)
+      toast(added.length ? t(noun, { n: added.length }) : t(none))
     })
 
   return (
     <div className="box">
-      <b>{L}</b> <span className="mu">· {n} in your deck</span>
+      <b>{L}</b> <span className="mu">· {t('{n} in your deck', { n })}</span>
       {mine.length ? (
         <details className="mu starters">
-          <summary>Starters: {breakdown(mine)}</summary>
+          <summary>{t('Starters: {list}', { list: breakdown(mine) })}</summary>
           {mine.map((s) => (s.art ? s.art + ' ' : '') + s.word).join(', ')}
         </details>
       ) : (
-        <div className="mu">No starter list for this language yet: generate one below.</div>
+        <div className="mu">{t('No starter list for this language yet: generate one below.')}</div>
       )}
       <div className="row" style={{ marginTop: 8 }}>
         <button
           className="g"
           disabled={!ready || adding || !mine.length || allIn}
-          onClick={() => act(runAdd, () => api.levels.addStarters(L, lang), 'words', 'Already in your deck')}
+          onClick={() => act(runAdd, () => api.levels.addStarters(L, lang), 'Added {n} words', 'Already in your deck')}
         >
-          {adding ? 'Adding…' : allIn ? 'Starters added' : 'Add starters'}
+          {t(adding ? 'Adding…' : allIn ? 'Starters added' : 'Add starters')}
         </button>
         <button
           className="g"
           disabled={!ready || genWords}
-          onClick={() => act(runWords, () => api.levels.generateWords(L, lang), 'words', 'No new words this time')}
+          onClick={() =>
+            act(runWords, () => api.levels.generateWords(L, lang), 'Added {n} words', 'No new words this time')
+          }
         >
-          {genWords ? 'Generating…' : 'Generate 15 words'}
+          {t(genWords ? 'Generating…' : 'Generate 15 words')}
         </button>
       </div>
       <button
         className="g wide"
         style={{ marginTop: 8 }}
         disabled={!ready || genIdioms}
-        onClick={() => act(runIdioms, () => api.levels.generateIdioms(L, lang), 'entries', 'No new entries this time')}
+        onClick={() =>
+          act(runIdioms, () => api.levels.generateIdioms(L, lang), 'Added {n} entries', 'No new entries this time')
+        }
       >
-        {genIdioms ? 'Generating…' : 'Generate idioms & constructions'}
+        {t(genIdioms ? 'Generating…' : 'Generate idioms & constructions')}
       </button>
     </div>
   )
@@ -90,7 +95,7 @@ export default function LevelsTab(_props: TabProps) {
       for (const L of LEVELS)
         if (starters.some((s) => s.lvl === L)) added.push(...(await api.levels.addStarters(L, lang)))
       upsertMany(added)
-      toast(added.length ? `Added ${added.length} entries` : 'Already in your deck')
+      toast(added.length ? t('Added {n} entries', { n: added.length }) : t('Already in your deck'))
     })
 
   useEffect(() => {
@@ -100,17 +105,22 @@ export default function LevelsTab(_props: TabProps) {
   return (
     <>
       <p className="mu">
-        Starter words, idioms and constructions per level. Add them to your deck, or let AI generate more for that
-        level.
+        {t(
+          'Starter words, idioms and constructions per level. Add them to your deck, or let AI generate more for that level.',
+        )}
       </p>
       {starters.length > 0 && (
         <div className="row center add-all">
           <span className="mu">
-            {starters.length} starters from {LEVELS.filter((L) => starters.some((s) => s.lvl === L)).join(', ')}
-            {missing ? ` · ${missing} not in your deck yet` : ' · all in your deck'}
+            {t('{n} starters from {levels}', {
+              n: starters.length,
+              levels: LEVELS.filter((L) => starters.some((s) => s.lvl === L)).join(', '),
+            })}
+            {' · '}
+            {missing ? t('{n} not in your deck yet', { n: missing }) : t('all in your deck')}
           </span>
           <button disabled={!ready || addingAll || !missing} onClick={addAll}>
-            {addingAll ? 'Adding…' : 'Add every level'}
+            {t(addingAll ? 'Adding…' : 'Add every level')}
           </button>
         </div>
       )}

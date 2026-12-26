@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { cardHint, needsForms } from './words'
+import { cardHint, cardOrder, findWord, inDeck, missingMeanings, needsForms } from './words'
+import type { Word } from './types'
 
 const g = (name: string, ...forms: string[]) => ({ name, forms })
 
@@ -18,5 +19,87 @@ describe('flashcard front', () => {
     expect(needsForms({ type: 'adj', conj: [g('Gegenteil', 'voll')], pp: '' })).toBe(false)
     expect(needsForms({ type: 'verb', conj: [g('Präsens', 'ich gehe')], pp: '' })).toBe(true)
     expect(needsForms({ type: 'word', conj: null, pp: '' })).toBe(false)
+  })
+})
+
+describe('missingMeanings', () => {
+  it('lists the app languages without a meaning, never the entry’s own language', () => {
+    expect(missingMeanings({ lang: 'de', en: 'dog', fr: 'chien', de: '', it: '' })).toEqual(['it'])
+    expect(missingMeanings({ lang: 'es', en: 'house', fr: '', de: 'Haus', it: 'casa' })).toEqual(['fr'])
+    expect(missingMeanings({ lang: 'fr', en: 'cat', fr: '', de: 'Katze', it: 'gatto' })).toEqual([])
+  })
+})
+
+describe('inDeck', () => {
+  const deck = [
+    { word: 'Liebe', art: 'die' },
+    { word: 'essen', art: '' },
+    { word: 'den Faden  verlieren', art: '' },
+  ]
+  it('finds a word whatever its case and spacing, with the same article', () => {
+    expect(inDeck(deck, 'liebe', 'die')).toBe(true)
+    expect(inDeck(deck, 'Den Faden verlieren')).toBe(true)
+  })
+  it('tells apart the same spelling with another article or none', () => {
+    expect(inDeck(deck, 'Essen', 'das')).toBe(false)
+    expect(inDeck(deck, 'Herz', 'das')).toBe(false)
+  })
+})
+
+describe('findWord', () => {
+  const w = (word: string, more: Partial<Word> = {}) =>
+    ({ id: word, word, art: '', plural: '', pp: '', conj: null, ...more }) as Word
+  const deck = [
+    w('Hund', { art: 'der', plural: 'Hunde' }),
+    w('fahren', { pp: 'gefahren', conj: [g('Präsens', 'ich fahre', 'du fährst', 'er fährt')] }),
+    w('sich freuen'),
+    w('ins Gras beißen'),
+  ]
+  it('finds the entry a word of a sentence stands for', () => {
+    expect(findWord(deck, 'hund')?.id).toBe('Hund')
+    expect(findWord(deck, 'Hunde')?.id).toBe('Hund')
+    expect(findWord(deck, 'fährt')?.id).toBe('fahren')
+    expect(findWord(deck, 'gefahren')?.id).toBe('fahren')
+    expect(findWord(deck, 'freuen')?.id).toBe('sich freuen')
+  })
+  it('finds nothing for a word the deck lacks, nor inside an idiom', () => {
+    expect(findWord(deck, 'Katze')).toBeUndefined()
+    expect(findWord(deck, 'Gras')).toBeUndefined()
+    expect(findWord(deck, '')).toBeUndefined()
+  })
+  it('finds an adjective from a form with an ending', () => {
+    const adj = [w('froh', { type: 'adj' }), w('nuovo', { type: 'adj' }), w('petit', { type: 'word' }), ...deck]
+    expect(findWord(adj, 'frohe')?.id).toBe('froh')
+    expect(findWord(adj, 'frohen')?.id).toBe('froh')
+    expect(findWord(adj, 'nuova')?.id).toBe('nuovo')
+    expect(findWord(adj, 'petites')?.id).toBe('petit')
+    expect(findWord(adj, 'Hunden')?.id).toBeUndefined() // a noun with an article: only its plural counts
+    expect(findWord(adj, 'frohlich')).toBeUndefined()
+  })
+})
+
+describe('the order cards come in', () => {
+  const card = (id: string, lvl: string, box = 0, due = 0, created_at = 0) =>
+    ({ id, lvl, box, due, created_at }) as Word
+  // A deck filled level by level: every A1 word added before the A2s, all due at once
+  const deck = [
+    ...Array.from({ length: 30 }, (_, i) => card('a1-' + i, 'A1', 0, 0, i)),
+    ...Array.from({ length: 30 }, (_, i) => card('b2-' + i, 'B2', 0, 0, 100 + i)),
+  ]
+
+  it('lowest box first, then the most overdue', () => {
+    const order = cardOrder([card('x', 'B2', 1, 0), card('y', 'A1', 0, 50), card('z', 'C1', 0, 10)], 1)
+    expect(order.map((w) => w.id)).toEqual(['z', 'y', 'x'])
+  })
+
+  it('shuffles cards due together instead of starting with the oldest, the same way for one seed', () => {
+    const firsts = new Set(Array.from({ length: 20 }, (_, s) => cardOrder(deck, s)[0].lvl))
+    expect(firsts).toEqual(new Set(['A1', 'B2']))
+    const tenB2 = (s: number) =>
+      cardOrder(deck, s)
+        .slice(0, 10)
+        .filter((w) => w.lvl === 'B2').length
+    expect(tenB2(7)).toBeGreaterThan(0)
+    expect(cardOrder(deck, 7).map((w) => w.id)).toEqual(cardOrder(deck, 7).map((w) => w.id))
   })
 })

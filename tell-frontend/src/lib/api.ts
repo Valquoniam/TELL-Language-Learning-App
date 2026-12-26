@@ -1,4 +1,8 @@
 import type {
+  AdminStats,
+  AdminUser,
+  FeedbackItem,
+  GrammarSheet,
   AISettings,
   AITest,
   ProviderId,
@@ -15,15 +19,21 @@ import type {
   ExamWriting,
   Exercise,
   Lang,
+  Lesson,
+  LessonLevel,
+  LessonSummary,
   Level,
   OptLevel,
   Progress,
   Song,
+  SongTranslation,
   Starter,
+  ThemeQuiz,
   TranslateResult,
   Word,
   WordInput,
 } from './types'
+import type { UiLang } from './i18n'
 
 const BASE = (import.meta.env.VITE_API_URL ?? '') + '/api'
 
@@ -51,6 +61,10 @@ export interface User {
   email: string
   name: string
   picture: string
+  /** The user's own language (en, fr, de, it); "" = not chosen yet. */
+  ui_lang: string
+  /** Sees the admin page. */
+  isAdmin?: boolean
 }
 
 /** The user's time zone, so the server counts progress per local day (a review at 23:30 counts for that evening). */
@@ -118,6 +132,7 @@ export const api = {
     me: () => req<User>('/auth/me'),
     google: (credential: string) => post<User>('/auth/google', { credential }),
     logout: () => post<void>('/auth/logout'),
+    setLanguage: (uiLang: string) => req<User>('/auth/language', 'PUT', { uiLang }),
   },
   words: {
     list: (lang: Lang) => req<Word[]>(`/words?lang=${lang}`),
@@ -136,6 +151,7 @@ export const api = {
     explain: (id: string) => post<Word>(`/words/${id}/explain`),
     /** Fill in what the rules know for every entry missing it: conjugations, adjective forms, breakdowns (no AI). */
     completeMissing: (lang: Lang) => post<{ updated: number }>(`/words/complete-missing?lang=${lang}`),
+    translateMissing: (lang: Lang) => post<{ words: Word[]; left: number }>('/words/translate-missing', { lang }),
   },
   levels: {
     /** The built-in list: fetched once per language and shared (the browser also caches it a day). */
@@ -159,19 +175,29 @@ export const api = {
       fr: string
       existing: string[]
     }) => post<{ sentence: string }>('/ai/suggest-sentence', b),
-    checkSentence: (b: { lang: Lang; type: EntryType; word: string; art: string; lvl: OptLevel; text: string }) =>
-      post<CheckResult>('/ai/check-sentence', b).then((r) => ({ ...r, text: b.text })),
-    exercise: (b: { lang: Lang; source: 'fr' | 'en'; lvl: OptLevel; theme: string; history: string[] }) =>
+    sentenceTranslations: (b: { lang: Lang; ui: UiLang; sentences: string[] }) =>
+      post<{ target: UiLang; translations: Record<string, string> }>('/ai/sentence-translations', b),
+    checkSentence: (b: {
+      lang: Lang
+      type: EntryType
+      word: string
+      art: string
+      lvl: OptLevel
+      text: string
+      en?: string
+      fr?: string
+    }) => post<CheckResult>('/ai/check-sentence', b).then((r) => ({ ...r, text: b.text })),
+    exercise: (b: { lang: Lang; source: 'en' | 'fr' | 'de' | 'it'; lvl: OptLevel; theme: string; history: string[] }) =>
       post<Exercise>('/ai/exercise', b),
     checkExercise: (b: {
       lang: Lang
-      source: 'fr' | 'en'
+      source: 'en' | 'fr' | 'de' | 'it'
       lvl: OptLevel
       src: string
       reference: string
       text: string
     }) => post<CheckResult>('/ai/exercise/check', b).then((r) => ({ ...r, text: b.text })),
-    translate: (lang: Lang, text: string) => post<TranslateResult>('/ai/translate', { lang, text }),
+    translate: (lang: Lang, text: string, ui: string) => post<TranslateResult>('/ai/translate', { lang, text, ui }),
     /** Remembered for the session: tapping the same word of the same line again costs no AI call. */
     lookup: (lang: Lang, word: string, line: string) =>
       once(`lookup:${lang}:${word.toLowerCase()}:${line}`, () => post<Entry>('/ai/lookup', { lang, word, line })),
@@ -179,11 +205,44 @@ export const api = {
     chat: (b: { lang: Lang; lvl: Level; topic: string; messages: { role: 'me' | 'buddy'; text: string }[] }) =>
       post<ChatReply>('/ai/chat', b),
   },
+  lessons: {
+    /** The lessons of a language, with their titles and summaries in the learner's language. */
+    list: (lang: Lang, ui: string) =>
+      once(`lessons:${lang}:${ui}`, () => req<LessonSummary[]>(`/lessons?lang=${lang}&ui=${ui}`)),
+    get: (lang: Lang, id: number) => once(`lesson:${lang}:${id}`, () => req<Lesson>(`/lessons/${lang}/${id}`)),
+    /** The lesson with its explanations and questions in the learner's language (the AI translates it once). */
+    inMyLanguage: (lang: Lang, id: number, ui: string) =>
+      once(`lesson:${lang}:${id}:${ui}`, () => post<Lesson>('/lessons/in-my-language', { lang, id, ui })),
+    themeQuiz: (b: { lang: Lang; lvl: LessonLevel; theme: string; ui: string }) => post<ThemeQuiz>('/lessons/quiz', b),
+    checkWriting: (b: { lang: Lang; lvl: LessonLevel; task: string; text: string; ui: string }) =>
+      post<CheckResult>('/lessons/check-writing', b).then((r) => ({ ...r, text: b.text })),
+  },
+  grammar: {
+    /** Every sheet of a language, with its title and summary in the learner's language. */
+    list: (lang: Lang, ui: string) =>
+      once(`grammar:${lang}:${ui}`, () => req<GrammarSheet[]>(`/grammar?lang=${lang}&ui=${ui}`)),
+    /** A sheet with its explanations and table headings in the learner's language (the AI translates it once). */
+    inMyLanguage: (lang: Lang, id: number, ui: string) =>
+      once(`grammar:${lang}:${id}:${ui}`, () => post<GrammarSheet>('/grammar/in-my-language', { lang, id, ui })),
+  },
+  feedback: {
+    send: (b: { text: string; page: string; lang: Lang }) => post<{ ok: boolean }>('/feedback', b),
+  },
+  admin: {
+    stats: () => req<AdminStats>('/admin/stats'),
+    users: () => req<AdminUser[]>('/admin/users'),
+    setAdmin: (id: string, admin: boolean) => req<void>(`/admin/users/${id}/admin`, 'PUT', { admin }),
+    feedback: () => req<FeedbackItem[]>('/admin/feedback'),
+    setDone: (id: string, done: boolean) => req<void>(`/admin/feedback/${id}`, 'PATCH', { done }),
+    removeFeedback: (id: string) => req<void>(`/admin/feedback/${id}`, 'DELETE'),
+  },
   songs: {
     list: (lang: Lang) => req<Song[]>(`/songs?lang=${lang}`),
     create: (s: Omit<Song, 'id'>) => post<Song>('/songs', s),
+    update: (id: string, s: Partial<Pick<Song, 'title' | 'artist' | 'text'>>) => req<Song>(`/songs/${id}`, 'PATCH', s),
     remove: (id: string) => req<void>(`/songs/${id}`, 'DELETE'),
     keyVocab: (id: string) => post<Entry[]>(`/songs/${id}/key-vocab`),
+    translate: (id: string, ui: UiLang) => post<SongTranslation>(`/songs/${id}/translate`, { ui }),
   },
   exams: {
     spec: () => req<ExamSpec>('/exams/spec'),

@@ -34,6 +34,9 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     openai_url: str = "https://api.openai.com/v1"
     openai_model: str = "gpt-5-mini"
+    # With a Gemini key and no model chosen, the cheapest model Google lists is used; this one when the list can't
+    # be read (Google's alias for its latest Flash-Lite)
+    gemini_model: str = "gemini-flash-lite-latest"
 
     # vLLM (your own GPU, OpenAI-compatible): `make vllm` serves a model on port 8001. Empty model = whichever one
     # the server is running (asked from its /models endpoint).
@@ -49,6 +52,8 @@ class Settings(BaseSettings):
     google_client_id: str = ""
     # Only these Google accounts may sign in (recommended: your LLM server costs you). Empty = anyone.
     allowed_emails: list[str] = []
+    # These Google accounts are always admins (the admin page: usage, users, feedback). JSON list, like allowed_emails.
+    admin_emails: list[str] = []
     # Signs the session cookie. Set a long random value in production, or sessions end at each restart.
     session_secret: str = ""
     # Send the cookie over HTTPS only. Turn on in production.

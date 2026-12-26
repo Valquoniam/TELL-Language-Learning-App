@@ -64,7 +64,6 @@ def test_verb_forms(client):
 
 def test_levels(client):
     assert any(s["word"] == "Hund" for s in client.get("/api/levels/starters?lang=de").json())
-    assert client.get("/api/levels/starters?lang=nl").json() == []  # Dutch: no starter list yet
     added = client.post("/api/levels/A1/starters", json={"lang": "de"}).json()
     assert added and all(w["lvl"] == "A1" for w in added)
     assert client.post("/api/levels/A1/starters", json={"lang": "de"}).json() == []
@@ -99,6 +98,11 @@ def test_ai_endpoints(client):
     assert "ok" in client.post("/api/ai/exercise/check", json=body).json()
     t = client.post("/api/ai/translate", json={"lang": "de", "text": "Ich bin müde"}).json()
     assert t["target"] and 0 <= t["naturalness"] <= 100
+    t = client.post("/api/ai/translate", json={"lang": "de", "text": "ich habe meine bewerbung gesendet", "ui": "en"})
+    t = t.json()
+    assert t["corrected"] == "ich habe meine Bewerbung gesendet"
+    assert t["mistakes"] == [{"wrong": "bewerbung", "right": "Bewerbung", "why": t["mistakes"][0]["why"]}]
+    assert t["suggestion"]
     assert (
         client.post("/api/ai/lookup", json={"lang": "de", "word": "Herz", "line": "Mein Herz"}).json()["word"] == "Herz"
     )
@@ -120,6 +124,28 @@ def test_song_lifecycle(client):
     assert 0 < len(kv) <= 10
     assert client.delete(f"/api/songs/{s['id']}").status_code == 204
     assert client.get(f"/api/songs/{s['id']}").status_code == 404
+
+
+def test_a_song_is_translated_line_by_line_into_the_page_language(client, monkeypatch):
+    from tell_backend.llm import providers
+
+    text = "Hast du etwas Zeit für mich\n\nDann singe ich ein Lied für dich"
+    s = client.post("/api/songs", json={"lang": "de", "title": "99 Luftballons", "text": text}).json()
+    r = client.post(f"/api/songs/{s['id']}/translate", json={"ui": "it"}).json()
+    assert r["target"] == "it"
+    assert r["lines"] == ["[fake] Hast du etwas Zeit für mich", "", "[fake] Dann singe ich ein Lied für dich"]
+    # A German page translates a German song into English
+    assert client.post(f"/api/songs/{s['id']}/translate", json={"ui": "de"}).json()["target"] == "en"
+
+    calls = []
+    real = providers.fake_response
+    monkeypatch.setattr(providers, "fake_response", lambda t, p: calls.append(t) or real(t, p))
+    client.post(f"/api/songs/{s['id']}/translate", json={"ui": "it"})
+    assert "song_translation" not in calls  # kept with the song: made once
+    client.patch(f"/api/songs/{s['id']}", json={"text": "Neunundneunzig Luftballons"})
+    r = client.post(f"/api/songs/{s['id']}/translate", json={"ui": "it"}).json()
+    assert r["lines"] == ["[fake] Neunundneunzig Luftballons"]  # new lyrics, new translation
+    assert "song_translation" in calls
 
 
 def test_exams(client):
@@ -165,7 +191,10 @@ def test_hand_edited_verb_forms(client):
 
 
 def test_suggested_entry_keeps_its_real_type(client, monkeypatch):
+    from tell_backend.api.routes import ai
     from tell_backend.llm import pipeline
+
+    monkeypatch.setattr(ai, "_fresh_starter", lambda *a: None)  # the AI's suggestions, not the starter lists
 
     def reply(text):
         monkeypatch.setattr(pipeline.GatewayLLM, "_call", lambda self, prompt, *a, **k: text)
@@ -174,15 +203,37 @@ def test_suggested_entry_keeps_its_real_type(client, monkeypatch):
         return client.post("/api/ai/suggest-word", json={"lang": "de", "type": type_}).json()
 
     # Asked for a word, the model proposes a verb (and even calls it a "word"): it is a verb
-    reply('{"type": "word", "word": "fahren", "en": "to drive", "fr": "conduire"}')
+    reply('{"type": "word", "word": "wegzaubern", "en": "to magic away", "fr": "faire disparaître"}')
     assert suggest("word")["type"] == "verb"
     # Asked for a verb, it proposes a noun: it is a word, with its article
-    reply('{"type": "word", "word": "Tisch", "art": "der", "plural": "Tische"}')
+    reply('{"type": "word", "word": "Zaubertisch", "art": "der", "plural": "Zaubertische"}')
     r = suggest("verb")
     assert r["type"] == "word" and r["art"] == "der"
     # An idiom labelled "word" stays an idiom
     reply('{"type": "word", "word": "Daumen drücken"}')
     assert suggest("idiom")["type"] == "idiom"
+
+
+def test_suggestions_are_never_already_in_the_deck(client, monkeypatch):
+    from tell_backend.api.routes import ai
+    from tell_backend.llm import pipeline
+
+    # A starter word not in the deck yet comes first: with its translations, no AI needed
+    deck = {w["word"].lower() for w in client.get("/api/words", params={"lang": "es"}).json()}
+    for _ in range(5):
+        r = client.post("/api/ai/suggest-word", json={"lang": "es", "type": "verb", "lvl": "A1"}).json()
+        assert r["type"] == "verb" and r["lvl"] == "A1" and r["word"].lower() not in deck
+        assert r["en"] and r["fr"] and r["de"] and r["it"]
+
+    # No starter left: the AI's answer is checked against the whole deck, and asked again when it is there
+    monkeypatch.setattr(ai, "_fresh_starter", lambda *a: None)
+    client.post("/api/words", json={"lang": "de", "type": "verb", "word": "anfangen", "en": "to begin"})
+    replies = iter(['{"type": "verb", "word": "anfangen"}', '{"type": "verb", "word": "aufhören", "en": "to stop"}'])
+    monkeypatch.setattr(pipeline.GatewayLLM, "_call", lambda self, prompt, *a, **k: next(replies))
+    assert client.post("/api/ai/suggest-word", json={"lang": "de", "type": "verb"}).json()["word"] == "aufhören"
+
+    monkeypatch.setattr(pipeline.GatewayLLM, "_call", lambda self, p, *a, **k: '{"type": "verb", "word": "anfangen"}')
+    assert client.post("/api/ai/suggest-word", json={"lang": "de", "type": "verb"}).status_code == 409
 
 
 def test_duplicate_word_points_to_the_existing_entry(client):
@@ -293,23 +344,23 @@ def test_starters_are_cached_by_the_browser(client):
     assert client.get("/api/levels/starters?lang=de", headers={"If-None-Match": r.headers["etag"]}).status_code == 304
 
 
-@pytest.mark.parametrize("lang", ["es", "it", "pt", "sv"])
+@pytest.mark.parametrize("lang", ["es", "it", "pt", "sv", "nl", "fr", "ru", "sw"])
 def test_every_language_has_its_starter_list(client, lang):
-    """Spanish, Italian, Portuguese and Swedish: the everyday core, with valid articles, served like German's."""
+    """Every language has over 1,000 starters from A1 to C1, with valid articles, served like German's."""
     from tell_backend.data.languages import LANGS
 
     items = client.get(f"/api/levels/starters?lang={lang}").json()
-    assert len(items) >= 120
+    assert len(items) >= 1000
     assert {e["type"] for e in items} == {"word", "verb", "adj", "idiom", "pattern"}
-    assert {e["lvl"] for e in items} >= {"A1", "A2"}
+    assert {e["lvl"] for e in items} == {"A1", "A2", "B1", "B2", "C1"}
     for e in items:
-        assert e["en"] and e["fr"], e
-        if e["type"] == "word":
+        assert e["en"] and (e["fr"] or lang == "fr"), e
+        if e["type"] == "word" and not e.get("conj"):  # (determiners, with their forms, have no article)
             assert e["art"] in LANGS[lang]["arts"], e  # every noun has its article (Italian l’ included)
         else:
             assert not e["art"], e
-    words = [(e["word"], e["art"]) for e in items]
-    assert len(words) == len(set(words))
+    words = [e["word"].lower() for e in items]
+    assert len(words) == len(set(words))  # the deck would skip a second one with the same spelling
 
 
 def test_swedish_is_a_language(client):
@@ -318,3 +369,25 @@ def test_swedish_is_a_language(client):
     w = client.post("/api/words", json={"lang": "sv", "word": "hund", "art": "en", "plural": "hundar", "en": "dog"})
     assert w.status_code == 201 and w.json()["art"] == "en"
     client.delete(f"/api/words/{w.json()['id']}")
+
+
+def test_missing_meanings_are_filled(client):
+    """An entry with only its English meaning gets the starter list's German and Italian ones on the next load; an
+    entry no list has gets one from the AI, in the user's language."""
+    w = client.post("/api/words", json={"lang": "es", "word": "casa", "art": "la", "en": "house"}).json()
+    assert not w["it"]
+    mine = client.post("/api/words", json={"lang": "es", "word": "zzpalabra", "en": "made-up word"}).json()
+    words = {x["word"]: x for x in client.get("/api/words", params={"lang": "es"}).json()}
+    assert words["casa"]["it"] and words["casa"]["de"] and words["casa"]["fr"]
+    assert not words["zzpalabra"]["it"]  # in no list
+
+    r = client.post("/api/words/translate-missing", json={"lang": "es"}).json()
+    assert [w["word"] for w in r["words"]] == ["zzpalabra"] and r["left"] == 0
+    got = client.get(f"/api/words/{mine['id']}").json()
+    assert (got["fr"], got["de"], got["it"]) == (
+        "[fake fr] made-up word",
+        "[fake de] made-up word",
+        "[fake it] made-up word",
+    )
+    for x in (w, mine):
+        client.delete(f"/api/words/{x['id']}")

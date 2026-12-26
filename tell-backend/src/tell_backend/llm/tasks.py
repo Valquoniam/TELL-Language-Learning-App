@@ -13,7 +13,7 @@ from typing import Any
 
 from langchain_core.prompts import PromptTemplate
 
-from ..data.languages import ENTRY_TYPES, LEVELS, clean_article
+from ..data.languages import ENTRY_TYPES, LEVELS, clean_article, split_article
 from ..services import known_de
 from ..services.nouns_de import guess_noun
 from . import prompts as P
@@ -119,10 +119,21 @@ def entry(r: Any, lang: str) -> dict:
         sents = [example(s(r.get("sentence")))] if example(s(r.get("sentence"))) else []
     type_ = r.get("type") if r.get("type") in ENTRY_TYPES else "word"
     art = clean_article(lang, r.get("art"))
+    word = s(r["word"])
+    # Models sometimes put the article in the word too ("der Horizont" with art "der"): keep it once.
+    if type_ == "word" and (split := split_article(lang, word))[0] and art in ("", split[0]):
+        art, word = split
+    r = {**r, "word": word}
     # Models sometimes call any word "word": an infinitive is a verb, whatever the reply said.
     if lang == "de" and type_ == "word" and looks_like_de_verb(s(r["word"]), art):
         type_ = "verb"
+    # …and a set phrase of several words without an article ("Frohe Weihnachten", "à bientôt") is an idiom. Not in
+    # the languages with no articles, where a noun of several words has none either (Swahili chumba cha kulala).
+    if type_ == "word" and not art and len(word.split()) > 1 and lang not in ("ru", "sw"):
+        type_ = "idiom"
     plural = s(r.get("plural")) if type_ == "word" else ""
+    if plural and (p_art := split_article(lang, plural))[0]:
+        plural = p_art[1]  # "die Horizonte" → "Horizonte"
     if lang == "de":
         word = s(r["word"])
         if checked := known_de.known(word, any_case=False):  # a starter word: its checked type and article win
@@ -140,6 +151,8 @@ def entry(r: Any, lang: str) -> dict:
         "lvl": r.get("lvl") if r.get("lvl") in LEVELS else "",
         "en": s(r.get("en")),
         "fr": s(r.get("fr")),
+        "de": s(r.get("de")) if lang != "de" else "",
+        "it": s(r.get("it")) if lang != "it" else "",
         "note": s(r.get("note")),
         "why": s(r.get("why"))[:1000],
         "sentences": sents,
@@ -157,13 +170,30 @@ def _entries(r: Any, lang: str, limit: int | None = None) -> list[dict]:
     return out[:limit] if limit else out
 
 
-def _check(r: Any, _: dict) -> dict:
+_NOT_WORD = re.compile(r"[^\w\s]+")
+
+
+def only_details(text: str, corrected: str) -> bool:
+    """True when two sentences differ only in capital letters, punctuation or spacing (the same words)."""
+
+    def bare(x: str) -> str:
+        return " ".join(_NOT_WORD.sub(" ", x).lower().split())
+
+    return bool(text.strip()) and bare(text) == bare(corrected)
+
+
+def _check(r: Any, i: dict) -> dict:
     r = _obj(r)
     _need("ok" in r, "missing ok")
     ok = r["ok"] is True or str(r["ok"]).lower() == "true"  # not bool("false")
-    out = {"ok": ok, "corrected": s(r.get("corrected")), "en": s(r.get("en")), "fr": s(r.get("fr"))}
-    _need(ok or bool(out["corrected"]), 'a mistake without "corrected": give the correct way to say it')
-    return out | {"meaningEn": s(r.get("meaningEn")), "meaningFr": s(r.get("meaningFr"))}
+    corrected = s(r.get("corrected"))
+    _need(ok or bool(corrected), 'a mistake without "corrected": give the correct way to say it')
+    if not ok and only_details(s(i.get("text")), corrected):
+        ok = True  # a forgotten capital or full stop: right, with the details underlined by the app
+    out = {"ok": ok, "corrected": corrected, "en": s(r.get("en")), "fr": s(r.get("fr"))}
+    better = s(r.get("better"))
+    better = "" if better in (out["corrected"], "") else better
+    return out | {"meaningEn": s(r.get("meaningEn")), "meaningFr": s(r.get("meaningFr")), "better": better}
 
 
 # Prefixes after which a Partizip II takes no ge- (besucht, verstanden; wieder-/um- when inseparable: wiederholt)
@@ -295,9 +325,18 @@ def _translate(r: Any, _: dict) -> dict:
     written, spoken = card(r.get("written")), card(r.get("spoken"))
     target = bool(r.get("target"))
     _need(target or bool(written or spoken), "no translation")
+    corrected = s(r.get("corrected"))
+    mistakes = [
+        {"wrong": s(m.get("wrong")), "right": s(m.get("right")), "why": s(m.get("why"))}
+        for m in r.get("mistakes") or []
+        if isinstance(m, dict) and s(m.get("wrong")) != s(m.get("right"))
+    ]
+    suggestion = s(r.get("suggestion"))
     return {
         "target": target,
-        "corrected": s(r.get("corrected")),
+        "corrected": corrected,
+        "suggestion": suggestion if target and suggestion != corrected else "",
+        "mistakes": mistakes if target else [],
         "naturalness": max(0, min(100, nat)),
         "level": s(r.get("level")),
         "fr": s(r.get("fr")),
@@ -306,6 +345,18 @@ def _translate(r: Any, _: dict) -> dict:
         "written": written,
         "spoken": spoken,
     }
+
+
+def _meanings(r: Any, _: dict) -> dict[str, dict[str, str]]:
+    """{id: {language: meaning}} for the items the model translated."""
+    out = {
+        s(x.get("id")): {k: s(x.get(k)) for k in ("en", "fr", "de", "it") if s(x.get(k))}
+        for x in _list(r)
+        if isinstance(x, dict)
+    }
+    out = {k: v for k, v in out.items() if k and v}
+    _need(bool(out), "no meanings")
+    return out
 
 
 def _level_words(r: Any, inp: dict) -> list[dict]:
@@ -366,6 +417,63 @@ def _exam_mark(r: Any, _: dict) -> dict:
     return {"score": max(0, min(100, score)), "tasks": tasks}
 
 
+def _quiz_items(qs: Any) -> list[dict]:
+    clean = []
+    for q in qs if isinstance(qs, list) else []:
+        if not (isinstance(q, dict) and s(q.get("q")) and isinstance(q.get("options"), list)):
+            continue
+        options = [s(o) for o in q["options"] if s(o)]
+        raw = q.get("answer")
+        try:
+            ans = int(raw) if isinstance(raw, (int, float, str)) else -1
+        except ValueError:
+            continue
+        if 2 <= len(options) and 0 <= ans < len(options) and len(set(options)) == len(options):
+            clean.append({"q": s(q["q"]), "options": options, "answer": ans, "why": s(q.get("why"))})
+    return clean
+
+
+def _theme_quiz(r: Any, _: dict) -> dict:
+    r = _obj(r)
+    quiz = _quiz_items(r.get("quiz"))
+    _need(len(quiz) >= 3, "fewer than 3 usable questions (each needs a q, distinct options and a valid answer index)")
+    translate = [
+        {"src": s(x.get("src")), "answers": [s(a) for a in x.get("answers", []) if s(a)]}
+        for x in r.get("translate") or []
+        if isinstance(x, dict) and isinstance(x.get("answers"), list)
+    ]
+    return {
+        "title": s(r.get("title")),
+        "intro": s(r.get("intro")),
+        "quiz": quiz,
+        "translate": [x for x in translate if x["src"] and x["answers"]],
+    }
+
+
+def _check_writing(r: Any, i: dict) -> dict:
+    out = _check(r, i)
+    return out | {"mine": s(r.get("mine")), "meaningMine": s(r.get("meaningMine"))} if i.get("mine") else out
+
+
+def _numbered_lines(r: Any, i: dict) -> list[str]:
+    """Song lines, by their number: a model that merges or skips one cannot shift every line after it."""
+    r = _obj(r)
+    got = r.get("lines", r)
+    if isinstance(got, list):  # a plain list is only trusted when it has every line
+        _need(len(got) == i["count"], f"expected {i['count']} lines, got {len(got)}")
+        return [s(x) for x in got]
+    _need(isinstance(got, dict), "expected the lines by number")
+    out = [s(got.get(str(n + 1))) for n in range(i["count"])]
+    _need(sum(1 for x in out if x) * 2 >= i["count"], "most lines are missing")
+    return out
+
+
+def _same_count_texts(r: Any, i: dict) -> list[str]:
+    texts = _list(r)
+    _need(len(texts) == i["count"], f"expected {i['count']} texts, got {len(texts)}")
+    return [str(x) for x in texts]
+
+
 # ---------------------------------------------------------------- registry
 
 TASKS: dict[str, Task] = {
@@ -389,5 +497,11 @@ TASKS: dict[str, Task] = {
         Task("exam_part", P.EXAM_PART, _exam_part),
         Task("exam_writing_tasks", P.EXAM_WRITING_TASKS, _exam_writing),
         Task("exam_mark", P.EXAM_MARK, _exam_mark),
+        Task("theme_quiz", P.THEME_QUIZ, _theme_quiz),
+        Task("check_writing", P.CHECK_WRITING, _check_writing),
+        Task("lesson_in_my_language", P.LESSON_IN_MY_LANGUAGE, _same_count_texts),
+        Task("song_translation", P.SONG_TRANSLATION, _numbered_lines),
+        Task("translate_sentences", P.TRANSLATE_SENTENCES, _numbered_lines),
+        Task("translate_meanings", P.TRANSLATE_MEANINGS, _meanings),
     ]
 }

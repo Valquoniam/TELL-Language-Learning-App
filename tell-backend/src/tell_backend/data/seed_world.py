@@ -1,8 +1,12 @@
-"""Starter lists for Spanish, Italian, Portuguese (European) and Swedish: the everyday core, A1–B1.
+"""Starter lists for Spanish, Italian, Portuguese (European), Swedish and Dutch: the everyday core here, the rest up
+to C1 in seed_world_more.py (about 200 entries per language).
 
 One entry per line: level|kind|article|word|plural|English|French|example sentence ("-" = empty).
 kind: n = noun, v = verb (infinitive), a = adjective, i = idiom, p = construction. Verb tables and other forms come
 from the AI when a card is opened (only German has rule-based forms)."""
+
+from . import bulk, examples
+from . import seed_world_more as more
 
 ES = """
 A1|n|la|casa|casas|house|maison|-
@@ -532,25 +536,52 @@ A2|p||har just + supinum||to have just done|venir de + infinitif|Jag har just ko
 """
 
 _KINDS = {"n": "word", "v": "verb", "a": "adj", "i": "idiom", "p": "pattern"}
-LISTS = {"es": ES, "it": IT, "pt": PT, "sv": SV}
+LISTS = {
+    "es": ES + more.ES,
+    "it": IT + more.IT,
+    "pt": PT + more.PT,
+    "sv": SV + more.SV,
+    "nl": more.NL,
+    "fr": more.FR,
+    "ru": "",  # Russian has only the big list (data/bulk/ru*.py)
+    "sw": "",  # so has Swahili (data/bulk/sw*.py)
+}
 
 
 def entries(lang: str) -> list[dict]:
-    """The starter entries of one language, in the app's entry format."""
-    out = []
-    for line in LISTS[lang].strip().splitlines():
-        lvl, kind, art, word, plural, en, fr, sent = (x.strip() for x in line.split("|"))
+    """The starter entries of one language, in the app's entry format: the first lists (8 columns, with an example
+        sentence), then the big one (9 columns, with German and Italian, and a 10th with an example sentence). A word
+        already listed keeps its first entry. A verb's "plural" column holds a note (Russian: its aspect partner). An entry
+    without an example sentence takes the one in data/examples."""
+    out: list[dict] = []
+    seen: set[str] = set()
+    for line in filter(str.strip, (LISTS.get(lang, "") + "\n" + bulk.text(lang)).splitlines()):
+        cols = ["" if x.strip() == "-" else x.strip() for x in line.split("|")]
+        if len(cols) == 8:
+            lvl, kind, art, word, plural, en, fr, sent = cols
+            de = it = ""
+        else:
+            lvl, kind, art, word, plural, en, fr, de, it = cols[:9]
+            sent = cols[9] if len(cols) > 9 else ""
+        if word.lower() in seen:
+            continue
+        seen.add(word.lower())
+        note = ""
+        if kind == "v" and plural:
+            note, plural = plural, ""
         out.append(
             {
                 "lvl": lvl,
                 "type": _KINDS[kind],
                 "art": art,
                 "word": word,
-                "plural": "" if plural == "-" else plural,
+                "plural": plural,
                 "en": en,
                 "fr": fr,
-                "note": "",
-                "sents": "" if sent == "-" else sent,
+                "de": de,
+                "it": it,
+                "note": note,
+                "sents": sent or examples.sentences(lang).get(word.lower(), ""),
             }
         )
     return out

@@ -8,10 +8,11 @@ from sqlmodel import Session
 
 from .. import crud
 from ..core.crypto import decrypt_json
-from ..core.security import SESSION_COOKIE, auth_enabled, read_session_token
+from ..core.security import SESSION_COOKIE, auth_enabled, email_is_admin, read_session_token
 from ..db import get_session
 from ..llm.client import AIChoice, Creds, ai_choice
 from ..models import Song, User, Word
+from ..services import presence
 from ..services.activity import zone
 
 SessionDep = Annotated[Session, Depends(get_session)]
@@ -30,16 +31,34 @@ def get_current_user(
     token: Annotated[str | None, Cookie(alias=SESSION_COOKIE)] = None,
 ) -> User:
     """The signed-in user (401 otherwise). With sign-in off, everyone is the local user."""
+    user: User | None
     if not auth_enabled():
-        return crud.user.get_or_create_local(session)
-    user_id = read_session_token(token) if token else None
-    user = crud.user.get(session, user_id) if user_id else None
+        user = crud.user.get_or_create_local(session)
+    else:
+        user_id = read_session_token(token) if token else None
+        user = crud.user.get(session, user_id) if user_id else None
     if user is None:
         raise HTTPException(401, "Please sign in")
+    presence.seen(session, user)
     return user
 
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
+
+
+def is_admin(user: User) -> bool:
+    """Admins: those made admin on the admin page, the emails in TELL_ADMIN_EMAILS, and the local user when sign-in is
+    off (a single-user install)."""
+    return user.is_admin or email_is_admin(user.email) or not auth_enabled()
+
+
+def get_admin(user: CurrentUser) -> User:
+    if not is_admin(user):
+        raise HTTPException(403, "Admins only")
+    return user
+
+
+AdminUser = Annotated[User, Depends(get_admin)]
 
 
 def user_ai_choice(user: User) -> AIChoice:

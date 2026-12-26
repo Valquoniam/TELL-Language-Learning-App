@@ -10,7 +10,7 @@ FRONT := cd tell-frontend &&
 
 .DEFAULT_GOAL := help
 .PHONY: help install dev back front vllm vllm-install deploy domain firebase prod \
-        db-upgrade db-downgrade db-current db-history db-revision \
+        db-upgrade db-downgrade db-current db-history db-revision translate-starters \
         format lint typecheck test test-back test-front e2e api-test test-ai check
 
 help: ## List the commands
@@ -54,6 +54,9 @@ vllm: ## Serve the local model on http://localhost:8001/v1 (first run downloads 
 # ── Database (uses TELL_DATABASE_URL from tell-backend/.env) ─────────
 db-upgrade: ## Apply all migrations
 	$(BACK) uv run alembic upgrade head
+
+translate-starters: ## Translate the starters' example sentences ahead (counts first; GO=1 to run; AI=vllm to choose)
+	$(BACK) uv run python scripts/translate_starters.py $(if $(GO),--go) $(if $(AI),--ai $(AI))
 
 db-downgrade: ## Undo the last migration
 	$(BACK) uv run alembic downgrade -1
@@ -106,13 +109,16 @@ REGION ?= europe-west1
 deploy: ## Secrets → Secret Manager, then build and deploy to Google Cloud Run (README → Deploying)
 	$(BACK) uv run python scripts/deploy.py $(REGION)
 
-FIREBASE := source $(HOME)/.nvm/nvm.sh >/dev/null 2>&1; npx -y firebase-tools@latest
+NVM := source $(HOME)/.nvm/nvm.sh >/dev/null 2>&1;
+FIREBASE := npx -y firebase-tools@latest
 PROJECT = $$(gcloud config get project 2>/dev/null)
 firebase: ## Free address https://tell-language-learner.web.app → the Cloud Run app (once; README → Deploying)
-	$(FIREBASE) login
-	-$(FIREBASE) projects:addfirebase $(PROJECT)
-	-$(FIREBASE) hosting:sites:create tell-language-learner --project $(PROJECT)
-	$(FIREBASE) deploy --only hosting --project $(PROJECT)
+	$(NVM) $(FIREBASE) login
+	@# Each step only if not done yet (adding Firebase in the console also creates the site named after the project)
+	$(NVM) $(FIREBASE) projects:list | grep -q "$(PROJECT)" || $(FIREBASE) projects:addfirebase $(PROJECT)
+	$(NVM) $(FIREBASE) hosting:sites:get tell-language-learner --project $(PROJECT) >/dev/null 2>&1 \
+	  || $(FIREBASE) hosting:sites:create tell-language-learner --project $(PROJECT) --non-interactive
+	$(NVM) $(FIREBASE) deploy --only hosting --project $(PROJECT) --non-interactive
 
 DOMAIN ?= tell-language-learner.com
 domain: ## Put the deployed app at your domain (DOMAIN=…, default tell-language-learner.com) + www, print the DNS records

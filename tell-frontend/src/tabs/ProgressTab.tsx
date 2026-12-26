@@ -2,6 +2,7 @@ import { Flame, Trophy } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import type { TabProps } from '../App'
 import { api, errMsg } from '../lib/api'
+import { t, uiLang } from '../lib/i18n'
 import { activity } from '../lib/progress'
 import type { DayStats, Progress } from '../lib/types'
 
@@ -16,7 +17,7 @@ const METRICS = [
 type Metric = (typeof METRICS)[number]['id']
 
 const dayLabel = (day: string, long = false) =>
-  new Date(day + 'T12:00:00').toLocaleDateString(undefined, {
+  new Date(day + 'T12:00:00').toLocaleDateString(uiLang(), {
     weekday: long ? 'long' : 'short',
     day: 'numeric',
     month: long ? 'long' : 'short',
@@ -42,7 +43,7 @@ export default function ProgressTab({ active }: TabProps) {
   }, [active])
 
   if (error) return <p className="mu">{error}</p>
-  if (!p) return <p className="mu">Loading…</p>
+  if (!p) return <p className="mu">{t('Loading…')}</p>
   const shown = (picked && p.days.find((d) => d.day === picked)) || p.today
   return (
     <div className="split prog">
@@ -51,15 +52,15 @@ export default function ProgressTab({ active }: TabProps) {
           <div className="prog-streak">
             <Flame size={34} aria-hidden className={activity(p.today) ? 'lit' : ''} />
             <div>
-              <b>
-                {p.streak} {p.streak === 1 ? 'day' : 'days'}
-              </b>
+              <b>{t(p.streak === 1 ? '{n} day' : '{n} days', { n: p.streak })}</b>
               <span className="mu">
-                {p.streak === 0
-                  ? 'No streak yet: review a few cards to start one'
-                  : activity(p.today)
-                    ? 'in a row, today included'
-                    : 'in a row: do something today to keep it'}
+                {t(
+                  p.streak === 0
+                    ? 'No streak yet: review a few cards to start one'
+                    : activity(p.today)
+                      ? 'in a row, today included'
+                      : 'in a row: do something today to keep it',
+                )}
               </span>
             </div>
           </div>
@@ -67,16 +68,16 @@ export default function ProgressTab({ active }: TabProps) {
             <div>
               <b>{p.best}</b>
               <span>
-                <Trophy size={12} aria-hidden /> best streak
+                <Trophy size={12} aria-hidden /> {t('best streak')}
               </span>
             </div>
             <div>
               <b>{p.activeDays}</b>
-              <span>active days</span>
+              <span>{t('active days')}</span>
             </div>
             <div>
               <b>{p.days.reduce((n, d) => n + d.learned, 0)}</b>
-              <span title={`in the last ${WEEKS} weeks`}>words learned</span>
+              <span title={t('in the last {n} weeks', { n: WEEKS })}>{t('words learned')}</span>
             </div>
           </div>
         </div>
@@ -84,12 +85,12 @@ export default function ProgressTab({ active }: TabProps) {
       </div>
       <div>
         <div className="box">
-          <h3>Last {WEEKS} weeks</h3>
+          <h3>{t('Last {n} weeks', { n: WEEKS })}</h3>
           <Calendar days={p.days} picked={shown.day} onPick={setPicked} />
         </div>
         <div className="box">
-          <h3>Last 30 days</h3>
-          <div className="chips" role="group" aria-label="What to show">
+          <h3>{t('Last {n} days', { n: 30 })}</h3>
+          <div className="chips" role="group" aria-label={t('What to show')}>
             {METRICS.map((m) => (
               <button
                 key={m.id}
@@ -97,7 +98,7 @@ export default function ProgressTab({ active }: TabProps) {
                 aria-pressed={metric === m.id}
                 onClick={() => setMetric(m.id)}
               >
-                {m.label}
+                {t(m.label)}
               </button>
             ))}
           </div>
@@ -122,11 +123,11 @@ function DayCard({ d, isToday }: { d: DayStats; isToday: boolean }) {
   ]
   return (
     <div className="box prog-day">
-      <h3>{isToday ? 'Today' : dayLabel(d.day, true)}</h3>
+      <h3>{isToday ? t('Today') : dayLabel(d.day, true)}</h3>
       <dl>
         {rows.map(([k, v]) => (
           <div key={k} className={v ? '' : 'zero'}>
-            <dt>{k}</dt>
+            <dt>{t(k)}</dt>
             <dd>{v}</dd>
           </div>
         ))}
@@ -152,15 +153,15 @@ function Calendar({ days, picked, onPick }: { days: DayStats[]; picked: string; 
   }
   return (
     <>
-      <div className="prog-cal" role="grid" aria-label="Activity per day">
+      <div className="prog-cal" role="grid" aria-label={t('Activity per day')}>
         {cells.map((d, i) =>
           d ? (
             <button
               key={d.day}
               className={`l${level(d)}` + (d.day === picked ? ' sel' : '')}
               onClick={() => onPick(d.day)}
-              title={`${dayLabel(d.day)}: ${d.reviews} cards, ${d.added} words added`}
-              aria-label={`${dayLabel(d.day, true)}: ${activity(d)} things done`}
+              title={`${dayLabel(d.day)}: ${t('{n} cards', { n: d.reviews })}, ${t('{n} words added', { n: d.added })}`}
+              aria-label={`${dayLabel(d.day, true)}: ${t('{n} things done', { n: activity(d) })}`}
             />
           ) : (
             <span key={'pad' + i} />
@@ -168,11 +169,11 @@ function Calendar({ days, picked, onPick }: { days: DayStats[]; picked: string; 
         )}
       </div>
       <div className="prog-legend mu small" aria-hidden>
-        Less <i className="l0" />
+        {t('Less')} <i className="l0" />
         <i className="l1" />
         <i className="l2" />
         <i className="l3" />
-        <i className="l4" /> More
+        <i className="l4" /> {t('More')}
       </div>
     </>
   )
@@ -210,10 +211,8 @@ function Bars({
       </div>
       <div className="prog-axis mu small">
         <span>{dayLabel(days[0].day)}</span>
-        <span>
-          {total} in 30 days · best {top}/day
-        </span>
-        <span>today</span>
+        <span>{t('{n} in 30 days · best {top}/day', { n: total, top })}</span>
+        <span>{t('today')}</span>
       </div>
     </>
   )

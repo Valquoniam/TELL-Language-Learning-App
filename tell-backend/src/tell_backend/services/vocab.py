@@ -3,10 +3,12 @@
 import logging
 from typing import Any
 
-from sqlmodel import Session
+from sqlmodel import Session, or_, select
 
 from .. import crud
-from ..data.languages import VERB_TENSES, clean_article, lang_name
+from ..data import determiners
+from ..data.languages import LANGS, VERB_TENSES, clean_article, lang_name
+from ..data.seed import starters
 from ..llm.pipeline import LLMTaskError, run_task
 from ..models import Word
 from ..schemas.word import WordCreate, WordUpdate
@@ -27,9 +29,40 @@ class DuplicateWordError(Exception):
         self.existing = existing
 
 
+UI_NAME = {"en": "English", "fr": "French", "de": "German", "it": "Italian"}
+
+
+def ui_vars(lang: str, ui: str) -> dict[str, Any]:
+    """The learner's language for explanations: English when it is the one they learn (French learners)."""
+    ui = "en" if ui == lang else ui
+    return {"ui_name": UI_NAME[ui], "mine": ui in ("de", "it")}
+
+
 def lang_vars(lang: str) -> dict[str, Any]:
     """Variables every prompt can use."""
-    return {"lang": lang, "N": lang_name(lang), "is_de": lang == "de"}
+    # The learner writes in French or English; someone learning French writes in English
+    tags = LANGS[lang].get("tags")
+    return {
+        "lang": lang,
+        "N": lang_name(lang),
+        "is_de": lang == "de",
+        "is_fr": lang == "fr",
+        "is_ru": lang == "ru",
+        "is_sw": lang == "sw",
+        # What goes in "art": Russian has no articles, its nouns get their gender; Swahili ones their noun class
+        "art_hint": _SW_CLASS
+        if lang == "sw"
+        else "the gender of a noun: m, f or n (pl for a plural-only noun; no article); empty otherwise"
+        if tags
+        else "definite article if it is a noun, otherwise empty",
+    }
+
+
+_SW_CLASS = (
+    "the noun class of a noun, by its singular-plural prefixes: m-wa (mtu, watu), m-mi (mti, miti), ji-ma (jicho, macho;"
+    " also gari, magari), ki-vi (kitabu, vitabu), n (nyumba, nyumba), u (ukuta, kuta; uhuru), ku (kusoma as a noun) or"
+    " pa (mahali); no article; empty otherwise"
+)
 
 
 def _clean(values: dict[str, Any], lang: str, type_: str) -> dict[str, Any]:
@@ -124,12 +157,22 @@ def _same_word(session: Session, w: Word) -> None:
         raise DuplicateWordError(same)
 
 
+def determiner_forms(w: Word) -> list | None:
+    """The forms of a possessive or demonstrative that has none (mein, dieser, mio…), from the starter list."""
+    if w.type != "word" or w.art or w.conj:
+        return None
+    e = determiners.by_word(w.lang, w.word)
+    return e["conj"] if e else None
+
+
 def create_word(session: Session, user_id: str, data: WordCreate) -> Word:
     values = _clean(data.model_dump(), data.lang, data.type)
     w = crud.words.build(user_id, values)
     _same_word(session, w)  # before the (slow) forms
     w.why = w.why or rule_why(w)
     _forms_if_needed(w, changed=True, manual=_manual(values))
+    if forms := determiner_forms(w):
+        w.conj = forms
     return crud.words.save(session, w)
 
 
@@ -188,9 +231,70 @@ def complete_missing(session: Session, user_id: str, lang: str) -> int:
         before = (w.conj, w.why)
         if needs_forms(w) and (known := rule_forms(w)):
             w.conj, w.pp, w.aux = known["conj"], known["pp"] or w.pp, known["aux"] or w.aux
+        if forms := determiner_forms(w):
+            w.conj = forms
         w.why = w.why or rule_why(w)
         if (w.conj, w.why) != before:
             session.add(w)
             changed += 1
     session.commit()
     return changed
+
+
+MEANINGS = ("en", "fr", "de", "it")
+
+
+def fill_meanings(session: Session, user_id: str, lang: str) -> int:
+    """Give entries the translations the starter list has and they lack (entries added before the list had German
+    and Italian, or made by the AI with fewer languages). Instant, no AI; run on each deck load, so it only finds
+    work once. Returns how many entries changed (their updated_at moves, so the app's next sync picks them up)."""
+    cols = [k for k in MEANINGS if k != lang]  # a German entry has no German meaning
+    empty = or_(*(getattr(Word, k) == "" for k in cols))
+    missing = session.exec(select(Word).where(Word.user_id == user_id, Word.lang == lang, empty)).all()
+    if not missing:
+        return 0
+    known = {x["word"].lower(): x for x in starters(lang)}
+    changed = 0
+    for w in missing:
+        ref = known.get(w.word.lower())
+        fill = {k: ref[k] for k in cols if ref and not getattr(w, k) and ref.get(k)}
+        if fill:
+            for k, v in fill.items():
+                setattr(w, k, v)
+            session.add(w)
+            changed += 1
+    if changed:
+        session.commit()
+    return changed
+
+
+def missing_meanings(w: Word, lang: str) -> list[str]:
+    """The app languages an entry has no meaning in yet (never its own language)."""
+    return [k for k in MEANINGS if k != lang and not getattr(w, k).strip()]
+
+
+def translate_meanings(session: Session, user_id: str, lang: str, limit: int = 120) -> list[Word]:
+    """Have the AI give the entries no list covers (the learner's own, older AI ones) their missing meanings in the
+    four app languages. Batches of 40, at most `limit` entries per call (the app calls again while some are left).
+    Returns the entries that changed."""
+    todo = [w for w in crud.words.for_lang(session, user_id, lang) if missing_meanings(w, lang) and (w.en or w.fr)]
+    done: list[Word] = []
+    for i in range(0, min(len(todo), limit), 40):
+        batch = todo[i : i + 40]
+        items = " ".join(
+            f"{n}|{w.word}|{(w.en or w.fr).replace('|', '/')}|{','.join(missing_meanings(w, lang))}"
+            for n, w in enumerate(batch)
+        )
+        got = run_task("translate_meanings", items=items, **lang_vars(lang))
+        for n, w in enumerate(batch):
+            row = got.get(str(n)) or {}
+            fill = {k: row[k][:200] for k in missing_meanings(w, lang) if row.get(k)}
+            if fill:
+                for k, v in fill.items():
+                    setattr(w, k, v)
+                session.add(w)
+                done.append(w)
+        session.commit()
+    for w in done:
+        session.refresh(w)
+    return done

@@ -1,7 +1,8 @@
 """Sure-fire checks of a learner's German sentence, applied on top of the AI's verdict (small models miss them).
 
-Only mistakes a rule can be certain about: the practised word missing, and haben instead of sein with a verb that
-always takes sein (ich habe gegangen). Everything subtler stays with the model."""
+Only mistakes a rule can be certain about: the practised word missing, haben instead of sein with a verb that
+always takes sein (ich habe gegangen), and ein instead of einen after haben (ich habe ein Hund). Everything subtler
+stays with the model."""
 
 import re
 
@@ -62,6 +63,37 @@ def wrong_aux(text: str) -> tuple[str, str] | None:
     return None
 
 
+_PRONOUNS = frozenset(["ich", "du", "er", "sie", "es", "wir", "ihr", "man"])
+
+
+def wrong_article(text: str) -> tuple[str, str] | None:
+    """(corrected sentence, noun) when a masculine noun has "ein" or "kein" as the object of haben: ich habe ein Hund,
+    hast du kein Bruder? The subject is a pronoun next to haben, so the noun after it can only be the object. Nouns
+    with -n endings in the singular (der Junge, einen Jungen; der Student) are left to the model."""
+    toks = _tokens(text)
+    lower = [t.lower() for t in toks]
+    for i, t in enumerate(lower):
+        if t not in _HABEN_TO_SEIN:
+            continue
+        if i + 1 < len(lower) and lower[i + 1] in _PRONOUNS:
+            start = i + 2  # hast du ein …
+        elif i > 0 and lower[i - 1] in _PRONOUNS:
+            start = i + 1  # ich habe ein …
+        else:
+            continue
+        for j in range(start, len(toks) - 1):
+            if lower[j] not in ("ein", "kein"):
+                continue
+            noun = toks[j + 1]
+            e = base_form(noun)
+            weak = e and e["plural"].lower() in (e["word"].lower() + "n", e["word"].lower() + "en")
+            if e and e["type"] == "word" and e["art"] == "der" and noun == e["word"] and not weak:
+                fixed = re.sub(rf"\b{toks[j]}(\s+){noun}\b", rf"{toks[j]}en\g<1>{noun}", text, count=1)
+                return fixed, noun
+            break  # only the first article after haben
+    return None
+
+
 def check(text: str, word: str) -> list[dict]:
     """The rule-found mistakes: [{"en", "fr", "corrected"?}]."""
     found: list[dict] = []
@@ -72,6 +104,7 @@ def check(text: str, word: str) -> list[dict]:
                 "fr": f"Ta phrase n’utilise pas « {word} » : écris-en une avec ce mot.",
             }
         )
+    fixed = text
     if aux := wrong_aux(text):
         fixed, verb = aux
         found.append(
@@ -81,4 +114,16 @@ def check(text: str, word: str) -> list[dict]:
                 "corrected": fixed,
             }
         )
+    if art := wrong_article(fixed):
+        fixed, noun = art
+        found.append(
+            {
+                "en": f"After haben, “{noun}” is the object: masculine, so einen (accusative).",
+                "fr": f"Après haben, « {noun} » est complément d’objet : masculin, donc einen (accusatif).",
+                "corrected": fixed,
+            }
+        )
+        for f in found:
+            if "corrected" in f:
+                f["corrected"] = fixed  # both fixes, whichever is shown
     return found

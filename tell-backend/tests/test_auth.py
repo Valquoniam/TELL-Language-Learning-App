@@ -97,3 +97,20 @@ def test_first_google_account_takes_over_local_data(client, google):
         c.delete(f"/api/words/{w['id']}")
     finally:
         del ACCOUNTS["tok-carol"]
+
+
+def test_the_user_chooses_their_language(client):
+    from tell_backend.api.routes.auth import ui_lang_from
+
+    assert client.put("/api/auth/language", json={"uiLang": "de"}).json()["ui_lang"] == "de"
+    assert client.get("/api/auth/me").json()["ui_lang"] == "de"
+    assert client.put("/api/auth/language", json={"uiLang": "es"}).status_code == 422  # not an app language yet
+    client.put("/api/auth/language", json={"uiLang": "en"})
+    assert ui_lang_from("de-AT") == "de" and ui_lang_from("it") == "it" and ui_lang_from("pt-BR") == ""
+
+
+def test_cards_keep_german_and_italian_translations(client):
+    w = client.post("/api/words", json={"lang": "es", "word": "perro", "en": "dog", "de": "Hund", "it": "cane"}).json()
+    assert (w["de"], w["it"]) == ("Hund", "cane")
+    assert client.patch(f"/api/words/{w['id']}", json={"it": "cane, cagnolino"}).json()["it"] == "cane, cagnolino"
+    client.delete(f"/api/words/{w['id']}")

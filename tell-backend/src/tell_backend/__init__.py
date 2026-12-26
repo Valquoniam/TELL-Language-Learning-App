@@ -1,4 +1,4 @@
-"""TELL backend: FastAPI + LangChain/LangGraph API for the Wortschatz vocabulary trainer."""
+"""TELL backend: FastAPI + LangChain/LangGraph API for The Educative Language Learner."""
 
 
 def main() -> None:

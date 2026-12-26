@@ -1,3 +1,5 @@
+import json
+
 from sqlmodel import Session, col, select, update
 
 from ..models import ExamScore, Song, User, Word
@@ -51,10 +53,39 @@ def adopt_local_data(session: Session, user: User) -> int:
     return moved
 
 
-def set_ai_choice(session: Session, user: User, provider: str, model: str) -> User:
-    """Save the AI picked in Settings ("" = server default)."""
+def remembered_models(user: User) -> dict[str, str]:
+    """The model last chosen for each provider (and address): see User.ai_models."""
+    try:
+        saved = json.loads(user.ai_models or "{}")
+    except ValueError:
+        return {}
+    return {str(k): str(v) for k, v in saved.items()} if isinstance(saved, dict) else {}
+
+
+def _remember(user: User, slot: str, model: str) -> None:
+    saved = remembered_models(user)
+    if model:
+        saved[slot] = model
+    else:
+        saved.pop(slot, None)  # back to the provider's default
+    user.ai_models = json.dumps(saved)
+
+
+def remember_model(session: Session, user: User, slot: str, model: str) -> User:
+    """Keep a provider's model (e.g. one that just answered a test) without making it the choice."""
+    _remember(user, slot, model)
+    session.add(user)
+    session.commit()
+    session.refresh(user)
+    return user
+
+
+def set_ai_choice(session: Session, user: User, provider: str, model: str, slot: str = "") -> User:
+    """Save the AI picked in Settings ("" = server default), and remember the model for that provider (slot)."""
     user.ai_provider = provider
     user.ai_model = model
+    if slot:
+        _remember(user, slot, model)
     session.add(user)
     session.commit()
     session.refresh(user)
@@ -64,6 +95,14 @@ def set_ai_choice(session: Session, user: User, provider: str, model: str) -> Us
 def set_ai_secrets(session: Session, user: User, encrypted: str) -> User:
     """Save the user's API keys / URLs, already encrypted (core/crypto.py)."""
     user.ai_secrets = encrypted
+    session.add(user)
+    session.commit()
+    session.refresh(user)
+    return user
+
+
+def set_ui_lang(session: Session, user: User, lang: str) -> User:
+    user.ui_lang = lang
     session.add(user)
     session.commit()
     session.refresh(user)

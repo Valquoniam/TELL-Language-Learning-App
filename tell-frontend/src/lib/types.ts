@@ -1,4 +1,4 @@
-export type Lang = 'de' | 'es' | 'it' | 'pt' | 'sv' | 'nl'
+export type Lang = 'de' | 'es' | 'it' | 'pt' | 'sv' | 'nl' | 'fr' | 'ru' | 'sw'
 export type EntryType = 'word' | 'verb' | 'adj' | 'idiom' | 'pattern'
 export type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1'
 export type OptLevel = Level | ''
@@ -19,6 +19,9 @@ export interface Word {
   plural: string
   en: string
   fr: string
+  /** German and Italian translations, for learners who speak those ("" = none yet: English is shown). */
+  de?: string
+  it?: string
   note: string
   /** Why it means what it means: "ab (off, away) + holen (to fetch) → to pick up" */
   why: string
@@ -34,7 +37,7 @@ export interface Word {
 /** What the learner can send. A verb's pp, aux and conj are optional: typed in by hand, they win over generated ones. */
 export type WordInput = Pick<
   Word,
-  'lang' | 'type' | 'art' | 'lvl' | 'word' | 'plural' | 'en' | 'fr' | 'note' | 'sents'
+  'lang' | 'type' | 'art' | 'lvl' | 'word' | 'plural' | 'en' | 'fr' | 'de' | 'it' | 'note' | 'sents'
 > &
   Partial<Pick<Word, 'why'>> &
   Partial<Pick<Word, 'pp' | 'aux' | 'conj'>>
@@ -48,6 +51,8 @@ export interface Entry {
   lvl: OptLevel
   en: string
   fr: string
+  de?: string
+  it?: string
   note: string
   why?: string
   sentences: string[]
@@ -61,11 +66,15 @@ export interface Starter {
   plural: string
   en: string
   fr: string
+  de?: string
+  it?: string
   note: string
   sents: string
 }
 
 export interface CheckResult {
+  /** A more natural sentence with the asked word, when theirs could be better (empty otherwise) */
+  better?: string
   ok: boolean
   /** The correct way to say it (= their text when ok) */
   corrected: string
@@ -75,6 +84,9 @@ export interface CheckResult {
   /** What their text, exactly as written, means */
   meaningEn?: string
   meaningFr?: string
+  /** The same two in the user's language when it is German or Italian */
+  mine?: string
+  meaningMine?: string
   /** The sentence that was checked (added by lib/api.ts, not sent by the server) */
   text?: string
 }
@@ -84,14 +96,27 @@ export interface StyledText {
   level: string
 }
 
+export interface Mistake {
+  wrong: string
+  right: string
+  /** Why, in the user's language */
+  why: string
+}
+
 export interface TranslateResult {
   target: boolean
   corrected: string
+  /** A more natural way to say it (empty when the correction already is) */
+  suggestion?: string
+  mistakes?: Mistake[]
   naturalness: number
   level: string
+  /** The explanation, in the user's language (the field kept its first name) */
   fr: string
   meaningFr: string
   meaningEn: string
+  /** What their text means, in the user's language when it is German or Italian */
+  meaningMine?: string
   written: StyledText | null
   spoken: StyledText | null
 }
@@ -107,6 +132,12 @@ export interface Song {
   title: string
   artist: string
   text: string
+}
+
+/** The lyrics translated line by line ("" for an empty line), into the page language or English. */
+export interface SongTranslation {
+  target: 'en' | 'fr' | 'de' | 'it'
+  lines: string[]
 }
 
 export type ExamModule = 'Lesen' | 'Hören' | 'Schreiben'
@@ -170,6 +201,8 @@ export interface AIProvider {
   key: { masked: string; own: boolean } | null
   url: string
   urlIsOwn: boolean
+  /** The model last chosen or tested for it (per address, for OpenAI-compatible): '' = none yet. */
+  savedModel: string
 }
 
 export interface AISettings {
@@ -235,4 +268,111 @@ export interface Progress {
   activeDays: number
   since: string
   days: DayStats[] // oldest first
+}
+
+// ── Lessons (A1–C2): the hand-written ones, and the quizzes the AI makes on a theme
+export type LessonLevel = Level | 'C2'
+
+export interface LessonSummary {
+  id: number
+  lvl: LessonLevel
+  title: string
+  summary: string
+  exercises: number
+  /** Questions in its final test */
+  tested: number
+}
+
+/** A paragraph (text), a bullet list (items) or a table (rows, the first one its header). */
+export interface LessonBlock {
+  type: 'p' | 'list' | 'table'
+  text: string
+  items: string[]
+  rows: string[][]
+}
+
+export interface QuizItem {
+  q: string
+  options: string[]
+  /** Index of the right option */
+  answer: number
+  why: string
+  /** The accepted typed answers, when there are no options (final test only) */
+  answers?: string[]
+}
+
+export interface TranslateItem {
+  src: string
+  /** Accepted translations; the first is shown as the answer */
+  answers: string[]
+}
+
+export interface Lesson extends LessonSummary {
+  body: LessonBlock[]
+  examples: { text: string; en: string }[]
+  translate: TranslateItem[]
+  quiz: QuizItem[]
+  write: string[]
+  /** The final test, graded out of 20 */
+  test: QuizItem[]
+}
+
+/** A grammar reference sheet: tables and short explanations (data/grammar on the server). */
+export interface GrammarSheet {
+  id: number
+  lvl: LessonLevel
+  title: string
+  summary: string
+  body: LessonBlock[]
+  examples: { text: string; en: string }[]
+}
+
+export interface ThemeQuiz {
+  title: string
+  intro: string
+  quiz: QuizItem[]
+  translate: TranslateItem[]
+}
+
+// ── Admin page
+
+export interface AdminStats {
+  users: number
+  activeToday: number
+  active7: number
+  active30: number
+  newUsers7: number
+  openFeedback: number
+  /** Users per day (UTC), oldest first. */
+  days: { day: string; users: number }[]
+  /** Main language learned (the one with the most words), and the app's language. */
+  learning: { lang: string; users: number }[]
+  appLangs: { lang: string; users: number }[]
+}
+
+export interface AdminUser {
+  id: string
+  name: string
+  email: string
+  picture: string
+  createdAt: number
+  lastSeenAt: number
+  uiLang: string
+  mainLang: string
+  words: Record<string, number>
+  daysActive: number
+  aiProvider: string
+  admin: boolean
+  adminByConfig: boolean
+}
+
+export interface FeedbackItem {
+  id: string
+  text: string
+  page: string
+  lang: string
+  createdAt: number
+  done: boolean
+  userName: string
+  userEmail: string
 }

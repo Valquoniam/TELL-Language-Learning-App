@@ -31,13 +31,18 @@ def _as_entries(items: list[dict], lvl: str, lang: str) -> list[dict]:
             "plural": e["plural"],
             "en": e["en"],
             "fr": e["fr"],
+            "de": e.get("de", ""),
+            "it": e.get("it", ""),
             "note": e["note"],
             "why": e.get("why") or (explain(e["word"], e["type"], e["art"], e["en"]) if lang == "de" else ""),
             "sents": e.get("sents") or "\n".join(e.get("sentences", [])),
         }
-        # German verbs the conjugator knows, and German adjectives, come with their forms right away (no model call)
+        # German verbs the conjugator knows, and German adjectives, come with their forms right away (no model call),
+        # and so do the determiners (mein, dieser, mio…: their forms are in the starter list)
         known = conjugate_known(e["word"]) if lang == "de" and e["type"] == "verb" else None
-        if known:
+        if e.get("conj"):
+            entry["conj"] = e["conj"]
+        elif known:
             entry |= {"conj": known["tenses"], "pp": known["pp"], "aux": known["aux"]}
         elif lang == "de" and e["type"] == "adj" and (groups := adjective_forms(e["word"])):
             entry["conj"] = groups
@@ -53,7 +58,7 @@ def _starters_json(lang: str) -> tuple[bytes, str]:
 
 @router.get("/starters")
 def list_starters(request: Request, lang: LangCode = "de"):
-    """The built-in starter list (German only so far). It only changes with a new version of the app, so the browser
+    """The built-in starter list of a language (from A1 to C1). It only changes with a new version of the app, so the browser
     keeps it a day and then just checks it is still the same (ETag → 304, no body)."""
     body, etag = _starters_json(lang)
     headers = {"ETag": etag, "Cache-Control": "public, max-age=86400"}

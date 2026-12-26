@@ -106,11 +106,12 @@ def _forms(p: str) -> dict:
 
 
 def _check(p: str) -> dict:
-    text = _grab(r'(?:Their sentence|Their translation): """(.*?)"""', p)
+    text = _grab(r'(?:Their sentence|Their translation|Their text): """(.*?)"""', p)
     ok = text.endswith(".")
     return {
         "ok": ok,
         "corrected": text if ok else text + ".",
+        "better": "" if ok else "[fake] Ein besserer Satz.",
         "en": "[fake] Well done!" if ok else "[fake] A German sentence ends with a full stop.",
         "fr": "[fake] Bravo !" if ok else "[fake] Une phrase se termine par un point.",
         "meaningEn": f"[fake] what “{text}” means",
@@ -142,9 +143,17 @@ def _translate(p: str) -> dict:
     text = _grab(r'Text: """(.*?)"""', p)
     target = bool(re.search(r"\b(ich|und|der|die|das|ist|nicht)\b", text, re.IGNORECASE))
     if target:
+        fixed = re.sub(r"\b(meine|die|der|das|eine) ([a-zäöü])", lambda m: f"{m[1]} {m[2].upper()}", text)
+        wrong = [w for w, f in zip(text.split(), fixed.split(), strict=False) if w != f]
+        right = [f for w, f in zip(text.split(), fixed.split(), strict=False) if w != f]
         return {
             "target": True,
-            "corrected": text,
+            "corrected": fixed,
+            "suggestion": "[fake] Ich habe meine Bewerbung abgeschickt." if wrong else "",
+            "mistakes": [
+                {"wrong": w, "right": r, "why": "[fake] Les noms prennent une majuscule en allemand."}
+                for w, r in zip(wrong, right, strict=False)
+            ],
             "naturalness": 78,
             "level": "B1",
             "fr": "[fake] Ta phrase est correcte et assez naturelle.",
@@ -323,6 +332,34 @@ def _exam_mark(p: str) -> dict:
     }
 
 
+def _theme_quiz(p: str) -> dict:
+    theme = _grab(r'on the theme "(.*?)"', p, "theme")
+    return {
+        "title": f"[fake] {theme}",
+        "intro": f"[fake] The words you need to talk about {theme}.",
+        "quiz": [
+            {"q": f"[fake] Question {n} about {theme}", "options": ["right", "wrong", "also wrong", "no"], "answer": 0}
+            for n in range(1, 9)
+        ],
+        "translate": [{"src": "[fake] I like it.", "answers": ["[fake] translation"]}],
+    }
+
+
+def _lesson_in_my_language(p: str) -> dict:
+    texts = json.loads(_grab(r"as JSON\): (\[.*\])\s*Reply", p, "[]"))
+    return {"texts": ["[fake] " + t for t in texts]}
+
+
+def _numbered(p: str) -> dict:
+    """Numbered lines ({"1": "…"}) given back under the same numbers, marked [fake]."""
+    return {"lines": {n: "[fake] " + t for n, t in json.loads(_grab(r"as JSON\): (\{.*\})\s*Reply", p, "{}")).items()}}
+
+
+def _meanings(p: str) -> dict:
+    rows = re.findall(r"(\d+)\|[^|]+\|([^|]+)\|([a-z,]+)", p)
+    return {"items": [{"id": i, **{k: f"[fake {k}] {en.strip()}" for k in ks.split(",")}} for i, en, ks in rows]}
+
+
 _FAKES = {
     "ping": lambda p: {"ok": True, "reply": "[demo] Hallo! Ich bin die Demo, kein echtes Modell."},
     "autofill": _autofill,
@@ -343,4 +380,10 @@ _FAKES = {
     "exam_part": _exam_part,
     "exam_writing_tasks": _exam_writing,
     "exam_mark": _exam_mark,
+    "theme_quiz": _theme_quiz,
+    "check_writing": _check,
+    "lesson_in_my_language": _lesson_in_my_language,
+    "song_translation": lambda p: _numbered(p),
+    "translate_sentences": lambda p: _numbered(p),
+    "translate_meanings": _meanings,
 }

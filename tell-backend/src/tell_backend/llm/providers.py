@@ -8,9 +8,12 @@ Which provider and model a request uses is decided per request in `client.call_l
 user's choice (see `api/deps.bind_ai_choice`), falling back to TELL_LLM_MODE.
 """
 
+import os
 import re
+import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from urllib.parse import urlparse
 
 import httpx
 
@@ -54,6 +57,22 @@ class Creds:
         return cls(**values, own=frozenset(saved))
 
 
+SELF_HOSTED = ("ollama", "vllm")  # servers the user runs themselves, reached by address
+_ON_THIS_MACHINE = {"localhost", "127.0.0.1", "0.0.0.0", "::1"}
+
+
+def on_cloud() -> bool:
+    """True when the server runs on Cloud Run (it sets K_SERVICE): then "localhost" is not the user's PC."""
+    return bool(os.environ.get("K_SERVICE"))
+
+
+def reachable_here(url: str) -> bool:
+    """Whether this server can use that address: online, one on the user's own PC (localhost) can't be reached."""
+    if not url:
+        return False
+    return not (on_cloud() and (urlparse(url).hostname or "") in _ON_THIS_MACHINE)
+
+
 @dataclass(frozen=True)
 class Provider:
     id: str
@@ -61,7 +80,7 @@ class Provider:
     description: str
     call: Callable[[str, str, bool, str, Creds], str]  # (prompt, model, json_mode, task, creds) -> raw reply
     configured: Callable[[Creds], bool]
-    default_model: Callable[[], str]
+    default_model: Callable[[Creds], str]  # with no model chosen (it may depend on the address: Gemini)
     setup_hint: str  # how to set it up when it isn't
     suggested_models: Callable[[Creds], list[str]] = field(default=lambda c: [])
     key_field: str = ""  # the Creds field holding its API key (Settings shows a key input)
@@ -128,6 +147,66 @@ def _openai_name(url: str) -> str:
         if part in host:
             return name
     return "OpenAI" if host.endswith("openai.com") else host or "OpenAI"
+
+
+_NOT_CHAT = re.compile(
+    r"embed|tts|whisper|dall-e|image|audio|realtime|moderation|transcri|search|aqa|veo|computer", re.IGNORECASE
+)
+_model_cache: dict[tuple[str, str], tuple[float, list[str]]] = {}
+
+
+def openai_models(creds: Creds) -> list[str]:
+    """The chat models this OpenAI-compatible API offers right now (Gemini, OpenAI, Groq…), so Settings never
+    suggests a retired one. Asked at most every 10 minutes; empty when it can't be reached quickly."""
+    if not creds.openai_key:
+        return []
+    url = (creds.openai_url or "https://api.openai.com/v1").rstrip("/")
+    key = (url, creds.openai_key)
+    if (hit := _model_cache.get(key)) and time.monotonic() - hit[0] < 600:
+        return hit[1]
+    try:
+        r = httpx.get(url + "/models", headers={"Authorization": f"Bearer {creds.openai_key}"}, timeout=4)
+        r.raise_for_status()
+        ids = {str(m["id"]).removeprefix("models/") for m in r.json().get("data", [])}
+    except (httpx.HTTPError, KeyError, ValueError, TypeError):
+        return []
+    models = sorted(
+        (i for i in ids if not _NOT_CHAT.search(i)), key=lambda m: ("flash" not in m and "mini" not in m, m)
+    )
+    _model_cache[key] = (time.monotonic(), models[:40])
+    return models[:40]
+
+
+def is_gemini(url: str) -> bool:
+    return "generativelanguage.googleapis.com" in (url or "")
+
+
+_VERSION = re.compile(r"gemini-(\d+(?:\.\d+)?)-flash-lite")
+
+
+def cheapest_gemini(models: list[str]) -> str:
+    """The cheapest Gemini model among those Google offers: the newest stable Flash-Lite (no preview or experiment),
+    else Google's "latest" Flash-Lite alias (settings.gemini_model)."""
+    stable = [
+        (float(m.group(1)), -len(name), name)
+        for name in models
+        if (m := _VERSION.match(name)) and not re.search(r"preview|exp|tts|image|live|audio", name)
+    ]
+    return max(stable)[2] if stable else settings.gemini_model
+
+
+def _openai_default(c: Creds) -> str:
+    """OpenAI's default model, or with a Gemini address the cheapest Gemini model (gpt-… means nothing to Google)."""
+    return cheapest_gemini(openai_models(c)) if is_gemini(c.openai_url) else settings.openai_model
+
+
+def model_slot(provider: str, creds: Creds) -> str:
+    """Where a provider's chosen model is remembered: per provider, and per address for one reached by address
+    (a model for OpenAI is no use once the same provider points at Gemini)."""
+    p = PROVIDERS.get(provider)
+    url = getattr(creds, p.url_field, "") if p and p.url_field else ""
+    host = urlparse(url).hostname if url else ""
+    return f"{provider}@{host}" if host else provider
 
 
 def _call_openai(prompt: str, model: str, json_mode: bool, task: str, creds: Creds) -> str:
@@ -248,7 +327,7 @@ PROVIDERS: dict[str, Provider] = {
             description="Anthropic’s models, through the Anthropic API.",
             call=_call_claude,
             configured=lambda c: bool(c.anthropic_key),
-            default_model=lambda: settings.claude_model,
+            default_model=lambda c: settings.claude_model,
             setup_hint="Paste an API key from console.anthropic.com",
             key_field="anthropic_key",
             suggested_models=lambda c: list(
@@ -258,23 +337,35 @@ PROVIDERS: dict[str, Provider] = {
         Provider(
             id="openai",
             label="OpenAI",
-            description="OpenAI, or any OpenAI-compatible API (TELL_OPENAI_URL).",
+            description="OpenAI, or any OpenAI-compatible API such as Google Gemini (TELL_OPENAI_URL).",
             call=_call_openai,
             configured=lambda c: bool(c.openai_key),
-            default_model=lambda: settings.openai_model,
-            setup_hint="Paste an API key from platform.openai.com",
+            default_model=_openai_default,
+            setup_hint="Paste an API key from platform.openai.com, or a free Gemini key (see the Gemini guide above)",
             key_field="openai_key",
             url_field="openai_url",
-            suggested_models=lambda c: [settings.openai_model],
+            # The default first (OpenAI's, or the cheapest Gemini), then what the API offers
+            suggested_models=lambda c: list(
+                dict.fromkeys(
+                    [
+                        *(
+                            [_openai_default(c)]
+                            if is_gemini(c.openai_url) or "openai.com" in (c.openai_url or "openai.com")
+                            else []
+                        ),
+                        *openai_models(c),
+                    ]
+                )
+            ),
         ),
         Provider(
             id="ollama",
             label="Ollama",
             description="Your own server running open models.",
             call=_call_ollama,
-            configured=lambda c: bool(c.ollama_url),
-            default_model=lambda: settings.llm_model,
-            setup_hint="Enter your server’s address, e.g. http://my-server:11434",
+            configured=lambda c: reachable_here(c.ollama_url),
+            default_model=lambda c: settings.llm_model,
+            setup_hint="Enter your server’s address, e.g. http://my-server:11434 (online, not one on your own PC)",
             key_field="ollama_key",
             url_field="ollama_url",
             suggested_models=lambda c: list(dict.fromkeys([settings.llm_model, *ollama_models(c)])),
@@ -284,9 +375,12 @@ PROVIDERS: dict[str, Provider] = {
             label="vLLM",
             description="An open model (Qwen, Gemma, Llama…) running on your own GPU with vLLM. Free and private.",
             call=_call_vllm,
-            configured=lambda c: bool(c.vllm_url),
-            default_model=lambda: settings.vllm_model,
-            setup_hint="Start it with `make vllm`, or enter your vLLM server’s address, e.g. http://localhost:8001/v1",
+            configured=lambda c: reachable_here(c.vllm_url),
+            default_model=lambda c: settings.vllm_model,
+            setup_hint=(
+                "Start it with `make vllm`, or enter your vLLM server’s address, e.g. http://localhost:8001/v1 "
+                "(online, it must be reachable from the internet, e.g. through a tunnel)"
+            ),
             key_field="vllm_key",
             url_field="vllm_url",
             suggested_models=lambda c: list(dict.fromkeys(m for m in [settings.vllm_model, *vllm_models(c)] if m)),
@@ -297,7 +391,7 @@ PROVIDERS: dict[str, Provider] = {
             description="Canned answers, no model needed. Handy to try the app or work offline.",
             call=_fake,
             configured=lambda c: True,
-            default_model=lambda: "canned",
+            default_model=lambda c: "canned",
             setup_hint="",
         ),
     )

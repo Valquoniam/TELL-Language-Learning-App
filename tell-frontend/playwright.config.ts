@@ -17,6 +17,11 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: `http://127.0.0.1:${APP_PORT}`,
+    // The first-visit tutorial is marked as seen, so it doesn't cover what the tests click (tour.e2e.ts tests it).
+    storageState: {
+      cookies: [],
+      origins: [{ origin: `http://127.0.0.1:${APP_PORT}`, localStorage: [{ name: 'tell-tour', value: 'done' }] }],
+    },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },

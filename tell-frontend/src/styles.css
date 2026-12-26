@@ -28,7 +28,7 @@
   --ac-soft: rgba(47, 107, 74, 0.1);
   --on-ac: #fbf7ee;
   --gold: #a8832f;
-  --filigree: rgba(62, 96, 60, 0.15);
+  --filigree: rgba(62, 96, 60, 0.22);
   --glow: rgba(255, 250, 235, 0.75);
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 12px 28px -20px rgba(70, 52, 20, 0.45);
   --toast-bg: #23402f;
@@ -53,7 +53,7 @@
   --ac-soft: rgba(134, 198, 155, 0.12);
   --on-ac: #0e1a12;
   --gold: #d6b46a;
-  --filigree: rgba(150, 200, 145, 0.075);
+  --filigree: rgba(150, 200, 145, 0.1);
   --glow: rgba(90, 140, 90, 0.12);
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 14px 30px -18px rgba(0, 0, 0, 0.7);
   --toast-bg: #d8e9d6;
@@ -86,7 +86,8 @@ body {
     color 0.3s;
 }
 
-/* Elvish filigree: a tile of curling vines, spirals and leaves. It's a mask, so its colour follows the theme. */
+/* Two curving branches, top right and bottom left, drawn once each (not tiled). They are masks, so their colour
+   follows the theme. */
 body::before {
   content: '';
   position: fixed;
@@ -94,9 +95,19 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background: var(--filigree);
-  --tile: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='black' stroke-width='1.1' stroke-linecap='round'><path d='M0 60 C40 20 80 20 120 60 S200 100 240 60'/><path d='M0 180 C40 220 80 220 120 180 S200 140 240 180'/><path d='M60 30 C58 18 66 10 74 12 C82 14 80 25 72 24 C67 23 67 17 71 17'/><path d='M180 90 C182 102 174 110 166 108 C158 106 160 95 168 96 C173 97 173 103 169 103'/><path d='M60 210 C58 222 66 230 74 228 C82 226 80 215 72 216 C67 217 67 223 71 223'/><path d='M180 150 C182 138 174 130 166 132 C158 134 160 145 168 144 C173 143 173 137 169 137'/><path d='M100 46 C104 36 114 32 122 34 C118 42 108 47 100 46 Z M104 44 L118 36'/><path d='M140 74 C136 84 128 88 120 86 C124 78 132 74 140 74 Z M136 77 L123 84'/><path d='M100 194 C104 204 114 208 122 206 C118 198 108 193 100 194 Z M104 196 L118 204'/><path d='M140 166 C136 156 128 152 120 154 C124 162 132 166 140 166 Z M136 163 L123 156'/><path d='M30 120 c6 -10 18 -10 24 0 M186 120 c6 10 18 10 24 0' stroke-width='.9'/><path fill='black' stroke='none' d='M120 114 l1.6 -5 l1.6 5 l5 1.6 l-5 1.6 l-1.6 5 l-1.6 -5 l-5 -1.6 z'/><circle cx='42' cy='108' r='1.3' fill='black' stroke='none'/><circle cx='198' cy='132' r='1.3' fill='black' stroke='none'/><circle cx='20' cy='20' r='1' fill='black' stroke='none'/><circle cx='220' cy='220' r='1' fill='black' stroke='none'/></svg>");
-  -webkit-mask: var(--tile) 0 0 / 240px 240px repeat;
-  mask: var(--tile) 0 0 / 240px 240px repeat;
+  --branch-a: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 420' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'><path d='M420 18 C352 30 300 70 262 122 S190 220 120 246 C84 259 58 246 60 222 C62 202 86 198 94 214' stroke-width='1.6'/><g transform='translate(372 28) rotate(200) scale(1.1)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><g transform='translate(330 46) rotate(150) scale(1)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><g transform='translate(300 78) rotate(215) scale(1.05)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><g transform='translate(276 104) rotate(140) scale(0.95)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><g transform='translate(240 152) rotate(200) scale(1)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><g transform='translate(214 186) rotate(130) scale(0.9)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><g transform='translate(176 220) rotate(190) scale(0.9)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><g transform='translate(150 236) rotate(110) scale(0.8)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><path d='M318 58 C322 40 340 34 350 44 C358 52 350 64 340 60' stroke-width='1.1'/><path d='M228 168 C214 160 212 142 224 136' stroke-width='1.1'/></svg>");
+  --branch-b: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 420' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'><path d='M0 400 C40 360 70 330 120 312 S220 300 262 262 C286 240 282 214 262 214 C246 214 244 232 256 236' stroke-width='1.6'/><g transform='translate(30 372) rotate(-40) scale(1)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><g transform='translate(62 344) rotate(10) scale(0.95)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><g transform='translate(96 324) rotate(-60) scale(1)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><g transform='translate(140 308) rotate(0) scale(0.9)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><g transform='translate(186 304) rotate(-50) scale(0.9)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><g transform='translate(226 288) rotate(20) scale(0.85)'><path d='M0 0 C8 -11 24 -13 34 -8 C25 0 11 4 0 0 Z'/><path d='M3 -1 L27 -7' stroke-width='.8'/></g><path d='M84 334 C80 352 64 358 56 350' stroke-width='1.1'/></svg>");
+  -webkit-mask:
+    var(--branch-a) right -40px top -20px / min(460px, 80vw) no-repeat,
+    var(--branch-b) left -30px bottom 60px / min(380px, 70vw) no-repeat;
+  mask:
+    var(--branch-a) right -40px top -20px / min(460px, 80vw) no-repeat,
+    var(--branch-b) left -30px bottom 60px / min(380px, 70vw) no-repeat;
+}
+@media (min-width: 1024px) {
+  body::before {
+    left: 240px; /* not under the sidebar */
+  }
 }
 
 /* ── Typography ─────────────────────────────────────────────────────────── */
@@ -155,7 +166,21 @@ header select {
   font-family: var(--serif);
   font-size: 1.25rem;
   font-weight: 700;
-  padding: 6px 34px 6px 12px;
+  padding: 4px 34px 8px 12px; /* Cormorant sits low: lift it so the lowercase letters look centred */
+}
+/* The app's own language: smaller than the language being learned, with a globe */
+header .ui-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mu);
+  flex-shrink: 0;
+}
+header .ui-lang select {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 24px 4px 8px;
 }
 header .count {
   font-weight: 600;
@@ -192,10 +217,11 @@ main {
   margin: 0 auto;
   padding: 0 16px;
 }
-section {
+/* Tabs: only the open one shows. */
+main > section {
   display: none;
 }
-section.on {
+main > section.on {
   display: block;
   animation: rise 0.25s ease-out;
 }
@@ -215,8 +241,7 @@ section.on {
   height: 38px;
   border-radius: 12px;
   color: var(--on-ac);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 85%, var(--gold)), var(--ac-2));
-  box-shadow: 0 6px 14px -8px var(--ac);
+  background: var(--ac); /* flat: the tree is the logo, not the tile */
 }
 header .logo {
   width: 34px;
@@ -372,6 +397,33 @@ svg.i {
 button.icon svg.i {
   margin-right: 0;
 }
+/* A button with an icon: centre icon and text on the same line, whatever the font's own line metrics. The gap
+   only exists between icon and text, so an icon-only button (Edit, Delete) keeps its icon in the middle.
+   :where() keeps this at zero specificity, so a button's own layout still wins. */
+:where(button:has(> svg.i)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+}
+:where(.ab:has(> svg.i)) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+}
+:where(button:has(> svg.i), .ab:has(> svg.i)) > svg.i {
+  margin: 0;
+  vertical-align: 0;
+  flex: 0 0 auto;
+}
+/* The open list of a select: the theme's colours instead of the system's (a light-blue highlight on a dark page). */
+select option {
+  background: var(--card);
+  color: var(--tx);
+  font-family: var(--sans);
+  font-weight: 600;
+}
 .ok-ic {
   color: var(--ac);
 }
@@ -426,6 +478,24 @@ button:focus-visible,
 }
 .n {
   color: var(--das);
+}
+/* Russian: the gender after the word (дом m), Swahili: the noun class (kitabu ki-vi); how Russian reads in Latin
+   letters */
+.gtag {
+  font-family: var(--sans);
+  font-size: 0.6em;
+  font-weight: 700;
+  margin-left: 3px;
+  letter-spacing: 0.02em;
+}
+.gtag:not(.m):not(.f):not(.n) {
+  color: var(--mu);
+}
+.reading {
+  color: var(--mu);
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: 2px;
 }
 .lc {
   display: inline-block;
@@ -529,15 +599,22 @@ nav {
   padding-bottom: env(safe-area-inset-bottom, 0);
   z-index: 5;
 }
+/* Eleven tabs don't fit a phone: the bar scrolls sideways (the open tab is scrolled into view, see App). */
 .nav-inner {
   display: flex;
-  max-width: 640px;
+  max-width: 880px;
   margin: 0 auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.nav-inner::-webkit-scrollbar {
+  display: none;
 }
 nav button {
   position: relative;
-  flex: 1 1 0;
-  min-width: 0;
+  flex: 1 0 64px;
+  min-width: 64px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -547,8 +624,8 @@ nav button {
   color: var(--mu);
   border: 0;
   border-radius: 0;
-  padding: 9px 0 7px;
-  font-size: 0.66rem;
+  padding: 9px 4px 7px;
+  font-size: 0.7rem;
   font-weight: 700;
 }
 nav button:hover:not(:disabled) {
@@ -614,6 +691,17 @@ nav button:focus-visible {
 .modal-inner {
   width: 100%;
   max-width: 420px;
+  /* A long card (a verb and all its tenses) scrolls inside the popup; the page under it stays put */
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+}
+/* Close stays in reach at the bottom while the card scrolls */
+.modal-inner > .modal-close {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
 }
 .modal-inner .box {
   margin: 0;
@@ -664,10 +752,22 @@ nav button:focus-visible {
   min-height: 1.2em;
   margin: 2px 0;
 }
+/* The translation under each line, quieter than the lyrics */
+.lyrics .tl {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--mu);
+  font-style: italic;
+  margin: 0 0 8px;
+}
 .sw {
   cursor: pointer;
   border-radius: 4px;
   transition: background-color 0.12s;
+  /* A light dotted line tells the words can be tapped (on a phone there is no hover) */
+  text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 3px;
 }
 .sw:hover,
 .sw:active {
@@ -707,7 +807,9 @@ nav button:focus-visible {
   font-weight: 700;
   color: var(--mu);
   margin: 6px 0 -2px 2px;
-  text-transform: capitalize;
+}
+.fl > span::first-letter {
+  text-transform: uppercase;
 }
 .fl:has(input:not(:placeholder-shown), textarea:not(:placeholder-shown)) > span {
   display: block;
@@ -782,6 +884,11 @@ nav button:focus-visible {
   border: 1px solid var(--bd);
   border-radius: 10px;
   background: color-mix(in srgb, var(--bg) 45%, transparent);
+}
+.cj > div > div {
+  /* A form that wraps ("ich habe / gearbeitet") goes on indented, so each form still reads as one */
+  padding-left: 0.9em;
+  text-indent: -0.9em;
 }
 .cj b {
   display: block;
@@ -1133,11 +1240,22 @@ button.provider.on {
   font-family: var(--serif);
   font-size: 1.12rem;
 }
-.sents p {
-  margin: 4px 0;
+.sents .example {
+  margin: 6px 0;
+}
+/* An example sentence's translation, under it */
+.ex-tr {
+  margin-top: 1px;
+  font-family: var(--sans);
+  font-size: 0.9em;
+  color: var(--mu);
+}
+.example + .example {
+  margin-top: 4px;
 }
 .deck-actions {
   margin-top: 10px;
+  flex-wrap: wrap; /* long labels (French, German) go to the next line instead of out of the card */
 }
 .deck-actions > * {
   flex: 0 0 auto;
@@ -1326,6 +1444,7 @@ button.provider.on {
     gap: 3px;
     max-width: none;
     height: 100%;
+    overflow-x: visible;
     padding: 22px 14px;
     overflow-y: auto;
   }
@@ -1341,16 +1460,21 @@ button.provider.on {
     line-height: 1;
   }
   .brand small {
+    /* What TELL stands for, quietly under the name */
     display: block;
-    margin-top: 4px;
-    font-size: 0.95rem;
-    font-style: italic;
+    margin-top: 6px;
+    font-family: var(--sans);
+    font-size: 0.6rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--gold);
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    max-width: 15em; /* two even lines in the sidebar: "The Educative / Language Learner" */
+    color: var(--mu);
   }
   nav button {
     flex: 0 0 auto;
+    min-width: 0;
     flex-direction: row;
     justify-content: flex-start;
     gap: 12px;
@@ -1439,7 +1563,7 @@ button.provider.on {
     font-size: 3.2rem;
   }
   .modal-inner {
-    max-width: 480px;
+    max-width: 600px; /* three tense tables side by side without breaking every form */
   }
   .level-grid {
     display: grid;
@@ -1611,9 +1735,803 @@ header .streak.lit,
   border-radius: 3px 3px 0 0;
   background: var(--ac);
 }
+/* Admin: users per day, with a vertical scale and its grid lines */
+.y-chart {
+  display: flex;
+  gap: 6px;
+}
+.y-chart .prog-bars {
+  flex: 1;
+  position: relative;
+}
+.y-axis {
+  position: relative;
+  width: 2.2em;
+  height: 120px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.y-axis span {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+  line-height: 1;
+}
+.y-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px dashed var(--bd);
+  pointer-events: none;
+}
+.y-chart .prog-bars button {
+  position: relative; /* above the grid lines */
+}
+.prog-axis.y-pad {
+  padding-left: calc(2.2em + 6px);
+}
 .prog-axis {
   display: flex;
   justify-content: space-between;
   gap: 8px;
   margin-top: 4px;
+}
+
+/* Small phones: room for the two language pickers, the streak and the buttons in one header line */
+@media (max-width: 480px) {
+  header {
+    gap: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  header .ui-lang svg,
+  header .count,
+  header .sign-out {
+    display: none; /* on phones, Sign out is in Settings (the profile button) */
+  }
+  header > select {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: 1.1rem;
+    padding-right: 26px;
+    text-overflow: ellipsis;
+  }
+  header .ui-lang select {
+    padding: 4px 20px 4px 6px;
+  }
+  header .theme-toggle,
+  header .streak {
+    margin-left: auto;
+  }
+  header .streak + .theme-toggle {
+    margin-left: 0;
+  }
+}
+@media (max-width: 370px) {
+  header .logo.mob {
+    display: none;
+  }
+}
+/* Never let something too wide make the whole page slide sideways */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* ── Settings: the Gemini step-by-step guide ───────────────────────────── */
+.guide {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--bd-2);
+  border-radius: 12px;
+  background: var(--ac-soft);
+}
+.guide summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--ac);
+}
+.guide[open] summary {
+  margin-bottom: 8px;
+}
+.guide ol,
+.guide ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+.guide li {
+  margin: 6px 0;
+}
+.guide h3 {
+  font-size: 1rem;
+  margin: 14px 0 4px;
+}
+.guide a .i {
+  margin-left: 3px;
+  vertical-align: -2px;
+}
+.guide-url {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.guide-url code {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+/* ── Lessons ────────────────────────────────────────────────────────────── */
+.page-head h2,
+.lesson-head h2 {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  line-height: 1.15;
+  margin: 8px 0 4px;
+}
+.page-head p {
+  margin: 0 0 8px;
+}
+.lvl {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 1px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--bd-2);
+  color: var(--mu);
+}
+/* Next to a big headword (flashcard, word popup): centred on the word, not sitting on its baseline */
+.w .lvl {
+  font-family: var(--sans);
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.theme-form-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ac);
+}
+.theme-form-head b {
+  color: var(--tx);
+}
+.theme-form p {
+  margin: 4px 0 6px;
+}
+.theme-form .row {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.theme-form input {
+  flex: 3 1 180px;
+}
+.theme-form select {
+  flex: 0 0 auto;
+  width: auto;
+}
+.theme-form button {
+  flex: 1 0 auto;
+}
+.lesson-level h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  margin: 22px 0 6px;
+}
+.lesson-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--bd);
+}
+.lesson-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--tx);
+  border: 0;
+  border-bottom: 1px solid var(--bd);
+  border-radius: 0;
+  padding: 12px 4px;
+  box-shadow: none;
+  font-weight: 400;
+}
+.lesson-row:hover:not(:disabled) {
+  background: var(--ac-soft);
+}
+.lesson-row .num {
+  flex: 0 0 28px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mu);
+  font-weight: 700;
+  text-align: right;
+}
+.lesson-row .txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.lesson-row .txt .mu {
+  font-size: 0.85rem;
+}
+.lscore {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--mu);
+}
+.lscore.done {
+  color: var(--ac);
+}
+.lesson-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+button.back,
+.lesson-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lesson-head {
+  margin: 14px 0 8px;
+}
+.lesson-head .lvl {
+  margin-right: 8px;
+}
+.lede {
+  font-size: 1.05rem;
+  color: var(--mu);
+  margin: 0;
+}
+.lesson-section {
+  margin: 26px 0;
+}
+.lesson-section > h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--bd);
+}
+.sec-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ac);
+  color: var(--on-ac);
+  font-size: 0.8rem;
+}
+.lesson-body p {
+  margin: 0 0 10px;
+}
+.lesson-body ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+.ltable-wrap {
+  overflow-x: auto;
+  margin: 6px 0 14px;
+}
+.ltable {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+.ltable th,
+.ltable td {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--bd);
+  vertical-align: top;
+}
+.ltable th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mu);
+  border-bottom-color: var(--bd-2);
+}
+.examples {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.examples li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--bd);
+}
+.examples li > span {
+  display: flex;
+  flex-direction: column;
+}
+.ex-t {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.translate-list {
+  margin: 0;
+  padding-left: 22px;
+}
+.translate-one {
+  margin: 0 0 14px;
+}
+.translate-one .src {
+  font-weight: 600;
+}
+.translate-one .row {
+  align-items: center;
+}
+.translate-one .row button {
+  flex: 0 0 auto;
+}
+.verdict {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+}
+.verdict.ok {
+  color: var(--ac);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.verdict.near {
+  color: var(--gold);
+}
+.verdict.no {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--die);
+}
+.write-task .task {
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.quiz-q {
+  border: 0;
+  padding: 0;
+  margin: 0 0 18px;
+}
+.quiz-q legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+  padding: 0;
+}
+.quiz-opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px;
+}
+button.quiz-opt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  background: var(--card);
+  color: var(--tx);
+  border: 1px solid var(--bd-2);
+  box-shadow: none;
+  font-weight: 500;
+  padding: 9px 12px;
+}
+button.quiz-opt:hover:not(:disabled) {
+  background: var(--ac-soft);
+  border-color: var(--ac);
+}
+button.quiz-opt:disabled {
+  opacity: 1;
+}
+button.quiz-opt.right {
+  border-color: var(--ac);
+  background: var(--ac-soft);
+  color: var(--ac);
+  font-weight: 700;
+}
+button.quiz-opt.wrong {
+  border-color: var(--die);
+  color: var(--die);
+}
+button.quiz-opt.dim {
+  opacity: 0.55;
+}
+.why-line {
+  margin: 6px 0 0;
+}
+.quiz-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--bd-2);
+}
+.quiz-score.good {
+  border-color: var(--ac);
+  background: var(--ac-soft);
+}
+/* Final test of a lesson (components/LessonTest.tsx) */
+.test-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.test-intro > div {
+  flex: 1;
+  min-width: 200px;
+}
+.test-intro p {
+  margin: 4px 0 0;
+}
+.test-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.test-progress .bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bd-2);
+  overflow: hidden;
+}
+.test-progress .bar span {
+  display: block;
+  height: 100%;
+  background: var(--ac);
+  transition: width 0.25s;
+}
+.test-q legend {
+  font-size: 1.05rem;
+}
+.test-typed .row input {
+  flex: 1;
+}
+.test-feedback {
+  margin-top: 10px;
+}
+.test-feedback button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.test-grade {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--bd-2);
+  margin-bottom: 14px;
+}
+.test-grade.good {
+  border-color: var(--ac);
+  background: var(--ac-soft);
+}
+.test-grade .g-num {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.test-grade .g-num small {
+  font-size: 1rem;
+  color: var(--mu);
+  margin-left: 2px;
+}
+.test-grade.good .g-num {
+  color: var(--ac);
+}
+.test-grade > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.test-missed h4 {
+  margin: 0 0 8px;
+}
+.test-missed ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.test-missed li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.test-missed .mine,
+.test-missed .right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.test-missed .mine {
+  color: var(--die);
+}
+.test-missed .right {
+  color: var(--ac);
+  font-weight: 600;
+}
+.test-end .row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lscore {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.next-lesson {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 10px 0 30px;
+}
+
+/* ── First-visit tutorial (components/Tour.tsx) ────────────────────────── */
+.tour {
+  position: fixed;
+  z-index: 15;
+  left: 12px;
+  right: 12px;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0));
+  max-width: 440px;
+  margin: 0 auto;
+  border-color: color-mix(in srgb, var(--gold) 55%, var(--bd));
+  box-shadow: 0 18px 40px -18px rgba(40, 30, 10, 0.55);
+  animation: rise 0.25s ease-out;
+}
+.tour-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -6px -6px 2px 0;
+}
+.tour > b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+.tour p {
+  margin: 6px 0 12px;
+}
+.tour-add {
+  margin-bottom: 12px;
+}
+.tour-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tour-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+.tour-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bd-2);
+}
+.tour-dots i.on {
+  background: var(--ac);
+}
+/* What the current step talks about */
+.tour-spot {
+  outline: 2px solid var(--gold) !important;
+  outline-offset: 3px;
+  animation: tour-pulse 1.6s ease-in-out infinite;
+}
+@keyframes tour-pulse {
+  50% {
+    outline-offset: 6px;
+    outline-color: color-mix(in srgb, var(--gold) 40%, transparent);
+  }
+}
+.tour-replay,
+.tour-replay ~ button {
+  margin-top: 10px;
+}
+@media (min-width: 1024px) {
+  .tour {
+    left: auto;
+    right: 28px;
+    bottom: 28px;
+    width: 400px;
+  }
+}
+
+/* A text box with a speaker in its corner (hear what you wrote) */
+.spoken {
+  position: relative;
+}
+.spoken > input,
+.spoken > textarea {
+  padding-right: 42px;
+}
+/* In a text area: the top-right corner, clear of the resize handle; in a one-line field: centred on its line. */
+.spoken > .speaker.corner {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+}
+.spoken > input + .speaker.corner {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.speaker {
+  vertical-align: middle;
+}
+
+/* ── Translator: the correction, what was wrong, a more natural way ───── */
+.corrected mark {
+  background: color-mix(in srgb, var(--ac) 18%, transparent);
+  color: inherit;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+.mistakes,
+.suggestion {
+  margin: 14px 0 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--bd-2);
+}
+.mistakes ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.mistakes li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 0;
+}
+.mistakes li + li {
+  border-top: 1px solid var(--bd);
+}
+.fix-pair {
+  font-size: 1.05rem;
+}
+.fix-pair del {
+  color: var(--die);
+  text-decoration-thickness: 1.5px;
+}
+.fix-pair ins {
+  color: var(--ac);
+  font-weight: 700;
+  text-decoration: none;
+}
+.mistakes .why-line {
+  color: var(--mu);
+  font-size: 0.92rem;
+}
+.suggestion .big {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+}
+
+/* A forgotten capital or full stop: underlined, not highlighted like a real mistake */
+u.detail {
+  text-decoration: underline wavy var(--gold);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.correction .details {
+  border-left-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 7%, transparent);
+}
+
+/* Special letters under a text box (ä ö ü ß…) */
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 2px 0 8px;
+}
+.letters button {
+  min-width: 34px;
+  padding: 4px 8px;
+  font-size: 0.95rem;
+}
+
+/* Practice: the score of the session, and the keyboard hint */
+.session-score {
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.kbd-hint {
+  margin-left: auto;
+  align-self: center;
+}
+
+/* The more natural version, under the correction: a quieter accent than the correction itself */
+.correction .better {
+  border-left-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 7%, transparent);
+}
+
+/* ── Admin page and feedback */
+.feedback-form textarea {
+  margin: 8px 0;
+}
+.feedback-item {
+  padding: 10px 0;
+  border-top: 1px solid var(--bd);
+}
+.feedback-item:first-of-type {
+  border-top: 0;
+}
+.feedback-item p {
+  margin: 4px 0 8px;
+  white-space: pre-wrap;
+}
+.feedback-item.done p {
+  color: var(--mu);
+  text-decoration: line-through;
+}
+.admin-users {
+  overflow-x: auto;
+}
+.admin-users table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.admin-users th,
+.admin-users td {
+  padding: 8px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--bd);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.admin-users th {
+  color: var(--mu);
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  /* No room in a phone's header: Settings has them too */
+  header .feedback-btn,
+  header .admin-btn {
+    display: none;
+  }
 }
