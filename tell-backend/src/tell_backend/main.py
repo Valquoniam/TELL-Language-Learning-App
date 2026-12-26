@@ -15,7 +15,7 @@ from .services.vocab import DuplicateWordError
 logging.basicConfig(level=logging.INFO)
 
 # The schema is managed by Alembic: run `uv run alembic upgrade head` (the `tell-backend` command does it).
-app = FastAPI(title="TELL – Wortschatz API", version="0.2.0")
+app = FastAPI(title="TELL API", version="1.1.0")
 # The deck (with conjugation tables) is ~0.5 MB of JSON: compressed it is about 5× smaller.
 app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=9)  # JSON compresses ~5×: worth the CPU
 app.add_middleware(

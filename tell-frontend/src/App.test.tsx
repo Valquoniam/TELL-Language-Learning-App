@@ -321,7 +321,7 @@ const setup = () => {
   return { user, nav }
 }
 
-describe('Wortschatz app', () => {
+describe('TELL app', () => {
   it('opens a lesson, checks a translation and scores the quiz', async () => {
     const { user, nav } = setup()
     await screen.findByText('1 entries')
