@@ -361,7 +361,7 @@ export function Modal({ open, onClose, children }: { open: boolean; onClose: () 
   )
 }
 
-/** Text whose words can be tapped: each word, or an article with its noun (Das Geschäft, l’homme), calls onPick
+/** Text whose words can be tapped: each word, or a definite article with its noun (Das Geschäft, l’homme), calls onPick
  * with the word to look up and the whole text as context.
  * A tap goes no further (a flashcard under it does not flip). */
 export function TappableText({ text, onPick }: { text: string; onPick: (word: string, line: string) => void }) {
