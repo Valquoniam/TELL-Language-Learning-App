@@ -14,6 +14,9 @@ test('the walkthrough opens the app one part at a time, and can be skipped', asy
   await expect(nav.getByRole('button', { name: /Levels/ })).toHaveAttribute('aria-current', 'page')
 
   await walk.getByRole('button', { name: 'Next' }).click()
+  await expect(walk).toContainText('Your AI, first')
+  await expect(page.locator('details.guide')).toHaveAttribute('open', '')
+  await walk.getByRole('button', { name: 'Skip this step' }).click()
   await expect(walk.getByText('I want to learn')).toBeVisible()
   await expect(page.locator('header > select')).toHaveClass(/tour-spot/)
   await walk.getByRole('button', { name: 'Next' }).click()

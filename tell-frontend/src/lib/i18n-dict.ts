@@ -257,11 +257,12 @@ export const DICT: Record<string, [string, string, string]> = {
     'Wenn du dich bereit fühlst, probier eine Probeprüfung auf deinem Niveau: Lesen, Hören und Schreiben, mit Timer und Note.',
     'Quando ti senti pronto, prova un esame simulato del tuo livello: lettura, ascolto e scrittura, con un timer e un voto.',
   ],
-  'TELL works with the server’s AI out of the box. For better answers, you can use your own: a free Gemini key takes two minutes, and Settings shows you how.':
+  'Your AI, first': ['D’abord, votre IA', 'Zuerst deine KI', 'Prima di tutto, la tua IA'],
+  'Most of TELL runs on AI: filling in words, checking your sentences, talking with you. So let’s set it up first. Gemini is free (no credit card), and the guide below takes you through it in about 3 minutes. Save your choice to go on.':
     [
-      'TELL fonctionne d’emblée avec l’IA du serveur. Pour de meilleures réponses, vous pouvez utiliser la vôtre : une clé Gemini gratuite prend deux minutes, et les réglages vous montrent comment.',
-      'TELL funktioniert sofort mit der KI des Servers. Für bessere Antworten kannst du deine eigene nutzen: Ein kostenloser Gemini-Schlüssel dauert zwei Minuten, und die Einstellungen zeigen dir, wie.',
-      'TELL funziona subito con l’IA del server. Per risposte migliori puoi usare la tua: una chiave Gemini gratuita richiede due minuti, e le impostazioni ti mostrano come.',
+      'Presque tout TELL fonctionne avec l’IA : remplir les mots, corriger vos phrases, discuter avec vous. Alors configurons-la d’abord. Gemini est gratuit (sans carte bancaire), et le guide ci-dessous vous accompagne en 3 minutes environ. Enregistrez votre choix pour continuer.',
+      'Fast alles in TELL läuft mit KI: Wörter ausfüllen, deine Sätze prüfen, mit dir sprechen. Also richten wir sie zuerst ein. Gemini ist kostenlos (ohne Kreditkarte), und die Anleitung unten führt dich in etwa 3 Minuten durch. Speichere deine Wahl, um weiterzumachen.',
+      'Quasi tutto TELL funziona con l’IA: compilare le parole, correggere le tue frasi, parlare con te. Quindi configuriamola per prima. Gemini è gratuito (senza carta di credito), e la guida qui sotto ti accompagna in circa 3 minuti. Salva la tua scelta per continuare.',
     ],
   'XP and your streak': ['Les XP et votre série', 'XP und deine Serie', 'XP e la tua serie'],
   'Everything you do earns XP: here are your streak, your days and the leaderboard. Do a little every day to keep the flame alive.':
