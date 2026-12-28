@@ -128,3 +128,23 @@ describe('an adjective’s opposite', () => {
     expect(oppositeWords('nicht gut')).toEqual(['nicht gut'])
   })
 })
+
+describe('a word that is the opposite of a deck adjective', () => {
+  const voll = {
+    id: 'v',
+    word: 'voll',
+    art: '',
+    plural: '',
+    pp: '',
+    type: 'adj',
+    conj: [
+      { name: 'Steigerung', forms: ['voll', 'voller', 'am vollsten'] },
+      { name: 'Gegenteil', forms: ['leer'] },
+    ],
+  } as unknown as Word
+
+  it('is not taken for a form of that adjective', () => {
+    expect(findWord([voll], 'leer')).toBeUndefined()
+    expect(findWord([voll], 'voller')?.word).toBe('voll') // its real forms still are
+  })
+})
