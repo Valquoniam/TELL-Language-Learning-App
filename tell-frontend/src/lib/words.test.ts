@@ -62,6 +62,23 @@ describe('findWord', () => {
     expect(findWord(deck, 'gefahren')?.id).toBe('fahren')
     expect(findWord(deck, 'freuen')?.id).toBe('sich freuen')
   })
+  it('takes a pronoun or a separable particle of a form for what it is, not for the verb', () => {
+    const verbs = [
+      w('ändern', { lang: 'de', conj: [g('Imperativ', 'ändere!', 'ändert!', 'ändern Sie!')] }),
+      w('einfallen', { lang: 'de', conj: [g('Präsens', 'mir fällt ein', 'es fällt ein')] }),
+      w('sich waschen', { lang: 'de', conj: [g('Präsens', 'ich wasche mich', 'du wäschst dich')] }),
+      w('ser', { lang: 'es', conj: [g('Presente', 'yo soy', 'él es')] }),
+      w('hablar', { lang: 'es', conj: [g('Presente', 'yo hablo', 'él habla')] }),
+    ]
+    expect(findWord(verbs, 'Sie')).toBeUndefined()
+    expect(findWord(verbs, 'ein')).toBeUndefined()
+    expect(findWord(verbs, 'mich')).toBeUndefined()
+    expect(findWord(verbs, 'ändern')?.id).toBe('ändern')
+    expect(findWord(verbs, 'fällt')?.id).toBe('einfallen')
+    expect(findWord(verbs, 'wasche')?.id).toBe('sich waschen')
+    expect(findWord(verbs, 'es')?.id).toBe('ser') // in Spanish, es is a verb
+    expect(findWord(verbs, 'habla')?.id).toBe('hablar')
+  })
   it('finds nothing for a word the deck lacks, nor inside an idiom', () => {
     expect(findWord(deck, 'Katze')).toBeUndefined()
     expect(findWord(deck, 'Gras')).toBeUndefined()

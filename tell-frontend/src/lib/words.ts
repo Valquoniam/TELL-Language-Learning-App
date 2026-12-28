@@ -96,10 +96,7 @@ export function findWord(words: Word[], token: string): Word | undefined {
   const single = words.filter((w) => !base(w).includes(' '))
   // The opposite group isn't a form of the word: leer, the opposite of voll, is its own word
   const formOf = (w: Word) =>
-    (w.conj ?? []).some(
-      (g) =>
-        !isOpposite(g.name) && g.forms.some((f) => f.toLowerCase().replace(/[!.,]/g, '').split(/\s+/).pop() === tok),
-    )
+    (w.conj ?? []).some((g) => !isOpposite(g.name) && g.forms.some((f) => verbIn(f, w) === tok))
   return (
     single.find((w) => base(w) === tok) ??
     single.find((w) => w.plural.toLowerCase() === tok || w.pp.toLowerCase() === tok) ??
@@ -107,6 +104,56 @@ export function findWord(words: Word[], token: string): Word | undefined {
     // an adjective, or an entry saved as a plain word without an article (models call adjectives «word» too)
     single.find((w) => (w.type === 'adj' || (w.type === 'word' && !w.art)) && adjForm(base(w), tok))
   )
+}
+
+/** The pronouns of each language (subject, object and reflexive): in a conjugated form they are never the verb. */
+const PRONOUNS: Record<string, string[]> = {
+  de: ['ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'man', 'mich', 'dich', 'sich', 'uns', 'euch', 'mir', 'dir'],
+  fr: ['je', 'j’', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles', 'me', 'te', 'se', 'm’', 't’', 's’', 'toi'],
+  es: [
+    'yo',
+    'tú',
+    'él',
+    'ella',
+    'usted',
+    'nosotros',
+    'vosotros',
+    'ellos',
+    'ellas',
+    'ustedes',
+    'me',
+    'te',
+    'se',
+    'nos',
+    'os',
+  ],
+  it: ['io', 'tu', 'lui', 'lei', 'noi', 'voi', 'loro', 'mi', 'ti', 'si', 'ci', 'vi'],
+  pt: ['eu', 'tu', 'ele', 'ela', 'você', 'nós', 'vós', 'eles', 'elas', 'vocês', 'me', 'te', 'se', 'nos', 'vos'],
+  nl: ['ik', 'jij', 'je', 'hij', 'zij', 'ze', 'wij', 'we', 'jullie', 'u', 'mij', 'me', 'zich', 'ons', 'jou'],
+  sv: ['jag', 'du', 'han', 'hon', 'vi', 'ni', 'de', 'mig', 'dig', 'sig', 'oss', 'er'],
+  ru: ['я', 'ты', 'он', 'она', 'оно', 'мы', 'вы', 'они'],
+  sw: ['mimi', 'wewe', 'yeye', 'sisi', 'ninyi', 'wao'],
+}
+
+/** The languages whose verbs have a particle that leaves them (einfallen: fällt ein). */
+const SEPARABLE = new Set(['de', 'nl', 'sv'])
+
+/** The verb of a conjugated form: its last word, leaving out pronouns (ändern Sie! → ändern, ich wasche mich →
+ * wasche) and the separable particle of the verb itself (fällt ein → fällt, for einfallen). */
+function verbIn(form: string, w: Word): string {
+  const toks = form
+    .toLowerCase()
+    .replace(/[!.,¡¿?]/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
+  const skip = new Set(PRONOUNS[w.lang] ?? [])
+  const base = w.word.replace(/^sich /, '').toLowerCase()
+  const words = toks.map((t) => t.split('/').pop() ?? '')
+  // ein of einfallen: the start of the verb, with a whole verb after it (not wasche of waschen)
+  const particle = (t: string, i: number) =>
+    SEPARABLE.has(w.lang) && i > 0 && base.startsWith(t) && base.length - t.length >= 3
+  const last = (ok: (t: string, i: number) => boolean) => words.findLast((t, i) => !skip.has(t) && ok(t, i))
+  return last((t, i) => !particle(t, i)) ?? last(() => true) ?? words[words.length - 1] ?? ''
 }
 
 // Endings an adjective takes: German -e/-en/-er/-es/-em, French -e/-s/-es, Spanish, Italian and Portuguese -a/-o/-os/
