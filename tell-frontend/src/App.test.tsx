@@ -465,6 +465,11 @@ describe('TELL app', () => {
     expect((navButton(/Levels/) as HTMLButtonElement).disabled).toBe(false)
 
     await user.click(within(walk).getByRole('button', { name: 'Next' })) // welcome
+    // The AI comes first: Settings opens with the free Gemini guide unfolded, and the step waits for a saved choice
+    expect(walk.textContent).toContain('Your AI, first')
+    await waitFor(() => expect(document.querySelector<HTMLDetailsElement>('details.guide')?.open).toBe(true))
+    expect(within(walk).getByText('Waiting for you to try it…')).toBeTruthy()
+    await user.click(within(walk).getByRole('button', { name: 'Skip this step' }))
     expect(within(walk).getByText('I want to learn')).toBeTruthy()
     await user.click(within(walk).getByRole('button', { name: 'Next' })) // languages
     expect(walk.textContent).toContain('Your level')

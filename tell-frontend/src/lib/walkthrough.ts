@@ -10,9 +10,11 @@ export const WALK_VERSION = 1
 const KEY = 'tell-walk' // the step while it runs; "done" once finished or skipped on this device
 
 /** What a step can wait for. */
-export type WalkAction = 'starters' | 'deck' | 'card' | 'word' | 'lesson' | 'write' | 'translate' | 'talk' | 'song'
+export type WalkAction =
+  'ai' | 'starters' | 'deck' | 'card' | 'word' | 'lesson' | 'write' | 'translate' | 'talk' | 'song'
 
 const CALLS: [WalkAction, RegExp][] = [
+  ['ai', /^PUT \/settings\/ai$/], // "Save choice"
   ['starters', /^POST \/levels\/[^/]+\/starters$/],
   ['card', /^POST \/words\/[^/]+\/review$/],
   ['word', /^POST \/words$/],
