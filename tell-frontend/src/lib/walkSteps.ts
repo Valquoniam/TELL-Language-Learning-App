@@ -26,9 +26,9 @@ export const STEPS: Step[] = [
   {
     tab: 'settings',
     action: 'ai',
-    spot: '.ai-picker',
+    spot: '.gemini-quick',
     title: 'Your AI, first',
-    text: 'Most of TELL runs on AI: filling in words, checking your sentences, talking with you. So let’s set it up first. Gemini is free (no credit card), and the guide below takes you through it in about 3 minutes. Save your choice to go on.',
+    text: 'Most of TELL runs on AI: filling in words, checking your sentences, talking with you. So let’s set it up first. Gemini is free (no credit card): click “Get my free key”, copy the key Google gives you and come back. TELL does the rest.',
   },
   {
     tab: 'levels',

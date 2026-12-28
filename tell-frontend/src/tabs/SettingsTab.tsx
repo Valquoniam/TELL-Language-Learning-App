@@ -15,8 +15,7 @@ import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
 import Feedback from '../components/Feedback'
 import { startTour } from '../components/Tour'
-import { replayWalkthrough, STEPS } from '../lib/walkSteps'
-import { useWalk } from '../lib/walkthrough'
+import { replayWalkthrough } from '../lib/walkSteps'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { t, UI_LANGS, type UiLang, uiLang } from '../lib/i18n'
@@ -271,7 +270,12 @@ function AIPicker({
         {ai.provider === '' && ` (${t('server default')})`}
       </p>
 
-      {!(active && isGemini(active.url)) && <GeminiGuide onUse={useGemini} />}
+      {!(active && isGemini(active.url)) && (
+        <>
+          <GeminiQuick onKeys={onKeys} onSaved={onSaved} />
+          <GeminiGuide onUse={useGemini} />
+        </>
+      )}
 
       <div className="providers" role="radiogroup" aria-label={t('AI provider')}>
         {ai.providers.map((x) => (
@@ -437,6 +441,125 @@ const isGemini = (url: string) => url.includes('generativelanguage.googleapis.co
 /** A provider's name, except that "OpenAI" pointed at Google's address is Gemini. */
 const providerLabel = (p: AIProvider | undefined) => p && (p.id === 'openai' && isGemini(p.url) ? 'Gemini' : p.label)
 
+/** Gemini keys look like this: "AIza" and 35 more letters, digits, - or _. */
+export const looksLikeGeminiKey = (s: string) => /^AIza[\w-]{30,}$/.test(s.trim())
+const maskKey = (k: string) => k.slice(0, 6) + '…' + k.slice(-4)
+
+/** The shortcut to a free Gemini key: open AI Studio, copy the key there, and back here TELL finds it on the
+ * clipboard (or it is pasted), then saves it, picks the model, tests it and makes Gemini the AI, in one click. */
+function GeminiQuick({ onKeys, onSaved }: { onKeys: (ai: AISettings) => void; onSaved: (ai: AISettings) => void }) {
+  const { toast } = useApp()
+  const [waiting, setWaiting] = useState(false) // AI Studio was opened: look at the clipboard on coming back
+  const [found, setFound] = useState('')
+  const [typed, setTyped] = useState('')
+  const [error, setError] = useState('')
+  const [busy, run] = useAction()
+
+  const take = (text: string, quiet = false) => {
+    const k = text.trim()
+    if (looksLikeGeminiKey(k)) {
+      setFound(k)
+      setError('')
+    } else if (!quiet) setError(t('This doesn’t look like a Gemini key (they start with “AIza”).'))
+  }
+  const fromClipboard = (quiet = false) =>
+    navigator.clipboard?.readText().then(
+      (text) => take(text, quiet),
+      () => !quiet && setError(t('The clipboard can’t be read here: paste the key in the box instead.')),
+    )
+  useEffect(() => {
+    if (!waiting || found) return
+    const back = () => document.visibilityState !== 'hidden' && void fromClipboard(true)
+    window.addEventListener('focus', back)
+    document.addEventListener('visibilitychange', back)
+    return () => {
+      window.removeEventListener('focus', back)
+      document.removeEventListener('visibilitychange', back)
+    }
+  }, [waiting, found]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const connect = () =>
+    run(async () => {
+      setError('')
+      const withKey = await api.settings.saveKeys('openai', { apiKey: found, url: GEMINI_URL })
+      onKeys(withKey)
+      const model = withKey.providers.find((x) => x.id === 'openai')?.savedModel ?? ''
+      const test = await api.settings.testAI('openai', model)
+      if (!test.ok) {
+        setError(test.error)
+        return
+      }
+      onSaved(await api.settings.chooseAI('openai', model))
+      toast(t('Gemini is ready: TELL now answers with it.'))
+    })
+
+  return (
+    <div className="gemini-quick">
+      <b>
+        <Sparkles className="i" />
+        {t('The quickest way: a free Gemini key')}
+      </b>
+      <p className="mu small">
+        {t('Google AI Studio opens in a new tab: click “Create API key”, copy the key and come back here.')}
+      </p>
+      {found ? (
+        <div className="row">
+          <span className="key-saved">
+            <KeyRound className="i" />
+            {t('Key found:')} <code>{maskKey(found)}</code>
+          </span>
+          <button onClick={connect} disabled={busy}>
+            {t(busy ? 'Connecting…' : 'Use this key')}
+          </button>
+          <button className="g small" onClick={() => setFound('')} disabled={busy}>
+            {t('Another key')}
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="row">
+            <a
+              className="btn"
+              href="https://aistudio.google.com/apikey"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setWaiting(true)}
+            >
+              {t('Get my free key')}
+              <ExternalLink className="i" />
+            </a>
+            {waiting && typeof navigator.clipboard?.readText === 'function' && (
+              <button className="g" onClick={() => void fromClipboard()}>
+                <Copy className="i" />
+                {t('Paste my key')}
+              </button>
+            )}
+          </div>
+          {waiting && (
+            <input
+              type="password"
+              value={typed}
+              onChange={(e) => {
+                setTyped(e.target.value)
+                take(e.target.value, true)
+              }}
+              placeholder={t('Paste your {name} key', { name: 'Gemini' })}
+              aria-label={t('Gemini key')}
+              autoComplete="off"
+              spellCheck={false}
+            />
+          )}
+        </>
+      )}
+      {error && (
+        <p className="bad small" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}
+
 /** A step-by-step guide to a free (or very cheap) Gemini key from Google AI Studio, for users with no AI of their own. */
 function GeminiGuide({ onUse }: { onUse: () => void }) {
   const { toast } = useApp()
@@ -445,13 +568,11 @@ function GeminiGuide({ onUse }: { onUse: () => void }) {
       () => toast(t('Address copied')),
       () => {},
     )
-  const { step } = useWalk()
-  const walking = step !== null && STEPS[step]?.action === 'ai' // the walkthrough's AI step: the guide is open
   return (
-    <details className="guide" open={walking || undefined}>
+    <details className="guide">
       <summary>
-        <Sparkles className="i" />
-        {t('No AI yet? Set up Gemini for free, step by step')}
+        <Signpost className="i" />
+        {t('Rather do it by hand? Set up Gemini step by step')}
       </summary>
       <p className="mu small">
         {t(

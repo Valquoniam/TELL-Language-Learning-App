@@ -28,10 +28,21 @@ export default function Walkthrough({ go }: { go: (t: TabId) => void }) {
   useEffect(() => {
     if (!s) return
     go(s.tab)
-    if (!s.spot) return
-    const el = document.querySelector(s.spot)
-    el?.classList.add('tour-spot')
-    return () => el?.classList.remove('tour-spot')
+    const spot = s.spot
+    if (!spot) return
+    // The tab may still be loading (Settings fetches the AI first): outline the element once it is there
+    let el: Element | null = null
+    const find = () => {
+      el = document.querySelector(spot)
+      el?.classList.add('tour-spot')
+      return !!el
+    }
+    const watch = new MutationObserver(() => find() && watch.disconnect())
+    if (!find()) watch.observe(document.body, { childList: true, subtree: true })
+    return () => {
+      watch.disconnect()
+      el?.classList.remove('tour-spot')
+    }
     // Only when the step changes: `go` is a new function on every render, and the tab is free to change afterwards
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [step])
