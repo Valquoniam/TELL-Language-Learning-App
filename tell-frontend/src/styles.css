@@ -306,6 +306,14 @@ textarea:focus {
 textarea {
   resize: vertical;
 }
+/* Not stretched like the text fields: a checkbox stays a box beside its label */
+input[type='checkbox'] {
+  width: auto;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--ac);
+}
 input[type='radio'] {
   width: auto;
   margin: 5px 10px 0 0;
