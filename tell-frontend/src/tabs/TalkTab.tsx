@@ -405,7 +405,7 @@ function DeckEntry({ w, goTo, note }: { w: Word; goTo: (t: TabId, open?: string)
       <div className="mu small in-deck">
         <Check className="i" />
         {note ?? t('In your deck')}
-        {w.box ? ` · ${t('Box {n}/5', { n: w.box })}` : ''}
+        {w.box ? ` · ${t('Mastery {n}/5', { n: w.box })}` : ''}
       </div>
       <b>
         <Headword lang={lang} art={w.art} word={w.word} say />

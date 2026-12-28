@@ -26,8 +26,8 @@ const EMPTY: Filters = { q: '', type: '', lvl: '', status: '', sort: 'az' }
 const STATUS_LABEL: Record<Exclude<Status, ''>, string> = {
   due: 'To review now',
   new: 'New (never reviewed)',
-  learning: 'Learning (box 1–3)',
-  known: 'Known (box 4–5)',
+  learning: 'Learning (mastery 1–3)',
+  known: 'Known (mastery 4–5)',
 }
 
 function matches(w: Word, f: Filters, now: number) {
@@ -80,7 +80,7 @@ function dueText(due: number, now: number) {
 /** Learning progress: one leaf per Leitner box reached (0–5). */
 function Progress({ box }: { box: number }) {
   return (
-    <span className="progress" title={t('Box {n}/5', { n: box })} aria-label={t('Box {n} of 5', { n: box })}>
+    <span className="progress" title={t('Mastery {n}/5', { n: box })} aria-label={t('Mastery {n} of 5', { n: box })}>
       {[1, 2, 3, 4, 5].map((i) => (
         <i key={i} className={i <= box ? 'on' : ''} />
       ))}
