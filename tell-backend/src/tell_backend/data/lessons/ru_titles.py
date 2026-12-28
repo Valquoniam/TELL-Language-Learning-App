@@ -2,8 +2,8 @@
 (see titles() in __init__.py)."""
 
 TEXT = """
-1 fr | Le cyrillique 1 : les lettres que vous connaissez déjà | Lire vos premiers mots russes avec les lettres qui ressemblent aux latines, et repérer les faux amis
-1 de | Kyrillisch 1: die Buchstaben, die du schon kennst | Deine ersten russischen Wörter mit den Buchstaben lesen, die wie lateinische aussehen, und die falschen Freunde erkennen
+1 fr | Cyrillique 1 : les lettres déjà connues | Lire vos premiers mots russes avec les lettres qui ressemblent aux latines, et repérer les faux amis
+1 de | Kyrillisch 1: bekannte Buchstaben | Erste russische Wörter mit Buchstaben, die wie lateinische aussehen, und die falschen Freunde
 1 it | Il cirillico 1: le lettere che conosci già | Leggere le prime parole russe con le lettere simili a quelle latine, e riconoscere i falsi amici
 2 fr | Le cyrillique 2 : les nouvelles lettres | Les lettres aux formes nouvelles : Б Г Д Ж З И Й Л П Ф Ц Ч Ш Щ Э Ю Я Ы
 2 de | Kyrillisch 2: die neuen Buchstaben | Die Buchstaben mit neuen Formen: Б Г Д Ж З И Й Л П Ф Ц Ч Ш Щ Э Ю Я Ы
@@ -17,9 +17,9 @@ TEXT = """
 5 fr | Je, tu, il : les pronoms et « être » | Les pronoms personnels, « c’est », et une phrase russe sans le verbe « être »
 5 de | Ich, du, er: Pronomen und „sein“ | Die Personalpronomen, „das ist“, und ein russischer Satz ohne das Verb „sein“
 5 it | Io, tu, lui: i pronomi e «essere» | I pronomi personali, «questo è», e una frase russa senza il verbo «essere»
-6 fr | Masculin, féminin, neutre | Reconnaître le genre d’un nom à sa terminaison, et pourquoi c’est important
-6 de | Maskulin, feminin, neutrum | Das Genus eines Nomens an seiner Endung erkennen, und warum das wichtig ist
-6 it | Maschile, femminile, neutro | Riconoscere il genere di un nome dalla desinenza, e perché è importante
+6 fr | Masculin, féminin, neutre | Le genre d’un nom d’après sa terminaison, et son rôle
+6 de | Maskulin, feminin, neutrum | Das Genus an der Endung erkennen, und wozu es dient
+6 it | Maschile, femminile, neutro | Il genere di un nome dalla desinenza, e perché conta
 7 fr | Le présent 1 : я читаю, ты читаешь | La première conjugaison : les verbes comme читать, знать, работать
 7 de | Das Präsens 1: я читаю, ты читаешь | Die erste Konjugation: Verben wie читать, знать, работать
 7 it | Il presente 1: я читаю, ты читаешь | La prima coniugazione: i verbi come читать, знать, работать
@@ -35,14 +35,14 @@ TEXT = """
 11 fr | Mon, ton, notre : les possessifs | мой, твой, его, её, наш, ваш, их, et le mot spécial свой
 11 de | Mein, dein, unser: Possessivpronomen | мой, твой, его, её, наш, ваш, их, und das besondere Wort свой
 11 it | Mio, tuo, nostro: i possessivi | мой, твой, его, её, наш, ваш, их, e la parola speciale свой
-12 fr | Où ? Le prépositionnel | Dire où se trouve quelque chose avec в et на et la terminaison -е
+12 fr | Où ? Le prépositionnel | Dire où est une chose avec в, на et la terminaison -е
 12 de | Wo? Der Präpositiv | Sagen, wo etwas ist, mit в und на und der Endung -е
 12 it | Dove? Il prepositivo | Dire dove si trova qualcosa con в e на e la desinenza -е
 13 fr | Objets et directions : l’accusatif | Le cas du complément d’objet direct, et de « où ? » (vers où) après в et на
 13 de | Objekte und Richtungen: der Akkusativ | Der Fall des direkten Objekts, und von „wohin?“ nach в und на
 13 it | Oggetti e direzioni: l’accusativo | Il caso del complemento oggetto, e di «verso dove?» dopo в e на
 14 fr | Hier : le passé | Parler du passé avec -л, -ла, -ло, -ли
-14 de | Gestern: die Vergangenheit | Über die Vergangenheit sprechen mit -л, -ла, -ло, -ли
+14 de | Gestern: die Vergangenheit | Die Vergangenheit mit -л, -ла, -ло, -ли
 14 it | Ieri: il passato | Parlare del passato con -л, -ла, -ло, -ли
 15 fr | Aller : les verbes de mouvement | идти ou ходить, ехать ou ездить : un trajet ou plusieurs, à pied ou en véhicule
 15 de | Gehen und fahren: die Verben der Bewegung | идти oder ходить, ехать oder ездить: eine Fahrt oder viele, zu Fuß oder mit einem Fahrzeug
@@ -53,14 +53,14 @@ TEXT = """
 17 fr | À moi, à toi : le datif | Donner à quelqu’un, dire qu’on aime quelque chose, avoir froid, ou avoir besoin
 17 de | Mir, dir: der Dativ | Jemandem etwas geben, sagen, dass dir etwas gefällt, frieren oder etwas müssen
 17 it | A me, a te: il dativo | Dare a qualcuno, dire che qualcosa ti piace, avere freddo, o dover fare
-18 fr | Avec : l’instrumental | Avec qui, avec quoi, en tant que quoi : le cas instrumental
+18 fr | Avec : l’instrumental | Avec qui, avec quoi, en tant que quoi
 18 de | Mit: der Instrumental | Mit wem, womit, als was: der Instrumental
-18 it | Con: lo strumentale | Con chi, con che cosa, in qualità di che cosa: il caso strumentale
+18 it | Con: lo strumentale | Con chi, con che cosa, in veste di che cosa
 19 fr | L’aspect : imperfectif et perfectif | Le cœur du verbe russe : le processus ou le résultat
 19 de | Der Aspekt: imperfektiv und perfektiv | Das Herz des russischen Verbs: Vorgang oder Ergebnis
 19 it | L’aspetto: imperfettivo e perfettivo | Il cuore del verbo russo: il processo o il risultato
 20 fr | Demain : le futur | буду + imperfectif, ou le présent du perfectif
-20 de | Morgen: die Zukunft | буду + imperfektives Verb, oder das Präsens des perfektiven
+20 de | Morgen: die Zukunft | буду + imperfektives Verb, oder perfektives Präsens
 20 it | Domani: il futuro | буду + imperfettivo, o il presente del perfettivo
 21 fr | Si seulement : le conditionnel avec бы | Souhaits, demandes polies et conditions irréelles
 21 de | Wenn doch nur: der Konjunktiv mit бы | Wünsche, höfliche Bitten und irreale Bedingungen
@@ -68,9 +68,9 @@ TEXT = """
 22 fr | Ordres et demandes : l’impératif | Dire, demander et inviter : читай, читайте, давай
 22 de | Aufforderungen und Bitten: der Imperativ | Sagen, bitten und einladen: читай, читайте, давай
 22 it | Ordini e richieste: l’imperativo | Dire, chiedere e invitare: читай, читайте, давай
-23 fr | Qui, lequel : les relatives avec который | Relier les phrases avec который, et lui donner le bon cas
-23 de | Welcher und wer: Relativsätze mit который | Sätze mit который verbinden und den richtigen Fall wählen
-23 it | Che, il quale: le relative con который | Collegare le frasi con который, e scegliere il caso giusto
+23 fr | Qui, lequel : les relatives avec который | Relier les phrases avec который, au bon cas
+23 de | Welcher und wer: Relativsätze mit который | Sätze mit который verbinden, im richtigen Fall
+23 it | Che, il quale: le relative con который | Collegare le frasi con который, nel caso giusto
 24 fr | Arriver, partir, traverser : les verbes de mouvement à préfixe | при-, у-, в-, вы-, пере-, под-, от-, до- avec идти et ехать
 24 de | Ankommen, weggehen, überqueren: Bewegungsverben mit Präfix | при-, у-, в-, вы-, пере-, под-, от-, до- mit идти und ехать
 24 it | Arrivare, partire, attraversare: i verbi di moto con prefisso | при-, у-, в-, вы-, пере-, под-, от-, до- con идти e ехать
@@ -80,25 +80,25 @@ TEXT = """
 26 fr | Registre : parler comme un natif, soutenu ou détendu | ты et вы en pratique, le prénom et le patronyme, et les mots courants face aux mots officiels
 26 de | Sprachebene: wie ein Muttersprachler, förmlich oder locker | ты und вы in der Praxis, Vor- und Vatersname, und Alltagswörter gegenüber Amtswörtern
 26 it | Registro: parlare come un madrelingua, formale o rilassato | ты e вы nella pratica, nome e patronimico, e parole comuni contro parole ufficiali
-27 fr | Expressions idiomatiques et locutions figées | Les expressions que les Russes emploient tous les jours, et d’où viennent leurs images
+27 fr | Expressions et locutions figées | Les expressions que les Russes emploient tous les jours, et d’où viennent leurs images
 27 de | Redewendungen und feste Ausdrücke | Die Redensarten, die Russen jeden Tag benutzen, und woher ihre Bilder kommen
 27 it | Modi di dire ed espressioni fisse | I modi di dire che i russi usano ogni giorno, e da dove vengono le loro immagini
 28 fr | Diminutifs et formation des mots | Comment suffixes et préfixes construisent des mots, des sentiments et des nuances
 28 de | Verkleinerungsformen und Wortbildung | Wie Suffixe und Präfixe Wörter, Gefühle und Nuancen bilden
 28 it | Diminutivi e formazione delle parole | Come suffissi e prefissi costruiscono parole, sentimenti e sfumature
-29 fr | Ordre des mots, mise en relief et russe littéraire | Jouer de l’ordre libre des mots pour souligner l’essentiel, et reconnaître le style littéraire
-29 de | Wortstellung, Betonung und literarisches Russisch | Mit der freien Wortstellung das Wichtige hervorheben, und den Stil der Literatur erkennen
-29 it | Ordine delle parole, enfasi e russo letterario | Usare l’ordine libero delle parole per sottolineare ciò che conta, e riconoscere lo stile letterario
-30 fr | Les adjectifs : новый, новая, новое, новые | Большой дом, красивая девушка : les adjectifs s’accordent
-30 de | Adjektive: новый, новая, новое, новые | Большой дом, красивая девушка: Adjektive richten sich nach dem Nomen
-30 it | Gli aggettivi: новый, новая, новое, новые | Большой дом, красивая девушка: gli aggettivi si accordano
-31 fr | Quand ? Jours, mois et heure | В субботу, в мае, утром : dire quand les choses arrivent
+29 fr | Ordre des mots et russe littéraire | Jouer de l’ordre libre des mots pour souligner l’essentiel, et reconnaître le style littéraire
+29 de | Wortstellung und literarisches Russisch | Mit der freien Wortstellung das Wichtige hervorheben, und den Stil der Literatur erkennen
+29 it | Ordine delle parole e russo letterario | Usare l’ordine libero delle parole per sottolineare ciò che conta, e riconoscere lo stile letterario
+30 fr | Les adjectifs : новый, новая, новое, новые | Большой дом, красивая девушка : l’accord
+30 de | Adjektive: новый, новая, новое, новые | Большой дом, красивая девушка: die Angleichung
+30 it | Gli aggettivi: новый, новая, новое, новые | Большой дом, красивая девушка: l’accordo
+31 fr | Quand ? Jours, mois et heure | В субботу, в мае, утром : dire quand ça se passe
 31 de | Wann? Tage, Monate und Uhrzeit | В субботу, в мае, утром: sagen, wann etwas passiert
-31 it | Quando? Giorni, mesi e ore | В субботу, в мае, утром: dire quando succedono le cose
-32 fr | Les verbes pronominaux en -ся | Я учусь, мы встречаемся : les verbes qui finissent par -ся
+31 it | Quando? Giorni, mesi e ore | В субботу, в мае, утром: dire quando succede
+32 fr | Les verbes pronominaux en -ся | Я учусь, мы встречаемся : les verbes en -ся
 32 de | Reflexive Verben auf -ся | Я учусь, мы встречаемся: Verben, die auf -ся enden
-32 it | I verbi riflessivi in -ся | Я учусь, мы встречаемся: i verbi che finiscono in -ся
-33 fr | Compter les choses : два стола, пять столов | Один рубль, два рубля, пять рублей : le nom après un nombre
+32 it | I verbi riflessivi in -ся | Я учусь, мы встречаемся: i verbi in -ся
+33 fr | Compter : два стола, пять столов | Один рубль, два рубля, пять рублей : le nom après un nombre
 33 de | Dinge zählen: два стола, пять столов | Один рубль, два рубля, пять рублей: das Nomen nach einer Zahl
 33 it | Contare le cose: два стола, пять столов | Один рубль, два рубля, пять рублей: il nome dopo un numero
 34 fr | Comparer : больше, лучше, самый | Москва больше, чем Петербург : comparatifs et superlatifs
