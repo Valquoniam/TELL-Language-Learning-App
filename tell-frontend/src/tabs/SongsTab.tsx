@@ -279,7 +279,7 @@ export default function SongsTab(_props: TabProps) {
         <b className="desk" style={{ margin: '14px 0 4px' }}>
           {t('Your songs')}
         </b>
-        {loaded && !songs.length && <p className="mu">{t('No songs yet. Paste lyrics below to study a song.')}</p>}
+        {loaded && !songs.length && <p className="mu">{t('No songs yet. Paste some lyrics below to start.')}</p>}
         {songs.map((s) => (
           <div className="it" key={s.id}>
             <div>
@@ -299,7 +299,7 @@ export default function SongsTab(_props: TabProps) {
       <div className="split-b">
         <div className="box" id="song-form">
           <b>{editing ? t('Edit the song') : t('Add a song')}</b>
-          <div className="mu">{t('Paste the lyrics from your own copy. They’re saved privately on your server.')}</div>
+          <div className="mu">{t('Paste the lyrics from your own copy. They stay private to your account.')}</div>
           <input value={title} placeholder={t('Title')} onChange={(e) => setTitle(e.target.value)} />
           <input value={artist} placeholder={t('Artist')} onChange={(e) => setArtist(e.target.value)} />
           <textarea

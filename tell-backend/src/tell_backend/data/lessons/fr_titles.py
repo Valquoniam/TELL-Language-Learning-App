@@ -4,29 +4,29 @@
 TEXT = """
 1 de | Begrüßung und die Laute des Französischen | Bonjour, merci, pardon: erste Wörter, stumme Buchstaben und die Liaison
 1 it | I saluti e i suoni del francese | Bonjour, merci, pardon: le prime parole, le lettere mute e la liaison
-2 de | Tu oder vous, être und avoir | Die zwei Formen für „du“ und die zwei wichtigsten Verben
+2 de | Tu oder vous, être und avoir | Zweimal „du“, und die zwei wichtigsten Verben
 2 it | Tu o vous, être e avoir | Le due forme del «tu» e i due verbi più importanti
 3 de | Genus und Artikel | le, la, les, un, une, des: Jedes Nomen ist männlich oder weiblich
 3 it | Genere e articoli | le, la, les, un, une, des: ogni nome è maschile o femminile
-4 de | Das Präsens | Die Verben auf -er und die unregelmäßigen Verben, die du jeden Tag brauchst
-4 it | Il presente | I verbi in -er e i verbi irregolari che ti servono ogni giorno
+4 de | Das Präsens | Verben auf -er und die wichtigsten unregelmäßigen
+4 it | Il presente | I verbi in -er e gli irregolari di tutti i giorni
 5 de | Zahlen, Uhrzeit und Datum | Zählen (soixante-dix, quatre-vingts!), die Uhrzeit und das Datum
 5 it | Numeri, ore e date | Contare (soixante-dix, quatre-vingts!), dire l’ora e la data
-6 de | Fragen stellen | Drei Arten zu fragen: Intonation, est-ce que, Inversion
-6 it | Fare domande | Tre modi per chiedere: intonazione, est-ce que, inversione
+6 de | Fragen stellen | Drei Fragearten: Intonation, est-ce que, Inversion
+6 it | Fare domande | Tre modi: intonazione, est-ce que, inversione
 7 de | Die Verneinung | ne … pas, ne … jamais, ne … rien, ne … personne
 7 it | La negazione | ne … pas, ne … jamais, ne … rien, ne … personne
-8 de | Das passé composé | J’ai mangé, je suis allé: die Vergangenheit des Alltags
-8 it | Il passé composé | J’ai mangé, je suis allé: il passato di tutti i giorni
+8 de | Das passé composé | J’ai mangé, je suis allé: die Alltagsvergangenheit
+8 it | Il passé composé | J’ai mangé, je suis allé: il passato quotidiano
 9 de | Imparfait oder passé composé? | Hintergrund und Gewohnheiten gegenüber Ereignissen
 9 it | Imparfait o passé composé? | Sfondo e abitudini contro eventi
 10 de | Der Teilungsartikel | du pain, de la confiture, pas de café: über Mengen sprechen
 10 it | L’articolo partitivo | du pain, de la confiture, pas de café: parlare di quantità
-11 de | Das Futur | Je vais partir, je partirai: nahe und einfache Zukunft
-11 it | Il futuro | Je vais partir, je partirai: futuro prossimo e futuro semplice
+11 de | Das Futur | Je vais partir, je partirai: zwei Futurformen
+11 it | Il futuro | Je vais partir, je partirai: i due futuri
 12 de | Pronominale Verben | Je me lève, on s’appelle: reflexive und reziproke Verben
 12 it | I verbi pronominali | Je me lève, on s’appelle: verbi riflessivi e reciproci
-13 de | Objektpronomen | le, la, les, lui, leur: und ihre Reihenfolge vor dem Verb
+13 de | Objektpronomen | le, la, les, lui, leur und ihre Stellung vor dem Verb
 13 it | I pronomi complemento | le, la, les, lui, leur: e il loro ordine prima del verbo
 14 de | Die Pronomen y und en | J’y vais, j’en veux: zwei kleine Wörter, die Franzosen ständig benutzen
 14 it | I pronomi y ed en | J’y vais, j’en veux: due paroline che i francesi usano di continuo
@@ -48,12 +48,12 @@ TEXT = """
 22 it | Connettivi e scrittura formale | cependant, en effet, bien que, c’est pourquoi: costruire un’argomentazione
 23 de | Das passé simple | Il fut, elle alla, ils vinrent: die Vergangenheit der Literatur und der Geschichte
 23 it | Il passé simple | Il fut, elle alla, ils vinrent: il passato della letteratura e della storia
-24 de | Sprachebenen: Argot und Verlan | Mec, boulot, ouf: wie Französisch wirklich gesprochen wird
+24 de | Sprachebenen: Argot und Verlan | Mec, boulot, ouf: Französisch, wie man es spricht
 24 it | I registri: argot e verlan | Mec, boulot, ouf: come si parla davvero il francese
 25 de | Redewendungen und Ausdrücke | Die Bilder hinter den Redensarten, die Franzosen jeden Tag benutzen
 25 it | Modi di dire ed espressioni | Le immagini dietro i modi di dire che i francesi usano ogni giorno
-26 de | Falsche Freunde | Wörter, die vertraut aussehen, aber etwas anderes bedeuten
-26 it | I falsi amici | Parole che sembrano familiari ma significano un’altra cosa
+26 de | Falsche Freunde | Wörter, die vertraut aussehen, aber täuschen
+26 it | I falsi amici | Parole che sembrano familiari, ma ingannano
 27 de | Possessiv- und Demonstrativbegleiter | mon, ma, mes; ce, cette, ces: wem es gehört und welches
 27 it | Possessivi e dimostrativi | mon, ma, mes; ce, cette, ces: di chi è e quale
 28 de | Adjektive: Angleichung und Stellung | un petit chat, une voiture rouge, de beaux yeux: Formen und Stellung der Adjektive

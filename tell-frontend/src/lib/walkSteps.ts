@@ -21,7 +21,7 @@ export const STEPS: Step[] = [
     tab: 'levels',
     unlocks: ['levels'],
     title: 'Hello! Welcome to TELL',
-    text: 'TELL is a pretty big app, so let’s explore it one part at a time. Each step opens a new part and asks you to try it once. You can skip a step, or the whole walkthrough, whenever you like.',
+    text: 'There’s a lot in TELL, so let’s go through it one part at a time. Each step opens a new part of the app and asks you to try it once. You can skip a step, or the whole walkthrough, at any time.',
   },
   {
     tab: 'settings',
@@ -34,14 +34,14 @@ export const STEPS: Step[] = [
     tab: 'levels',
     spot: 'header > select',
     title: 'Your languages',
-    text: 'Pick the language you want to learn, and the language the app speaks to you in. Both can be changed later at the top of the page.',
+    text: 'Pick the language you want to learn and the one the app speaks. You can change both later at the top of the page.',
     extra: 'languages',
   },
   {
     tab: 'levels',
     action: 'starters',
     title: 'Your level',
-    text: 'Every language comes with ready-made words from A1 to C1. Tell us where you are, and we’ll add the words up to the level you’re working on.',
+    text: 'Each language comes with word lists from A1 to C1. Tell us your level and we’ll add every word up to the one you’re working on.',
     extra: 'level',
   },
   {
@@ -49,7 +49,7 @@ export const STEPS: Step[] = [
     unlocks: ['deck'],
     action: 'deck',
     title: 'Your deck',
-    text: 'All your words are here, with their meaning, forms and examples. Open a word, then tap a word of its example sentence to see its card.',
+    text: 'All your words live here, with their meaning, forms and examples. Open one, then tap a word in its example to see that word’s card.',
   },
   {
     tab: 'cards',
@@ -78,7 +78,7 @@ export const STEPS: Step[] = [
     unlocks: ['write'],
     action: 'write',
     title: 'Write sentences',
-    text: 'You get one of your words: write a sentence with it, and the AI tells you if it’s right, how it would write it, and what that means. Check one sentence to go on.',
+    text: 'You get one of your words. Write a sentence with it and the AI tells you whether it’s right, how it would put it, and what it means. Check one sentence to go on.',
   },
   {
     tab: 'practice',
@@ -110,12 +110,12 @@ export const STEPS: Step[] = [
   {
     tab: 'progress',
     title: 'XP and your streak',
-    text: 'Everything you do earns XP: here are your streak, your days and the leaderboard. Do a little every day to keep the flame alive.',
+    text: 'Everything you do earns XP. Here you’ll find your streak, your active days and the leaderboard. A little every day keeps the flame going.',
   },
   {
     tab: 'progress',
     title: 'Well done!',
-    text: 'You went through the whole walkthrough. Now let’s recap, just to be sure: a quick tour of everything you saw.',
+    text: 'That’s the whole walkthrough! One last thing, just to be sure: a quick recap of everything you’ve seen.',
     extra: 'finish',
   },
 ]

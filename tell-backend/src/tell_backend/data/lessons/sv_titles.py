@@ -2,24 +2,24 @@
 (see titles() in __init__.py)."""
 
 TEXT = """
-1 fr | Les salutations et les sons du suédois | Hej, tack, ursäkta : les premiers mots et les lettres å, ä, ö
-1 de | Begrüßung und die Laute des Schwedischen | Hej, tack, ursäkta: erste Wörter und die Buchstaben å, ä, ö
+1 fr | Les salutations et les sons du suédois | Hej, tack, ursäkta : premiers mots et lettres å, ä, ö
+1 de | Begrüßung und die Laute des Schwedischen | Hej, tack, ursäkta: erste Wörter und å, ä, ö
 1 it | I saluti e i suoni dello svedese | Hej, tack, ursäkta: le prime parole e le lettere å, ä, ö
 2 fr | Les pronoms et le présent | Jag är, du har : une seule forme pour tout le monde
 2 de | Pronomen und das Präsens | Jag är, du har: eine Form für alle
 2 it | I pronomi e il presente | Jag är, du har: una sola forma per tutti
-3 fr | En et ett : les noms et la terminaison définie | en bil, bilen ; ett hus, huset : l’article défini est un suffixe
-3 de | En und ett: Nomen und die bestimmte Endung | en bil, bilen; ett hus, huset: der bestimmte Artikel ist eine Endung
-3 it | En e ett: i nomi e la desinenza determinata | en bil, bilen; ett hus, huset: l’articolo determinativo è un suffisso
-4 fr | Le pluriel | Cinq façons de former le pluriel, et le pluriel défini
-4 de | Der Plural | Fünf Arten, den Plural zu bilden, und der bestimmte Plural
-4 it | Il plurale | Cinque modi di formare il plurale, e il plurale determinato
+3 fr | En et ett : la terminaison définie | en bil, bilen ; ett hus, huset : l’article suffixé
+3 de | En und ett: Nomen und die bestimmte Endung | en bil, bilen; ett hus, huset: Artikel als Endung
+3 it | En e ett: la desinenza determinata | en bil, bilen; ett hus, huset: l’articolo in coda
+4 fr | Le pluriel | Cinq pluriels, et le pluriel défini
+4 de | Der Plural | Fünf Pluralformen, und der bestimmte Plural
+4 it | Il plurale | Cinque modi per il plurale, e il plurale determinato
 5 fr | Nombres, heure et dates | Compter, dire l’heure et parler des jours
 5 de | Zahlen, Uhrzeit und Datum | Zählen, die Uhrzeit sagen und über Tage sprechen
 5 it | Numeri, ore e date | Contare, dire l’ora e parlare dei giorni
-6 fr | L’ordre des mots : le verbe en deuxième | V2 : quoi qu’il y ait en tête, le verbe vient en deuxième position
-6 de | Wortstellung: das Verb an zweiter Stelle | V2: Was auch vorne steht, das Verb kommt an zweiter Stelle
-6 it | L’ordine delle parole: il verbo al secondo posto | V2: qualunque cosa venga prima, il verbo sta al secondo posto
+6 fr | L’ordre des mots : le verbe en deuxième | V2 : quoi qu’il y ait en tête, le verbe vient en 2e
+6 de | Wortstellung: das Verb an zweiter Stelle | V2: Was auch vorne steht, das Verb ist Nummer zwei
+6 it | Ordine delle parole: il verbo per secondo | V2: qualunque cosa venga prima, il verbo è secondo
 7 fr | Les possessifs | min, mitt, mina : « mon » s’accorde avec le nom
 7 de | Possessivbegleiter | min, mitt, mina: „mein“ richtet sich nach dem Nomen
 7 it | I possessivi | min, mitt, mina: «mio» si accorda con il nome
@@ -30,9 +30,9 @@ TEXT = """
 9 de | Präteritum und Perfekt | Jag talade, jag har talat: preteritum und perfekt
 9 it | Il passato e il perfetto | Jag talade, jag har talat: preteritum e perfekt
 10 fr | Le futur | ska, kommer att, tänker : parler de ce qui va arriver
-10 de | Die Zukunft | ska, kommer att, tänker: über das sprechen, was passieren wird
+10 de | Die Zukunft | ska, kommer att, tänker: über die Zukunft sprechen
 10 it | Il futuro | ska, kommer att, tänker: parlare di ciò che succederà
-11 fr | Les verbes de modalité | kan, vill, måste, får, ska, bör : pas de « att » après eux
+11 fr | Les verbes modaux | kan, vill, måste, får, ska, bör : sans « att » après
 11 de | Modalverben | kan, vill, måste, får, ska, bör: kein „att“ danach
 11 it | I verbi modali | kan, vill, måste, får, ska, bör: niente «att» dopo
 12 fr | Les pronominaux et sin / hans | tvätta sig, sätta sig, et le piège de sin, sitt, sina
@@ -74,12 +74,12 @@ TEXT = """
 24 fr | Expressions et mots de la culture | lagom, fika, allemansrätten, et des dictons avec des poissons et des chats
 24 de | Redewendungen und Kulturwörter | lagom, fika, allemansrätten, und Sprichwörter mit Fischen und Katzen
 24 it | Modi di dire e parole della cultura | lagom, fika, allemansrätten, e detti con pesci e gatti
-25 fr | Argot, registre et faux amis | asså, typ, liksom ; et des mots qui piègent les étrangers
-25 de | Umgangssprache, Sprachebene und falsche Freunde | asså, typ, liksom; und Wörter, die in die Irre führen
+25 fr | Argot, registre et faux amis | asså, typ, liksom ; et des mots qui piègent
+25 de | Umgangssprache und falsche Freunde | asså, typ, liksom; und Wörter, die in die Irre führen
 25 it | Gergo, registro e falsi amici | asså, typ, liksom; e parole che ingannano
-26 fr | Les pronoms compléments : mig, dig, honom, henne | Jag ser honom, kan du hjälpa mig? Les pronoms compléments
+26 fr | Pronoms objets : mig, dig, honom, henne | Jag ser honom, kan du hjälpa mig? Le pronom complément
 26 de | Objektpronomen: mig, dig, honom, henne | Jag ser honom, kan du hjälpa mig? Pronomen als Objekt
-26 it | I pronomi complemento: mig, dig, honom, henne | Jag ser honom, kan du hjälpa mig? I pronomi come complemento
+26 it | Pronomi: mig, dig, honom, henne | Jag ser honom, kan du hjälpa mig? I pronomi complemento
 27 fr | L’impératif : donner des instructions | Kom! Vänta lite! Var så god : dire aux gens quoi faire
 27 de | Der Imperativ: Anweisungen geben | Kom! Vänta lite! Var så god: sagen, was jemand tun soll
 27 it | L’imperativo: dare istruzioni | Kom! Vänta lite! Var så god: dire alla gente cosa fare

@@ -125,7 +125,7 @@ function DayCard({ d, isToday }: { d: DayStats; isToday: boolean }) {
     ['Words learned', d.learned],
     ['Sentences written', d.written],
     ['Translations practised', d.practiced],
-    ['Messages to your buddy', d.talked],
+    ['Messages in Talk', d.talked],
   ]
   return (
     <div className="box prog-day">
@@ -231,7 +231,7 @@ const EARN = [
   ['Word learned (box 4)', '10'],
   ['Word added', '2'],
   ['Sentence written or translated', '5'],
-  ['Message to your buddy', '2'],
+  ['Message in Talk', '2'],
   ['Lesson validated (first time)', '70'],
   ['Mock exam module (first time)', '30'],
   ['Each day of your streak', '10 → 100'],
@@ -293,7 +293,7 @@ function Ranking({ active }: { active: boolean }) {
             </ol>
           )}
           {b.hidden && (
-            <p className="mu small">{t('You left the leaderboard: others don’t see you. Settings brings you back.')}</p>
+            <p className="mu small">{t('You’re hidden from the leaderboard. You can come back from Settings.')}</p>
           )}
         </>
       )}
