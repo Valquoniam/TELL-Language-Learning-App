@@ -103,6 +103,7 @@ const LESSON = {
 }
 let authRequired = false
 let googleUser: { id: string; email: string; name: string; picture: string } | null = null // signed in with Google
+let walkthrough = 1 // the walkthrough version the user finished: done, except in the walkthrough's own test
 const json = (b: unknown, status = 200) =>
   new Response(status === 204 ? null : JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } })
 
@@ -115,9 +116,13 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
   if (url === '/api/auth/me')
     return authRequired
       ? googleUser
-        ? json(googleUser)
+        ? json({ ...googleUser, walkthrough })
         : json({ detail: 'Please sign in' }, 401)
-      : json({ id: 'local', email: '', name: 'Local user', picture: '' })
+      : json({ id: 'local', email: '', name: 'Local user', picture: '', walkthrough })
+  if (url === '/api/auth/walkthrough') {
+    walkthrough = body.version
+    return json({ id: 'local', email: '', name: 'Local user', picture: '', walkthrough })
+  }
   if (url === '/api/auth/logout') {
     googleUser = null
     return json(null, 204)
@@ -272,6 +277,17 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
       activeDays: 15,
       since: '2026-11-01',
       days: Array.from({ length: n }, (_, k) => day(n - 1 - k)),
+      xp: 1240,
+      weekXp: 85,
+    })
+  }
+  if (url.startsWith('/api/leaderboard?')) {
+    const me = { rank: 2, name: 'Local u.', picture: '', xp: 85, streak: 2, lang: 'de', me: true }
+    return json({
+      period: url.endsWith('all') ? 'all' : 'week',
+      rows: [{ rank: 1, name: 'Ana S.', picture: '', xp: 120, streak: 9, lang: 'es', me: false }, me],
+      me,
+      hidden: false,
     })
   }
   if (url === '/api/settings') return json({ profile, stats, ai: aiSettings() })
@@ -292,6 +308,7 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
 
 beforeEach(() => {
   authRequired = false
+  walkthrough = 1
   googleUser = null
   aiChoice = { provider: '', model: '' }
   savedKeys = {}
@@ -438,6 +455,39 @@ describe('TELL app', () => {
     expect(db.find((w) => w.word === 'Katze')?.art).toBe('die')
   })
 
+  it('walks a new user through the app: tabs open one by one, each step waits for the real thing', async () => {
+    walkthrough = 0 // never done
+    const { user } = setup()
+    const walk = await screen.findByRole('dialog', { name: 'Walkthrough' })
+    expect(walk.textContent).toContain('Welcome to TELL')
+    const navButton = (name: RegExp) => within(screen.getByRole('navigation')).getByRole('button', { name })
+    expect((navButton(/Cards/) as HTMLButtonElement).disabled).toBe(true) // not reached yet
+    expect((navButton(/Levels/) as HTMLButtonElement).disabled).toBe(false)
+
+    await user.click(within(walk).getByRole('button', { name: 'Next' })) // welcome
+    expect(within(walk).getByText('I want to learn')).toBeTruthy()
+    await user.click(within(walk).getByRole('button', { name: 'Next' })) // languages
+    expect(walk.textContent).toContain('Your level')
+    await user.click(within(walk).getByRole('button', { name: 'Skip this step' })) // the starters
+    await user.click(within(walk).getByRole('button', { name: 'Skip this step' })) // the deck
+    expect(walk.textContent).toContain('Flashcards')
+    expect((navButton(/Cards/) as HTMLButtonElement).disabled).toBe(false)
+    expect(within(walk).getByText('Waiting for you to try it…')).toBeTruthy()
+
+    // Answering a card, for real, is what the step waits for
+    const card = (await screen.findByText(/Tap to flip/)).closest('.fc') as HTMLElement
+    await user.click(card)
+    await user.click(screen.getByRole('button', { name: 'I knew it' }))
+    expect(await within(walk).findByText('Done! On to the next part.')).toBeTruthy()
+    expect(within(walk).getByRole('button', { name: 'Next' })).toBeTruthy()
+
+    // Skipping the rest opens everything, and the account remembers it
+    await user.click(within(walk).getByRole('button', { name: /Skip the walkthrough/ }))
+    expect(screen.queryByRole('dialog', { name: 'Walkthrough' })).toBeNull()
+    expect((navButton(/Tests/) as HTMLButtonElement).disabled).toBe(false)
+    await waitFor(() => expect(walkthrough).toBe(1))
+  })
+
   it('shows a flashcard, flips it and records the answer', async () => {
     const { user, nav } = setup()
     await screen.findByText('1 entries')
@@ -527,6 +577,24 @@ describe('TELL app', () => {
     expect(screen.getByText(/2 in 30 days/)).toBeTruthy()
   })
 
+  it('ranks everyone by XP, my own line marked, this week or all time', async () => {
+    const { user } = setup()
+    expect(await screen.findByText('· 1,240 XP')).toBeTruthy() // in the header
+    await user.click(screen.getByRole('button', { name: 'Progress: 2-day streak' }))
+    const board = (await screen.findByText('Leaderboard')).closest('.ranking') as HTMLElement
+    await waitFor(() => expect(board.querySelectorAll('.ranks li')).toHaveLength(2))
+    const [first, mine] = [...board.querySelectorAll('.ranks li')]
+    expect(first.textContent).toContain('Ana S.')
+    expect(first.textContent).toContain('Spanish')
+    expect(mine.classList.contains('me')).toBe(true)
+    expect(mine.textContent).toContain('Local u. (you)')
+    await user.click(within(board).getByRole('button', { name: 'All time' }))
+    await waitFor(() =>
+      expect(vi.mocked(fetch).mock.calls.some((c) => String(c[0]) === '/api/leaderboard?period=all')).toBe(true),
+    )
+    expect(within(board).getByText('How to earn XP')).toBeTruthy()
+  })
+
   it('asks to sign in when the server requires Google sign-in', async () => {
     authRequired = true
     setup()
@@ -541,6 +609,32 @@ describe('TELL app', () => {
     await user.click(await screen.findByRole('button', { name: 'Sign out' }))
     expect(await screen.findByText(/Sign in to keep your words/)).toBeTruthy()
     expect(vi.mocked(fetch).mock.calls.some((c) => c[0] === '/api/auth/logout')).toBe(true)
+  })
+
+  it('opens the card of an adjective’s opposite when it is tapped', async () => {
+    db.push(
+      word({
+        word: 'voll',
+        type: 'adj',
+        en: 'full',
+        conj: [
+          { name: 'Steigerung', forms: ['voll', 'voller', 'am vollsten'] },
+          { name: 'Gegenteil', forms: ['leer'] },
+        ],
+      }),
+      word({ word: 'leer', type: 'adj', en: 'empty' }),
+    )
+    const { user, nav } = setup()
+    await screen.findByText('3 entries')
+    await nav(/Deck/)
+    const deck = document.querySelector('section.on') as HTMLElement
+    await user.click(within(deck).getByText('voll'))
+    // Only the opposite is tappable, not the comparison
+    expect(within(deck).queryByText('voller')?.classList.contains('sw')).toBe(false)
+    await user.click(within(deck).getByText('leer', { selector: '.sw' }))
+    const modal = document.querySelector('.modal') as HTMLElement
+    expect(within(modal).getByText('In your deck')).toBeTruthy()
+    expect(within(modal).getByText('empty')).toBeTruthy()
   })
 
   it('browses the deck by type and level, with the full conjugation', async () => {

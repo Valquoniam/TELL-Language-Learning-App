@@ -26,4 +26,9 @@ tests {
     expect(res.body.streak).to.be.at.least(1);
     expect(res.body.best).to.be.at.least(res.body.streak);
   });
+  test("those reviews earned XP, this week too", () => {
+    expect(res.body.xp).to.be.at.least(2);
+    expect(res.body.weekXp).to.be.at.least(2);
+    expect(res.body.xp).to.be.at.least(res.body.weekXp);
+  });
 }

@@ -15,7 +15,8 @@ from ...schemas.exam import (
     ScoreIn,
     ScoreRead,
 )
-from ..deps import CurrentUser, SessionDep, bind_ai_choice
+from ...services import activity
+from ..deps import CurrentUser, SessionDep, TimeZone, bind_ai_choice
 
 router = APIRouter(prefix="/exams", tags=["exams"], dependencies=[Depends(bind_ai_choice)])
 
@@ -63,9 +64,13 @@ def list_scores(session: SessionDep, user: CurrentUser):
 
 
 @router.put("/scores/{level}/{module}", response_model=ScoreRead)
-def record_score(level: Level, module: ExamModule, data: ScoreIn, session: SessionDep, user: CurrentUser):
-    """Record a result; the best one is kept."""
-    return crud.exam_score.record(session, user.id, level, module, data.score)
+def record_score(level: Level, module: ExamModule, data: ScoreIn, session: SessionDep, user: CurrentUser, tz: TimeZone):
+    """Record a result; the best one is kept. The first result of a level's module counts for XP."""
+    first = crud.exam_score.get(session, user.id, level, module) is None
+    row = crud.exam_score.record(session, user.id, level, module, data.score)
+    if first:
+        activity.bump(session, user.id, tz, exams=1)
+    return row
 
 
 @router.delete("/scores/{level}/{module}", status_code=204)

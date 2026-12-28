@@ -1,10 +1,11 @@
-import { Flame, Trophy } from 'lucide-react'
+import { Flame, Medal, Trophy } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import type { TabProps } from '../App'
 import { api, errMsg } from '../lib/api'
 import { t, uiLang } from '../lib/i18n'
 import { activity } from '../lib/progress'
-import type { DayStats, Progress } from '../lib/types'
+import { LANGS } from '../lib/lang'
+import type { DayStats, Leaderboard, Lang, Progress } from '../lib/types'
 
 const WEEKS = 20 // the calendar: the last 20 weeks, one column per week (Monday on top)
 
@@ -72,6 +73,10 @@ export default function ProgressTab({ active }: TabProps) {
               </span>
             </div>
             <div>
+              <b>{p.xp.toLocaleString(uiLang())}</b>
+              <span title={t('{xp} XP this week', { xp: p.weekXp.toLocaleString(uiLang()) })}>XP</span>
+            </div>
+            <div>
               <b>{p.activeDays}</b>
               <span>{t('active days')}</span>
             </div>
@@ -84,6 +89,7 @@ export default function ProgressTab({ active }: TabProps) {
         <DayCard d={shown} isToday={shown.day === p.today.day} />
       </div>
       <div>
+        <Ranking active={active} />
         <div className="box">
           <h3>{t('Last {n} weeks', { n: WEEKS })}</h3>
           <Calendar days={p.days} picked={shown.day} onPick={setPicked} />
@@ -215,5 +221,119 @@ function Bars({
         <span>{t('today')}</span>
       </div>
     </>
+  )
+}
+
+/** What earns XP, as the server counts it (services/xp.py). */
+const EARN = [
+  ['Flashcard answered', '1'],
+  ['…and you knew it', '+1'],
+  ['Word learned (box 4)', '10'],
+  ['Word added', '2'],
+  ['Sentence written or translated', '5'],
+  ['Message to your buddy', '2'],
+  ['Lesson validated (first time)', '70'],
+  ['Mock exam module (first time)', '30'],
+  ['Each day of your streak', '10 → 100'],
+] as const
+
+/** The leaderboard: everyone's XP this week or since the start, your own line marked (also when you're further down
+ * or left the board). */
+function Ranking({ active }: { active: boolean }) {
+  const [period, setPeriod] = useState<'week' | 'all'>('week')
+  const [b, setB] = useState<Leaderboard | null>(null)
+  const [error, setError] = useState('')
+  useEffect(() => {
+    if (!active) return
+    let live = true
+    api.leaderboard.get(period).then(
+      (r) => live && (setB(r), setError('')),
+      (e) => live && setError(errMsg(e)),
+    )
+    return () => {
+      live = false
+    }
+  }, [active, period])
+  const meBelow = b?.me && !b.rows.some((r) => r.me) ? b.me : null
+  return (
+    <div className="box ranking">
+      <h3>
+        <Medal className="i" aria-hidden /> {t('Leaderboard')}
+      </h3>
+      <div className="chips" role="group" aria-label={t('Period')}>
+        {(['week', 'all'] as const).map((x) => (
+          <button
+            key={x}
+            className={'chip' + (period === x ? ' on' : '')}
+            aria-pressed={period === x}
+            onClick={() => setPeriod(x)}
+          >
+            {t(x === 'week' ? 'This week' : 'All time')}
+          </button>
+        ))}
+      </div>
+      {error ? (
+        <p className="mu">{error}</p>
+      ) : !b ? (
+        <p className="mu">{t('Loading…')}</p>
+      ) : (
+        <>
+          {b.rows.length ? (
+            <ol className="ranks">
+              {b.rows.map((r) => (
+                <RankRow key={r.rank} r={r} />
+              ))}
+            </ol>
+          ) : (
+            <p className="mu">{t('Nobody has earned XP yet this week: be the first!')}</p>
+          )}
+          {meBelow && (
+            <ol className="ranks me-below">
+              <RankRow r={meBelow} />
+            </ol>
+          )}
+          {b.hidden && (
+            <p className="mu small">{t('You left the leaderboard: others don’t see you. Settings brings you back.')}</p>
+          )}
+        </>
+      )}
+      <details className="earn">
+        <summary>{t('How to earn XP')}</summary>
+        <table>
+          <tbody>
+            {EARN.map(([what, n]) => (
+              <tr key={what}>
+                <td>{t(what)}</td>
+                <td>{n}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </div>
+  )
+}
+
+function RankRow({ r }: { r: Leaderboard['rows'][number] }) {
+  const lang = LANGS[r.lang as Lang]
+  return (
+    <li className={r.me ? 'me' : ''}>
+      <span className="rank">{r.rank || '–'}</span>
+      {r.picture ? (
+        <img src={r.picture} alt="" referrerPolicy="no-referrer" />
+      ) : (
+        <span className="avatar">{r.name[0]}</span>
+      )}
+      <span className="who">
+        <b>{r.me ? t('{name} (you)', { name: r.name }) : r.name}</b>
+        {lang && <span className="mu small">{t(lang.name)}</span>}
+      </span>
+      {r.streak > 0 && (
+        <span className="mu small" title={t('{n}-day streak', { n: r.streak })}>
+          <Flame size={12} aria-hidden /> {r.streak}
+        </span>
+      )}
+      <b className="pts">{t('{xp} XP', { xp: r.xp.toLocaleString(uiLang()) })}</b>
+    </li>
   )
 }

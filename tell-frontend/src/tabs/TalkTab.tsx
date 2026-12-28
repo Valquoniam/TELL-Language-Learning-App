@@ -1,8 +1,8 @@
 import { Check, Languages, Mic, MicOff, RotateCcw, Send, Volume2, VolumeX, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { TabId, TabProps } from '../App'
-import { Forms, Headword, Modal, Spoken, TypeTag, Why } from '../components/common'
-import { WordExample } from '../components/Lookup'
+import { Headword, Modal, Spoken, TypeTag, Why } from '../components/common'
+import { WordExample, WordForms } from '../components/Lookup'
 import { api, errMsg } from '../lib/api'
 import { useApp } from '../lib/context'
 import { gloss, t } from '../lib/i18n'
@@ -424,7 +424,7 @@ function DeckEntry({ w, goTo, note }: { w: Word; goTo: (t: TabId, open?: string)
       )}
       <div style={{ margin: '6px 0' }}>{gloss(w)}</div>
       <Why why={w.why} />
-      {(w.type === 'verb' || w.type === 'adj' || !!w.conj?.length) && <Forms conj={w.conj} />}
+      {(w.type === 'verb' || w.type === 'adj' || !!w.conj?.length) && <WordForms conj={w.conj} />}
       {sents.map((s) => (
         <WordExample key={s} text={s} className="mu" />
       ))}

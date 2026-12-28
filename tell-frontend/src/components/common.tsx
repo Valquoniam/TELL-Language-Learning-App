@@ -5,6 +5,7 @@ import { useApp } from '../lib/context'
 import { pick, t } from '../lib/i18n'
 import { cleanWord, genderClass, LANGS, tagMeaning, TYPE_TAG } from '../lib/lang'
 import { useSentenceTranslation } from '../lib/sentences'
+import { isOpposite, oppositeWords } from '../lib/words'
 import { speak, stopSpeaking } from '../lib/speech'
 import { hasCyrillic, translit } from '../lib/translit'
 import type { CheckResult, EntryType, Lang, Tense } from '../lib/types'
@@ -134,17 +135,44 @@ export function Why({ why }: { why: string }) {
   )
 }
 
-/** Conjugation table of a verb, or forms of an adjective. */
-export function Forms({ conj }: { conj: Tense[] | null }) {
+/** Conjugation table of a verb, or forms of an adjective. With onPick, the words of an adjective's opposite can be
+ * tapped, to open their card. */
+export function Forms({ conj, onPick }: { conj: Tense[] | null; onPick?: (word: string) => void }) {
   if (!conj?.length) return null
   return (
     <div className="cj">
       {conj.map((tense, i) => (
         <div key={i}>
           <b>{tense.name}</b>
-          {tense.forms.map((f, j) => (
-            <div key={j}>{f}</div>
-          ))}
+          {tense.forms.map((f, j) =>
+            onPick && isOpposite(tense.name) ? (
+              <div key={j}>
+                {oppositeWords(f).map((w, k) => (
+                  <span key={k}>
+                    {k > 0 && ', '}
+                    <span
+                      className="sw"
+                      role="button"
+                      tabIndex={0}
+                      onClick={(e) => {
+                        e.stopPropagation() // a flashcard under it does not flip
+                        onPick(w)
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key !== 'Enter') return
+                        e.stopPropagation()
+                        onPick(w)
+                      }}
+                    >
+                      {w}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <div key={j}>{f}</div>
+            ),
+          )}
         </div>
       ))}
     </div>

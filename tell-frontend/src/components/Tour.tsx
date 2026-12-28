@@ -1,6 +1,6 @@
-/** The first-visit tutorial: a small card that walks through the app, opening each tab as it goes and outlining what
- * it talks about. It is not a modal: the app stays usable around it. Shown once (when the deck is still empty), and
- * again from Settings → "Replay the tutorial" (startTour()). */
+/** The tutorial: a small card that walks through the app, opening each tab as it goes and outlining what it talks
+ * about. It is not a modal: the app stays usable around it. It plays as the recap at the end of the walkthrough
+ * (Walkthrough.tsx), and again from Settings → "Replay the tutorial" (startTour()). */
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { TabId } from '../App'
@@ -101,10 +101,6 @@ export default function Tour({ go }: { go: (t: TabId) => void }) {
   const [step, setStep] = useState<number | null>(null)
   const [adding, run] = useAction()
 
-  // First visit: nothing in the deck yet and the tutorial never closed on this device.
-  useEffect(() => {
-    if (step === null && ready && !words.length && !localStorage.getItem(DONE_KEY)) setStep(0)
-  }, [ready])
   useEffect(() => {
     const open = () => setStep(0)
     window.addEventListener(EVENT, open)

@@ -24,6 +24,7 @@ import type {
   LessonSummary,
   Level,
   OptLevel,
+  Leaderboard,
   Progress,
   Song,
   SongTranslation,
@@ -65,6 +66,8 @@ export interface User {
   ui_lang: string
   /** Sees the admin page. */
   isAdmin?: boolean
+  /** The walkthrough version finished or skipped (0: never). */
+  walkthrough?: number
 }
 
 /** The user's time zone, so the server counts progress per local day (a review at 23:30 counts for that evening). */
@@ -76,6 +79,13 @@ const TZ_HEADER: Record<string, string> = (() => {
     return {}
   }
 })()
+
+/** Who wants to know about each request that worked ("POST", "/words"): the walkthrough sees what was done. */
+const callListeners = new Set<(method: string, path: string) => void>()
+export function onApiCall(f: (method: string, path: string) => void): () => void {
+  callListeners.add(f)
+  return () => callListeners.delete(f)
+}
 
 async function req<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   let r: Response
@@ -101,7 +111,9 @@ async function req<T>(path: string, method = 'GET', body?: unknown): Promise<T> 
       typeof d.detail === 'string' ? d.detail : r.status === 422 ? 'Please check what you typed' : r.statusText
     throw new ApiError(r.status, msg, d.code, d)
   }
-  return (r.status === 204 ? undefined : await r.json()) as T
+  const out = (r.status === 204 ? undefined : await r.json()) as T
+  callListeners.forEach((f) => f(method, path.split('?')[0]))
+  return out
 }
 
 /** A short message to show the learner for any error. */
@@ -133,6 +145,8 @@ export const api = {
     google: (credential: string) => post<User>('/auth/google', { credential }),
     logout: () => post<void>('/auth/logout'),
     setLanguage: (uiLang: string) => req<User>('/auth/language', 'PUT', { uiLang }),
+    /** The walkthrough was finished or skipped: it doesn't open by itself again, on any device. */
+    setWalkthrough: (version: number) => req<User>('/auth/walkthrough', 'PUT', { version }),
   },
   words: {
     list: (lang: Lang) => req<Word[]>(`/words?lang=${lang}`),
@@ -216,6 +230,9 @@ export const api = {
     themeQuiz: (b: { lang: Lang; lvl: LessonLevel; theme: string; ui: string }) => post<ThemeQuiz>('/lessons/quiz', b),
     checkWriting: (b: { lang: Lang; lvl: LessonLevel; task: string; text: string; ui: string }) =>
       post<CheckResult>('/lessons/check-writing', b).then((r) => ({ ...r, text: b.text })),
+    /** A final test's grade (out of 20): kept on the server; the first pass validates the lesson and earns its XP. */
+    result: (lang: Lang, id: number, grade: number) =>
+      post<{ best: number; passed: boolean; xp: number }>(`/lessons/${lang}/${id}/result`, { grade }),
   },
   grammar: {
     /** Every sheet of a language, with its title and summary in the learner's language. */
@@ -256,6 +273,11 @@ export const api = {
   },
   /** Streak, today's numbers and the last `days` days (days=0: only streak + today, for the header badge). */
   progress: (days = 140) => req<Progress>(`/progress?days=${days}`),
+  leaderboard: {
+    get: (period: 'week' | 'all') => req<Leaderboard>(`/leaderboard?period=${period}`),
+    /** Leave the leaderboard (hidden) or come back to it: the XP counts either way. */
+    setHidden: (hidden: boolean) => req<{ hidden: boolean }>('/leaderboard/visibility', 'PUT', { hidden }),
+  },
   settings: {
     get: () => req<Settings>('/settings'),
     /** provider '' and model '' fall back to the server defaults. */

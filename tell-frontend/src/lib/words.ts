@@ -87,14 +87,19 @@ export const inDeck = (words: { word: string; art: string }[], word: string, art
 
 /** The deck entry a word of a sentence stands for, if any: the word itself (any case: a noun at the start of a
  * sentence), else its plural, past participle, one of its conjugated forms ("Hunde" → der Hund, "fährt" → fahren) or
- * an adjective with an ending ("frohe" → froh, "nuova" → nuovo). Entries of several words (idioms) are left out. */
+ * an adjective with an ending ("frohe" → froh, "nuova" → nuovo). Entries of several words (idioms) are left out, and
+ * so is an adjective's opposite (leer isn't a form of voll). */
 export function findWord(words: Word[], token: string): Word | undefined {
   const tok = token.toLowerCase()
   if (!tok) return undefined
   const base = (w: Word) => w.word.replace(/^sich /, '').toLowerCase()
   const single = words.filter((w) => !base(w).includes(' '))
+  // The opposite group isn't a form of the word: leer, the opposite of voll, is its own word
   const formOf = (w: Word) =>
-    (w.conj ?? []).some((g) => g.forms.some((f) => f.toLowerCase().replace(/[!.,]/g, '').split(/\s+/).pop() === tok))
+    (w.conj ?? []).some(
+      (g) =>
+        !isOpposite(g.name) && g.forms.some((f) => f.toLowerCase().replace(/[!.,]/g, '').split(/\s+/).pop() === tok),
+    )
   return (
     single.find((w) => base(w) === tok) ??
     single.find((w) => w.plural.toLowerCase() === tok || w.pp.toLowerCase() === tok) ??
@@ -127,4 +132,20 @@ function mix(id: string, seed: number): number {
  * once, so all due at the same time) come shuffled, not oldest first, or a deck would always start with its A1 words. */
 export function cardOrder(pool: Word[], seed: number): Word[] {
   return [...pool].sort((a, b) => a.box - b.box || a.due - b.due || mix(a.id, seed) - mix(b.id, seed))
+}
+
+/** The name the opposite group of an adjective has in each language taught ("Gegenteil", "Kinyume", "Contrario"…). */
+const OPPOSITE =
+  /^(gegenteil|kinyume|opposite|antonyms?|contrario|contrário|opuesto|antónimo|antonimo|opposto|oposto|motsats|motsatt|tegendeel|tegenovergestelde|contraire|antonyme|противоположн|антоним)/i
+
+export function isOpposite(groupName: string): boolean {
+  return OPPOSITE.test(groupName.trim())
+}
+
+/** The words in a form of the opposite group: "leer, hohl" → leer and hohl; "nicht gut" stays one. */
+export function oppositeWords(form: string): string[] {
+  return form
+    .split(/[,;/]|\s[–-]\s/)
+    .map((x) => x.trim())
+    .filter(Boolean)
 }

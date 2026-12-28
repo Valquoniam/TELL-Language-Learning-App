@@ -14,7 +14,7 @@ from ...core import security
 from ...core.config import settings
 from ...data.languages import UI_LANGS
 from ...models import User
-from ...schemas.auth import AuthConfig, GoogleLoginIn, LanguageIn, UserRead
+from ...schemas.auth import AuthConfig, GoogleLoginIn, LanguageIn, UserRead, WalkthroughIn
 from ..deps import CurrentUser, SessionDep, is_admin
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -68,6 +68,16 @@ def google_login(data: GoogleLoginIn, response: Response, session: SessionDep):
         samesite="lax",
         secure=settings.cookie_secure,
     )
+    return user_read(user)
+
+
+@router.put("/walkthrough", response_model=UserRead)
+def set_walkthrough(data: WalkthroughIn, user: CurrentUser, session: SessionDep):
+    """The walkthrough was finished or skipped (its version): it doesn't open by itself again, on any device."""
+    user.walkthrough = data.version
+    session.add(user)
+    session.commit()
+    session.refresh(user)
     return user_read(user)
 
 

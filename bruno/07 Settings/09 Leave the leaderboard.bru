@@ -1,0 +1,26 @@
+meta {
+  name: Leave the leaderboard
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{baseUrl}}/api/leaderboard/visibility
+  body: json
+  auth: none
+}
+
+body:json {
+  { "hidden": true }
+}
+
+docs {
+  Leaves the leaderboard; the next request comes back to it.
+}
+
+tests {
+  test("status 200, hidden", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.hidden).to.equal(true);
+  });
+}

@@ -1,8 +1,21 @@
-import { Check, Copy, ExternalLink, KeyRound, LogOut, Plug, ShieldCheck, Signpost, Sparkles, X } from 'lucide-react'
+import {
+  Check,
+  Copy,
+  ExternalLink,
+  KeyRound,
+  LogOut,
+  Plug,
+  Route,
+  ShieldCheck,
+  Signpost,
+  Sparkles,
+  X,
+} from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
 import Feedback from '../components/Feedback'
 import { startTour } from '../components/Tour'
+import { replayWalkthrough } from '../lib/walkSteps'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { t, UI_LANGS, type UiLang, uiLang } from '../lib/i18n'
@@ -106,6 +119,10 @@ function AppLanguage({ goTo }: Pick<TabProps, 'goTo'>) {
           </option>
         ))}
       </select>
+      <button className="g wide tour-replay" onClick={replayWalkthrough}>
+        <Route className="i" aria-hidden />
+        {t('Replay the walkthrough')}
+      </button>
       <button className="g wide tour-replay" onClick={startTour}>
         <Signpost className="i" aria-hidden />
         {t('Replay the tutorial')}
@@ -119,6 +136,30 @@ function AppLanguage({ goTo }: Pick<TabProps, 'goTo'>) {
         </button>
       )}
     </div>
+  )
+}
+
+/** Being on the leaderboard or not (everyone is, unless they leave it): the XP counts either way. */
+function OnLeaderboard() {
+  const { toast } = useApp()
+  const [hidden, setHidden] = useState<boolean | null>(null)
+  useEffect(() => {
+    api.leaderboard.get('week').then(
+      (b) => setHidden(b.hidden),
+      () => {},
+    )
+  }, [])
+  if (hidden === null) return null
+  const change = (show: boolean) =>
+    api.leaderboard.setHidden(!show).then(
+      (r) => setHidden(r.hidden),
+      (e) => toast(errMsg(e)),
+    )
+  return (
+    <label className="check leaderboard-switch">
+      <input type="checkbox" checked={!hidden} onChange={(e) => change(e.target.checked)} />
+      {t('Show me on the leaderboard')}
+    </label>
   )
 }
 
@@ -165,6 +206,7 @@ function Profile({ s }: { s: Settings }) {
           ))}
         </ul>
       )}
+      <OnLeaderboard />
       {p.signInEnabled ? (
         <button className="g" onClick={signOut}>
           <LogOut className="i" />

@@ -2,6 +2,7 @@ import {
   BookMarked,
   BookOpen,
   Flame,
+  Lock,
   Globe,
   GraduationCap,
   Languages,
@@ -22,10 +23,12 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import Feedback from './components/Feedback'
 import Logo from './components/Logo'
 import Tour from './components/Tour'
+import Walkthrough from './components/Walkthrough'
+import { useLockedTabs } from './lib/walkSteps'
 import { api } from './lib/api'
 import SignIn from './components/SignIn'
 import { useApp } from './lib/context'
-import { t, UI_LANGS, type UiLang } from './lib/i18n'
+import { t, UI_LANGS, uiLang, type UiLang } from './lib/i18n'
 import { LANGS } from './lib/lang'
 import { activity } from './lib/progress'
 import { useTheme } from './lib/theme'
@@ -125,6 +128,7 @@ function Shell() {
   const user = auth.status === 'signedIn' && auth.authRequired ? auth.user : null
   const isAdmin = auth.status === 'signedIn' && !!auth.user.isAdmin
   const [theme, toggleTheme] = useTheme()
+  const locked = useLockedTabs() // while the walkthrough runs: the parts not reached yet
   // On a phone the tab bar scrolls sideways: keep the open tab in view (also when a link elsewhere opens it).
   useEffect(() => {
     document.querySelector('nav button.on')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
@@ -241,31 +245,38 @@ function Shell() {
           {TABS.map(({ id, label, Icon }) => (
             <button
               key={id}
-              className={tab === id ? 'on' : ''}
+              className={(tab === id ? 'on' : '') + (locked.has(id) ? ' locked' : '')}
               onClick={() => go(id)}
+              disabled={locked.has(id)}
+              title={locked.has(id) ? t('Opens as you go through the walkthrough') : undefined}
               aria-current={tab === id ? 'page' : undefined}
             >
-              <Icon size={20} strokeWidth={tab === id ? 2.4 : 1.8} aria-hidden />
+              {locked.has(id) ? (
+                <Lock size={20} strokeWidth={1.8} aria-hidden />
+              ) : (
+                <Icon size={20} strokeWidth={tab === id ? 2.4 : 1.8} aria-hidden />
+              )}
               <span>{t(label)}</span>
             </button>
           ))}
         </div>
       </nav>
       <Tour go={go} />
+      <Walkthrough go={go} />
     </>
   )
 }
 
-/** The streak in the header (a flame and a number); opens the Progress page. Refreshed on each tab change, so a
+/** The streak in the header (a flame and a number, and the XP on a computer); opens the Progress page. Refreshed on each tab change, so a
  * review session shows up as soon as you leave the cards. */
 function StreakBadge({ tab, on, open }: { tab: TabId; on: boolean; open: () => void }) {
-  const [streak, setStreak] = useState<{ n: number; today: boolean } | null>(null)
+  const [streak, setStreak] = useState<{ n: number; today: boolean; xp: number } | null>(null)
   useEffect(() => {
     let live = true
     api
       .progress(0)
       .then((p) => {
-        if (live) setStreak({ n: p.streak, today: activity(p.today) > 0 })
+        if (live) setStreak({ n: p.streak, today: activity(p.today) > 0, xp: p.xp ?? 0 })
       })
       .catch(() => {})
     return () => {
@@ -286,6 +297,8 @@ function StreakBadge({ tab, on, open }: { tab: TabId; on: boolean; open: () => v
     >
       <Flame size={16} aria-hidden />
       <span>{streak.n}</span>
+      {/* The XP too, where there is room for it */}
+      <span className="xp">· {t('{xp} XP', { xp: streak.xp.toLocaleString(uiLang()) })}</span>
     </button>
   )
 }

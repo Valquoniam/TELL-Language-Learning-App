@@ -2,7 +2,7 @@
 
 from datetime import date, datetime, timedelta
 
-from tell_backend.services.activity import _streaks, day_of, zone
+from tell_backend.services.activity import day_of, streaks, zone
 
 
 def _today(client, tz="UTC"):
@@ -55,8 +55,8 @@ def test_days_follow_the_users_time_zone():
 def test_streaks():
     now = date(2026, 5, 10)
     days = lambda *ds: {(now - timedelta(days=d)).isoformat() for d in ds}
-    assert _streaks(set(), now) == (0, 0)
-    assert _streaks(days(0, 1, 2), now) == (3, 3)
-    assert _streaks(days(1, 2), now) == (2, 2)  # not done today yet: still alive
-    assert _streaks(days(2, 3), now) == (0, 2)  # missed yesterday: broken
-    assert _streaks(days(0, 5, 6, 7, 8), now) == (1, 4)
+    assert streaks(set(), now) == (0, 0)
+    assert streaks(days(0, 1, 2), now) == (3, 3)
+    assert streaks(days(1, 2), now) == (2, 2)  # not done today yet: still alive
+    assert streaks(days(2, 3), now) == (0, 2)  # missed yesterday: broken
+    assert streaks(days(0, 5, 6, 7, 8), now) == (1, 4)

@@ -268,6 +268,26 @@ export interface Progress {
   activeDays: number
   since: string
   days: DayStats[] // oldest first
+  xp: number // all the XP earned
+  weekXp: number // …since Monday
+}
+
+/** One line of the leaderboard: a first name and initial, never an email. */
+export interface LeaderRow {
+  rank: number // 0: not on the board (left it, or no XP yet)
+  name: string
+  picture: string
+  xp: number
+  streak: number
+  lang: string // the language they learn most
+  me: boolean
+}
+
+export interface Leaderboard {
+  period: 'week' | 'all'
+  rows: LeaderRow[]
+  me: LeaderRow | null
+  hidden: boolean
 }
 
 // ── Lessons (A1–C2): the hand-written ones, and the quizzes the AI makes on a theme
