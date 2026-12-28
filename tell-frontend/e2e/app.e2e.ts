@@ -195,7 +195,7 @@ test('feedback left from the header reaches the admin page', async ({ page }, in
   await expect(item).toHaveCount(0)
 })
 
-test('lessons: the grammar tables open, and a declined possessive leads to its card with every form', async ({
+test('lessons: the grammar tables open, and a possessive before a noun opens the noun’s card', async ({
   page,
 }, info) => {
   await goTo(page, /Lessons/)
@@ -207,8 +207,8 @@ test('lessons: the grammar tables open, and a declined possessive leads to its c
   await t.getByRole('button', { name: 'Lessons', exact: true }).click()
   await expect(t.getByText(/lessons in German/)).toBeVisible()
 
-  // meinen (or deinen) in an example sentence: the possessive, added with all its forms
-  const [form, base] = info.project.name === 'mobile' ? ['deinen', 'dein'] : ['meinen', 'mein']
+  // meinen (or deinen) before a noun in an example sentence: one tap for both, which opens the noun's card
+  const form = info.project.name === 'mobile' ? 'deinen' : 'meinen'
   const word = `Bruderherz${info.project.name}`
   await goTo(page, /Words/)
   await t.getByPlaceholder(/Word \(e\.g\. Hund\)/).fill(word)
@@ -217,17 +217,11 @@ test('lessons: the grammar tables open, and a declined possessive leads to its c
   await t.getByRole('button', { name: 'Save' }).click()
   await goTo(page, /Deck/)
   await t.locator('.deck-card', { hasText: word }).locator('.deck-head').getByText('dear brother').click() // not the speaker
-  await t.locator('.sw', { hasText: form }).click()
+  await t.locator('.sw', { hasText: `${form} ${word}` }).click()
   const modal = page.locator('.modal')
-  await expect(modal.getByText(base, { exact: true }).first()).toBeVisible() // the headword, then the tappable example
-  await modal.getByRole('button', { name: /Add to deck/ }).click()
-  // Added: the popup turns into its card, with every form
   await expect(modal.locator('.deck-word')).toContainText('In your deck')
-  await expect(modal.locator('.deck-word .cj')).toContainText(`m. ${form}`)
-  await modal.getByRole('button', { name: 'Close' }).last().click()
-  await t.locator('.sw', { hasText: form }).click()
-  await expect(modal.locator('.deck-word .cj')).toContainText('Dativ')
-  // A card taller than the screen scrolls inside the popup, Close always in sight
+  await expect(modal.locator('.deck-word')).toContainText(word)
+  // The popup scrolls inside itself when its card is taller than the screen, Close always in sight
   const inner = modal.locator('.modal-inner')
   const box = await inner.boundingBox()
   expect(box!.y + box!.height).toBeLessThanOrEqual(page.viewportSize()!.height)
@@ -237,7 +231,7 @@ test('lessons: the grammar tables open, and a declined possessive leads to its c
 
   // Clean up: the review tests expect only their own card to be due
   await goTo(page, /Words/)
-  for (const w of [word, base]) {
+  for (const w of [word]) {
     const row = t.locator('.it').filter({ has: page.getByText(w, { exact: true }) })
     await row.getByRole('button', { name: 'Delete' }).click()
     await row.getByRole('button', { name: 'Delete?' }).click()

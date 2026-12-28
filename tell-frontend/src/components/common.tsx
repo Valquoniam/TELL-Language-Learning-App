@@ -3,8 +3,9 @@ import { useState, type MouseEvent, type ReactNode, type RefObject } from 'react
 import { markDiff, onlyDetails } from '../lib/diff'
 import { useApp } from '../lib/context'
 import { pick, t } from '../lib/i18n'
-import { cleanWord, genderClass, LANGS, tagMeaning, TYPE_TAG } from '../lib/lang'
+import { genderClass, LANGS, tagMeaning, TYPE_TAG } from '../lib/lang'
 import { useSentenceTranslation } from '../lib/sentences'
+import { tapPieces } from '../lib/tap'
 import { isOpposite, oppositeWords } from '../lib/words'
 import { speak, stopSpeaking } from '../lib/speech'
 import { hasCyrillic, translit } from '../lib/translit'
@@ -360,25 +361,27 @@ export function Modal({ open, onClose, children }: { open: boolean; onClose: () 
   )
 }
 
-/** Text whose words can be tapped: each word calls onPick with itself (cleaned) and the whole text as context.
+/** Text whose words can be tapped: each word, or an article with its noun (Das Geschäft, l’homme), calls onPick
+ * with the word to look up and the whole text as context.
  * A tap goes no further (a flashcard under it does not flip). */
 export function TappableText({ text, onPick }: { text: string; onPick: (word: string, line: string) => void }) {
+  const { lang } = useApp()
   return (
     <>
-      {text.split(/(\s+)/).map((tok, j) =>
-        cleanWord(tok) ? (
+      {tapPieces(text, lang).map((p, j) =>
+        p.pick ? (
           <span
             key={j}
             className="sw"
             onClick={(e) => {
               e.stopPropagation()
-              onPick(cleanWord(tok), text)
+              onPick(p.pick ?? '', text)
             }}
           >
-            {tok}
+            {p.text}
           </span>
         ) : (
-          tok
+          p.text
         ),
       )}
     </>

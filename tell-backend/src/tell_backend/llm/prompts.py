@@ -217,7 +217,10 @@ LOOKUP = _t(
     {{ N }} base form (infinitive for a verb, singular for a noun), {{ art_hint }}, the plural,
     {%- if lang == "de" %} (a participle or a separable verb's part gives the whole infinitive: angetan → antun, "fängt
     … an" → anfangen),{% endif %}
-    its meaning in this context in English, French, German and Italian, a CEFR level and the word type. Also give one short example
+    its meaning in this context in English, French, German and Italian, a CEFR level and the word type. A pronoun,
+    article or other small grammar word (das, Sie, ein, le) is explained as itself, never as the noun next to it:
+    "word" is that word in lower case (Sie, the polite you, keeps its capital), "art" and "plural" are empty, and the
+    meanings say what it is, like "it, that (pronoun)" or "the (neuter article)". Also give one short example
     sentence of your own (not the line itself). Do not translate or repeat the line.
     Reply ONLY with JSON: {"type":"word, verb, adj, idiom or pattern","word":"","art":"","plural":"","lvl":"",
     "en":"English meaning","fr":"French meaning"{% if lang != "de" %},"de":"German meaning"{% endif %}{% if lang != "it" %},"it":"Italian meaning"{% endif %},"sentence":""}"""
