@@ -103,6 +103,7 @@ const LESSON = {
 }
 let authRequired = false
 let googleUser: { id: string; email: string; name: string; picture: string } | null = null // signed in with Google
+let walkthrough = 1 // the walkthrough version the user finished: done, except in the walkthrough's own test
 const json = (b: unknown, status = 200) =>
   new Response(status === 204 ? null : JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } })
 
@@ -115,9 +116,13 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
   if (url === '/api/auth/me')
     return authRequired
       ? googleUser
-        ? json(googleUser)
+        ? json({ ...googleUser, walkthrough })
         : json({ detail: 'Please sign in' }, 401)
-      : json({ id: 'local', email: '', name: 'Local user', picture: '' })
+      : json({ id: 'local', email: '', name: 'Local user', picture: '', walkthrough })
+  if (url === '/api/auth/walkthrough') {
+    walkthrough = body.version
+    return json({ id: 'local', email: '', name: 'Local user', picture: '', walkthrough })
+  }
   if (url === '/api/auth/logout') {
     googleUser = null
     return json(null, 204)
@@ -303,6 +308,7 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
 
 beforeEach(() => {
   authRequired = false
+  walkthrough = 1
   googleUser = null
   aiChoice = { provider: '', model: '' }
   savedKeys = {}
@@ -447,6 +453,39 @@ describe('TELL app', () => {
     await user.click(await screen.findByRole('button', { name: '+ Add to my deck' }))
     expect(await screen.findByText('Added to your deck')).toBeTruthy()
     expect(db.find((w) => w.word === 'Katze')?.art).toBe('die')
+  })
+
+  it('walks a new user through the app: tabs open one by one, each step waits for the real thing', async () => {
+    walkthrough = 0 // never done
+    const { user } = setup()
+    const walk = await screen.findByRole('dialog', { name: 'Walkthrough' })
+    expect(walk.textContent).toContain('Welcome to TELL')
+    const navButton = (name: RegExp) => within(screen.getByRole('navigation')).getByRole('button', { name })
+    expect((navButton(/Cards/) as HTMLButtonElement).disabled).toBe(true) // not reached yet
+    expect((navButton(/Levels/) as HTMLButtonElement).disabled).toBe(false)
+
+    await user.click(within(walk).getByRole('button', { name: 'Next' })) // welcome
+    expect(within(walk).getByText('I want to learn')).toBeTruthy()
+    await user.click(within(walk).getByRole('button', { name: 'Next' })) // languages
+    expect(walk.textContent).toContain('Your level')
+    await user.click(within(walk).getByRole('button', { name: 'Skip this step' })) // the starters
+    await user.click(within(walk).getByRole('button', { name: 'Skip this step' })) // the deck
+    expect(walk.textContent).toContain('Flashcards')
+    expect((navButton(/Cards/) as HTMLButtonElement).disabled).toBe(false)
+    expect(within(walk).getByText('Waiting for you to try it…')).toBeTruthy()
+
+    // Answering a card, for real, is what the step waits for
+    const card = (await screen.findByText(/Tap to flip/)).closest('.fc') as HTMLElement
+    await user.click(card)
+    await user.click(screen.getByRole('button', { name: 'I knew it' }))
+    expect(await within(walk).findByText('Done! On to the next part.')).toBeTruthy()
+    expect(within(walk).getByRole('button', { name: 'Next' })).toBeTruthy()
+
+    // Skipping the rest opens everything, and the account remembers it
+    await user.click(within(walk).getByRole('button', { name: /Skip the walkthrough/ }))
+    expect(screen.queryByRole('dialog', { name: 'Walkthrough' })).toBeNull()
+    expect((navButton(/Tests/) as HTMLButtonElement).disabled).toBe(false)
+    await waitFor(() => expect(walkthrough).toBe(1))
   })
 
   it('shows a flashcard, flips it and records the answer', async () => {

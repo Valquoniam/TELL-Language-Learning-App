@@ -8,6 +8,7 @@ import { useApp } from '../lib/context'
 import { gloss, t } from '../lib/i18n'
 import { LANGS } from '../lib/lang'
 import { sentencesOf } from '../lib/sentences'
+import { noteWalk } from '../lib/walkthrough'
 import { findSame, findWord, inDeck } from '../lib/words'
 import type { Entry, Word } from '../lib/types'
 import { Example, Forms, Headword, LevelBadge, Modal, Reading, TypeTag, Why } from './common'
@@ -81,6 +82,7 @@ function LookupResult({ word, line, retry }: { word: string; line: string; retry
 function WordPopup({ word, line, onClose }: { word: string; line: string; onClose: () => void }) {
   const { words } = useApp()
   const known = findWord(words, word)
+  useEffect(() => noteWalk('deck'), []) // the walkthrough's Deck step: a word of an example tapped
   return (
     <div onClick={(e) => e.stopPropagation()}>
       {known ? (
