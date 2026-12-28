@@ -5,28 +5,28 @@ TEXT = """
 1 fr | Bonjour ! Les salutations et le respect | Saluer à la manière swahilie, répondre à « Habari? » et saluer les aînés avec respect
 1 de | Hallo! Begrüßung und Respekt | Auf Swahili-Art grüßen, auf „Habari?“ antworten und Ältere respektvoll grüßen
 1 it | Ciao! Saluti e rispetto | Salutare alla maniera swahili, rispondere a «Habari?» e salutare gli anziani con rispetto
-2 fr | Sons et orthographe | Lire le swahili à voix haute : cinq voyelles nettes, quelques paires de lettres et l’accent sur l’avant-dernière syllabe
-2 de | Laute und Schreibung | Swahili laut lesen: fünf klare Vokale, ein paar Buchstabenpaare und die Betonung auf der vorletzten Silbe
-2 it | Suoni e ortografia | Leggere lo swahili ad alta voce: cinque vocali chiare, qualche coppia di lettere e l’accento sulla penultima sillaba
+2 fr | Sons et orthographe | Lire le swahili : cinq voyelles nettes, des paires de lettres, l’accent sur l’avant-dernière
+2 de | Laute und Schreibung | Swahili laut lesen: fünf klare Vokale, einige Buchstabenpaare, Betonung auf der vorletzten Silbe
+2 it | Suoni e ortografia | Leggere lo swahili: cinque vocali chiare, qualche coppia di lettere, l’accento sulla penultima
 3 fr | Je suis, tu es : les pronoms, ni et si | Dire qui vous êtes et d’où vous venez avec mimi, wewe, yeye… et ni / si
 3 de | Ich bin, du bist: Pronomen, ni und si | Sagen, wer du bist und woher du kommst, mit mimi, wewe, yeye… und ni / si
 3 it | Io sono, tu sei: i pronomi, ni e si | Dire chi sei e da dove vieni con mimi, wewe, yeye… e ni / si
-4 fr | Les classes nominales 1 : le principe, et M-WA pour les personnes | Comprendre comment le swahili range les noms en classes, et employer la classe des personnes : mtoto, watoto
+4 fr | Les classes nominales 1 : le principe, et M-WA pour les personnes | Comment le swahili range les noms en classes, et la classe des personnes : mtoto, watoto
 4 de | Nominalklassen 1: die Idee, und M-WA für Personen | Verstehen, wie Swahili Nomen in Klassen ordnet, und die Klasse der Personen benutzen: mtoto, watoto
 4 it | Le classi nominali 1: l’idea, e M-WA per le persone | Capire come lo swahili divide i nomi in classi, e usare la classe delle persone: mtoto, watoto
 5 fr | Les classes nominales 2 : KI-VI et M-MI | Les choses (kitabu, vitabu) et les arbres, plantes et parties du corps (mti, miti), avec leur accord
 5 de | Nominalklassen 2: KI-VI und M-MI | Dinge (kitabu, vitabu) und Bäume, Pflanzen und Körperteile (mti, miti), mit ihrer Kongruenz
 5 it | Le classi nominali 2: KI-VI e M-MI | Le cose (kitabu, vitabu) e gli alberi, le piante e le parti del corpo (mti, miti), con il loro accordo
 6 fr | Les classes nominales 3 : JI-MA et N | Voitures, fruits et yeux (gari, magari), et la grande classe N qui ne change pas au pluriel (nyumba)
-6 de | Nominalklassen 3: JI-MA und N | Autos, Früchte und Augen (gari, magari), und die große N-Klasse, die sich im Plural nicht ändert (nyumba)
+6 de | Nominalklassen 3: JI-MA und N | Autos, Früchte und Augen (gari, magari), und die große N-Klasse, im Plural unverändert (nyumba)
 6 it | Le classi nominali 3: JI-MA e N | Auto, frutti e occhi (gari, magari), e la grande classe N che non cambia al plurale (nyumba)
-7 fr | Le présent : ninasoma | Construire un verbe à partir de ses éléments (ni-na-soma) et dire ce que vous faites maintenant et d’habitude
+7 fr | Le présent : ninasoma | Construire un verbe (ni-na-soma) et dire ce que vous faites maintenant ou d’habitude
 7 de | Das Präsens: ninasoma | Ein Verb aus seinen Teilen bauen (ni-na-soma) und sagen, was du jetzt und gewöhnlich tust
 7 it | Il presente: ninasoma | Costruire un verbo dalle sue parti (ni-na-soma) e dire che cosa fai ora e di solito
 8 fr | Nombres, heure et prix | Compter, accorder les nombres avec les noms, dire l’heure à la swahilie et demander les prix
 8 de | Zahlen, Uhrzeit und Preise | Zählen, Zahlen an die Nomen anpassen, die Uhrzeit auf Swahili-Art sagen und nach Preisen fragen
 8 it | Numeri, ore e prezzi | Contare, accordare i numeri con i nomi, dire l’ora alla maniera swahili e chiedere i prezzi
-9 fr | Dire non : le présent négatif | Dire ce que vous ne faites pas : sisomi, hapendi, hatujui
+9 fr | Dire non : le présent négatif | Ce que vous ne faites pas : sisomi, hapendi, hatujui
 9 de | Nein sagen: das verneinte Präsens | Sagen, was du nicht tust: sisomi, hapendi, hatujui
 9 it | Dire di no: il presente negativo | Dire che cosa non fai: sisomi, hapendi, hatujui
 10 fr | Hier : le passé en -li- | Raconter ce qui s’est passé avec -li- (nilisoma) et ce qui ne s’est pas passé avec -ku- (sikusoma)
@@ -35,11 +35,11 @@ TEXT = """
 11 fr | Demain : le futur en -ta- | Parler de projets avec -ta- (nitasafiri) et de ce qui n’arrivera pas (sitasafiri)
 11 de | Morgen: die Zukunft mit -ta- | Über Pläne sprechen mit -ta- (nitasafiri), und sagen, was nicht passieren wird (sitasafiri)
 11 it | Domani: il futuro con -ta- | Parlare di progetti con -ta- (nitasafiri) e di ciò che non succederà (sitasafiri)
-12 fr | Avoir fait : le parfait -me- et « pas encore » -ja- | Dire ce qui vient de se passer ou dans quel état vous êtes (nimechoka), et ce qui n’est pas encore arrivé (sijafika)
-12 de | Getan haben: das Perfekt -me- und „noch nicht“ -ja- | Sagen, was gerade passiert ist oder in welchem Zustand du bist (nimechoka), und was noch nicht passiert ist (sijafika)
-12 it | Aver fatto: il perfetto -me- e «non ancora» -ja- | Dire che cosa è appena successo o in che stato sei (nimechoka), e che cosa non è ancora successo (sijafika)
-13 fr | Mon, ton : les possessifs | Dire à qui c’est : kitabu changu, nyumba yetu, watoto wao
-13 de | Mein, dein: Possessivbegleiter | Sagen, wem es gehört: kitabu changu, nyumba yetu, watoto wao
+12 fr | Avoir fait : le parfait -me- et « pas encore » -ja- | Ce qui vient de se passer ou votre état (nimechoka), et ce qui n’est pas encore arrivé (sijafika)
+12 de | Getan haben: das Perfekt -me- und „noch nicht“ -ja- | Was gerade passiert ist oder wie es dir geht (nimechoka), und was noch nicht passiert ist (sijafika)
+12 it | Aver fatto: il perfetto -me- e «non ancora» -ja- | Che cosa è appena successo o come stai (nimechoka), e che cosa non è ancora successo (sijafika)
+13 fr | Mon, ton : les possessifs | À qui c’est : kitabu changu, nyumba yetu, watoto wao
+13 de | Mein, dein: Possessivbegleiter | Wem es gehört: kitabu changu, nyumba yetu, watoto wao
 13 it | Mio, tuo: i possessivi | Dire di chi è: kitabu changu, nyumba yetu, watoto wao
 14 fr | Où est-ce ? -ko, -po, -mo et le locatif -ni | Dire où sont les gens et les choses (yuko nyumbani, kiko mezani) et employer la terminaison de lieu -ni
 14 de | Wo ist es? -ko, -po, -mo und der Lokativ -ni | Sagen, wo Menschen und Dinge sind (yuko nyumbani, kiko mezani), und die Ortsendung -ni benutzen
@@ -62,36 +62,36 @@ TEXT = """
 20 fr | Qui, que : les relatives | Relier les phrases avec amba- (ambaye, ambacho) ou un relatif dans le verbe (aliyekuja, nilichosoma)
 20 de | Wer, welcher: Relativsätze | Sätze verbinden mit amba- (ambaye, ambacho) oder einem Relativ im Verb (aliyekuja, nilichosoma)
 20 it | Che, il quale: le relative | Collegare le frasi con amba- (ambaye, ambacho) o un relativo dentro il verbo (aliyekuja, nilichosoma)
-21 fr | Faire pour, faire faire, être fait : les extensions verbales | Changer le sens d’un verbe avec des suffixes : pikia (cuisiner pour), furahisha (rendre heureux), pikwa (être cuisiné), pendana (s’aimer)
-21 de | Für jemanden tun, veranlassen, getan werden: Verberweiterungen | Die Bedeutung eines Verbs mit Endungen ändern: pikia (kochen für), furahisha (glücklich machen), pikwa (gekocht werden), pendana (einander lieben)
-21 it | Fare per, far fare, essere fatto: le estensioni verbali | Cambiare il senso di un verbo con i suffissi: pikia (cucinare per), furahisha (rendere felice), pikwa (essere cucinato), pendana (amarsi)
-22 fr | Ce serait et ce aurait été : -nge- et -ngali- | Imaginer avec -nge- (ningenunua), regretter avec -ngali- (ningalijua) et demander poliment (ningependa)
-22 de | Würde und hätte: -nge- und -ngali- | Sich etwas vorstellen mit -nge- (ningenunua), bedauern mit -ngali- (ningalijua) und höflich bitten (ningependa)
-22 it | Farei e avrei fatto: -nge- e -ngali- | Immaginare con -nge- (ningenunua), rimpiangere con -ngali- (ningalijua) e chiedere con cortesia (ningependa)
+21 fr | Les extensions verbales | Changer le sens d’un verbe avec des suffixes : pikia (cuisiner pour), furahisha (rendre heureux), pikwa (être cuisiné), pendana (s’aimer)
+21 de | Verberweiterungen | Die Bedeutung eines Verbs mit Endungen ändern: pikia (kochen für), furahisha (glücklich machen), pikwa (gekocht werden), pendana (einander lieben)
+21 it | Le estensioni verbali | Cambiare il senso di un verbo con i suffissi: pikia (cucinare per), furahisha (rendere felice), pikwa (essere cucinato), pendana (amarsi)
+22 fr | Le conditionnel : -nge- et -ngali- | Imaginer avec -nge- (ningenunua), regretter avec -ngali- (ningalijua) et demander poliment (ningependa)
+22 de | Würde und hätte: -nge- und -ngali- | Vorstellen mit -nge- (ningenunua), bedauern mit -ngali- (ningalijua), höflich bitten (ningependa)
+22 it | Farei e avrei fatto: -nge- e -ngali- | Immaginare con -nge- (ningenunua), rimpiangere con -ngali- (ningalijua), chiedere con garbo (ningependa)
 23 fr | Habitudes et récits : hu- et -ka- | Parler des habitudes avec hu- (mimi huamka mapema) et raconter avec le -ka- narratif (akaenda)
 23 de | Gewohnheiten und Geschichten: hu- und -ka- | Über Gewohnheiten sprechen mit hu- (mimi huamka mapema) und mit dem erzählenden -ka- erzählen (akaenda)
 23 it | Abitudini e racconti: hu- e -ka- | Parlare delle abitudini con hu- (mimi huamka mapema) e raccontare con il -ka- narrativo (akaenda)
-24 fr | Les autres classes : U, KU et PA-KU-MU | Les noms abstraits (uhuru, urafiki), les verbes employés comme noms (kusoma kwake) et les classes de lieu (pana, kuna, mna)
+24 fr | Les autres classes : U, KU et PA-KU-MU | Noms abstraits (uhuru, urafiki), verbes comme noms (kusoma kwake), classes de lieu (pana, kuna, mna)
 24 de | Die anderen Klassen: U, KU und PA-KU-MU | Abstrakte Nomen (uhuru, urafiki), Verben als Nomen (kusoma kwake) und die Ortsklassen (pana, kuna, mna)
-24 it | Le altre classi: U, KU e PA-KU-MU | I nomi astratti (uhuru, urafiki), i verbi usati come nomi (kusoma kwake) e le classi di luogo (pana, kuna, mna)
-25 fr | Le swahili soutenu : discours, rapports et lettres | Ouvrir et clore un discours, écrire un rapport avec des tournures impersonnelles, et employer les connecteurs soutenus
-25 de | Gehobenes Swahili: Reden, Berichte und Briefe | Eine Rede eröffnen und schließen, einen Bericht mit unpersönlichen Formen schreiben und gehobene Konnektoren benutzen
-25 it | Lo swahili formale: discorsi, relazioni e lettere | Aprire e chiudere un discorso, scrivere una relazione con forme impersonali, e usare i connettivi formali
+24 it | Le altre classi: U, KU e PA-KU-MU | Nomi astratti (uhuru, urafiki), verbi come nomi (kusoma kwake), classi di luogo (pana, kuna, mna)
+25 fr | Le swahili soutenu : discours, rapports et lettres | Ouvrir et clore un discours, rédiger un rapport impersonnel, employer les connecteurs soutenus
+25 de | Gehobenes Swahili: Reden, Berichte und Briefe | Eine Rede eröffnen und schließen, unpersönlich berichten, gehobene Konnektoren nutzen
+25 it | Lo swahili formale: discorsi, relazioni e lettere | Aprire e chiudere un discorso, scrivere una relazione impersonale, usare i connettivi formali
 26 fr | Proverbes et devinettes : methali et vitendawili | Comprendre et employer les proverbes courants, et jouer aux devinettes « Kitendawili! – Tega! »
 26 de | Sprichwörter und Rätsel: methali und vitendawili | Häufige Sprichwörter verstehen und benutzen, und das Rätselspiel „Kitendawili! – Tega!“ spielen
 26 it | Proverbi e indovinelli: methali e vitendawili | Capire e usare i proverbi comuni, e giocare agli indovinelli «Kitendawili! – Tega!»
-27 fr | La poésie swahilie : shairi, mizani et vina | Lire et écrire un shairi classique : des strophes de quatre vers de 8 + 8 syllabes avec rimes médianes et finales
+27 fr | La poésie swahilie : shairi, mizani, vina | Lire et écrire un shairi : strophes de quatre vers de 8 + 8 syllabes, rimes médianes et finales
 27 de | Swahili-Dichtung: shairi, mizani und vina | Ein klassisches shairi lesen und schreiben: vierzeilige Strophen mit 8 + 8 Silben, Binnen- und Endreimen
-27 it | La poesia swahili: shairi, mizani e vina | Leggere e scrivere uno shairi classico: strofe di quattro versi di 8 + 8 sillabe con rime interne e finali
-28 fr | Le swahili à travers le temps : histoire, dialectes et sheng | D’où vient le swahili, les mots qu’il a empruntés, ses dialectes et l’argot de Nairobi et de Dar es Salaam
-28 de | Swahili im Wandel der Zeit: Geschichte, Dialekte und Sheng | Woher Swahili kommt, welche Wörter es entlehnt hat, seine Dialekte und der Slang von Nairobi und Daressalam
-28 it | Lo swahili nel tempo: storia, dialetti e sheng | Da dove viene lo swahili, le parole che ha preso in prestito, i suoi dialetti e il gergo di Nairobi e Dar es Salaam
+27 it | La poesia swahili: shairi, mizani e vina | Leggere e scrivere uno shairi: strofe di quattro versi di 8 + 8 sillabe, rime interne e finali
+28 fr | Le swahili à travers le temps : histoire, dialectes et sheng | D’où vient le swahili, ses emprunts, ses dialectes et l’argot de Nairobi et Dar es Salaam
+28 de | Swahili im Wandel der Zeit: Geschichte, Dialekte und Sheng | Woher Swahili kommt, seine Lehnwörter, Dialekte und der Slang von Nairobi und Daressalam
+28 it | Lo swahili nel tempo: storia, dialetti e sheng | Da dove viene lo swahili, i prestiti, i dialetti e il gergo di Nairobi e Dar es Salaam
 29 fr | Avoir : nina, sina et kuna | Dire ce que vous avez et n’avez pas, et ce qu’il y a : nina gari, sina pesa, hakuna tatizo
 29 de | Haben: nina, sina und kuna | Sagen, was du hast und nicht hast, und was es gibt: nina gari, sina pesa, hakuna tatizo
 29 it | Avere: nina, sina e kuna | Dire che cosa hai e non hai, e che cosa c’è: nina gari, sina pesa, hakuna tatizo
-30 fr | Poser des questions : nani, nini, wapi ? | Demander qui, quoi, où, quand, pourquoi, lequel et combien
-30 de | Fragen stellen: nani, nini, wapi? | Fragen, wer, was, wo, wann, warum, welcher und wie viele
-30 it | Fare domande: nani, nini, wapi? | Chiedere chi, che cosa, dove, quando, perché, quale e quanti
+30 fr | Poser des questions : nani, nini, wapi ? | Demander qui, quoi, où, quand, pourquoi, combien
+30 de | Fragen stellen: nani, nini, wapi? | Wer, was, wo, wann, warum, welcher, wie viele?
+30 it | Fare domande: nani, nini, wapi? | Chiedere chi, cosa, dove, quando, perché, quanti
 31 fr | J’étais et je serai : nilikuwa, nitakuwa | Dire où et ce que vous étiez, et serez : nilikuwa mgonjwa, tutakuwa Arusha
 31 de | War und werde sein: nilikuwa, nitakuwa | Sagen, wo und was du warst und sein wirst: nilikuwa mgonjwa, tutakuwa Arusha
 31 it | Ero e sarò: nilikuwa, nitakuwa | Dire dove e che cosa eri, e sarai: nilikuwa mgonjwa, tutakuwa Arusha
