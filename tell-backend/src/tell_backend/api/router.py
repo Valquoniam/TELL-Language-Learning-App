@@ -1,6 +1,21 @@
 from fastapi import APIRouter
 
-from .routes import admin, ai, auth, exams, feedback, grammar, lessons, levels, progress, settings, songs, system, words
+from .routes import (
+    admin,
+    ai,
+    auth,
+    exams,
+    feedback,
+    grammar,
+    leaderboard,
+    lessons,
+    levels,
+    progress,
+    settings,
+    songs,
+    system,
+    words,
+)
 
 api_router = APIRouter(prefix="/api")
 for r in (
@@ -17,6 +32,7 @@ for r in (
     exams.router,
     settings.router,
     progress.router,
+    leaderboard.router,
     feedback.router,
     admin.router,
 ):

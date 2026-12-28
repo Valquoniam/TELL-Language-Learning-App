@@ -272,6 +272,17 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
       activeDays: 15,
       since: '2026-11-01',
       days: Array.from({ length: n }, (_, k) => day(n - 1 - k)),
+      xp: 1240,
+      weekXp: 85,
+    })
+  }
+  if (url.startsWith('/api/leaderboard?')) {
+    const me = { rank: 2, name: 'Local u.', picture: '', xp: 85, streak: 2, lang: 'de', me: true }
+    return json({
+      period: url.endsWith('all') ? 'all' : 'week',
+      rows: [{ rank: 1, name: 'Ana S.', picture: '', xp: 120, streak: 9, lang: 'es', me: false }, me],
+      me,
+      hidden: false,
     })
   }
   if (url === '/api/settings') return json({ profile, stats, ai: aiSettings() })
@@ -525,6 +536,24 @@ describe('TELL app', () => {
     expect(screen.getByText('Flashcards reviewed').nextSibling?.textContent).toBe('5')
     await user.click(screen.getByRole('button', { name: 'Words added' }))
     expect(screen.getByText(/2 in 30 days/)).toBeTruthy()
+  })
+
+  it('ranks everyone by XP, my own line marked, this week or all time', async () => {
+    const { user } = setup()
+    expect(await screen.findByText('· 1,240 XP')).toBeTruthy() // in the header
+    await user.click(screen.getByRole('button', { name: 'Progress: 2-day streak' }))
+    const board = (await screen.findByText('Leaderboard')).closest('.ranking') as HTMLElement
+    await waitFor(() => expect(board.querySelectorAll('.ranks li')).toHaveLength(2))
+    const [first, mine] = [...board.querySelectorAll('.ranks li')]
+    expect(first.textContent).toContain('Ana S.')
+    expect(first.textContent).toContain('Spanish')
+    expect(mine.classList.contains('me')).toBe(true)
+    expect(mine.textContent).toContain('Local u. (you)')
+    await user.click(within(board).getByRole('button', { name: 'All time' }))
+    await waitFor(() =>
+      expect(vi.mocked(fetch).mock.calls.some((c) => String(c[0]) === '/api/leaderboard?period=all')).toBe(true),
+    )
+    expect(within(board).getByText('How to earn XP')).toBeTruthy()
   })
 
   it('asks to sign in when the server requires Google sign-in', async () => {
