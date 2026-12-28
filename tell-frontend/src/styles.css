@@ -1836,6 +1836,58 @@ body {
   overflow-x: clip;
 }
 
+/* ── Settings: the shortcut to a free Gemini key ───────────────────────── */
+.gemini-quick {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--ac);
+  border-radius: 12px;
+  background: var(--ac-soft);
+}
+.gemini-quick > b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ac);
+}
+.gemini-quick p {
+  margin: 6px 0 10px;
+}
+.gemini-quick .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gemini-quick .row > * {
+  flex: none;
+  white-space: nowrap;
+}
+.gemini-quick a.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: var(--ac);
+  color: var(--on-ac);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 14px -10px var(--ac);
+}
+.gemini-quick a.btn:hover {
+  background: var(--ac-2);
+}
+.gemini-quick .key-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gemini-quick .bad {
+  color: var(--die);
+  margin: 8px 0 0;
+}
+
 /* ── Settings: the Gemini step-by-step guide ───────────────────────────── */
 .guide {
   margin: 12px 0;

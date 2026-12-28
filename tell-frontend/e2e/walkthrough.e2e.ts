@@ -15,7 +15,8 @@ test('the walkthrough opens the app one part at a time, and can be skipped', asy
 
   await walk.getByRole('button', { name: 'Next' }).click()
   await expect(walk).toContainText('Your AI, first')
-  await expect(page.locator('details.guide')).toHaveAttribute('open', '')
+  await expect(page.locator('.gemini-quick')).toHaveClass(/tour-spot/)
+  await expect(page.getByRole('link', { name: /Get my free key/ })).toBeVisible()
   await walk.getByRole('button', { name: 'Skip this step' }).click()
   await expect(walk.getByText('I want to learn')).toBeVisible()
   await expect(page.locator('header > select')).toHaveClass(/tour-spot/)

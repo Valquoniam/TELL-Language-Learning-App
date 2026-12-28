@@ -261,11 +261,11 @@ export const DICT: Record<string, [string, string, string]> = {
     'Quando te la senti, prova un esame simulato del tuo livello: lettura, ascolto e scrittura, con tempo limitato e voto.',
   ],
   'Your AI, first': ['D’abord, votre IA', 'Zuerst deine KI', 'Prima di tutto, la tua IA'],
-  'Most of TELL runs on AI: filling in words, checking your sentences, talking with you. So let’s set it up first. Gemini is free (no credit card), and the guide below takes you through it in about 3 minutes. Save your choice to go on.':
+  'Most of TELL runs on AI: filling in words, checking your sentences, talking with you. So let’s set it up first. Gemini is free (no credit card): click “Get my free key”, copy the key Google gives you and come back. TELL does the rest.':
     [
-      'Presque tout TELL fonctionne avec l’IA : remplir les mots, corriger vos phrases, discuter avec vous. Alors configurons-la d’abord. Gemini est gratuit (sans carte bancaire), et le guide ci-dessous vous accompagne en 3 minutes environ. Enregistrez votre choix pour continuer.',
-      'Fast alles in TELL läuft mit KI: Wörter ausfüllen, deine Sätze prüfen, mit dir sprechen. Also richten wir sie zuerst ein. Gemini ist kostenlos (ohne Kreditkarte), und die Anleitung unten führt dich in etwa 3 Minuten durch. Speichere deine Wahl, um weiterzumachen.',
-      'Quasi tutto TELL funziona con l’IA: compilare le parole, correggere le tue frasi, parlare con te. Quindi configuriamola per prima. Gemini è gratuito (senza carta di credito), e la guida qui sotto ti accompagna in circa 3 minuti. Salva la tua scelta per continuare.',
+      'Presque tout TELL fonctionne avec l’IA : remplir les mots, corriger vos phrases, discuter avec vous. Alors configurons-la d’abord. Gemini est gratuit (sans carte bancaire) : cliquez sur « Obtenir ma clé gratuite », copiez la clé que Google vous donne et revenez ici. TELL s’occupe du reste.',
+      'Fast alles in TELL läuft mit KI: Wörter ausfüllen, deine Sätze prüfen, mit dir sprechen. Also richten wir sie zuerst ein. Gemini ist kostenlos (ohne Kreditkarte): Klick auf „Gratis-Schlüssel holen“, kopiere den Schlüssel von Google und komm zurück. Den Rest erledigt TELL.',
+      'Quasi tutto TELL funziona con l’IA: compilare le parole, correggere le tue frasi, parlare con te. Quindi configuriamola per prima. Gemini è gratuito (senza carta di credito): clicca su “Ottieni la chiave gratis”, copia la chiave che ti dà Google e torna qui. Al resto pensa TELL.',
     ],
   'XP and your streak': ['L’XP et votre série', 'XP und deine Serie', 'XP e la tua serie'],
   'Everything you do earns XP. Here you’ll find your streak, your active days and the leaderboard. A little every day keeps the flame going.':
@@ -1086,10 +1086,10 @@ export const DICT: Record<string, [string, string, string]> = {
 
   // ── Settings: the Gemini guide
   'Address copied': ['Adresse copiée', 'Adresse kopiert', 'Indirizzo copiato'],
-  'No AI yet? Set up Gemini for free, step by step': [
-    'Pas d’IA ? Configurez Gemini gratuitement',
-    'Keine KI? Gemini kostenlos einrichten',
-    'Niente IA? Configura Gemini gratis',
+  'Rather do it by hand? Set up Gemini step by step': [
+    'Plutôt à la main ? Gemini pas à pas',
+    'Lieber von Hand? Gemini Schritt für Schritt',
+    'Meglio a mano? Gemini passo per passo',
   ],
   'Google’s Gemini has a free tier: no credit card, and enough for one learner every day. It takes about 3 minutes.': [
     'Gemini, de Google, a une offre gratuite : sans carte bancaire, et largement suffisante pour apprendre chaque jour. Comptez environ 3 minutes.',
@@ -1113,6 +1113,38 @@ export const DICT: Record<string, [string, string, string]> = {
       'Zurück hier, wähle unten „OpenAI“: Das funktioniert mit jeder OpenAI-kompatiblen API, auch mit Gemini. Der Knopf erledigt das und trägt die Gemini-Adresse für dich ein.',
       'Di nuovo qui, scegli “OpenAI” più sotto: funziona con qualsiasi API compatibile con OpenAI, Gemini compreso. Il pulsante lo fa per te e inserisce l’indirizzo di Gemini.',
     ],
+  'The quickest way: a free Gemini key': [
+    'Le plus simple : une clé Gemini gratuite',
+    'Am schnellsten: ein Gratis-Schlüssel für Gemini',
+    'Il modo più rapido: una chiave Gemini gratis',
+  ],
+  'Google AI Studio opens in a new tab: click “Create API key”, copy the key and come back here.': [
+    'Google AI Studio s’ouvre dans un nouvel onglet : cliquez sur « Create API key », copiez la clé et revenez ici.',
+    'Google AI Studio öffnet sich in einem neuen Tab: Klick auf „Create API key“, kopiere den Schlüssel und komm hierher zurück.',
+    'Google AI Studio si apre in una nuova scheda: clicca su “Create API key”, copia la chiave e torna qui.',
+  ],
+  'Get my free key': ['Obtenir ma clé gratuite', 'Gratis-Schlüssel holen', 'Ottieni la chiave gratis'],
+  'Paste my key': ['Coller ma clé', 'Schlüssel einfügen', 'Incolla la chiave'],
+  'Gemini key': ['Clé Gemini', 'Gemini-Schlüssel', 'Chiave Gemini'],
+  'Key found:': ['Clé trouvée :', 'Schlüssel gefunden:', 'Chiave trovata:'],
+  'Use this key': ['Utiliser cette clé', 'Diesen Schlüssel nutzen', 'Usa questa chiave'],
+  'Another key': ['Une autre clé', 'Anderer Schlüssel', 'Un’altra chiave'],
+  'Connecting…': ['Connexion…', 'Verbinde…', 'Connessione…'],
+  'Gemini is ready: TELL now answers with it.': [
+    'Gemini est prêt : c’est lui qui répond désormais.',
+    'Gemini ist bereit: TELL antwortet jetzt damit.',
+    'Gemini è pronto: ora TELL risponde con lui.',
+  ],
+  'This doesn’t look like a Gemini key (they start with “AIza”).': [
+    'Ceci ne ressemble pas à une clé Gemini (elles commencent par « AIza »).',
+    'Das sieht nicht nach einem Gemini-Schlüssel aus (sie beginnen mit „AIza“).',
+    'Non sembra una chiave Gemini (iniziano con “AIza”).',
+  ],
+  'The clipboard can’t be read here: paste the key in the box instead.': [
+    'Impossible de lire le presse-papiers ici : collez la clé dans le champ.',
+    'Die Zwischenablage ist hier nicht lesbar: Füge den Schlüssel ins Feld ein.',
+    'Qui non si può leggere gli appunti: incolla la chiave nel campo.',
+  ],
   'Use Gemini': ['Utiliser Gemini', 'Gemini verwenden', 'Usa Gemini'],
   'If you fill it in yourself, the “API address (optional)” is:': [
     'Si vous la saisissez vous-même, l’« Adresse de l’API (facultatif) » est :',

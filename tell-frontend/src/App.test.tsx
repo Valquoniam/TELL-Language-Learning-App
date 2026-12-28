@@ -465,9 +465,9 @@ describe('TELL app', () => {
     expect((navButton(/Levels/) as HTMLButtonElement).disabled).toBe(false)
 
     await user.click(within(walk).getByRole('button', { name: 'Next' })) // welcome
-    // The AI comes first: Settings opens with the free Gemini guide unfolded, and the step waits for a saved choice
+    // The AI comes first: Settings opens on the free Gemini key shortcut, and the step waits for a saved choice
     expect(walk.textContent).toContain('Your AI, first')
-    await waitFor(() => expect(document.querySelector<HTMLDetailsElement>('details.guide')?.open).toBe(true))
+    await waitFor(() => expect(document.querySelector('.gemini-quick.tour-spot')).toBeTruthy())
     expect(within(walk).getByText('Waiting for you to try it…')).toBeTruthy()
     await user.click(within(walk).getByRole('button', { name: 'Skip this step' }))
     expect(within(walk).getByText('I want to learn')).toBeTruthy()
@@ -690,10 +690,44 @@ describe('TELL app', () => {
     expect(screen.getAllByText(/der Hund|Hund/).length).toBeGreaterThan(0)
   })
 
+  it('gets a free Gemini key in one click: AI Studio opens, the copied key is found and Gemini set up', async () => {
+    const key = 'AIzaSyD-abcdefghijklmnopqrstuvwxyz0123'
+    const readText = vi.fn().mockResolvedValue(key)
+    const { user } = setup() // before the clipboard: user-event puts its own
+    Object.defineProperty(navigator, 'clipboard', { value: { readText, writeText: vi.fn() }, configurable: true })
+    await user.click(await screen.findByRole('button', { name: 'Settings' }))
+    const link = await screen.findByRole('link', { name: /Get my free key/ })
+    expect(link.getAttribute('href')).toBe('https://aistudio.google.com/apikey')
+    link.addEventListener('click', (e) => e.preventDefault()) // no new tab in the test
+    await user.click(link)
+
+    // Back on the tab, the key on the clipboard is found
+    window.dispatchEvent(new Event('focus'))
+    expect(await screen.findByText('AIzaSy…0123')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Use this key' }))
+    expect(await screen.findByText('Gemini is ready: TELL now answers with it.')).toBeTruthy()
+    expect(savedKeys.openai).toBe(key)
+    expect(aiChoice.provider).toBe('openai')
+  })
+
+  it('tells a pasted text that is not a Gemini key apart', async () => {
+    const { user } = setup()
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { readText: vi.fn().mockResolvedValue('hello'), writeText: vi.fn() },
+      configurable: true,
+    })
+    await user.click(await screen.findByRole('button', { name: 'Settings' }))
+    const link = await screen.findByRole('link', { name: /Get my free key/ })
+    link.addEventListener('click', (e) => e.preventDefault())
+    await user.click(link)
+    await user.click(screen.getByRole('button', { name: 'Paste my key' }))
+    expect(await screen.findByRole('alert')).toHaveProperty('textContent', expect.stringContaining('AIza'))
+  })
+
   it('walks through setting up Gemini from the guide in Settings', async () => {
     const { user } = setup()
     await user.click(await screen.findByRole('button', { name: 'Settings' }))
-    await user.click(await screen.findByText(/Set up Gemini for free/))
+    await user.click(await screen.findByText(/Set up Gemini step by step/))
     expect(screen.getByRole('link', { name: /aistudio.google.com\/apikey/ }).getAttribute('href')).toBe(
       'https://aistudio.google.com/apikey',
     )
