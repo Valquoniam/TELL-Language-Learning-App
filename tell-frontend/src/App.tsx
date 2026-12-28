@@ -2,6 +2,7 @@ import {
   BookMarked,
   BookOpen,
   Flame,
+  Lock,
   Globe,
   GraduationCap,
   Languages,
@@ -22,6 +23,8 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import Feedback from './components/Feedback'
 import Logo from './components/Logo'
 import Tour from './components/Tour'
+import Walkthrough from './components/Walkthrough'
+import { useLockedTabs } from './lib/walkSteps'
 import { api } from './lib/api'
 import SignIn from './components/SignIn'
 import { useApp } from './lib/context'
@@ -125,6 +128,7 @@ function Shell() {
   const user = auth.status === 'signedIn' && auth.authRequired ? auth.user : null
   const isAdmin = auth.status === 'signedIn' && !!auth.user.isAdmin
   const [theme, toggleTheme] = useTheme()
+  const locked = useLockedTabs() // while the walkthrough runs: the parts not reached yet
   // On a phone the tab bar scrolls sideways: keep the open tab in view (also when a link elsewhere opens it).
   useEffect(() => {
     document.querySelector('nav button.on')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
@@ -241,17 +245,24 @@ function Shell() {
           {TABS.map(({ id, label, Icon }) => (
             <button
               key={id}
-              className={tab === id ? 'on' : ''}
+              className={(tab === id ? 'on' : '') + (locked.has(id) ? ' locked' : '')}
               onClick={() => go(id)}
+              disabled={locked.has(id)}
+              title={locked.has(id) ? t('Opens as you go through the walkthrough') : undefined}
               aria-current={tab === id ? 'page' : undefined}
             >
-              <Icon size={20} strokeWidth={tab === id ? 2.4 : 1.8} aria-hidden />
+              {locked.has(id) ? (
+                <Lock size={20} strokeWidth={1.8} aria-hidden />
+              ) : (
+                <Icon size={20} strokeWidth={tab === id ? 2.4 : 1.8} aria-hidden />
+              )}
               <span>{t(label)}</span>
             </button>
           ))}
         </div>
       </nav>
       <Tour go={go} />
+      <Walkthrough go={go} />
     </>
   )
 }

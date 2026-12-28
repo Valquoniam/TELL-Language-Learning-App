@@ -152,6 +152,130 @@ export const DICT: Record<string, [string, string, string]> = {
     'Mich in der Rangliste zeigen',
     'Mostrami in classifica',
   ],
+  'Opens as you go through the walkthrough': [
+    'S’ouvre au fil de la visite guidée',
+    'Öffnet sich im Laufe der Einführung',
+    'Si apre man mano durante la visita guidata',
+  ],
+  Walkthrough: ['Visite guidée', 'Einführung', 'Visita guidata'],
+  'Everything opens at once': ['Tout s’ouvre d’un coup', 'Alles öffnet sich auf einmal', 'Si apre tutto subito'],
+  'Skip the walkthrough': ['Passer la visite', 'Einführung überspringen', 'Salta la visita'],
+  'Done! On to the next part.': [
+    'C’est fait ! Passons à la suite.',
+    'Geschafft! Weiter zum nächsten Teil.',
+    'Fatto! Passiamo alla parte successiva.',
+  ],
+  'Waiting for you to try it…': ['À vous d’essayer…', 'Jetzt bist du dran…', 'Tocca a te provare…'],
+  'Not now': ['Pas maintenant', 'Nicht jetzt', 'Non ora'],
+  'Start the recap': ['Lancer le récapitulatif', 'Zusammenfassung starten', 'Inizia il riepilogo'],
+  'Go on without trying it': ['Continuer sans essayer', 'Weiter, ohne es auszuprobieren', 'Continua senza provare'],
+  'Skip this step': ['Passer cette étape', 'Schritt überspringen', 'Salta questo passo'],
+  'I want to learn': ['Je veux apprendre', 'Ich will lernen', 'Voglio imparare'],
+  'The app speaks': ['L’app parle', 'Die App spricht', 'L’app parla'],
+  'Your level': ['Votre niveau', 'Dein Niveau', 'Il tuo livello'],
+  'Just starting': ['Je débute', 'Ich fange gerade an', 'Sono agli inizi'],
+  'Add the A1 words ({language})': [
+    'Ajouter les mots A1 ({language})',
+    'Die A1-Wörter hinzufügen ({language})',
+    'Aggiungi le parole A1 ({language})',
+  ],
+  'Add the words from A1 to {lvl} ({language})': [
+    'Ajouter les mots de A1 à {lvl} ({language})',
+    'Die Wörter von A1 bis {lvl} hinzufügen ({language})',
+    'Aggiungi le parole da A1 a {lvl} ({language})',
+  ],
+  'Replay the walkthrough': ['Revoir la visite guidée', 'Einführung wiederholen', 'Rivedi la visita guidata'],
+  'Hello! Welcome to TELL': ['Bonjour ! Bienvenue sur TELL', 'Hallo! Willkommen bei TELL', 'Ciao! Benvenuto su TELL'],
+  'TELL is a pretty big app, so let’s explore it one part at a time. Each step opens a new part and asks you to try it once. You can skip a step, or the whole walkthrough, whenever you like.':
+    [
+      'TELL est une app assez grande, alors explorons-la une partie à la fois. Chaque étape ouvre une nouvelle partie et vous demande de l’essayer une fois. Vous pouvez passer une étape, ou toute la visite, quand vous voulez.',
+      'TELL ist eine ziemlich große App, also entdecken wir sie Teil für Teil. Jeder Schritt öffnet einen neuen Teil und bittet dich, ihn einmal auszuprobieren. Du kannst jederzeit einen Schritt oder die ganze Einführung überspringen.',
+      'TELL è un’app piuttosto grande, quindi esploriamola una parte alla volta. Ogni passo apre una nuova parte e ti chiede di provarla una volta. Puoi saltare un passo, o tutta la visita, quando vuoi.',
+    ],
+  'Your languages': ['Vos langues', 'Deine Sprachen', 'Le tue lingue'],
+  'Pick the language you want to learn, and the language the app speaks to you in. Both can be changed later at the top of the page.':
+    [
+      'Choisissez la langue que vous voulez apprendre, et celle dans laquelle l’app vous parle. Les deux se changent plus tard en haut de la page.',
+      'Wähle die Sprache, die du lernen willst, und die Sprache, in der die App mit dir spricht. Beides lässt sich später oben auf der Seite ändern.',
+      'Scegli la lingua che vuoi imparare e quella in cui l’app ti parla. Puoi cambiarle entrambe più tardi in cima alla pagina.',
+    ],
+  'Every language comes with ready-made words from A1 to C1. Tell us where you are, and we’ll add the words up to the level you’re working on.':
+    [
+      'Chaque langue a des mots prêts à l’emploi de A1 à C1. Dites-nous où vous en êtes, et nous ajouterons les mots jusqu’au niveau que vous travaillez.',
+      'Jede Sprache hat fertige Wörter von A1 bis C1. Sag uns, wo du stehst, und wir fügen die Wörter bis zu dem Niveau hinzu, an dem du gerade arbeitest.',
+      'Ogni lingua ha parole già pronte da A1 a C1. Dicci a che punto sei e aggiungeremo le parole fino al livello su cui stai lavorando.',
+    ],
+  'All your words are here, with their meaning, forms and examples. Open a word, then tap a word of its example sentence to see its card.':
+    [
+      'Tous vos mots sont ici, avec leur sens, leurs formes et des exemples. Ouvrez un mot, puis touchez un mot de sa phrase d’exemple pour voir sa carte.',
+      'Hier sind alle deine Wörter, mit Bedeutung, Formen und Beispielen. Öffne ein Wort und tippe dann auf ein Wort im Beispielsatz, um seine Karte zu sehen.',
+      'Qui ci sono tutte le tue parole, con significato, forme ed esempi. Apri una parola, poi tocca una parola della sua frase d’esempio per vederne la scheda.',
+    ],
+  'Review a little every day. Flip a card, then say whether you knew it: the words you miss come back sooner. Answer one card to go on.':
+    [
+      'Révisez un peu chaque jour. Retournez une carte, puis dites si vous la saviez : les mots ratés reviennent plus vite. Répondez à une carte pour continuer.',
+      'Wiederhole jeden Tag ein bisschen. Dreh eine Karte um und sag, ob du sie wusstest: Verpasste Wörter kommen früher wieder. Beantworte eine Karte, um weiterzumachen.',
+      'Ripassa un po’ ogni giorno. Gira una carta, poi di’ se la sapevi: le parole sbagliate tornano prima. Rispondi a una carta per continuare.',
+    ],
+  'Met a new word? Type it and press Auto-fill: its translation, forms and examples are filled in for you. Add one word to go on.':
+    [
+      'Un nouveau mot ? Tapez-le et appuyez sur Remplir auto : sa traduction, ses formes et des exemples sont remplis pour vous. Ajoutez un mot pour continuer.',
+      'Ein neues Wort entdeckt? Tipp es ein und drück auf Automatisch ausfüllen: Übersetzung, Formen und Beispiele werden für dich ergänzt. Füge ein Wort hinzu, um weiterzumachen.',
+      'Una parola nuova? Scrivila e premi Compila: traduzione, forme ed esempi vengono compilati per te. Aggiungi una parola per continuare.',
+    ],
+  'Short lessons for every level, with exercises and a final test out of 20. Open a lesson to go on.': [
+    'Des leçons courtes pour chaque niveau, avec des exercices et un test final sur 20. Ouvrez une leçon pour continuer.',
+    'Kurze Lektionen für jedes Niveau, mit Übungen und einem Abschlusstest mit 20 Punkten. Öffne eine Lektion, um weiterzumachen.',
+    'Lezioni brevi per ogni livello, con esercizi e un test finale su 20. Apri una lezione per continuare.',
+  ],
+  'You get one of your words: write a sentence with it, and the AI tells you if it’s right, how it would write it, and what that means. Check one sentence to go on.':
+    [
+      'Vous recevez un de vos mots : écrivez une phrase avec, et l’IA vous dit si c’est juste, comment elle l’écrirait et ce que cela veut dire. Faites corriger une phrase pour continuer.',
+      'Du bekommst eines deiner Wörter: Schreib einen Satz damit, und die KI sagt dir, ob er stimmt, wie sie ihn schreiben würde und was er bedeutet. Lass einen Satz prüfen, um weiterzumachen.',
+      'Ricevi una delle tue parole: scrivi una frase con essa e l’IA ti dice se è giusta, come la scriverebbe e cosa significa. Fai correggere una frase per continuare.',
+    ],
+  'Practice gives you sentences to translate at your level. Trad translates anything you type, both ways, and corrects you. Translate one sentence in either to go on.':
+    [
+      'Practice vous donne des phrases à traduire à votre niveau. Trad traduit tout ce que vous tapez, dans les deux sens, et vous corrige. Traduisez une phrase dans l’un ou l’autre pour continuer.',
+      'Practice gibt dir Sätze zum Übersetzen auf deinem Niveau. Trad übersetzt alles, was du eintippst, in beide Richtungen und korrigiert dich. Übersetze in einem der beiden einen Satz, um weiterzumachen.',
+      'Practice ti dà frasi da tradurre al tuo livello. Trad traduce tutto ciò che scrivi, in entrambe le direzioni, e ti corregge. Traduci una frase in uno dei due per continuare.',
+    ],
+  'Chat with Lena, a native speaker who answers at your level and gently corrects you. Tap any of her words to see its card. Send her a message to go on.':
+    [
+      'Discutez avec Lena, une locutrice native qui répond à votre niveau et vous corrige avec douceur. Touchez un de ses mots pour voir sa carte. Envoyez-lui un message pour continuer.',
+      'Chatte mit Lena, einer Muttersprachlerin, die auf deinem Niveau antwortet und dich behutsam korrigiert. Tippe auf eines ihrer Wörter, um seine Karte zu sehen. Schick ihr eine Nachricht, um weiterzumachen.',
+      'Chatta con Lena, una madrelingua che risponde al tuo livello e ti corregge con gentilezza. Tocca una delle sue parole per vederne la scheda. Mandale un messaggio per continuare.',
+    ],
+  'Paste the lyrics of a song you like: each line gets its translation, and any word can be tapped. Add a song to go on.':
+    [
+      'Collez les paroles d’une chanson que vous aimez : chaque ligne a sa traduction, et chaque mot peut être touché. Ajoutez une chanson pour continuer.',
+      'Füge den Text eines Lieds ein, das du magst: Jede Zeile bekommt ihre Übersetzung, und jedes Wort lässt sich antippen. Füge ein Lied hinzu, um weiterzumachen.',
+      'Incolla il testo di una canzone che ti piace: ogni riga ha la sua traduzione e ogni parola si può toccare. Aggiungi una canzone per continuare.',
+    ],
+  'When you feel ready, try a mock exam for your level: reading, listening and writing, with a timer and a mark.': [
+    'Quand vous vous sentez prêt, essayez un examen blanc de votre niveau : lecture, écoute et écriture, avec un chrono et une note.',
+    'Wenn du dich bereit fühlst, probier eine Probeprüfung auf deinem Niveau: Lesen, Hören und Schreiben, mit Timer und Note.',
+    'Quando ti senti pronto, prova un esame simulato del tuo livello: lettura, ascolto e scrittura, con un timer e un voto.',
+  ],
+  'TELL works with the server’s AI out of the box. For better answers, you can use your own: a free Gemini key takes two minutes, and Settings shows you how.':
+    [
+      'TELL fonctionne d’emblée avec l’IA du serveur. Pour de meilleures réponses, vous pouvez utiliser la vôtre : une clé Gemini gratuite prend deux minutes, et les réglages vous montrent comment.',
+      'TELL funktioniert sofort mit der KI des Servers. Für bessere Antworten kannst du deine eigene nutzen: Ein kostenloser Gemini-Schlüssel dauert zwei Minuten, und die Einstellungen zeigen dir, wie.',
+      'TELL funziona subito con l’IA del server. Per risposte migliori puoi usare la tua: una chiave Gemini gratuita richiede due minuti, e le impostazioni ti mostrano come.',
+    ],
+  'XP and your streak': ['Les XP et votre série', 'XP und deine Serie', 'XP e la tua serie'],
+  'Everything you do earns XP: here are your streak, your days and the leaderboard. Do a little every day to keep the flame alive.':
+    [
+      'Tout ce que vous faites rapporte des XP : voici votre série, vos journées et le classement. Faites un peu chaque jour pour garder la flamme allumée.',
+      'Alles, was du tust, bringt XP: Hier sind deine Serie, deine Tage und die Rangliste. Mach jeden Tag ein bisschen, damit die Flamme brennt.',
+      'Tutto ciò che fai ti fa guadagnare XP: ecco la tua serie, le tue giornate e la classifica. Fai un po’ ogni giorno per tenere viva la fiamma.',
+    ],
+  'Well done!': ['Bravo !', 'Gut gemacht!', 'Ben fatto!'],
+  'You went through the whole walkthrough. Now let’s recap, just to be sure: a quick tour of everything you saw.': [
+    'Vous avez fait toute la visite guidée. Maintenant, récapitulons pour être sûr : un tour rapide de tout ce que vous avez vu.',
+    'Du hast die ganze Einführung geschafft. Jetzt fassen wir noch einmal zusammen, nur um sicherzugehen: eine kurze Tour durch alles, was du gesehen hast.',
+    'Hai completato tutta la visita guidata. Ora ricapitoliamo, giusto per sicurezza: un giro veloce di tutto ciò che hai visto.',
+  ],
   'Working…': ['En cours…', 'Arbeitet…', 'In corso…'],
   'Generating…': ['Génération…', 'Wird erstellt…', 'Generazione…'],
   'Adding…': ['Ajout…', 'Wird hinzugefügt…', 'Aggiunta…'],

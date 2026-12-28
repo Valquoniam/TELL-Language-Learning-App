@@ -114,3 +114,12 @@ def test_cards_keep_german_and_italian_translations(client):
     assert (w["de"], w["it"]) == ("Hund", "cane")
     assert client.patch(f"/api/words/{w['id']}", json={"it": "cane, cagnolino"}).json()["it"] == "cane, cagnolino"
     client.delete(f"/api/words/{w['id']}")
+
+
+def test_the_walkthrough_is_marked_done_on_the_account(client):
+    assert client.get("/api/auth/me").json()["walkthrough"] == 0  # never done: it opens once
+    me = client.put("/api/auth/walkthrough", json={"version": 1}).json()
+    assert me["walkthrough"] == 1
+    assert client.get("/api/auth/me").json()["walkthrough"] == 1
+    assert client.put("/api/auth/walkthrough", json={"version": -1}).status_code == 422
+    client.put("/api/auth/walkthrough", json={"version": 0})

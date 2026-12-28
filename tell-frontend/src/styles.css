@@ -2639,3 +2639,59 @@ u.detail {
   margin: 10px 0;
   cursor: pointer;
 }
+
+/* ── Walkthrough (Walkthrough.tsx): the card is the tutorial's, plus a progress bar and what to do ─────────── */
+.walk-bar {
+  height: 5px;
+  margin: 2px 0 10px;
+  border-radius: 999px;
+  background: var(--bd);
+  overflow: hidden;
+}
+.walk-bar i {
+  display: block;
+  height: 100%;
+  background: var(--ac);
+  transition: width 0.3s ease;
+}
+.walk-todo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--mu);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+}
+.walk-todo.ok {
+  color: var(--ac);
+  background: var(--ac-soft);
+  font-weight: 700;
+}
+.walk-langs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.walk-langs label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.walk-level .chips {
+  margin-bottom: 10px;
+}
+.walk-level > button {
+  margin-bottom: 12px;
+}
+.walk-end {
+  display: flex;
+  gap: 6px;
+}
+nav button.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

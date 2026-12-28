@@ -66,6 +66,8 @@ export interface User {
   ui_lang: string
   /** Sees the admin page. */
   isAdmin?: boolean
+  /** The walkthrough version finished or skipped (0: never). */
+  walkthrough?: number
 }
 
 /** The user's time zone, so the server counts progress per local day (a review at 23:30 counts for that evening). */
@@ -77,6 +79,13 @@ const TZ_HEADER: Record<string, string> = (() => {
     return {}
   }
 })()
+
+/** Who wants to know about each request that worked ("POST", "/words"): the walkthrough sees what was done. */
+const callListeners = new Set<(method: string, path: string) => void>()
+export function onApiCall(f: (method: string, path: string) => void): () => void {
+  callListeners.add(f)
+  return () => callListeners.delete(f)
+}
 
 async function req<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   let r: Response
@@ -102,7 +111,9 @@ async function req<T>(path: string, method = 'GET', body?: unknown): Promise<T> 
       typeof d.detail === 'string' ? d.detail : r.status === 422 ? 'Please check what you typed' : r.statusText
     throw new ApiError(r.status, msg, d.code, d)
   }
-  return (r.status === 204 ? undefined : await r.json()) as T
+  const out = (r.status === 204 ? undefined : await r.json()) as T
+  callListeners.forEach((f) => f(method, path.split('?')[0]))
+  return out
 }
 
 /** A short message to show the learner for any error. */
@@ -134,6 +145,8 @@ export const api = {
     google: (credential: string) => post<User>('/auth/google', { credential }),
     logout: () => post<void>('/auth/logout'),
     setLanguage: (uiLang: string) => req<User>('/auth/language', 'PUT', { uiLang }),
+    /** The walkthrough was finished or skipped: it doesn't open by itself again, on any device. */
+    setWalkthrough: (version: number) => req<User>('/auth/walkthrough', 'PUT', { version }),
   },
   words: {
     list: (lang: Lang) => req<Word[]>(`/words?lang=${lang}`),
