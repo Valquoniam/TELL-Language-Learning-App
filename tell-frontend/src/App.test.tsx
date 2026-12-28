@@ -572,7 +572,7 @@ describe('TELL app', () => {
     expect(await screen.findByText('2 days')).toBeTruthy()
     expect(screen.getByText('Flashcards reviewed').nextSibling?.textContent).toBe('12')
     expect(screen.getByText('Answered right').nextSibling?.textContent).toBe('9 (75%)')
-    expect(screen.getByText('Messages to your buddy').nextSibling?.textContent).toBe('3')
+    expect(screen.getByText('Messages in Talk').nextSibling?.textContent).toBe('3')
     // Picking yesterday in the calendar shows its numbers
     const cal = screen.getByRole('grid', { name: 'Activity per day' })
     expect(cal.querySelectorAll('button')).toHaveLength(140)

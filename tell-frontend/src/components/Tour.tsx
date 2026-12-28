@@ -19,7 +19,7 @@ const STEPS: Step[] = [
     tab: 'words',
     spot: 'header > select',
     title: 'Welcome to TELL',
-    text: "Choose the language you are learning here. The small menu next to it is the app's own language.",
+    text: 'Choose the language you’re learning here. The small menu next to it sets the app’s language.',
   },
   {
     tab: 'levels',
@@ -76,12 +76,12 @@ const STEPS: Step[] = [
   {
     tab: 'tests',
     title: 'Mock exams',
-    text: 'Practise the official exams (Goethe for German): reading, listening, writing and speaking, with a timer and a mark.',
+    text: 'Practise for the official exams (Goethe for German): reading, listening and writing, with a timer and a mark.',
   },
   {
     tab: 'progress',
     title: 'Your progress',
-    text: 'Your streak, the words you know and what you did each day.',
+    text: 'Your streak, your XP, the words you know and what you did each day.',
   },
   {
     tab: 'settings',
