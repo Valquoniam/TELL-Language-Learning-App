@@ -15,7 +15,8 @@ import { useEffect, useState } from 'react'
 import type { TabProps } from '../App'
 import Feedback from '../components/Feedback'
 import { startTour } from '../components/Tour'
-import { replayWalkthrough } from '../lib/walkSteps'
+import { replayWalkthrough, STEPS } from '../lib/walkSteps'
+import { useWalk } from '../lib/walkthrough'
 import { api, errMsg } from '../lib/api'
 import { useAction, useApp } from '../lib/context'
 import { t, UI_LANGS, type UiLang, uiLang } from '../lib/i18n'
@@ -444,8 +445,10 @@ function GeminiGuide({ onUse }: { onUse: () => void }) {
       () => toast(t('Address copied')),
       () => {},
     )
+  const { step } = useWalk()
+  const walking = step !== null && STEPS[step]?.action === 'ai' // the walkthrough's AI step: the guide is open
   return (
-    <details className="guide">
+    <details className="guide" open={walking || undefined}>
       <summary>
         <Sparkles className="i" />
         {t('No AI yet? Set up Gemini for free, step by step')}
