@@ -228,7 +228,7 @@ function Bars({
 const EARN = [
   ['Flashcard answered', '1'],
   ['…and you knew it', '+1'],
-  ['Word learned (box 4)', '10'],
+  ['Word learned (mastery 4/5)', '10'],
   ['Word added', '2'],
   ['Sentence written or translated', '5'],
   ['Message in Talk', '2'],

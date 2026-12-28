@@ -151,7 +151,7 @@ export function DeckWord({ w }: { w: Word }) {
       {sentencesOf(w.sents).map((s, i) => (
         <WordExample key={i} text={s} className="mu" />
       ))}
-      <div className="mu small">{t('Box {n}/5', { n: w.box || 0 })}</div>
+      <div className="mu small">{t('Mastery {n}/5', { n: w.box || 0 })}</div>
     </div>
   )
 }

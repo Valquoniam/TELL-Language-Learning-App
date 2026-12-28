@@ -154,7 +154,7 @@ function CardView({ card, active, onAnswer }: { card: Word; active: boolean; onA
               <br />
               {t('Tap to flip')}
             </p>
-            <div className="mu">{t('Box {n}/5', { n: card.box || 0 })}</div>
+            <div className="mu">{t('Mastery {n}/5', { n: card.box || 0 })}</div>
           </>
         )}
       </div>
