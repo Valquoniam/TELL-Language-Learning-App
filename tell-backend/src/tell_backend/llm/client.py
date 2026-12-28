@@ -9,14 +9,12 @@ import logging
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 
-from langchain_core.language_models.llms import LLM
-
 from ..core.config import settings
 from .providers import PROVIDERS, SELF_HOSTED, Creds, LLMUnavailableError
 
 log = logging.getLogger(__name__)
 
-__all__ = ["AIChoice", "Creds", "GatewayLLM", "LLMUnavailableError", "ai_choice", "call_llm", "resolve"]
+__all__ = ["AIChoice", "Creds", "LLMUnavailableError", "ai_choice", "call_llm", "resolve"]
 
 
 @dataclass(frozen=True)
@@ -66,14 +64,10 @@ def call_llm(prompt: str, *, task: str = "", json_mode: bool = True, choice: AIC
     return p.call(prompt, model, json_mode, task, creds)
 
 
-class GatewayLLM(LLM):
-    """LangChain wrapper around `call_llm`, so it can be used in any LangChain chain."""
+def __getattr__(name: str):
+    """GatewayLLM loads LangChain: only when something asks for it (gateway.py), not when the server starts."""
+    if name == "GatewayLLM":
+        from .gateway import GatewayLLM
 
-    task: str = ""
-
-    @property
-    def _llm_type(self) -> str:
-        return "tell-gateway"
-
-    def _call(self, prompt: str, stop=None, run_manager=None, **kwargs) -> str:
-        return call_llm(prompt, task=self.task)
+        return GatewayLLM
+    raise AttributeError(name)
