@@ -28,6 +28,8 @@ IMAGE = "{region}-docker.pkg.dev/{project}/cloud-run-source-deploy/" + SERVICE
 RUN_FLAGS = [
     "--allow-unauthenticated", "--memory", "512Mi", "--cpu", "1", "--min-instances", "0", "--max-instances", "2",
     "--concurrency", "40", "--timeout", "300",
+    # More CPU while an instance starts: the first visit after a quiet spell waits for that start (scale to zero)
+    "--cpu-boost",
 ]  # fmt: skip
 
 
