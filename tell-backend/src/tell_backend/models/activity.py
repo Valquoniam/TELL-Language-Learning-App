@@ -16,3 +16,6 @@ class DailyActivity(SQLModel, table=True):
     written: int = 0  # own sentences checked (Write, Cards)
     talked: int = 0  # messages sent to the talking buddy
     practiced: int = 0  # translation exercises checked
+    words: int = 0  # words added one by one (Words, a tapped word), not whole starter lists
+    lessons: int = 0  # lessons validated for the first time (final test passed)
+    exams: int = 0  # mock exam modules done for the first time (one per level and module)

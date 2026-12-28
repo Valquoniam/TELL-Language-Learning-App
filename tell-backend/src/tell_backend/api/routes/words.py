@@ -43,10 +43,12 @@ class ExplainedOut(SQLModel):
 
 
 @router.post("", response_model=WordRead, status_code=201)
-def create_word(data: WordCreate, session: SessionDep, user: CurrentUser):
+def create_word(data: WordCreate, session: SessionDep, user: CurrentUser, tz: TimeZone):
     """Verbs are conjugated and adjectives get their forms automatically. 409 (code "duplicate", with the existing
     entry's id) when the deck already has the word."""
-    return vocab.create_word(session, user.id, data)
+    w = vocab.create_word(session, user.id, data)
+    activity.bump(session, user.id, tz, words=1)
+    return w
 
 
 @router.post("/complete-missing", response_model=ExplainedOut)

@@ -7,10 +7,13 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from ...data import lessons as data
 from ...llm.pipeline import run_task
+from ...models import LessonResult
+from ...models._base import now_ms
 from ...schemas.ai import CheckResult
 from ...schemas.common import LangCode, UiLang
 from ...schemas.lesson import Lesson, LessonSummary, MyLanguageIn, ThemeQuiz, ThemeQuizIn, WritingIn
-from ...services import activity
+from ...schemas.progress import LessonResultIn, LessonResultOut
+from ...services import activity, xp
 from ...services.vocab import lang_vars, ui_vars
 from ..deps import CurrentUser, SessionDep, TimeZone, bind_ai_choice
 
@@ -31,6 +34,23 @@ def get_lesson(lang: LangCode, n: int):
     if not (x := data.lesson(lang, n)):
         raise HTTPException(404, "No such lesson")
     return _full(x)
+
+
+@router.post("/{lang}/{n}/result", response_model=LessonResultOut)
+def lesson_result(lang: LangCode, n: int, data_: LessonResultIn, session: SessionDep, user: CurrentUser, tz: TimeZone):
+    """A final test taken: the best grade is kept, and the first pass validates the lesson (its XP, once)."""
+    if not data.lesson(lang, n):
+        raise HTTPException(404, "No such lesson")
+    row = session.get(LessonResult, (user.id, lang, n)) or LessonResult(user_id=user.id, lang=lang, lesson_id=n)
+    row.best = max(row.best, data_.grade)
+    first_pass = not row.passed_at and data_.grade >= xp.LESSON_PASS
+    if first_pass:
+        row.passed_at = now_ms()
+    session.add(row)
+    session.commit()
+    if first_pass:
+        activity.bump(session, user.id, tz, lessons=1)
+    return LessonResultOut(best=row.best, passed=bool(row.passed_at), xp=xp.WEIGHTS["lessons"] if first_pass else 0)
 
 
 def _full(x: dict) -> dict:

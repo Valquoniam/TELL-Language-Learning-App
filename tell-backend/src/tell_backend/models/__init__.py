@@ -3,6 +3,7 @@
 from .activity import DailyActivity
 from .exam_score import ExamScore
 from .feedback import Feedback
+from .lesson_result import LessonResult
 from .sentence import SentenceTranslation
 from .song import Song, SongBase
 from .user import User
@@ -13,6 +14,7 @@ __all__ = [
     "DailyActivity",
     "ExamScore",
     "Feedback",
+    "LessonResult",
     "SentenceTranslation",
     "Song",
     "SongBase",

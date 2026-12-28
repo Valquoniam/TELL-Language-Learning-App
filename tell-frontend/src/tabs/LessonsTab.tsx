@@ -36,7 +36,7 @@ type View = { kind: 'list' } | { kind: 'lesson'; id: number } | { kind: 'theme';
 /** Lessons from A1 to C2: an explanation, examples, sentences to translate, a writing task, a quiz and a final test
  * graded out of 20; or a quiz the AI makes on any theme. */
 export default function LessonsTab(_props: TabProps) {
-  const { lang, uiLang } = useApp()
+  const { lang, uiLang, toast } = useApp()
   const [items, setItems] = useState<LessonSummary[] | null>(null)
   const [view, setView] = useState<View>({ kind: 'list' })
   const [scores, setScores] = useState(() => lessonScores(lang))
@@ -67,7 +67,14 @@ export default function LessonsTab(_props: TabProps) {
         onBack={() => open({ kind: 'list' })}
         onNext={next ? () => open({ kind: 'lesson', id: next.id }) : undefined}
         onScore={(pc) => setScores(saveScore(lang, view.id, pc))}
-        onGrade={(g) => setGrades(saveGrade(lang, view.id, g))}
+        onGrade={(g) => {
+          setGrades(saveGrade(lang, view.id, g))
+          // The server keeps it too: a first pass validates the lesson and earns its XP
+          api.lessons.result(lang, view.id, g).then(
+            (r) => r.xp && toast(t('Lesson validated: +{xp} XP', { xp: r.xp })),
+            () => {},
+          )
+        }}
       />
     )
   }

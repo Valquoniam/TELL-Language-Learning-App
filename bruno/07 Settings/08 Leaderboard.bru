@@ -1,0 +1,26 @@
+meta {
+  name: Leaderboard
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/leaderboard?period=week
+  body: none
+  auth: none
+}
+
+docs {
+  This week's ranking by XP. Names are a first name and an initial, never an email. Read-only.
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("the caller is on it, ranked", () => {
+    expect(res.body.period).to.equal("week");
+    expect(res.body.me.me).to.equal(true);
+    expect(res.body.me.rank).to.be.at.least(1);
+    expect(res.body.rows.some((r) => r.me)).to.equal(true);
+  });
+  test("no emails", () => expect(JSON.stringify(res.body)).to.not.include("@"));
+}

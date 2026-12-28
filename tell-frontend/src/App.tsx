@@ -25,7 +25,7 @@ import Tour from './components/Tour'
 import { api } from './lib/api'
 import SignIn from './components/SignIn'
 import { useApp } from './lib/context'
-import { t, UI_LANGS, type UiLang } from './lib/i18n'
+import { t, UI_LANGS, uiLang, type UiLang } from './lib/i18n'
 import { LANGS } from './lib/lang'
 import { activity } from './lib/progress'
 import { useTheme } from './lib/theme'
@@ -256,16 +256,16 @@ function Shell() {
   )
 }
 
-/** The streak in the header (a flame and a number); opens the Progress page. Refreshed on each tab change, so a
+/** The streak in the header (a flame and a number, and the XP on a computer); opens the Progress page. Refreshed on each tab change, so a
  * review session shows up as soon as you leave the cards. */
 function StreakBadge({ tab, on, open }: { tab: TabId; on: boolean; open: () => void }) {
-  const [streak, setStreak] = useState<{ n: number; today: boolean } | null>(null)
+  const [streak, setStreak] = useState<{ n: number; today: boolean; xp: number } | null>(null)
   useEffect(() => {
     let live = true
     api
       .progress(0)
       .then((p) => {
-        if (live) setStreak({ n: p.streak, today: activity(p.today) > 0 })
+        if (live) setStreak({ n: p.streak, today: activity(p.today) > 0, xp: p.xp ?? 0 })
       })
       .catch(() => {})
     return () => {
@@ -286,6 +286,8 @@ function StreakBadge({ tab, on, open }: { tab: TabId; on: boolean; open: () => v
     >
       <Flame size={16} aria-hidden />
       <span>{streak.n}</span>
+      {/* The XP too, where there is room for it */}
+      <span className="xp">· {t('{xp} XP', { xp: streak.xp.toLocaleString(uiLang()) })}</span>
     </button>
   )
 }

@@ -24,6 +24,7 @@ import type {
   LessonSummary,
   Level,
   OptLevel,
+  Leaderboard,
   Progress,
   Song,
   SongTranslation,
@@ -216,6 +217,9 @@ export const api = {
     themeQuiz: (b: { lang: Lang; lvl: LessonLevel; theme: string; ui: string }) => post<ThemeQuiz>('/lessons/quiz', b),
     checkWriting: (b: { lang: Lang; lvl: LessonLevel; task: string; text: string; ui: string }) =>
       post<CheckResult>('/lessons/check-writing', b).then((r) => ({ ...r, text: b.text })),
+    /** A final test's grade (out of 20): kept on the server; the first pass validates the lesson and earns its XP. */
+    result: (lang: Lang, id: number, grade: number) =>
+      post<{ best: number; passed: boolean; xp: number }>(`/lessons/${lang}/${id}/result`, { grade }),
   },
   grammar: {
     /** Every sheet of a language, with its title and summary in the learner's language. */
@@ -256,6 +260,11 @@ export const api = {
   },
   /** Streak, today's numbers and the last `days` days (days=0: only streak + today, for the header badge). */
   progress: (days = 140) => req<Progress>(`/progress?days=${days}`),
+  leaderboard: {
+    get: (period: 'week' | 'all') => req<Leaderboard>(`/leaderboard?period=${period}`),
+    /** Leave the leaderboard (hidden) or come back to it: the XP counts either way. */
+    setHidden: (hidden: boolean) => req<{ hidden: boolean }>('/leaderboard/visibility', 'PUT', { hidden }),
+  },
   settings: {
     get: () => req<Settings>('/settings'),
     /** provider '' and model '' fall back to the server defaults. */

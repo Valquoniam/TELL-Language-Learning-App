@@ -30,3 +30,5 @@ class User(SQLModel, table=True):
     is_admin: bool = False
     # Last request, in ms (updated at most every few minutes): "who was here, and when"
     last_seen_at: int = Field(default=0, sa_type=BigInteger)
+    # Left off the leaderboard (Settings): their XP still counts, nobody else sees it
+    leaderboard_hidden: bool = False
