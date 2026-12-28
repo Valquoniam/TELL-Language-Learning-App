@@ -106,7 +106,7 @@ export default function LevelsTab(_props: TabProps) {
     <>
       <p className="mu">
         {t(
-          'Starter words, idioms and constructions per level. Add them to your deck, or let AI generate more for that level.',
+          'Ready-made words, idioms and constructions for each level. Add them to your deck, or let the AI generate more.',
         )}
       </p>
       {starters.length > 0 && (

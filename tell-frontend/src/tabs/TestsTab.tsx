@@ -384,7 +384,9 @@ export default function TestsTab(_props: TabProps) {
   }, [toast, loadScores])
 
   if (lang !== 'de')
-    return <p className="mu">{t('Exam tests are available for German only so far. Switch the language at the top.')}</p>
+    return (
+      <p className="mu">{t('Mock exams are only available for German for now. Switch the language at the top.')}</p>
+    )
   if (!spec) return <p className="mu">{t('Loading…')}</p>
 
   if (running)

@@ -78,7 +78,7 @@ function DeckTools() {
     run(async () => {
       const { updated } = await api.words.completeMissing(lang)
       await refresh()
-      toast(updated ? t('Completed {n} entries', { n: updated }) : t('Nothing more the rules can add'))
+      toast(updated ? t('Completed {n} entries', { n: updated }) : t('Nothing left to fill in'))
     })
 
   return (
@@ -286,7 +286,7 @@ function AIPicker({
               <b>{providerLabel(x)}</b>
               <span className={'pill' + (x.available ? ' ready' : '')}>{t(x.available ? 'Ready' : 'Not set up')}</span>
             </span>
-            <span className="mu small">{x.available ? x.description : x.setupHint}</span>
+            <span className="mu small">{t(x.available ? x.description : x.setupHint)}</span>
           </button>
         ))}
       </div>
