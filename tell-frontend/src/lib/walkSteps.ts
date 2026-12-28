@@ -24,6 +24,13 @@ export const STEPS: Step[] = [
     text: 'TELL is a pretty big app, so let’s explore it one part at a time. Each step opens a new part and asks you to try it once. You can skip a step, or the whole walkthrough, whenever you like.',
   },
   {
+    tab: 'settings',
+    action: 'ai',
+    spot: '.ai-picker',
+    title: 'Your AI, first',
+    text: 'Most of TELL runs on AI: filling in words, checking your sentences, talking with you. So let’s set it up first. Gemini is free (no credit card), and the guide below takes you through it in about 3 minutes. Save your choice to go on.',
+  },
+  {
     tab: 'levels',
     spot: 'header > select',
     title: 'Your languages',
@@ -99,11 +106,6 @@ export const STEPS: Step[] = [
     unlocks: ['tests'],
     title: 'Mock exams',
     text: 'When you feel ready, try a mock exam for your level: reading, listening and writing, with a timer and a mark.',
-  },
-  {
-    tab: 'settings',
-    title: 'Your AI',
-    text: 'TELL works with the server’s AI out of the box. For better answers, you can use your own: a free Gemini key takes two minutes, and Settings shows you how.',
   },
   {
     tab: 'progress',

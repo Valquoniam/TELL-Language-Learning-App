@@ -2641,9 +2641,26 @@ u.detail {
 }
 
 /* ── Walkthrough (Walkthrough.tsx): the card is the tutorial's, plus a progress bar and what to do ─────────── */
+/* The walkthrough card: its own header spacing, the close cross centred beside its label */
+.walk .tour-top {
+  gap: 12px;
+  margin: 0 0 10px;
+}
+.walk .tour-top button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.walk .tour-top button svg {
+  display: block;
+}
+.walk > b {
+  margin-bottom: 2px;
+}
 .walk-bar {
   height: 5px;
-  margin: 2px 0 10px;
+  margin: 0 0 16px;
   border-radius: 999px;
   background: var(--bd);
   overflow: hidden;
